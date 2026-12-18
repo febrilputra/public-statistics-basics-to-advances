@@ -4,6 +4,7 @@ My statistics notes in one place, from the first definitions to multiple regress
 
 - **Chapters 1–13 (basics)** follow [The Organic Chemistry Tutor's statistics course](https://www.video-tutor.net/statistic.html). Each note covers one video and links to it. Where a video contains a slip, the note says so and gives the corrected value. Each chapter also has a `pdf_version/` folder and, from Chapter 5, a `handwritten_note/` folder.
 - **Chapters 14–18 (advanced)** cover topics the course above does not: multiple regression, power and sample size, p-value pitfalls and multiple testing, ANOVA and ANCOVA, and a mathematical and Python prerequisites toolbox. They follow the topic order of Josh Starmer's *The StatQuest Illustrated Guide to Statistics*, with new explanations, made-up teaching data, and figures drawn by each chapter's `figures/make_figures.py`.
+- **New to statistics, or revising?** Start with the [short course](00_short_course/README.md): one short lesson per chapter with its fundamental concepts, key formulas and a quick check, 18 in all.
 
 The videos and website belong to The Organic Chemistry Tutor, and *The StatQuest Illustrated Guide to Statistics* belongs to Josh Starmer. These notes are a personal study companion, not affiliated with or endorsed by either. See [References](Reference.md) for attribution and [Publication notes](PUBLICATION.md) for licensing considerations.
 
