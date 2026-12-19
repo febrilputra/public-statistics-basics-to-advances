@@ -41,11 +41,22 @@
 
 *(Lesson 7.3)*
 
+![Uniform rectangles for the train and test examples with shaded probability regions](../07_continuous_distributions/figures/uniform_probabilities.png)
+
+- Each probability is the width of the shaded strip divided by the total width.
+- Strips of equal width (26 to 35 and 36 to 45) have equal probability.
+- For the conditional question, the given part (X > 30) becomes the new total width.
+
 **4. The exponential distribution.** Waiting times and lifetimes, with rate $\lambda = 1/\mu$:
 
 $$P(X \le x) = 1 - e^{-\lambda x}, \qquad P(X > x) = e^{-\lambda x}$$
 
 Short times are most likely. *(Lesson 7.4)*
+
+![Exponential curve with λ = 0.2 shaded for less than 3, more than 10, and between 4 and 7 years](../07_continuous_distributions/figures/exponential_laptops.png)
+
+- The three laptop questions as areas under f(x) = 0.2e^(−0.2x).
+- The curve starts at λ = 0.2, and the mean lifetime is 5 years.
 
 ---
 

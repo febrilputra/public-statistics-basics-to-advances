@@ -26,6 +26,14 @@ Each has a formula for its probabilities and simple formulas for its mean and sp
 
 *(Lesson 6.1)*
 
+![Example graphs of the binomial, geometric, Poisson, uniform and exponential distributions](../06_discrete_probability_distributions/figures/distribution_shapes.png)
+
+What each distribution looks like:
+
+- The three discrete ones (top) give probability as the height of a bar at a whole number.
+- The two continuous ones (bottom) give probability as the area under the curve, and the total area is always 1.
+- The dashed lines mark each mean.
+
 **2. The binomial distribution.** $n$ independent trials, each a success with probability $p$:
 
 $$P(X = x) = {}_nC_x\,p^xq^{n-x}, \qquad \mu = np, \quad \sigma = \sqrt{npq}$$
@@ -41,6 +49,11 @@ Waiting for the first success:
 - mean $1/p$
 
 *(Lesson 6.3)*
+
+![Geometric probability bars for the die and tire examples](../06_discrete_probability_distributions/figures/geometric_distributions.png)
+
+- Left: the first six on roll 4 needs three failures (grey) and then a success.
+- Right: for the tires, the range 15 to 30 (orange) is whatever is left after removing X â‰¤ 14 and X > 30, which is q^14 âˆ’ q^30.
 
 **4. The Poisson distribution.** Events in a fixed interval at average rate $\mu$:
 
@@ -59,6 +72,11 @@ $$P(X = x) = \frac{\mu^xe^{-\mu}}{x!}$$
 - Measured data are continuous (uniform, exponential, normal, next chapters).
 
 *(Lesson 6.5)*
+
+![Stem plot of cats per house next to a smooth temperature curve](../06_discrete_probability_distributions/figures/continuous_vs_discrete.png)
+
+- Counted data (left) can only sit at whole numbers, so the graph is separate points.
+- Measured data (right) can take any value, so the graph is one connected curve.
 
 ---
 

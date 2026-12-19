@@ -280,13 +280,27 @@ def carry(old_path, new_path):
         if not idx:
             orphans.append((pno, a, "There was no text on its page to attach it to.", ""))
             continue
-        lo, hi = min(idx), max(idx)
-        hi = min(hi, lo + 79)
-        j = find_span(old_texts, new_texts, positions, lo, hi)
-        if j is None:
+        # Maths and other inline pieces can sit far from their neighbours in the PDF's word order, so the
+        # anchor words may form several separate runs. Match each run on its own instead of one long span,
+        # which would break as soon as anything (a new figure caption, say) was inserted between them.
+        order = sorted(idx)
+        runs, run = [], [order[0]]
+        for i in order[1:]:
+            if i - run[-1] <= 2:
+                run.append(i)
+            else:
+                runs.append(run)
+                run = [i]
+        runs.append(run)
+        pairs = []
+        for run in runs:
+            lo, hi = run[0], min(run[-1], run[0] + 79)
+            j = find_span(old_texts, new_texts, positions, lo, hi)
+            if j is not None:
+                pairs += [(i, j + i - lo) for i in run if i <= hi]
+        if not pairs:
             orphans.append((pno, a, "The text under this note changed.", context))
             continue
-        pairs = [(i, j + i - lo) for i in idx if i <= hi]
         pages = [nw[n][0] for _, n in pairs]
         pn = max(set(pages), key=pages.count)
         on = [(i, n) for i, n in pairs if nw[n][0] == pn]

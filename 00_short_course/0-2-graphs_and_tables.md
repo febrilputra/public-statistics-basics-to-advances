@@ -26,6 +26,14 @@ Raw lists of numbers are hard to read.
 
 *(Lesson 2.1)*
 
+![Bar charts of the two frequency tables with the mode, median and mean marked](../02_graphs_and_tables/figures/frequency_bar_charts.png)
+
+Each frequency table drawn as a bar chart.
+
+- The tallest bar (orange) is the mode.
+- The solid blue line is the median.
+- The dashed red line is the mean.
+
 **2. Relative and cumulative relative frequency.**
 
 - $\text{RF} = f/n$, between 0 and 1 and summing to 1.
@@ -44,12 +52,24 @@ Raw lists of numbers are hard to read.
 
 *(Lessons 2.4-2.5)*
 
+![Dot plots of the two examples](../02_graphs_and_tables/figures/dot_plots.png)
+
+The two dot plots from this lesson.
+
+- The tallest stack (orange) is the mode.
+- In Example 1 the 8th and 9th values are a 5 and a 6, so the median is 5.5 (dashed line).
+
 **4. Stem-and-leaf plots.**
 
 - Stem = leading digits, leaf = last digit, sorted, with a key.
 - Side-by-side plots share one stem to compare two groups.
 
 *(Lessons 2.6-2.7)*
+
+![Stem-and-leaf plot of example 1 next to a histogram of the same data](../02_graphs_and_tables/figures/stem_and_leaf_as_histogram.png)
+
+- Example 1 as a stem-and-leaf plot (each box is one leaf) next to a histogram of the same 16 values with classes 0-9, 10-19, ....
+- Turn the stem-and-leaf plot 90 degrees counter-clockwise and the rows of leaves become the bars.
 
 **5. Histograms and frequency polygons.**
 
@@ -59,6 +79,11 @@ Raw lists of numbers are hard to read.
 - A frequency polygon plots frequencies at class midpoints, closed with a zero at each end.
 
 *(Lessons 2.8-2.9)*
+
+![Frequency polygon of the incomes drawn over the matching histogram](../02_graphs_and_tables/figures/frequency_polygon.png)
+
+- Each point sits at a class **midpoint**, at the height of that class's bar.
+- The two hollow points at 10k and 130k have frequency 0 and bring the polygon down to the axis at both ends.
 
 ---
 

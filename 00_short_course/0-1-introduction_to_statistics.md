@@ -29,6 +29,11 @@ $$Q_1 - 1.5\,\text{IQR} \quad\text{and}\quad Q_3 + 1.5\,\text{IQR}$$
 
 *(Lesson 1.1)*
 
+![Box plots for the four cases: no outliers, max is an outlier, min is an outlier, both are outliers](../01_introduction_to_statistics/figures/box_plot_outliers.png)
+
+- The dots above each box are the data; outliers are orange, and the dashed lines are the fences.
+- A whisker stops at the most extreme value inside the fences, not always at the min or max.
+
 **2. Descriptive vs inferential statistics.**
 
 - Descriptive: summarize what you observed.
@@ -54,6 +59,12 @@ $$Q_1 - 1.5\,\text{IQR} \quad\text{and}\quad Q_3 + 1.5\,\text{IQR}$$
 
 *(Lesson 1.4)*
 
+![A sample ellipse inside a population ellipse, with parameter and statistic symbols](../01_introduction_to_statistics/figures/population_sample_symbols.png)
+
+- The sample is part of the population.
+- Numbers computed from the sample (x̄, s, p̂) are statistics.
+- We use them to estimate the population's parameters (μ, σ, p).
+
 **5. Scales of measurement.**
 
 - Nominal (names only).
@@ -64,6 +75,17 @@ $$Q_1 - 1.5\,\text{IQR} \quad\text{and}\quad Q_3 + 1.5\,\text{IQR}$$
 The scale decides which summaries are meaningful.
 
 *(Lesson 1.5)*
+
+![Four panels: color counts, race places against times, a temperature line, and exam score bars](../01_introduction_to_statistics/figures/scales_of_measurement.png)
+
+One example per scale, from the lesson.
+
+Each panel shows the property that scale adds:
+
+- nothing beyond labels (nominal);
+- order (ordinal);
+- equal differences (interval);
+- a true zero (ratio).
 
 ---
 

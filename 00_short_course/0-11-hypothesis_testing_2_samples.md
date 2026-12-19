@@ -25,6 +25,12 @@ $$z\text{ or }t = \frac{\bar x_1 - \bar x_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}$$
 
 Small samples use $t$ with Welch's degrees of freedom. *(Lesson 11.1)*
 
+![Left: sampling distributions of the two class means, 82 with SE 0.62 and 84 with SE 0.49. Right: if H0 is true, the difference wobbles around 0 with SE 0.79; the observed difference −2 gives t = −2.53, beyond −1.63, so reject H0](../11_hypothesis_testing-2_samples/figures/why_variances_add.png)
+
+- Left: each class mean has its own wobble.
+- Right: if ${\color{#0072B2}H_0}$ is true, the difference $\bar x_1 - \bar x_2$ wobbles around 0, and the wobble is wider than either one alone.
+- The observed difference, $-2$, is $2.53$ standard errors below 0, beyond the critical value, so we reject ${\color{#0072B2}H_0}$.
+
 **2. Effect size: Cohen's d.**
 
 - $d = |\bar x_1 - \bar x_2|/s_p$, the difference in pooled standard deviations: 0.2 small, 0.5 medium, 0.8 large.
@@ -32,11 +38,22 @@ Small samples use $t$ with Welch's degrees of freedom. *(Lesson 11.1)*
 
 *(Lesson 11.2)*
 
+![Pairs of overlapping normal curves for small, medium and large effects, and for the two examples](../11_hypothesis_testing-2_samples/figures/cohens_d.png)
+
+- Cohen's d measures how far apart the two curves sit, in units of the pooled standard deviation.
+- The more the curves overlap, the smaller the effect.
+- Example 1 (d ≈ 0.85) is a large effect; Example 2 (d ≈ 0.56) is medium.
+
 **3. Two proportions.** Under ${\color{#0072B2}H_0}: p_1 = p_2$, pool the data, $\bar p = (x_1 + x_2)/(n_1 + n_2)$:
 
 $$z = \frac{\hat p_1 - \hat p_2}{\sqrt{\bar p(1 - \bar p)(1/n_1 + 1/n_2)}}$$
 
 *(Lesson 11.3)*
+
+![Flow diagram: batch 1 with 32 of 800 defective (4%) and batch 2 with 30 of 500 defective (6%) are combined into a pooled rate of 62/1300 = 4.77%, which gives SE ≈ 0.0121 and z ≈ −1.65, inside ±1.96, so fail to reject H0. A side panel compares one proportion, where H0 gives p, with two proportions, where p must be pooled](../11_hypothesis_testing-2_samples/figures/why_pool_two_proportions.png)
+
+- If ${\color{#0072B2}H_0}$ is true, the two batches are really one population, so we estimate its single defect rate from all 1300 laptops.
+- That pooled rate goes into the standard error.
 
 **4. Matched or paired samples.**
 

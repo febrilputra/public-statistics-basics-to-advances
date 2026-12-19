@@ -30,6 +30,13 @@ $$P(\text{at least one false positive}) = 1 - (1 - \alpha)^m$$
 
 *(Lesson 16.2)*
 
+![Ten rows, one per repeated study, each made of green squares for true discoveries and red squares for false ones; three rows contain a red square. For each row V/R is shown: 1/8 = 0.125, 1/9 = 0.111 and 2/9 = 0.222, and 0 for the rest. Bottom: FWER = 3/10 = 0.30 and FDR = average of the V/R values = 0.046. Right: boxes defining FWER = P(V ≥ 1) and FDR = E(V/max(R, 1))](../16_p_value_pitfalls/figures/fwer_vs_fdr.png)
+
+The same 10 studies scored two ways:
+
+- 3 of the 10 studies contain a false discovery, so the FWER is 0.30.
+- But false discoveries are only a small part of each list, so the FDR is just 0.046.
+
 **3. Bonferroni and Holm.**
 
 - Bonferroni rejects when $p \le \alpha/m$.
@@ -37,6 +44,11 @@ $$P(\text{at least one false positive}) = 1 - (1 - \alpha)^m$$
 - Holm controls FWER and always rejects at least as many.
 
 *(Lesson 16.3)*
+
+![Left: five sorted p-values (0.001, 0.012, 0.021, 0.040, 0.200) on a log scale with Bonferroni's flat threshold 0.01 and Holm's rising staircase 0.01, 0.0125, 0.0167, 0.025, 0.05; the first two points are green (rejected by Holm) and an arrow marks the stop at 0.021 > 0.0167. Right: bars of raw, Bonferroni and Holm adjusted p-values for each test with a dashed line at 0.05; Bonferroni rejects only the first test, Holm the first two](../16_p_value_pitfalls/figures/bonferroni_vs_holm.png)
+
+- Left: Bonferroni's cutoff stays at 0.01 for every test. Holm's cutoff rises step by step, so 0.012 passes (≤ 0.0125). Holm stops at 0.021, which is above 0.0167.
+- Right: the same decisions as adjusted p-values. A test is rejected if its bar is at or below the 0.05 line.
 
 **4. Benjamini-Hochberg.**
 
@@ -55,6 +67,12 @@ $$P(\text{at least one false positive}) = 1 - (1 - \alpha)^m$$
 - Pre-plan, report everything, confirm on new data.
 
 *(Lesson 16.5)*
+
+![Three panels. A: p-value paths over 10 looks (every 20 observations) for null studies; red paths cross below p = 0.05 and stop with a star, light-blue paths never cross. B: false positive rate 5.1% for one planned test at n = 200 versus 19.3% for 10 looks with stopping at the first p ≤ 0.05, from 20,000 simulated studies. C: 20 noisy estimates of the same true effect 0.2 with 95% intervals; the largest, the "winner", is 0.44, more than double the truth](../16_p_value_pitfalls/figures/optional_stopping_and_winners_curse.png)
+
+- A: with no real effect, some studies dip below 0.05 at some look just by chance, and peeking catches them.
+- B: one planned test keeps the false positive rate at 5%. Peeking 10 times nearly quadruples it, to 19%.
+- C: the "winning" estimate (0.44) is more than twice the true effect (0.2), only because it was chosen for being the largest.
 
 ---
 

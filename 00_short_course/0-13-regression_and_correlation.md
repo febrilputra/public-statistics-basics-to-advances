@@ -20,6 +20,12 @@ $$m = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}, \qquad b = \frac{\
 
 Don't round $m$ before computing $b$. *(Lesson 13.1)*
 
+![Three panels. Left: a guessed line ŷ = 2x + 1 with red squares on the residuals, SSE = 5.18. Middle: the least squares line ŷ = 2.41x − 0.83, where the squares almost vanish, SSE = 0.17. Right: SSE plotted against the slope is a U-shape with its lowest point at m = 2.414](../13_regression_and_correlation/figures/why_least_squares.png)
+
+- Left: a guessed line leaves big misses, and their squares add up to 5.18.
+- Middle: the least squares line leaves tiny misses, SSE = 0.17. No other straight line does better.
+- Right: if you try every slope, the total squared error makes a U-shape, and its lowest point is exactly the least squares slope.
+
 **2. Covariance.**
 
 - $\text{cov}(x, y) = \sum(x - \bar x)(y - \bar y)/(n - 1)$: each point adds a signed rectangle.
@@ -27,6 +33,11 @@ Don't round $m$ before computing $b$. *(Lesson 13.1)*
 - The size depends on the units.
 
 *(Lesson 13.2)*
+
+![Two scatter plots. Left: Example 1, where every point makes a green (positive) rectangle with the point of means (6, 10.2); the products add up to 70, so cov = 70/4 = 17.5. Right: a set with no clear pattern, where green and red rectangles cancel; the products add up to −2, so cov = −0.5, about 0. A box notes that cov(x, x) = var(x) and that the size of the covariance depends on the units](../13_regression_and_correlation/figures/covariance_as_rectangles.png)
+
+- Left: in Example 1 every rectangle is positive, so they add up to a big positive total.
+- Right: when there's no pattern, positive and negative rectangles cancel and the covariance is near 0.
 
 **3. The correlation coefficient.**
 
@@ -44,6 +55,12 @@ Don't round $m$ before computing $b$. *(Lesson 13.1)*
 $$r = \frac{\text{cov}(x, y)}{s_xs_y}, \qquad m = r\,\frac{s_y}{s_x}$$
 
 Changing units never changes $r$. *(Lesson 13.4)*
+
+![Three scatter plots of the same five points. 1: original units, cov = 8.5, sx = 2.550, sy = 3.391, r = 0.983. 2: the same data with y multiplied by 10, cov = 85, sy = 33.912, r = 0.983 again. 3: the points as z-scores, where the covariance of the z-scores is 0.983, which is r directly. A box shows r = cov/(sx sy) = Σ zx zy/(n − 1)](../13_regression_and_correlation/figures/from_covariance_to_r.png)
+
+- Multiplying $y$ by 10 multiplies the covariance by 10, from 8.5 to 85.
+- But $s_y$ also grows by 10, so $r$ stays 0.983.
+- In z-scores (right), the covariance **is** $r$.
 
 ---
 

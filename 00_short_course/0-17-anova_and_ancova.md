@@ -34,6 +34,11 @@ $$F = \frac{MS_B}{MS_W} = \frac{SS_B/(g - 1)}{SS_W/(n_T - g)}$$
 
 *(Lesson 17.2)*
 
+![Left: the ANOVA table for the three layouts: between SS 32, df 2, MS 16; within SS 6, df 9, MS 0.667; total SS 38, df 11; F = 16/0.667 = 24; below it η² = 32/38 = 0.842 and ω² = 0.793. Right: the F distribution with 2 and 9 degrees of freedom, the critical value 4.26 dashed, and the observed F = 24 far to the right with p = 0.000247](../17_anova_and_ancova/figures/anova_f_test.png)
+
+- The observed F = 24 lies far beyond the critical value 4.26, deep in the right tail of F(2, 9).
+- The p-value is about 0.00025.
+
 **3. Post-hoc comparisons.**
 
 - A significant $F$ says some mean differs, not which.
@@ -41,6 +46,11 @@ $$F = \frac{MS_B}{MS_W} = \frac{SS_B/(g - 1)}{SS_W/(n_T - g)}$$
 - Tukey's HSD or Holm control the error rate across them.
 
 *(Lesson 17.3)*
+
+![Left: dot plot of the three layouts with group means 5, 7 and 9. Right: for B − A, C − A and C − B, a blue Tukey 95% interval and a grey unadjusted interval; Tukey intervals [0.39, 3.61], [2.39, 5.61] and [0.39, 3.61] are wider than the unadjusted [0.69, 3.31], [2.69, 5.31] and [0.69, 3.31]; all intervals lie to the right of the red zero line](../17_anova_and_ancova/figures/pairwise_comparisons.png)
+
+- Tukey's intervals (blue) are wider than unadjusted ones (grey), because they hold **together** with 95% confidence.
+- Every interval still misses 0, so all three layouts differ from each other.
 
 **4. ANCOVA.**
 
@@ -59,6 +69,12 @@ $$F = \frac{MS_B}{MS_W} = \frac{SS_B/(g - 1)}{SS_W/(n_T - g)}$$
 - Adjust only for covariates measured before treatment.
 
 *(Lesson 17.5)*
+
+![Three panels. A: two non-parallel lines, A: 12 + 0.5x and B: 10 + 0.8x; the B − A gap is −2.0 at x = 0, 0 at x = 6.67 and +1.0 at x = 10. B: method A batches all at low moisture and method B batches all at high moisture, with a shaded empty band around 20% labelled "no data here: comparison at x = 20 is extrapolation". C: a diagram where method and baseline moisture both point to drying time (green: adjust for baseline moisture), and method points to moisture after 1 hour which points to drying time (red: don't adjust for it)](../17_anova_and_ancova/figures/ancova_assumptions.png)
+
+- A: with an interaction, method B is slower at low x, the same at $x = 6.67$, and faster at high x.
+- B: with no overlap, an "adjusted" comparison is pure extrapolation.
+- C: adjust for baseline variables, not for variables on the path from treatment to outcome.
 
 ---
 

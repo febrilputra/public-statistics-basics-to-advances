@@ -23,6 +23,14 @@
 
 *(Lesson 4.1)*
 
+![Cumulative relative frequency step graph with four deciles read off, and the sorted data split into tenths](../04_measures_of_position/figures/deciles_from_crf.png)
+
+Reading deciles from the cumulative relative frequency:
+
+- Where a decile level crosses a flat step, it lands strictly between two values, so take the higher one (D4 = 4, D7 = 9).
+- Where it lands exactly on a step, average the two values on either side (D3 = 3.5, D6 = 8).
+- The row of boxes below shows the same thing with the 20 sorted values.
+
 **2. The interquartile range.**
 
 - Find the median, then $Q_1$ and $Q_3$ as the medians of the two halves: $\text{IQR} = Q_3 - Q_1$.
@@ -30,12 +38,25 @@
 
 *(Lesson 4.2)*
 
+![Box plots of both examples with the 1.5 IQR fences](../04_measures_of_position/figures/iqr_and_outliers.png)
+
+- The box spans the IQR (the middle 50% of the data).
+- The dashed fences sit 1.5 IQR beyond each end of it.
+- In Example 1 every value, including 26, is inside the fences.
+- In Example 2, 54 is past the upper fence of 52.5, so it is drawn as a separate outlier point.
+
 **3. Quartile deviation.**
 
 - QD $= \text{IQR}/2$ ignores the extreme quarter at each end.
 - The coefficient of quartile deviation $(Q_3 - Q_1)/(Q_3 + Q_1)$ is unitless.
 
 *(Lesson 4.3)*
+
+![Number line showing Q1, Q3, the IQR and the quartile deviation](../04_measures_of_position/figures/quartile_deviation.png)
+
+- The IQR is the width of the middle half of the data (35 - 14 = 21).
+- The quartile deviation is half of that (10.5).
+- The coefficient of quartile deviation divides the IQR by Q3 + Q1, which removes the units.
 
 **4. Box-and-whisker plots.**
 

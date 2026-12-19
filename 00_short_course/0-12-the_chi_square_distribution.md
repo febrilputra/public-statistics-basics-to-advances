@@ -33,6 +33,11 @@ It is always right-tailed: a large $\chi^2$ means the data don't fit the expecte
 
 *(Lesson 12.2)*
 
+![Chi-square curves for several degrees of freedom, and a left-tailed test with df 19](../12_the_chi-square_distribution/figures/chi_square_shapes_and_variance_test.png)
+
+- Left: χ² is never negative and is skewed to the right; with more degrees of freedom it moves right and spreads out.
+- Right: for the left-tailed variance test the rejection region is the left tail below 10.117, and 12.23 does not reach it.
+
 **3. Tests of independence.** In a contingency table, independence means every row has the same split as the whole table, so
 
 $$E = \frac{\text{row total} \times \text{column total}}{\text{grand total}}, \qquad \text{df} = (r - 1)(c - 1)$$

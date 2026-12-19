@@ -33,6 +33,11 @@ Power analysis turns this around:
 
 *(Lesson 15.2)*
 
+![Three panels with two normal curves each, group A in blue and group B in orange. With d = 0.2 the curves overlap by 92%, with d = 0.5 by 80%, and with d = 0.8 by 69%. A green bar shows the gap between the means in standard deviations](../15_power_and_power_analysis/figures/effect_size_overlap.png)
+
+- As $d$ grows, the curves separate and the shaded overlap shrinks.
+- Our workshop example has $d = 2/4 = 0.5$.
+
 **3. What affects power.**
 
 - Power grows with $d\sqrt{n/2}$: bigger effects, bigger samples and less noise all help.
@@ -52,6 +57,11 @@ $$n \approx \frac{2(z_{\alpha/2} + z_\beta)^2}{d^2} \text{ per group}$$
 
 *(Lesson 15.4)*
 
+![Left: power against n per group for d = 0.5; power reaches 0.80 at exactly 63.77, n = 63 gives 0.795 (too low) and n = 64 gives 0.801. Right: four boxes: 1, approximate formula gives 62.79; 2, exact t-test calculation gives 63.77; 3, round up to 64 per group, 128 in total, power 0.8015; 4, allow for 20% dropout, 64/0.8 = 80 per group to recruit](../15_power_and_power_analysis/figures/sample_size_steps.png)
+
+- Left: the exact power curve crosses 80% between 63 and 64 per group, so 64 is the answer.
+- Right: the planning steps, from the quick formula to the number to recruit.
+
 **5. Power by simulation.**
 
 - Generate data under the assumed effect, run the real analysis, count rejections.
@@ -59,6 +69,11 @@ $$n \approx \frac{2(z_{\alpha/2} + z_\beta)^2}{d^2} \text{ per group}$$
 - A non-significant result from a low-power study is inconclusive.
 
 *(Lesson 15.5)*
+
+![Left: a histogram of 10,000 simulated t statistics, centred near 2.8; the 80.3% beyond the cutoff 1.979 are green (significant) and the 19.7% below are light orange. Right: the running estimate of power against the number of simulated studies on a log scale, wandering at first and then settling inside a narrowing ±2 Monte Carlo SE band around the theoretical 0.8015](../15_power_and_power_analysis/figures/simulated_power.png)
+
+- Left: in 80.3% of the 10,000 simulated studies the t statistic passed the cutoff.
+- Right: the estimate jumps around for the first few hundred studies, then settles near the theoretical 0.80.
 
 ---
 

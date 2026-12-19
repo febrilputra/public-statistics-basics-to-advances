@@ -28,6 +28,15 @@ A few rules cover almost everything:
 
 *(Lesson 5.1)*
 
+![Tree diagram of three coin flips with the 8 outcomes and which ones count for each question](../05_introduction_to_probability/figures/three_coin_tree.png)
+
+Every path through the tree is one of the 8 equally likely outcomes.
+
+Count the ticks:
+
+- 4 outcomes have at least two tails (4/8 = 1/2);
+- 3 have exactly one tail (3/8).
+
 **2. Complements, unions and the addition rule.**
 
 $P(A') = 1 - P(A)$, often the fastest route for "at least one".
@@ -40,6 +49,12 @@ For mutually exclusive events the overlap is 0.
 
 *(Lessons 5.2-5.3, 5.6)*
 
+![Venn diagrams of A and B (separate) and B and C (overlapping) with the unions shaded](../05_introduction_to_probability/figures/venn_union.png)
+
+- In the left diagram the circles don't touch, so $P(A \cup B)$ is just $\tfrac49 + \tfrac39$.
+- In the right diagram 7 and 8 sit in both circles.
+- Adding $\tfrac39$ and $\tfrac49$ would count them twice, so $P(B \cap C) = \tfrac29$ is subtracted once.
+
 **3. Conditional probability.**
 
 - $P(A \mid B) = P(A \cap B)/P(B)$: the "given" event becomes the new denominator.
@@ -47,6 +62,14 @@ For mutually exclusive events the overlap is 0.
 - $P(A \mid B)$ and $P(B \mid A)$ usually differ.
 
 *(Lesson 5.4)*
+
+![Venn diagrams of algebra and chemistry students with the given group shaded](../05_introduction_to_probability/figures/conditional_venn.png)
+
+The given group shrinks the sample space.
+
+- P(chemistry | algebra) only looks at the 150 algebra students.
+- P(algebra | chemistry) only looks at the 80 chemistry students.
+- So the same overlap of 30 gives two different answers.
 
 **4. Independence and the multiplication rule.**
 
@@ -57,7 +80,18 @@ For mutually exclusive events the overlap is 0.
 
 *(Lessons 5.5, 5.7-5.8)*
 
+![Bags of marbles before and after the first draw, with and without replacement](../05_introduction_to_probability/figures/with_without_replacement.png)
+
+- With replacement the second bag is identical to the first, so the draws are independent.
+- Without replacement one marble is missing, so the second probability uses 24 marbles.
+
 **5. Expected value.** $E(X) = \sum x\,p$, with losses as negatives: the average over many trials. *(Lesson 5.9)*
+
+![Rectangles of width probability and height value for both expected value examples](../05_introduction_to_probability/figures/expected_value_area.png)
+
+- Each outcome becomes a rectangle with area x times p.
+- Positive areas (green) minus negative areas (red) give E(X).
+- The dashed line at E(X) is the average height over the whole width.
 
 **6. Trees and Bayes' theorem.**
 

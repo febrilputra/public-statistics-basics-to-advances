@@ -22,6 +22,12 @@
 
 *(Lesson 10.1)*
 
+![Number lines showing the values covered by H0 and Ha for the four examples](../10_hypothesis_testing-1_sample/figures/hypotheses_number_lines.png)
+
+- ${\color{#0072B2}H_0}$ and ${\color{#D55E00}H_a}$ always cover every possible value between them.
+- ${\color{#0072B2}H_0}$ holds the boundary value (the equality).
+- With "≠", ${\color{#0072B2}H_0}$ is a single point and ${\color{#D55E00}H_a}$ is everything else.
+
 **2. Type I and Type II errors.**
 
 - Type I = false alarm (rejecting a true ${\color{#0072B2}H_0}$), probability $\alpha$.
@@ -40,11 +46,21 @@
 
 *(Lesson 10.3)*
 
+![Three normal curves with the rejection region on both sides, the left side, and the right side](../10_hypothesis_testing-1_sample/figures/one_and_two_tailed_tests.png)
+
+The sign in ${\color{#D55E00}H_a}$ decides where α goes: split between both tails for ≠, all in the left tail for <, and all in the right tail for >.
+
 **4. The test statistic.** (sample value − hypothesized value) ÷ standard error:
 
 $$z\text{ or }t = \frac{\bar x - \mu_0}{s/\sqrt n}, \qquad z = \frac{\hat p - p_0}{\sqrt{p_0q_0/n}}$$
 
 Use $t$ ($n - 1$ df) for small samples with unknown $\sigma$. *(Lessons 10.4-10.5, 10.7)*
+
+![Two sampling distributions of the mean under H0: mu = 100. With n = 25 the curve is wide and x-bar = 98 gives z = -1, fail to reject. With n = 400 the curve is narrow and x-bar = 98 gives z = -4, reject](../10_hypothesis_testing-1_sample/figures/same_gap_different_z.png)
+
+- Top: with 25 bags, sample means spread widely around 100, so 98 is well inside the fail-to-reject region.
+- Bottom: with 400 bags, sample means bunch tightly around 100, so 98 is far beyond the critical value.
+- The gap is 2 g in both cases.
 
 **5. The p-value method.**
 
