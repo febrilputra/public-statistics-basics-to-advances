@@ -36,7 +36,9 @@ Reading left to right along the x-axis:
 
 ![Left-skewed, symmetric and right-skewed curves with mean, median and mode, and their box plots](figures/skewness.png)
 
-Where the mean, median and mode fall for each shape, with the matching box plot underneath. The mean is always pulled toward the tail.
+Where the mean, median and mode fall for each shape, with the matching box plot underneath.
+
+The mean is always pulled toward the tail.
 
 ---
 
@@ -79,7 +81,13 @@ Any of these indicates right skew:
 
 ![Seven box plots showing symmetric, right-skewed and left-skewed shapes](figures/skewness_box_plots.png)
 
-The three ways a box plot can show skew: a longer box half, a longer whisker, or both. The longer side always points toward the tail.
+The three ways a box plot can show skew:
+
+- a longer box half;
+- a longer whisker;
+- or both.
+
+The longer side always points toward the tail.
 
 ---
 

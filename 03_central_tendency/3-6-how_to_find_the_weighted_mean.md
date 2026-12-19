@@ -15,7 +15,12 @@ $$\bar x_w = \frac{\sum w x}{\sum w} = \frac{w_1x_1 + w_2x_2 + \dots + w_nx_n}{w
 
 ![Weighted values drawn as circles sized by weight, with the balance point marked](figures/weighted_mean_balance.png)
 
-Picture each value as a weight on a beam. The weighted mean is where the beam balances, so it moves toward the heavier weights: 84.8 instead of 86 for the class averages, and 40% instead of 35% for the antifreeze mixture.
+Picture each value as a weight on a beam.
+
+The weighted mean is where the beam balances, so it moves toward the heavier weights:
+
+- 84.8 instead of 86 for the class averages;
+- 40% instead of 35% for the antifreeze mixture.
 
 ---
 
@@ -35,7 +40,9 @@ The two give the same answer: a mean computed from a frequency table **is** a we
 
 ## Example 2 - combining group averages
 
-In a class of 20: 8 students averaged 86, 7 averaged 74, and 5 averaged 98. What is the class average?
+In a class of 20: 8 students averaged 86, 7 averaged 74, and 5 averaged 98.
+
+What is the class average?
 
 $$\bar x_w = \frac{\sum w x}{\sum w} = \frac{8(86) + 7(74) + 5(98)}{8 + 7 + 5} = \frac{688 + 518 + 490}{20} = \frac{1696}{20} = 84.8$$
 
@@ -67,13 +74,15 @@ $$\bar x_w = \sum w x \;\;(\text{the weights add up to } 1) = 0.20(140) + 0.35(1
 
 **Kelly:** $0.15(100) + 0.10(82) + 0.20(95) + 0.25(70) + 0.30(76) = 15 + 8.2 + 19 + 17.5 + 22.8 = \mathbf{82.5}$
 
-Kelly did better on homework, quizzes and lab, but those are only **45%** of the grade. John did better on tests and the final, which are **55%**, so his weighted grade is slightly higher.
+- Kelly did better on homework, quizzes and lab, but those are only **45%** of the grade.
+- John did better on tests and the final, which are **55%**, so his weighted grade is slightly higher.
 
 ---
 
 ## Example 5 - grade point average (GPA)
 
-Points: A = 4, B = 3, C = 2. Weights = credit hours.
+- Points: A = 4, B = 3, C = 2.
+- Weights = credit hours.
 
 | Course | Credit hours $w$ | Grade | Points $x$ | $w \cdot x$ |
 |---|---:|:---:|---:|---:|
@@ -90,14 +99,17 @@ $$\text{GPA} = \frac{\sum (\text{credits} \times \text{grade points})}{\sum \tex
 
 ## Example 6 - mixing solutions
 
-Rachel mixes **5 gal of 20%** antifreeze with **10 gal of 50%** antifreeze. Is the mixture closer to 20% or 50%?
+Rachel mixes **5 gal of 20%** antifreeze with **10 gal of 50%** antifreeze.
+
+Is the mixture closer to 20% or 50%?
 
 - An equal-weight average would be 35%.
 - The 50% solution has more volume, so it carries more weight. The answer must be between 35% and 50%.
 
 $$C = \frac{V_1 C_1 + V_2 C_2}{V_1 + V_2} = \frac{5(20\%) + 10(50\%)}{5 + 10} = \frac{100 + 500}{15} = \frac{600}{15} = 40\%$$
 
-The mixture is **40%**, closer to 50% as predicted. The gallons cancel, leaving a percentage.
+- The mixture is **40%**, closer to 50% as predicted.
+- The gallons cancel, leaving a percentage.
 
 ---
 

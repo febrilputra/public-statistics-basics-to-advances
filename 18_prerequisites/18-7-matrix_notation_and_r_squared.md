@@ -18,19 +18,28 @@ $$\mathbf y = X\boldsymbol\beta + \boldsymbol\varepsilon$$
 
 $$X^\top X\,\hat{\boldsymbol\beta} = X^\top\mathbf y \quad\Rightarrow\quad \hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf y$$
 
-($X^\top$ is the **transpose**: rows become columns.) The formula is great for understanding. In practice software uses a numerically stable least squares solver (e.g. `np.linalg.lstsq`) instead of computing the inverse.
+- ($X^\top$ is the **transpose**: rows become columns.)
+- The formula is great for understanding.
+- In practice software uses a numerically stable least squares solver (e.g. `np.linalg.lstsq`) instead of computing the inverse.
 
-**3. Identifiability: full rank.** Unique coefficients need $X$ to have **full column rank**: no column can be built from the others. Exact duplicates (kg and g, Celsius and Fahrenheit), or an intercept plus a dummy for **every** category (Lesson 14.2), break this. Estimating the noise variance also needs $n > K$.
+**3. Identifiability: full rank.**
+
+- Unique coefficients need $X$ to have **full column rank**: no column can be built from the others.
+- Exact duplicates (kg and g, Celsius and Fahrenheit), or an intercept plus a dummy for **every** category (Lesson 14.2), break this.
+- Estimating the noise variance also needs $n > K$.
 
 ![Left: the matrix equation for the four-point example: y = (1, 2, 2, 4) equals X with rows (1, 0), (1, 1), (1, 2), (1, 3) times β̂ = (0.9, 0.9) plus residuals e = (0.1, 0.2, −0.7, 0.4); a side note gives XᵀX = [4 6; 6 14], Xᵀy = [9; 18] and β̂ = (XᵀX)⁻¹Xᵀy. Right: two bars, R² = 1 − 0.7/4.75 = 0.853 and adjusted R² = 1 − (0.7/2)/(4.75/3) = 0.779](figures/matrix_notation.png)
 
-Left: the whole regression of Lesson 18.6 in matrix form. Right: $R^2$ and adjusted $R^2$ differ only in what SSE and TSS are divided by.
+- Left: the whole regression of Lesson 18.6 in matrix form.
+- Right: $R^2$ and adjusted $R^2$ differ only in what SSE and TSS are divided by.
 
 **4. $R^2$ and the denominator trap.** With $\text{TSS} = \sum(y - \bar y)^2$:
 
 $$R^2 = 1 - \frac{\text{SSE}}{\text{TSS}}$$
 
-Dividing **both** SSE and TSS by the same $n$ (turning them into mean squared errors) leaves $R^2$ unchanged. Dividing each by its own **degrees of freedom** turns them into variance estimates, and gives **adjusted** $R^2$ (Lesson 14.5):
+Dividing **both** SSE and TSS by the same $n$ (turning them into mean squared errors) leaves $R^2$ unchanged.
+
+Dividing each by its own **degrees of freedom** turns them into variance estimates, and gives **adjusted** $R^2$ (Lesson 14.5):
 
 $$\bar R^2 = 1 - \frac{\text{SSE}/(n - K)}{\text{TSS}/(n - 1)}$$
 
@@ -52,20 +61,29 @@ For a 2×2 matrix: $\begin{bmatrix}p & q\\ r & s\end{bmatrix}^{-1} = \dfrac{1}{p
 
 ## Example
 
-The four points of Lesson 18.6: $x = (0, 1, 2, 3)$, $y = (1, 2, 2, 4)$, so $n = 4$, $K = 2$.
+The four points of Lesson 18.6:
+
+- $x = (0, 1, 2, 3)$, $y = (1, 2, 2, 4)$
+- So $n = 4$, $K = 2$.
 
 **Step 1: design matrix.**
 $$X = \begin{bmatrix}1 & 0\\1 & 1\\1 & 2\\1 & 3\end{bmatrix}, \qquad \mathbf y = \begin{bmatrix}1\\2\\2\\4\end{bmatrix}$$
 
 **Step 2: $X^\top X$ and $X^\top\mathbf y$.**
-$$X^\top X = \begin{bmatrix} n & \sum x\\ \sum x & \sum x^2\end{bmatrix} = \begin{bmatrix}4 & 6\\6 & 14\end{bmatrix}, \qquad X^\top\mathbf y = \begin{bmatrix}\sum y\\ \sum xy\end{bmatrix} = \begin{bmatrix}9\\18\end{bmatrix}$$
+$$X^\top X = \begin{bmatrix} n & \sum x\\ \sum x & \sum x^2\end{bmatrix} = \begin{bmatrix}4 & 6\\6 & 14\end{bmatrix}$$
+
+$$X^\top\mathbf y = \begin{bmatrix}\sum y\\ \sum xy\end{bmatrix} = \begin{bmatrix}9\\18\end{bmatrix}$$
 
 **Step 3: invert and multiply.** $\det = 4(14) - 6(6) = 20$.
 $$\hat{\boldsymbol\beta} = \frac{1}{20}\begin{bmatrix}14 & -6\\-6 & 4\end{bmatrix}\begin{bmatrix}9\\18\end{bmatrix} = \frac{1}{20}\begin{bmatrix}126 - 108\\-54 + 72\end{bmatrix} = \begin{bmatrix}0.9\\0.9\end{bmatrix}$$
 
 The same line as Lesson 18.6: $\hat y = 0.9 + 0.9x$.
 
-**Step 4: $R^2$.** $\text{SSE} = 0.7$. $\bar y = 2.25$, so
+**Step 4: $R^2$.**
+
+- $\text{SSE} = 0.7$
+- $\bar y = 2.25$, so
+
 $$\text{TSS} = 1.5625 + 0.0625 + 0.0625 + 3.0625 = 4.75$$
 $$R^2 = 1 - \frac{0.7}{4.75} = 0.853$$
 
@@ -82,9 +100,15 @@ $$\bar R^2 = 1 - \frac{0.7/2}{4.75/3} = 1 - \frac{0.35}{1.583} = 0.779$$
 
 ## Your turn
 
-A model has an intercept and dummies for **all three** colours (red, green, blue). Why does $X^\top X$ have no inverse?
+A model has an intercept and dummies for **all three** colours (red, green, blue).
 
-**Answer:** In every row the three dummies add up to 1, which is exactly the intercept column. The columns are linearly dependent, so $X$ doesn't have full rank, $\det(X^\top X) = 0$, and the coefficients aren't unique. Drop one dummy (use a reference colour).
+Why does $X^\top X$ have no inverse?
+
+**Answer:**
+
+- In every row the three dummies add up to 1, which is exactly the intercept column.
+- The columns are linearly dependent, so $X$ doesn't have full rank, $\det(X^\top X) = 0$, and the coefficients aren't unique.
+- Drop one dummy (use a reference colour).
 
 ---
 

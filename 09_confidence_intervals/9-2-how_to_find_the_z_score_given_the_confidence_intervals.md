@@ -18,7 +18,12 @@
 
 $$\text{left area} = \frac{1 + \text{CL}}{2}$$
 
-**Why:** the confidence level is the area between $-z$ and $+z$. The leftover $1 - \text{CL}$ is split evenly between the two tails. For 95%:
+**Why:**
+
+- The confidence level is the area between $-z$ and $+z$.
+- The leftover $1 - \text{CL}$ is split evenly between the two tails.
+
+For 95%:
 
 ```
   0.025  |          0.95           |  0.025
@@ -27,13 +32,16 @@ $$\text{left area} = \frac{1 + \text{CL}}{2}$$
  left area up to +z = 0.95 + 0.025 = 0.975
 ```
 
-**Step 2 - find that area inside a positive z-table** (one that gives **left** areas). Read the row (ones and tenths digits) and the column (hundredths digit), then add them.
+**Step 2 - find that area inside a positive z-table** (one that gives **left** areas).
+
+Read the row (ones and tenths digits) and the column (hundredths digit), then add them.
 
 *Example:* 0.975 sits in row **1.9**, column **0.06**, so $z = 1.9 + 0.06 = 1.96$.
 
 ![Four normal curves showing the middle area and critical z for 90, 95, 98 and 99 percent confidence](figures/critical_z_values.png)
 
-The confidence level is the middle area, and each tail gets half of what is left. The left area up to +z is (1 + CL)/2, which is the number to look up in the z-table.
+- The confidence level is the middle area, and each tail gets half of what is left.
+- The left area up to +z is (1 + CL)/2, which is the number to look up in the z-table.
 
 ---
 

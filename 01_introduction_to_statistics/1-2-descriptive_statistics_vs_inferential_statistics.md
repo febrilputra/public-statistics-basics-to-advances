@@ -5,7 +5,9 @@
 
 ## What is statistics?
 
-**Statistics** is the science of **collecting, analyzing, interpreting and presenting data**. It has two main branches:
+**Statistics** is the science of **collecting, analyzing, interpreting and presenting data**.
+
+It has two main branches:
 
 | | Descriptive statistics | Inferential statistics |
 |---|---|---|
@@ -44,11 +46,14 @@ Descriptive statistics describes data in two ways.
 
 ## Inferential statistics
 
-Inferential statistics uses **sample data** to make an **inference**, or draw a conclusion, about a **population**. It also uses probability to say **how confident** we can be in that conclusion.
+- Inferential statistics uses **sample data** to make an **inference**, or draw a conclusion, about a **population**.
+- It also uses probability to say **how confident** we can be in that conclusion.
 
 ### Example - who likes blue cars?
 
-City XYZ has **100,000** residents. We want to know what share of them prefer blue cars.
+City XYZ has **100,000** residents.
+
+We want to know what share of them prefer blue cars.
 
 1. Asking all 100,000 people is not practical, so we survey a **sample of 100** people.
 2. **20 out of 100** say they prefer blue cars, so **20%** of the sample.
@@ -59,11 +64,14 @@ City XYZ has **100,000** residents. We want to know what share of them prefer bl
 
 ![A population of dots, a sample of 100 with 20 blue, and boxes for descriptive and inferential statements](figures/descriptive_vs_inferential.png)
 
-Describing the 100 people we surveyed is descriptive statistics. Using them to say something about all 100,000 residents is inferential statistics.
+- Describing the 100 people we surveyed is descriptive statistics.
+- Using them to say something about all 100,000 residents is inferential statistics.
 
 ### A bigger sample gives a better estimate
 
-Suppose we survey **1,000** people instead and **21%** say yes. The margin of error shrinks to about **±1%**. A larger sample gives a more precise picture of the population.
+- Suppose we survey **1,000** people instead and **21%** say yes.
+- The margin of error shrinks to about **±1%**.
+- A larger sample gives a more precise picture of the population.
 
 | Sample size | Sample result | Margin of error |
 |---:|---:|---:|

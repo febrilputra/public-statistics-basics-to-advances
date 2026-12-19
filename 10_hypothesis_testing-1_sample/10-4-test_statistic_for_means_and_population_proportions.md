@@ -5,31 +5,52 @@
 
 ## The big picture: turning a sample into one number
 
-In Lesson 10.3 we drew the line: the **critical value** (like $\pm 1.96$) that separates "ordinary" from "surprising". This lesson answers the other half: **where does our sample land on that same scale?**
+- In Lesson 10.3 we drew the line: the **critical value** (like $\pm 1.96$) that separates "ordinary" from "surprising".
+- This lesson answers the other half: **where does our sample land on that same scale?**
 
-**1. The problem: different units.** Say ${\color{#0072B2}H_0}: \mu = 100$ g and our sample of chip bags averages $\bar x = 98$ g. We can't compare "98 grams" with "1.96" directly. They're on different scales. We need to convert the sample into a z-score (or t-score), the same scale as the critical value.
+**1. The problem: different units.**
 
-**2. The idea: count standard errors.** The **test statistic** answers one question: *how many standard errors is the sample away from what ${\color{#0072B2}H_0}$ claims?*
+- Say ${\color{#0072B2}H_0}: \mu = 100$ g and our sample of chip bags averages $\bar x = 98$ g.
+- We can't compare "98 grams" with "1.96" directly. They're on different scales.
+- We need to convert the sample into a z-score (or t-score), the same scale as the critical value.
+
+**2. The idea: count standard errors.**
+
+The **test statistic** answers one question: *how many standard errors is the sample away from what ${\color{#0072B2}H_0}$ claims?*
 
 $$\text{test statistic} = \frac{\text{what we got} - \text{what } {\color{#0072B2}H_0} \text{ claims}}{\text{standard error}}$$
 
 - The **top** is the gap: how far the sample is from the claim ($98 - 100 = -2$ g).
 - The **bottom** is the **standard error (SE)**: how much sample results normally wobble by chance alone. For a mean, $SE = \sigma/\sqrt n$.
 
-**3. Why divide by the standard error?** Because a 2 g gap can be ordinary or shocking, depending on how much sample means normally wobble.
+**3. Why divide by the standard error?**
+
+Because a 2 g gap can be ordinary or shocking, depending on how much sample means normally wobble.
 
 - With $n = 25$ bags ($\sigma = 10$): $SE = \sigma/\sqrt n = 10/\sqrt{25} = 2$, so $z = \dfrac{\bar x - \mu}{SE} = -2/2 = -1.0$. That's a normal wobble → fail to reject.
 - With $n = 400$ bags: $SE = \sigma/\sqrt n = 10/\sqrt{400} = 0.5$, so $z = \dfrac{\bar x - \mu}{SE} = -2/0.5 = -4.0$. That's way out in the tail → reject.
 
-Same gap, different verdict. Bigger samples wobble less ($\sqrt n$ is in the denominator), so the same gap becomes more convincing.
+Same gap, different verdict.
+
+Bigger samples wobble less ($\sqrt n$ is in the denominator), so the same gap becomes more convincing.
 
 ![Two sampling distributions of the mean under H0: mu = 100. With n = 25 the curve is wide and x-bar = 98 gives z = -1, fail to reject. With n = 400 the curve is narrow and x-bar = 98 gives z = -4, reject](figures/same_gap_different_z.png)
 
-Top: with 25 bags, sample means spread widely around 100, so 98 is well inside the fail-to-reject region. Bottom: with 400 bags, sample means bunch tightly around 100, so 98 is far beyond the critical value. The gap is 2 g in both cases.
+- Top: with 25 bags, sample means spread widely around 100, so 98 is well inside the fail-to-reject region.
+- Bottom: with 400 bags, sample means bunch tightly around 100, so 98 is far beyond the critical value.
+- The gap is 2 g in both cases.
 
-**4. Why use ${\color{#0072B2}H_0}$'s value in the formula?** The test pretends ${\color{#0072B2}H_0}$ is true (Lesson 10.3), so we measure the distance **from ${\color{#0072B2}H_0}$'s claim**. That's why $\mu$ (or $p$) in every formula below is the hypothesized value, not something from the sample.
+**4. Why use ${\color{#0072B2}H_0}$'s value in the formula?**
 
-**5. z or t?** If you know the population $\sigma$, the statistic follows the normal curve: use **z**. If you have to estimate it with the sample's $s$, that estimate adds extra uncertainty, especially for small samples. The **t-distribution** accounts for this. It has fatter tails, so its critical values are a bit larger than z's.
+- The test pretends ${\color{#0072B2}H_0}$ is true (Lesson 10.3), so we measure the distance **from ${\color{#0072B2}H_0}$'s claim**.
+- That's why $\mu$ (or $p$) in every formula below is the hypothesized value, not something from the sample.
+
+**5. z or t?**
+
+- If you know the population $\sigma$, the statistic follows the normal curve: use **z**.
+- If you have to estimate it with the sample's $s$, that estimate adds extra uncertainty, especially for small samples.
+- The **t-distribution** accounts for this.
+- It has fatter tails, so its critical values are a bit larger than z's.
 
 **Where this lesson fits in a full test:**
 
@@ -49,11 +70,17 @@ Top: with 25 bags, sample means spread widely around 100, so 98 is well inside t
 2. Compute the **test statistic** $z_c$ (or $t$) from the sample.
 3. Statistic in the rejection region → **reject ${\color{#0072B2}H_0}$**. Statistic in the fail-to-reject region → **fail to reject ${\color{#0072B2}H_0}$**.
 
-*Example:* ${\color{#0072B2}H_0}: \mu = 50$ vs ${\color{#D55E00}H_a}: \mu \ne 50$ at 95% has critical values $\pm 1.96$. A calculated $z_c$ beyond 1.96 (or below −1.96) means reject.
+*Example:*
+
+- ${\color{#0072B2}H_0}: \mu = 50$ vs ${\color{#D55E00}H_a}: \mu \ne 50$ at 95% has critical values $\pm 1.96$.
+- A calculated $z_c$ beyond 1.96 (or below −1.96) means reject.
 
 ![Two normal curves with critical values ±1.96, one test statistic in the middle and one in the right tail](figures/decision_rule.png)
 
-Compute the test statistic, then see which region it lands in. Between −1.96 and 1.96, fail to reject ${\color{#0072B2}H_0}$. Beyond either critical value, reject ${\color{#0072B2}H_0}$.
+Compute the test statistic, then see which region it lands in.
+
+- Between −1.96 and 1.96, fail to reject ${\color{#0072B2}H_0}$.
+- Beyond either critical value, reject ${\color{#0072B2}H_0}$.
 
 ---
 

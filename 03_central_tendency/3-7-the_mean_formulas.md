@@ -51,11 +51,17 @@ $$\bar x_w = \frac{w_1x_1 + w_2x_2 + \dots + w_nx_n}{w_1 + w_2 + \dots + w_n}$$
 
 Use it when the data points are **not equally important**: center of mass, average atomic mass, concentration of a mixture.
 
-**Example - mixing salt solutions.** 150 mL of 20% NaCl is mixed with 50 mL of 40% NaCl. Here $x$ is the concentration and $w$ is the volume:
+**Example - mixing salt solutions.**
+
+150 mL of 20% NaCl is mixed with 50 mL of 40% NaCl.
+
+Here $x$ is the concentration and $w$ is the volume:
 
 $$C = \frac{C_1V_1 + C_2V_2}{V_1 + V_2} = \frac{20(150) + 40(50)}{150 + 50} = \frac{3000 + 2000}{200} = 25\%$$
 
-An equal-weight average would give 30%. There is more of the 20% solution, so the result is pulled toward 20%. With equal volumes (100 mL each), the answer would be exactly 30%.
+- An equal-weight average would give 30%.
+- There is more of the 20% solution, so the result is pulled toward 20%.
+- With equal volumes (100 mL each), the answer would be exactly 30%.
 
 ---
 
@@ -103,7 +109,9 @@ $$\tfrac12, \tfrac15, \tfrac18, \tfrac1{11}, \tfrac1{14}, \tfrac1{17}, \tfrac1{2
 
 ### Application - average speed for equal distances
 
-A car drives **400 mi** from A to B at **80 mph**, then returns **400 mi** at **50 mph**. What is its average speed?
+A car drives **400 mi** from A to B at **80 mph**, then returns **400 mi** at **50 mph**.
+
+What is its average speed?
 
 **Physics method (total distance ÷ total time):**
 
@@ -114,19 +122,23 @@ A car drives **400 mi** from A to B at **80 mph**, then returns **400 mi** at **
 
 $$\bar v = \frac{v_1 t_1 + v_2 t_2}{t_1 + t_2} = \frac{80(5) + 50(8)}{5 + 8} = \frac{800}{13} \approx 61.54 \text{ mph}$$
 
-Or using time fractions: $80\left(\tfrac{5}{13}\right) + 50\left(\tfrac{8}{13}\right) = 80(0.3846) + 50(0.6154) \approx 61.54$ mph. The car spends about 38.5% of the time at 80 mph and about 61.5% at 50 mph.
+Or using time fractions: $80\left(\tfrac{5}{13}\right) + 50\left(\tfrac{8}{13}\right) = 80(0.3846) + 50(0.6154) \approx 61.54$ mph.
+
+The car spends about 38.5% of the time at 80 mph and about 61.5% at 50 mph.
 
 **Harmonic-mean method:**
 
 $$\bar v = H = \frac{2}{\frac{1}{a} + \frac{1}{b}} = \frac{2}{\frac{1}{80} + \frac{1}{50}} = \frac{2(80)(50)}{80 + 50} = \frac{8000}{130} = \frac{800}{13} \approx 61.54 \text{ mph}$$
 
-The arithmetic mean (65 mph) is **wrong** here. The car spends **more time** at the slower speed, so the true average is closer to 50.
+- The arithmetic mean (65 mph) is **wrong** here.
+- The car spends **more time** at the slower speed, so the true average is closer to 50.
 
 > When **equal distances** are covered at different speeds, the average speed is the **harmonic mean** of the speeds.
 
 ![The four means of 10 and 20 on a number line, and the speed-time chart for the car trip](figures/four_means_and_average_speed.png)
 
-Left: for 10 and 20 the four means always come in the order H, G, A, R. Right: on the round trip the car spends 8 hours at 50 mph but only 5 hours at 80 mph, so the true average speed (61.5 mph, a harmonic mean) is below the plain average of 65.
+- Left: for 10 and 20 the four means always come in the order H, G, A, R.
+- Right: on the round trip the car spends 8 hours at 50 mph but only 5 hours at 80 mph, so the true average speed (61.5 mph, a harmonic mean) is below the plain average of 65.
 
 ---
 

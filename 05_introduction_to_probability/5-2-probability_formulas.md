@@ -3,7 +3,9 @@
 > **Video:** [Probability Formulas, Symbols & Notations - Marginal, Joint, & Conditional Probabilities](https://www.youtube.com/watch?v=bddckR734aM) by The Organic Chemistry Tutor
 > **Chapter:** [5 - Introduction to Probability](https://www.video-tutor.net/introduction-to-probability.html)
 
-This lesson collects the main probability formulas and symbols in one place. All examples use this setup:
+This lesson collects the main probability formulas and symbols in one place.
+
+All examples use this setup:
 
 - Sample space $S = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}$
 - $A = \{1, 2, 3, 4\}$, $\quad B = \{6, 7, 8\}$, $\quad C = \{1, 7, 8, 9\}$
@@ -59,7 +61,8 @@ $$P(A \cup B) = P(A) + P(B) = \frac49 + \frac39 = \frac79 \approx 0.778$$
 
 $$P(B \cup C) = P(B) + P(C) - P(B \cap C) = \frac39 + \frac49 - \frac29 = \frac59$$
 
-Check by listing: $B \cup C = \{1, 6, 7, 8, 9\}$ has 5 elements → $\tfrac59$ ✓. Without subtracting $\tfrac29$, the 7 and 8 would be counted twice.
+- Check by listing: $B \cup C = \{1, 6, 7, 8, 9\}$ has 5 elements → $\tfrac59$ ✓.
+- Without subtracting $\tfrac29$, the 7 and 8 would be counted twice.
 
 **Venn diagrams:**
 
@@ -73,7 +76,9 @@ Check by listing: $B \cup C = \{1, 6, 7, 8, 9\}$ has 5 elements → $\tfrac59$ �
 
 ![Venn diagrams of A and B (separate) and B and C (overlapping) with the unions shaded](figures/venn_union.png)
 
-In the left diagram the circles don't touch, so $P(A \cup B)$ is just $\tfrac49 + \tfrac39$. In the right diagram 7 and 8 sit in both circles. Adding $\tfrac39$ and $\tfrac49$ would count them twice, so $P(B \cap C) = \tfrac29$ is subtracted once.
+- In the left diagram the circles don't touch, so $P(A \cup B)$ is just $\tfrac49 + \tfrac39$.
+- In the right diagram 7 and 8 sit in both circles.
+- Adding $\tfrac39$ and $\tfrac49$ would count them twice, so $P(B \cap C) = \tfrac29$ is subtracted once.
 
 > **Word cue:** "**or**" → $\cup$ → **addition** rule. "**and**" → $\cap$ → **multiplication** rule.
 
@@ -141,7 +146,9 @@ $$\begin{aligned}
 \text{Symbols:}\quad & P(A') = 1 - P(A)
 \end{aligned}$$
 
-$P(A')$ is read "the probability of **not** $A$". The complement is also written $A^c$ (the most common form in textbooks), $\bar A$ or $\sim A$.
+$P(A')$ is read "the probability of **not** $A$".
+
+The complement is also written $A^c$ (the most common form in textbooks), $\bar A$ or $\sim A$.
 
 - $P(A') = 1 - P(A) = 1 - \tfrac49 = \tfrac59$. Check: $S$ has 5 elements outside $A$ (5, 6, 7, 8, 9) ✓
 - If $P(B) = 0.35$, then $P(B') = 1 - P(B) = 1 - 0.35 = 0.65$, a 65% chance that $B$ does not occur.

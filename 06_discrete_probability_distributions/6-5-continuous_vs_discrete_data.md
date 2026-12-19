@@ -39,7 +39,8 @@ Items 8 and 9 show that **rounding** a continuous quantity turns it into discret
 
 ![Stem plot of cats per house next to a smooth temperature curve](figures/continuous_vs_discrete.png)
 
-Counted data (left) can only sit at whole numbers, so the graph is separate points. Measured data (right) can take any value, so the graph is one connected curve.
+- Counted data (left) can only sit at whole numbers, so the graph is separate points.
+- Measured data (right) can take any value, so the graph is one connected curve.
 
 ---
 

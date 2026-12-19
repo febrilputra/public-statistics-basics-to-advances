@@ -5,35 +5,46 @@
 
 ## The big picture: making covariance unit-free
 
-Lesson 13.2 ended with a problem: the covariance's **sign** shows the direction, but its **size** depends on the units. This lesson fixes that, and the result is the correlation coefficient $r$ from Lesson 13.3.
+Lesson 13.2 ended with a problem: the covariance's **sign** shows the direction, but its **size** depends on the units.
+
+This lesson fixes that, and the result is the correlation coefficient $r$ from Lesson 13.3.
 
 **1. The fix: divide by both standard deviations.**
 
 $$r = \frac{\text{cov}(x, y)}{s_x\,s_y}$$
 
-The covariance has units of (units of $x$) × (units of $y$), and so does $s_x s_y$. The units cancel, so $r$ is a pure number.
+- The covariance has units of (units of $x$) × (units of $y$), and so does $s_x s_y$.
+- The units cancel, so $r$ is a pure number.
 
 **2. Same thing as averaging z-scores.** Recall the z-score from Lesson 8.1, $z = (x - \bar x)/s$: "how many SDs from the mean". Put $s_x$ and $s_y$ inside the sum:
 
 $$r = \frac{1}{n - 1}\sum \frac{x - \bar x}{s_x}\cdot\frac{y - \bar y}{s_y} = \frac{\sum z_x z_y}{n - 1}$$
 
-So **$r$ is the covariance of the z-scores**. Standardizing puts both variables on the same scale, so changing units can't affect it.
+- So **$r$ is the covariance of the z-scores**.
+- Standardizing puts both variables on the same scale, so changing units can't affect it.
 
 ![Three scatter plots of the same five points. 1: original units, cov = 8.5, sx = 2.550, sy = 3.391, r = 0.983. 2: the same data with y multiplied by 10, cov = 85, sy = 33.912, r = 0.983 again. 3: the points as z-scores, where the covariance of the z-scores is 0.983, which is r directly. A box shows r = cov/(sx sy) = Σ zx zy/(n − 1)](figures/from_covariance_to_r.png)
 
-Multiplying $y$ by 10 multiplies the covariance by 10, from 8.5 to 85. But $s_y$ also grows by 10, so $r$ stays 0.983. In z-scores (right), the covariance **is** $r$.
+- Multiplying $y$ by 10 multiplies the covariance by 10, from 8.5 to 85.
+- But $s_y$ also grows by 10, so $r$ stays 0.983.
+- In z-scores (right), the covariance **is** $r$.
 
-**3. Why $r$ is always between −1 and +1.** The z-scores of each variable have SD 1, so $\sum z_x^2 = \sum z_y^2 = n - 1$. A sum of squares can't be negative:
+**3. Why $r$ is always between −1 and +1.**
+
+- The z-scores of each variable have SD 1, so $\sum z_x^2 = \sum z_y^2 = n - 1$.
+- A sum of squares can't be negative:
 
 $$0 \le \sum (z_x - z_y)^2 = (n - 1) + (n - 1) - 2(n - 1)\,r = 2(n - 1)(1 - r) \;\Rightarrow\; r \le 1$$
 
-Using $\sum (z_x + z_y)^2 \ge 0$ the same way gives $r \ge -1$. $r = 1$ exactly when every $z_y = z_x$, which means all the points lie on an upward line.
+- Using $\sum (z_x + z_y)^2 \ge 0$ the same way gives $r \ge -1$.
+- $r = 1$ exactly when every $z_y = z_x$, which means all the points lie on an upward line.
 
 **4. The link back to the line (Lesson 13.1).** The least squares slope is $r$ rescaled into the units of the data:
 
 $$m = r\,\frac{s_y}{s_x}$$
 
-For this lesson's data, $m = 0.9831 \times \dfrac{3.391}{2.550} \approx 1.31$. So the correlation, the covariance and the slope all come from the same building blocks.
+- For this lesson's data, $m = 0.9831 \times \dfrac{3.391}{2.550} \approx 1.31$.
+- So the correlation, the covariance and the slope all come from the same building blocks.
 
 ---
 
@@ -80,7 +91,8 @@ $$r = \frac{\text{cov}(x, y)}{s_x\,s_y} = \frac{8.5}{2.54951 \times 3.39116} \ap
 
 ![Raw data with quadrant products, and the same points in standardized units near the diagonal](figures/correlation_from_covariance.png)
 
-Dividing the covariance by sx and sy is the same as measuring both variables in standard-deviation units. In those units the points sit close to the diagonal line zy = zx, which is why r ≈ 0.983 is close to 1.
+- Dividing the covariance by sx and sy is the same as measuring both variables in standard-deviation units.
+- In those units the points sit close to the diagonal line zy = zx, which is why r ≈ 0.983 is close to 1.
 
 ---
 

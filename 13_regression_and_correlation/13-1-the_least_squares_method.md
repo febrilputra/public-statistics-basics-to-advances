@@ -5,7 +5,12 @@
 
 ## The big picture: from one variable to two
 
-Until now every chapter looked at **one** variable at a time: one mean, one proportion, one table of counts. This chapter looks at **pairs** of measurements on the same thing, $(x, y)$: hours studied and exam score, advertising spend and sales, temperature and ice-cream sales. Three questions come up:
+Until now every chapter looked at **one** variable at a time: one mean, one proportion, one table of counts.
+
+- This chapter looks at **pairs** of measurements on the same thing, $(x, y)$.
+- Examples: hours studied and exam score, advertising spend and sales, temperature and ice-cream sales.
+
+Three questions come up:
 
 | Question | Tool | Lesson |
 |---|---|---|
@@ -13,7 +18,11 @@ Until now every chapter looked at **one** variable at a time: one mean, one prop
 | Do $x$ and $y$ move **together**, and in which direction? | covariance | 13.2 |
 | **How strong** is the straight-line pattern, on a −1 to +1 scale? | correlation coefficient $r$ | 13.3, 13.4 |
 
-**1. Why a straight line?** It is the simplest summary of a trend. The slope $m$ says how much $y$ changes, on average, when $x$ goes up by 1. Here $m \approx 2.41$: each extra unit of $x$ adds about 2.41 to $y$.
+**1. Why a straight line?**
+
+- It is the simplest summary of a trend.
+- The slope $m$ says how much $y$ changes, on average, when $x$ goes up by 1.
+- Here $m \approx 2.41$: each extra unit of $x$ adds about 2.41 to $y$.
 
 **2. Residuals: how far each point misses.** For a point $(x, y)$ the line predicts $\hat y = mx + b$. The miss is the **residual**:
 
@@ -21,15 +30,24 @@ $$\text{residual} = y - \hat y = \text{actual} - \text{predicted}$$
 
 Points above the line have positive residuals and points below have negative ones.
 
-**3. Why "least squares"?** Many lines could be drawn through the points. To pick the best one we need **one number** that says how badly a line fits. Adding up the residuals doesn't work: for the best line they add up to exactly 0, because the positive and negative misses cancel (just like $O - E$ in Lesson 12.1). So we **square** them first and add:
+**3. Why "least squares"?**
+
+- Many lines could be drawn through the points.
+- To pick the best one we need **one number** that says how badly a line fits.
+- Adding up the residuals doesn't work: for the best line they add up to exactly 0, because the positive and negative misses cancel (just like $O - E$ in Lesson 12.1).
+
+So we **square** them first and add:
 
 $$\text{SSE} = \sum (y - \hat y)^2 \qquad\text{(sum of squared errors)}$$
 
-The **least squares line** is the line with the **smallest SSE**. The formulas for $m$ and $b$ below are what you get when you use calculus to find that minimum.
+- The **least squares line** is the line with the **smallest SSE**.
+- The formulas for $m$ and $b$ below are what you get when you use calculus to find that minimum.
 
 ![Three panels. Left: a guessed line ŷ = 2x + 1 with red squares on the residuals, SSE = 5.18. Middle: the least squares line ŷ = 2.41x − 0.83, where the squares almost vanish, SSE = 0.17. Right: SSE plotted against the slope is a U-shape with its lowest point at m = 2.414](figures/why_least_squares.png)
 
-Left: a guessed line leaves big misses, and their squares add up to 5.18. Middle: the least squares line leaves tiny misses, SSE = 0.17. No other straight line does better. Right: if you try every slope, the total squared error makes a U-shape, and its lowest point is exactly the least squares slope.
+- Left: a guessed line leaves big misses, and their squares add up to 5.18.
+- Middle: the least squares line leaves tiny misses, SSE = 0.17. No other straight line does better.
+- Right: if you try every slope, the total squared error makes a U-shape, and its lowest point is exactly the least squares slope.
 
 **4. The line goes through the point of means.** The least squares line always passes through $(\bar x, \bar y)$. That's where the intercept formula comes from:
 
@@ -37,13 +55,20 @@ $$b = \frac{\sum y - m\sum x}{n} = \bar y - m\,\bar x$$
 
 Here $\bar x = 4$ and $\bar y = 8.83$, so $b = 8.83 - 2.414(4) \approx -0.83$.
 
-**5. Predict only inside the data.** The line is fitted for $x$ between 1 and 7. Using it far outside that range (**extrapolation**) assumes the straight-line pattern keeps going, which the data can't show.
+**5. Predict only inside the data.**
+
+- The line is fitted for $x$ between 1 and 7.
+- Using it far outside that range (**extrapolation**) assumes the straight-line pattern keeps going.
+- The data can't show that.
 
 ---
 
 ## Goal
 
-Find the straight line that **best fits** a set of points that don't lie exactly on a line. The **least squares method** chooses the line that makes the points as close to it as possible: it minimizes the sum of the squared vertical distances.
+Find the straight line that **best fits** a set of points that don't lie exactly on a line.
+
+- The **least squares method** chooses the line that makes the points as close to it as possible.
+- It minimizes the sum of the squared vertical distances.
 
 ## The line
 
@@ -57,7 +82,8 @@ Find the straight line that **best fits** a set of points that don't lie exactly
 
 $$m = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - \left(\sum x\right)^2}, \qquad b = \frac{\sum y - m\sum x}{n}$$
 
-$n$ = number of data points. Keep $m$ unrounded when you calculate $b$.
+- $n$ = number of data points.
+- Keep $m$ unrounded when you calculate $b$.
 
 ---
 
@@ -74,7 +100,11 @@ $n$ = number of data points. Keep $m$ unrounded when you calculate $b$.
 | 7 | 16.0 | 112.0 | 49 |
 | **Sum** | **61.8** | **314.8** | **140** |
 
-$\sum x = 28$, $\;\sum y = 61.8$, $\;\sum xy = 314.8$, $\;\sum x^2 = 140$, $\;n = 7$
+- $\sum x = 28$
+- $\sum y = 61.8$
+- $\sum xy = 314.8$
+- $\sum x^2 = 140$
+- $n = 7$
 
 **Slope:**
 $$m = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - \left(\sum x\right)^2} = \frac{7(314.8) - 28(61.8)}{7(140) - 28^2} = \frac{2203.6 - 1730.4}{980 - 784} = \frac{473.2}{196} \approx 2.414286$$
@@ -97,7 +127,9 @@ The predictions are very close to the data, so the line fits well.
 
 ![Scatter plot of the seven points with the least squares line and a table of residuals](figures/least_squares_line.png)
 
-The least squares line passes very close to every point. The residuals (actual minus predicted) are all small, and their squares add up to about 0.17, which is the smallest possible for any straight line.
+- The least squares line passes very close to every point.
+- The residuals (actual minus predicted) are all small, and their squares add up to about 0.17.
+- That is the smallest possible for any straight line.
 
 ---
 

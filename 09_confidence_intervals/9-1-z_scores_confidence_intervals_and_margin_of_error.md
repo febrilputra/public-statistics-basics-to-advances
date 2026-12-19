@@ -17,14 +17,19 @@ The area to the **left** of the positive critical value $z$ is
 
 $$\text{left area} = \frac{\text{CL} + 1}{2}$$
 
-where CL is the confidence level as a decimal. Look this area up in a z-table that gives **left** areas.
+where CL is the confidence level as a decimal.
+
+Look this area up in a z-table that gives **left** areas.
 
 | Confidence level | Left area | $z$ |
 |---:|---:|---:|
 | 90% | 0.95 | 1.645 |
 | 95% | 0.975 | 1.96 |
 
-For 90%, the table has 0.94950 at $z = 1.64$ and 0.95053 at $z = 1.65$. 0.95 is about halfway between them, so average: $z = 1.645$.
+For 90%:
+
+- The table has 0.94950 at $z = 1.64$ and 0.95053 at $z = 1.65$.
+- 0.95 is about halfway between them, so average: $z = 1.645$.
 
 ---
 
@@ -70,11 +75,14 @@ $$80.93075 < \mu < 83.06925$$
 
 ### Interpreting "95% confidence"
 
-If we took many samples and built a 95% interval from each one, about **95% of those intervals would contain the true mean $\mu$**, and about 5% would miss it. The video phrases this in terms of sample means landing in the interval; this is the more precise statement.
+If we took many samples and built a 95% interval from each one, about **95% of those intervals would contain the true mean $\mu$**, and about 5% would miss it.
+
+The video phrases this in terms of sample means landing in the interval; this is the more precise statement.
 
 ![Normal curve with the 90 percent middle area and the matching interval, and 25 simulated 95 percent intervals](figures/confidence_interval.png)
 
-Top: the confidence level is the middle area between $-z$ and $+z$, and the interval reaches one EBM either side of $\bar x$. Bottom: 25 simulated samples give 25 different intervals. Most of them cover the true mean (dashed line), but a few miss it, which is what "95% confident" means in the long run.
+- Top: the confidence level is the middle area between $-z$ and $+z$, and the interval reaches one EBM either side of $\bar x$.
+- Bottom: 25 simulated samples give 25 different intervals. Most of them cover the true mean (dashed line), but a few miss it, which is what "95% confident" means in the long run.
 
 ---
 

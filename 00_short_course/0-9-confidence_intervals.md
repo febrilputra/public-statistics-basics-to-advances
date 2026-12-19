@@ -4,7 +4,9 @@
 
 ## The one idea
 
-A sample estimate is never exact, so report it with a margin of error: estimate ± (critical value × standard error). Higher confidence widens the interval and bigger samples narrow it, and the same formula, solved for $n$, tells you how large a sample you need.
+- A sample estimate is never exact, so report it with a margin of error: estimate ± (critical value × standard error).
+- Higher confidence widens the interval and bigger samples narrow it.
+- The same formula, solved for $n$, tells you how large a sample you need.
 
 ![Normal curve with the 90 percent middle area and the matching interval, and 25 simulated 95 percent intervals](../09_confidence_intervals/figures/confidence_interval.png)
 
@@ -18,9 +20,23 @@ $$\bar x \pm z\,\frac{\sigma}{\sqrt n}$$
 
 The margin of error is $E = z\sigma/\sqrt n$. *(Lesson 9.1)*
 
-**2. Critical z-values.** Look up the left area $(1 + \text{CL})/2$: 90% → 1.645, 95% → 1.96, 98% → 2.33, 99% → 2.575. *(Lesson 9.2)*
+**2. Critical z-values.**
 
-**3. Student's t-distribution.** When $\sigma$ is unknown, use $s$ and $t$ with $n - 1$ degrees of freedom: $\bar x \pm t\,s/\sqrt n$. For small samples $t > z$, giving a wider, more cautious interval. *(Lesson 9.3)*
+Look up the left area $(1 + \text{CL})/2$:
+
+- 90% → 1.645
+- 95% → 1.96
+- 98% → 2.33
+- 99% → 2.575
+
+*(Lesson 9.2)*
+
+**3. Student's t-distribution.**
+
+- When $\sigma$ is unknown, use $s$ and $t$ with $n - 1$ degrees of freedom: $\bar x \pm t\,s/\sqrt n$.
+- For small samples $t > z$, giving a wider, more cautious interval.
+
+*(Lesson 9.3)*
 
 ![t curves with 2 and 9 degrees of freedom compared with the normal curve, and the t critical values for 19 degrees of freedom](../09_confidence_intervals/figures/t_vs_normal.png)
 
@@ -30,9 +46,23 @@ $$\hat p \pm z\sqrt{\frac{\hat p\hat q}{n}}$$
 
 Check $n\hat p\hat q \ge 10$ first. *(Lesson 9.4)*
 
-**5. Sample size.** Solve $E = z \times \text{SE}$ for $n$: $n = z^2\sigma^2/E^2$ for a mean and $n = z^2\hat p\hat q/E^2$ for a proportion (use $\hat p = 0.5$ if unknown). Always round up. *(Lesson 9.5)*
+**5. Sample size.**
 
-**6. Chebyshev's theorem.** For any distribution, at least $1 - 1/k^2$ of the data lie within $k$ SDs of the mean. Use it when the data are not known to be normal. *(Lesson 9.6)*
+Solve $E = z \times \text{SE}$ for $n$:
+
+- $n = z^2\sigma^2/E^2$ for a mean;
+- $n = z^2\hat p\hat q/E^2$ for a proportion (use $\hat p = 0.5$ if unknown).
+
+Always round up.
+
+*(Lesson 9.5)*
+
+**6. Chebyshev's theorem.**
+
+- For any distribution, at least $1 - 1/k^2$ of the data lie within $k$ SDs of the mean.
+- Use it when the data are not known to be normal.
+
+*(Lesson 9.6)*
 
 ---
 
@@ -52,7 +82,16 @@ Check $n\hat p\hat q \ge 10$ first. *(Lesson 9.4)*
 1. $\bar x = 50$, $\sigma = 10$, $n = 25$. Give the 95% confidence interval.
 2. How many people must be surveyed to estimate a proportion within ±3% at 95% confidence, with no prior estimate?
 
-**Answers:** (1) $50 \pm 1.96 \times 2 = (46.08, 53.92)$. (2) $1.96^2 \times 0.25/0.03^2 = 1067.1$, so 1068.
+**Answers:**
+
+**(1)**
+
+- $50 \pm 1.96 \times 2 = (46.08, 53.92)$
+
+**(2)**
+
+- $1.96^2 \times 0.25/0.03^2 = 1067.1$
+- So 1068.
 
 ## Where it leads
 

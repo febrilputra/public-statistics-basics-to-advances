@@ -24,9 +24,15 @@ $$P(X = x) = q^{\,x-1}\,p, \qquad q = 1 - p$$
 | Variance | $\sigma^2 = \dfrac1p\left(\dfrac1p - 1\right) = \dfrac{1-p}{p^2}$ |
 | Standard deviation | $\sigma = \sqrt{\dfrac{1-p}{p^2}} = \dfrac{\sqrt{1-p}}{p}$ |
 
-**Why $P(X > x) = q^x$:** "no success in the first $x$ trials" means $x$ failures in a row. Then $P(X \le x) = 1 - q^x$ is its complement.
+**Why $P(X > x) = q^x$:**
 
-**Tip for $<$ and $\ge$:** shift by one so you can use the formulas above. $P(X < 7) = P(X \le 6)$ and $P(X \ge 18) = P(X > 17)$.
+- "No success in the first $x$ trials" means $x$ failures in a row.
+- Then $P(X \le x) = 1 - q^x$ is its complement.
+
+**Tip for $<$ and $\ge$:** shift by one so you can use the formulas above.
+
+- $P(X < 7) = P(X \le 6)$
+- $P(X \ge 18) = P(X > 17)$
 
 ---
 
@@ -52,7 +58,11 @@ $$P(X = 7) = q^{\,x-1}\,p = (0.85)^6(0.15) \approx 0.0566 = 5.7\%$$
 $$P(X = 10) = q^{\,x-1}\,p = (0.96)^9(0.04) \approx 0.0277 = 2.77\%$$
 
 **(b) Mean, variance, standard deviation**
-$$\mu = \frac1p = \frac{1}{0.04} = 25, \qquad \sigma^2 = \frac1p\left(\frac1p - 1\right) = 25(25 - 1) = 600, \qquad \sigma = \sqrt{\sigma^2} = \sqrt{600} \approx 24.49$$
+$$\mu = \frac1p = \frac{1}{0.04} = 25$$
+
+$$\sigma^2 = \frac1p\left(\frac1p - 1\right) = 25(25 - 1) = 600$$
+
+$$\sigma = \sqrt{\sigma^2} = \sqrt{600} \approx 24.49$$
 
 ---
 
@@ -90,7 +100,11 @@ $$P(X \ge 18) = P(X > 17) = (0.98)^{17} \approx 0.7093 = 70.9\%$$
 
 **(d) First defect between tire 15 and tire 30 (inclusive)**
 
-Split the whole range (total probability 1) into three pieces: A = $X \le 14$, B = $15 \le X \le 30$, C = $X > 30$.
+Split the whole range (total probability 1) into three pieces:
+
+- A = $X \le 14$
+- B = $15 \le X \le 30$
+- C = $X > 30$
 
 $$P(15 \le X \le 30) = 1 - P(X \le 14) - P(X > 30)$$
 $$= 1 - \left[1 - (0.98)^{14}\right] - (0.98)^{30} = (0.98)^{14} - (0.98)^{30} \approx 0.7536 - 0.5455 = 0.2082 = 20.8\%$$
@@ -102,7 +116,8 @@ $$= 1 - P(X \le 20) - P(X > 45) = (0.98)^{20} - (0.98)^{45} \approx 0.6676 - 0.4
 
 ![Geometric probability bars for the die and tire examples](figures/geometric_distributions.png)
 
-Left: the first six on roll 4 needs three failures (grey) and then a success. Right: for the tires, the range 15 to 30 (orange) is whatever is left after removing X ≤ 14 and X > 30, which is q^14 − q^30.
+- Left: the first six on roll 4 needs three failures (grey) and then a success.
+- Right: for the tires, the range 15 to 30 (orange) is whatever is left after removing X ≤ 14 and X > 30, which is q^14 − q^30.
 
 ---
 

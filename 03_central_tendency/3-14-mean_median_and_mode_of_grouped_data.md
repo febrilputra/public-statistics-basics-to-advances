@@ -5,7 +5,10 @@
 
 ## Idea
 
-With **grouped data** you only know how many values fall in each **class interval**, not the individual values. The mean can only be **estimated**. Each class is represented by its **midpoint**:
+- With **grouped data** you only know how many values fall in each **class interval**, not the individual values.
+- The mean can only be **estimated**.
+
+Each class is represented by its **midpoint**:
 
 $$\text{midpoint } m = \frac{\text{lower limit} + \text{upper limit}}{2}$$
 
@@ -28,7 +31,8 @@ $$\bar x \approx \frac{\sum f\,m}{\sum f}$$
 | 90-100 (A) | 7 | 95.0 | 665.0 | 38 |
 | **Total** | **38** | | **2804.5** | |
 
-- Midpoint example: $(40 + 49)/2 = 44.5$. The last class is $(90 + 100)/2 = 95$.
+- Midpoint example: $(40 + 49)/2 = 44.5$.
+- The last class is $(90 + 100)/2 = 95$.
 
 **Mean:**
 $$\bar x \approx \frac{\sum f m}{\sum f} = \frac{2804.5}{38} \approx 73.8$$
@@ -37,11 +41,17 @@ This is reasonable: the most common class is 70-79, and the estimate lands there
 
 **Mode:** the highest frequency is 9, so the modal class is **70-79**.
 
-**Median:** half of 38 is 19. The cumulative counts reach 14 by the end of 60-69 and 23 by the end of 70-79. The 70-79 class holds students 15-23, which includes 19, so the median class is **70-79**.
+**Median:**
+
+- Half of 38 is 19.
+- The cumulative counts reach 14 by the end of 60-69 and 23 by the end of 70-79.
+- The 70-79 class holds students 15-23, which includes 19.
+- So the median class is **70-79**.
 
 ![Histograms of the grouped examples with the estimated mean, modal class and median class marked](figures/grouped_mean_median_mode.png)
 
-The estimated mean (red triangle) is computed from class midpoints. In both examples the class with the highest bar (the modal class) also contains the middle value (the median class).
+- The estimated mean (red triangle) is computed from class midpoints.
+- In both examples the class with the highest bar (the modal class) also contains the middle value (the median class).
 
 ---
 
@@ -63,7 +73,11 @@ The mean is in the 160-179 class but nearer 160, because more of the data lies o
 
 **Mode:** the highest frequency is 12, so the modal class is **160-179**.
 
-**Median:** half of 36 is 18. The classes cover students 1-6, 7-14, then **15-26**, so the 18th student is in **160-179**.
+**Median:**
+
+- Half of 36 is 18.
+- The classes cover students 1-6, 7-14, then **15-26**.
+- So the 18th student is in **160-179**.
 
 ---
 

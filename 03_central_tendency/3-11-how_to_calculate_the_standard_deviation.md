@@ -37,7 +37,10 @@ $$s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}} = \sqrt{\frac{142}{5 - 1}} = \sqr
 
 ![Deviations from the mean drawn as arrows, with the mean plus-or-minus one standard deviation band](figures/standard_deviation_deviations.png)
 
-Each arrow is one deviation from the mean of 90. Squaring them (64, 9, 64, 1, 4) and adding gives 142. Dividing by n - 1 = 4 and taking the square root gives s = 5.96. The green band shows mean +- s.
+- Each arrow is one deviation from the mean of 90.
+- Squaring them (64, 9, 64, 1, 4) and adding gives 142.
+- Dividing by n - 1 = 4 and taking the square root gives s = 5.96.
+- The green band shows mean +- s.
 
 ---
 

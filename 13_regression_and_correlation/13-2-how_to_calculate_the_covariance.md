@@ -15,7 +15,8 @@ Covariance swaps the second factor for the deviation of the **other** variable:
 
 $$\text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1}$$
 
-So covariance is "variance for two variables". In fact, $\text{cov}(x, x) = s_x^2$.
+- So covariance is "variance for two variables".
+- In fact, $\text{cov}(x, x) = s_x^2$.
 
 **2. Each point gives a signed rectangle.** The product $(x - \bar x)(y - \bar y)$ is the area of the rectangle between the point and the point of means $(\bar x, \bar y)$, with a sign:
 
@@ -25,15 +26,28 @@ So covariance is "variance for two variables". In fact, $\text{cov}(x, x) = s_x^
 | down and left | $-$ | $-$ | $+$ |
 | up and left, or down and right | opposite signs | | $-$ |
 
-**3. Add them up.** If most points are up-right or down-left, the positive rectangles win and the covariance is **positive**. If most are up-left or down-right, it is **negative**. If they balance, it is **close to 0**.
+**3. Add them up.**
+
+- If most points are up-right or down-left, the positive rectangles win and the covariance is **positive**.
+- If most are up-left or down-right, it is **negative**.
+- If they balance, it is **close to 0**.
 
 ![Two scatter plots. Left: Example 1, where every point makes a green (positive) rectangle with the point of means (6, 10.2); the products add up to 70, so cov = 70/4 = 17.5. Right: a set with no clear pattern, where green and red rectangles cancel; the products add up to −2, so cov = −0.5, about 0. A box notes that cov(x, x) = var(x) and that the size of the covariance depends on the units](figures/covariance_as_rectangles.png)
 
-Left: in Example 1 every rectangle is positive, so they add up to a big positive total. Right: when there's no pattern, positive and negative rectangles cancel and the covariance is near 0.
+- Left: in Example 1 every rectangle is positive, so they add up to a big positive total.
+- Right: when there's no pattern, positive and negative rectangles cancel and the covariance is near 0.
 
-**4. Why divide by $n - 1$?** For the same reason as the sample variance: the deviations are measured from the sample means, which uses up one degree of freedom.
+**4. Why divide by $n - 1$?**
 
-**5. The catch: units.** Covariance has units of (units of $x$) × (units of $y$). Measure $y$ in centimetres instead of metres and the covariance becomes 100 times bigger, even though the pattern hasn't changed. So the **sign** is meaningful, but the **size** is hard to judge. Lessons 13.3 and 13.4 fix this with the correlation coefficient $r$, which divides the covariance by both standard deviations.
+- For the same reason as the sample variance: the deviations are measured from the sample means.
+- Using the sample means uses up one degree of freedom.
+
+**5. The catch: units.**
+
+- Covariance has units of (units of $x$) × (units of $y$).
+- Measure $y$ in centimetres instead of metres and the covariance becomes 100 times bigger, even though the pattern hasn't changed.
+- So the **sign** is meaningful, but the **size** is hard to judge.
+- Lessons 13.3 and 13.4 fix this with the correlation coefficient $r$, which divides the covariance by both standard deviations.
 
 ---
 
@@ -64,7 +78,8 @@ For a **population**, divide by $N$ instead of $n - 1$.
 | 10 | 17 | 4 | 6.8 | 27.2 |
 | **Sum 30** | **Sum 51** | 0 | 0 | **70** |
 
-$\bar x = \sum x / n = 30/5 = 6$, $\;\bar y = \sum y / n = 51/5 = 10.2$
+- $\bar x = \sum x / n = 30/5 = 6$
+- $\bar y = \sum y / n = 51/5 = 10.2$
 
 $$\text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1} = \frac{70}{5 - 1} = 17.5$$
 
@@ -81,7 +96,8 @@ $$\text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1} = \frac{70}{5 -
 | 15 | 4 | 6 | −8.6 | −51.6 |
 | **Sum 45** | **Sum 63** | 0 | 0 | **−120** |
 
-$\bar x = \sum x / n = 45/5 = 9$, $\;\bar y = \sum y / n = 63/5 = 12.6$
+- $\bar x = \sum x / n = 45/5 = 9$
+- $\bar y = \sum y / n = 63/5 = 12.6$
 
 $$\text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1} = \frac{-120}{5 - 1} = -30$$
 
@@ -106,7 +122,10 @@ On a scatter plot:
 
 ![Two scatter plots split into quadrants at the means, with each point's product of deviations](figures/covariance_quadrants.png)
 
-Points up-right or down-left of the means (green) add positive products. Points up-left or down-right (red) add negative products. Example 1 is all green, so the covariance is positive. Example 2 is all red, so it is negative.
+- Points up-right or down-left of the means (green) add positive products.
+- Points up-left or down-right (red) add negative products.
+- Example 1 is all green, so the covariance is positive.
+- Example 2 is all red, so it is negative.
 
 ---
 

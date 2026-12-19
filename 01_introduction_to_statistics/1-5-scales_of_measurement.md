@@ -3,13 +3,22 @@
 > **Video:** [Scales of Measurement - Nominal, Ordinal, Interval, & Ratio Scale Data](https://www.youtube.com/watch?v=LuBD49SFpWs) by The Organic Chemistry Tutor
 > **Chapter:** [1 - Introduction to Statistics](https://www.video-tutor.net/introduction-to-statistics.html)
 
-Data can be measured on four **scales of measurement**. Each scale adds one more property than the one before it:
+Data can be measured on four **scales of measurement**.
+
+Each scale adds one more property than the one before it:
 
 **Nominal → Ordinal → Interval → Ratio**
 
 ![Four panels: color counts, race places against times, a temperature line, and exam score bars](figures/scales_of_measurement.png)
 
-One example per scale, from the lesson. Each panel shows the property that scale adds: nothing beyond labels (nominal), order (ordinal), equal differences (interval), and a true zero (ratio).
+One example per scale, from the lesson.
+
+Each panel shows the property that scale adds:
+
+- nothing beyond labels (nominal);
+- order (ordinal);
+- equal differences (interval);
+- a true zero (ratio).
 
 ---
 
@@ -44,9 +53,16 @@ The percentages are calculated from the **counts**, not from the colors.
 | 2nd | 4 min 55 s |
 | 3rd | 6 min 02 s |
 
-1st and 2nd are only 2 seconds apart, but 2nd and 3rd are more than a minute apart. The places alone (1, 2, 3) hide this. If you only know the ranking, you cannot measure the differences.
+- 1st and 2nd are only 2 seconds apart, but 2nd and 3rd are more than a minute apart.
+- The places alone (1, 2, 3) hide this.
+- If you only know the ranking, you cannot measure the differences.
 
-**Example 2 - a rating scale.** Excellent (1), Good (2), Satisfactory (3), Bad (4). We know excellent beats good and good beats satisfactory. We cannot say whether the step from excellent to good is the same size as the step from good to satisfactory.
+**Example 2 - a rating scale.**
+
+Excellent (1), Good (2), Satisfactory (3), Bad (4).
+
+- We know excellent beats good and good beats satisfactory.
+- We cannot say whether the step from excellent to good is the same size as the step from good to satisfactory.
 
 ---
 

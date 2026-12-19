@@ -13,7 +13,9 @@
 | Area to the **right** | $P(X > x) = e^{-\lambda x}$ |
 | Area **between** $a$ and $b$ | $P(a < X < b) = P(X < b) - P(X < a) = e^{-\lambda a} - e^{-\lambda b}$ |
 
-($e \approx 2.71828$. The video once says "rate parameter = 1/λ"; it means $\lambda = 1/\mu$.)
+($e \approx 2.71828$.)
+
+(The video once says "rate parameter = 1/λ"; it means $\lambda = 1/\mu$.)
 
 ---
 
@@ -45,7 +47,8 @@ $$P(4 < X < 7) = P(X < 7) - P(X < 4) = \left(1 - e^{-1.4}\right) - \left(1 - e^{
 
 ![Exponential curve with λ = 0.2 shaded for less than 3, more than 10, and between 4 and 7 years](figures/exponential_laptops.png)
 
-The three laptop questions as areas under f(x) = 0.2e^(−0.2x). The curve starts at λ = 0.2, and the mean lifetime is 5 years.
+- The three laptop questions as areas under f(x) = 0.2e^(−0.2x).
+- The curve starts at λ = 0.2, and the mean lifetime is 5 years.
 
 ---
 

@@ -3,7 +3,9 @@
 > **Video:** [Statistics - Excel](https://www.youtube.com/watch?v=aRR86imVsxM) by The Organic Chemistry Tutor
 > **Chapter:** [3 - Central Tendency](https://www.video-tutor.net/central-tendency-and-variation.html)
 
-The video applies Excel's built-in functions to a column of **19 test scores** in cells `A2:A20`, ranging from 52 to 99. Every function has the same pattern: type `=`, the function name, then select the data range.
+The video applies Excel's built-in functions to a column of **19 test scores** in cells `A2:A20`, ranging from 52 to 99.
+
+Every function has the same pattern: type `=`, the function name, then select the data range.
 
 ---
 
@@ -37,7 +39,9 @@ Variance = SD², so if the SD is in cell `E10`, then `=E10^2` gives the same val
 
 ## Quartiles
 
-`=QUARTILE(A2:A20, k)`, where `k` is 0-4. Newer versions also have `QUARTILE.INC` (same as `QUARTILE`) and `QUARTILE.EXC`, which give slightly different answers.
+`=QUARTILE(A2:A20, k)`, where `k` is 0-4.
+
+Newer versions also have `QUARTILE.INC` (same as `QUARTILE`) and `QUARTILE.EXC`, which give slightly different answers.
 
 | `k` | Meaning | Equivalent | Video result |
 |---:|---|---|---|
@@ -51,7 +55,9 @@ Variance = SD², so if the SD is in cell `E10`, then `=E10^2` gives the same val
 
 ## Percentiles
 
-`=PERCENTILE(A2:A20, p)` (or `PERCENTILE.INC`). Enter $p$ as a **decimal**: the 25th percentile is `0.25`, **not** `25`.
+`=PERCENTILE(A2:A20, p)` (or `PERCENTILE.INC`).
+
+Enter $p$ as a **decimal**: the 25th percentile is `0.25`, **not** `25`.
 
 | Percentile | Formula | Same as |
 |---|---|---|

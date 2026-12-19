@@ -26,7 +26,9 @@ Town XYZ has **100,000** residents, and we want their average age.
 
 ![A sample ellipse inside a population ellipse, with parameter and statistic symbols](figures/population_sample_symbols.png)
 
-The sample is part of the population. Numbers computed from the sample (x̄, s, p̂) are statistics, and we use them to estimate the population's parameters (μ, σ, p).
+- The sample is part of the population.
+- Numbers computed from the sample (x̄, s, p̂) are statistics.
+- We use them to estimate the population's parameters (μ, σ, p).
 
 ---
 
@@ -40,13 +42,15 @@ The sample is part of the population. Numbers computed from the sample (x̄, s, 
 | Proportion | $\hat p$ ("p-hat") | $p$ |
 | Size | $n$ (lowercase) | $N$ (uppercase) |
 
-Roman letters ($\bar x$, $s$, $\hat p$, $n$) are usually used for samples. Greek letters ($\mu$, $\sigma$) and plain $p$, $N$ are used for populations.
+- Roman letters ($\bar x$, $s$, $\hat p$, $n$) are usually used for samples.
+- Greek letters ($\mu$, $\sigma$) and plain $p$, $N$ are used for populations.
 
 ---
 
 ## Quick quiz - statistic or parameter?
 
-A parameter describes **everyone** in the group. A statistic describes **only some** of them.
+- A parameter describes **everyone** in the group.
+- A statistic describes **only some** of them.
 
 | # | Statement | Answer | Symbol |
 |---|---|---|:---:|

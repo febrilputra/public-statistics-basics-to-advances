@@ -41,13 +41,18 @@ $$\boxed{P(A') = 1 - P(A)}$$
 
 ![Three Venn diagrams shading A and B, A or B, and the complement of A](figures/intersection_union_complement.png)
 
-The same two events shaded three ways. The complement A' is everything in S outside A, so A and A' together fill the whole box: P(A) + P(A') = 1.
+The same two events shaded three ways.
+
+- The complement A' is everything in S outside A.
+- So A and A' together fill the whole box: P(A) + P(A') = 1.
 
 ---
 
 ## Example - marbles
 
-The probability of drawing a **red** marble from a bag is 35%. What is the probability of drawing a marble that is **not red**?
+The probability of drawing a **red** marble from a bag is 35%.
+
+What is the probability of drawing a marble that is **not red**?
 
 $$P(\text{not red}) = 1 - P(\text{red}) = 1 - 0.35 = 0.65 = 65\%$$
 

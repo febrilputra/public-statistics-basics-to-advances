@@ -5,7 +5,9 @@
 
 ## The formulas
 
-First **sort the data** in ascending order. Let $a_k$ be the $k$-th value in the sorted list.
+First **sort the data** in ascending order.
+
+Let $a_k$ be the $k$-th value in the sorted list.
 
 **When $n$ is odd:**
 
@@ -31,7 +33,10 @@ $$\frac{n+1}{2} = \frac{8}{2} = 4 \;\Rightarrow\; \text{median} = a_4 = 14$$
 
 ![Sorted values in numbered boxes with the median position highlighted](figures/median_position.png)
 
-The formula only tells you a position in the sorted list. With 7 values the 4th box is the median. With 8 values there is no single middle box, so the 4th and 5th are averaged.
+The formula only tells you a position in the sorted list.
+
+- With 7 values the 4th box is the median.
+- With 8 values there is no single middle box, so the 4th and 5th are averaged.
 
 ## Example 2 - even $n$
 

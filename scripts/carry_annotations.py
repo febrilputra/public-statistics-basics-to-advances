@@ -241,9 +241,10 @@ def carry(old_path, new_path):
     dst = pymupdf.open(new_path)
     # read the old page text with every note removed: a text box's own words must not count as page text
     bare = pymupdf.open(old_path)
-    for page in bare:
-        for a in list(page.annots()):
-            page.delete_annot(a)
+    for pno in range(bare.page_count):
+        # Drop the page's whole /Annots list at PDF level. Deleting annotations one by one through
+        # page.delete_annot can fail with "Annot is not bound to a page" when a page has many of them.
+        bare.xref_set_key(bare[pno].xref, "Annots", "null")
     ow, nw = word_list(bare, skip_old), word_list(dst, set())
     oi, ni = image_list(bare, skip_old), image_list(dst, set())
     bare.close()

@@ -28,7 +28,9 @@
 
 ![Histogram of the 17 test scores, with the three reading questions shaded below it](figures/histogram_test_scores.png)
 
-The top chart is the histogram. Its bars touch, and the modal class 80-89 is shown in orange. The three small charts below shade the bars used to answer each question in the next section.
+- The top chart is the histogram.
+- Its bars touch, and the modal class 80-89 is shown in orange.
+- The three small charts below shade the bars used to answer each question in the next section.
 
 ### Shape and mode
 

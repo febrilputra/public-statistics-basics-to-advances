@@ -22,7 +22,9 @@ $$\frac{\mu_2}{\mu_1} = \frac{t_2}{t_1}$$
 
 ## Example 1 - customers per day
 
-A business averages **12 customers per day**. What is the probability of exactly **8** customers in one day?
+A business averages **12 customers per day**.
+
+What is the probability of exactly **8** customers in one day?
 
 $$P(X = 8) = \frac{\mu^x\, e^{-\mu}}{x!} = \frac{12^8 e^{-12}}{8!} \approx 0.0655 = 6.55\%$$
 
@@ -63,7 +65,8 @@ This is likely, which makes sense: the average is 8 calls, so more than 6 is the
 
 ![Poisson probability bars for the phone call and text message examples](figures/poisson_distributions.png)
 
-Left: "at most 5" adds the green bars and "more than 6" is everything orange, found as 1 − P(X ≤ 6). Right: changing the interval from 2 hours to 8 hours multiplies the mean by 4, which moves and spreads out the whole distribution.
+- Left: "at most 5" adds the green bars and "more than 6" is everything orange, found as 1 − P(X ≤ 6).
+- Right: changing the interval from 2 hours to 8 hours multiplies the mean by 4, which moves and spreads out the whole distribution.
 
 ---
 

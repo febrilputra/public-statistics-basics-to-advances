@@ -4,7 +4,10 @@
 
 ## The one idea
 
-When data are counts in categories, compare the observed counts with the counts you would expect if ${\color{#0072B2}H_0}$ were true. The gaps $O - E$ always sum to zero, so they are squared and scaled by $E$; the total, $\chi^2$, is large when the data don't fit. The same distribution also tests a single standard deviation.
+- When data are counts in categories, compare the observed counts with the counts you would expect if ${\color{#0072B2}H_0}$ were true.
+- The gaps $O - E$ always sum to zero, so they are squared and scaled by $E$.
+- The total, $\chi^2$, is large when the data don't fit.
+- The same distribution also tests a single standard deviation.
 
 ![Three panels. 1: the gaps O − E for Monday to Friday are +3, −4, −6, −1 and +8, and they add up to 0. 2: after squaring and dividing by 20, the pieces 0.45, 0.80, 1.80, 0.05 and 3.20 add up to χ² = 6.30. 3: the χ² curve with df 4 has its average at 4, the critical value 9.49 cuts off the top 5%, and 6.3 falls below it, so we fail to reject H0](../12_the_chi-square_distribution/figures/from_gaps_to_chi_square.png)
 
@@ -16,9 +19,19 @@ When data are counts in categories, compare the observed counts with the counts 
 
 $$\chi^2 = \sum\frac{(O - E)^2}{E}$$
 
-with df = number of categories − 1. It is always right-tailed: a large $\chi^2$ means the data don't fit the expected distribution. *(Lesson 12.1)*
+with df = number of categories − 1.
 
-**2. Testing a single standard deviation.** $\chi^2 = (n - 1)s^2/\sigma_0^2$ with df $= n - 1$. Under ${\color{#0072B2}H_0}$ it sits near the df; far below suggests less spread, far above more. Tables list right-tail areas. *(Lesson 12.2)*
+It is always right-tailed: a large $\chi^2$ means the data don't fit the expected distribution.
+
+*(Lesson 12.1)*
+
+**2. Testing a single standard deviation.**
+
+- $\chi^2 = (n - 1)s^2/\sigma_0^2$ with df $= n - 1$.
+- Under ${\color{#0072B2}H_0}$ it sits near the df; far below suggests less spread, far above more.
+- Tables list right-tail areas.
+
+*(Lesson 12.2)*
 
 **3. Tests of independence.** In a contingency table, independence means every row has the same split as the whole table, so
 
@@ -42,9 +55,15 @@ A large $\chi^2$ means the variables are related. *(Lesson 12.3)*
 
 ## Quick check
 
-A die is rolled 60 times: 5, 10, 10, 10, 10 and 15 times for faces 1-6. Is it fair at $\alpha = 0.05$ (critical value 11.07 for 5 df)?
+A die is rolled 60 times: 5, 10, 10, 10, 10 and 15 times for faces 1-6.
 
-**Answers:** Expected 10 each. $\chi^2 = (25 + 0 + 0 + 0 + 0 + 25)/10 = 5.0 < 11.07$: fail to reject; no evidence the die is unfair.
+Is it fair at $\alpha = 0.05$ (critical value 11.07 for 5 df)?
+
+**Answers:**
+
+- Expected 10 each.
+- $\chi^2 = (25 + 0 + 0 + 0 + 0 + 25)/10 = 5.0 < 11.07$: fail to reject.
+- No evidence the die is unfair.
 
 ## Where it leads
 

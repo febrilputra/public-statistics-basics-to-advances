@@ -9,7 +9,8 @@
 
 $$E(X) = \sum x\,P(X = x) \quad \text{(discrete)}, \qquad E(X) = \int x f(x)\,dx \quad \text{(continuous)}$$
 
-It is the long-run average, not necessarily a value $X$ can take. The expected value of a die roll, 3.5, never comes up.
+- It is the long-run average, not necessarily a value $X$ can take.
+- The expected value of a die roll, 3.5, never comes up.
 
 **2. Variance and covariance:**
 
@@ -27,17 +28,23 @@ $$E(aX + bY + c) = aE(X) + bE(Y) + c$$
 
 $$\text{Var}(aX + bY) = a^2\,\text{Var}(X) + b^2\,\text{Var}(Y) + 2ab\,\text{Cov}(X, Y)$$
 
-Constants come out **squared**. Adding a constant doesn't change the variance. Dropping the covariance term is only allowed when $\text{Cov}(X, Y) = 0$.
+- Constants come out **squared**.
+- Adding a constant doesn't change the variance.
+- Dropping the covariance term is only allowed when $\text{Cov}(X, Y) = 0$.
 
 ![Three panels. A: a scatter of 600 (X, Y) pairs with positive covariance, correlation 0.5. B: a histogram of X − Y with the correct normal curve of variance 4 + 9 − 2·3 = 7 and a wider dashed curve of variance 13 that ignores the covariance; the simulated variance is 7.03. C: points on the parabola Y = X² for X from −1 to 1, labelled Cov(X, Y) = 0 but Y is completely determined by X](figures/variance_rules.png)
 
-A: $X$ and $Y$ move together. B: because of that, $X - Y$ varies **less** than you'd guess by adding the variances (7, not 13). C: zero covariance does **not** mean independence. $Y = X^2$ is fully determined by $X$, but the left and right halves cancel, so the covariance is 0.
+- A: $X$ and $Y$ move together.
+- B: because of that, $X - Y$ varies **less** than you'd guess by adding the variances (7, not 13).
+- C: zero covariance does **not** mean independence. $Y = X^2$ is fully determined by $X$, but the left and right halves cancel, so the covariance is 0.
 
 **5. The most important consequence: the standard error of a mean.** For $n$ **independent** observations, each with variance $\sigma^2$:
 
 $$\text{Var}(\bar X) = \text{Var}\!\left(\frac1n\sum X_i\right) = \frac{1}{n^2}\sum \text{Var}(X_i) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}, \qquad \text{SE}(\bar X) = \frac{\sigma}{\sqrt n}$$
 
-This is the $\sigma/\sqrt n$ of Lesson 8.5. If the observations are **correlated** (repeated measurements of the same unit, clusters), the covariance terms don't vanish, and treating the rows as independent understates the uncertainty. That's why paired and clustered designs need their own methods.
+- This is the $\sigma/\sqrt n$ of Lesson 8.5.
+- If the observations are **correlated** (repeated measurements of the same unit, clusters), the covariance terms don't vanish, and treating the rows as independent understates the uncertainty.
+- That's why paired and clustered designs need their own methods.
 
 ---
 
@@ -58,7 +65,9 @@ Use the rules for expectation and variance of combinations, and derive the stand
 
 ## Example
 
-$\text{Var}(X) = 4$, $\text{Var}(Y) = 9$, $\text{Cov}(X, Y) = 3$.
+- $\text{Var}(X) = 4$
+- $\text{Var}(Y) = 9$
+- $\text{Cov}(X, Y) = 3$
 
 **Step 1: variance of the difference.** $a = 1$, $b = -1$:
 $$\text{Var}(X - Y) = 4 + 9 + 2(1)(-1)(3) = 13 - 6 = 7$$
@@ -69,12 +78,18 @@ $$\text{Var}(X - Y) = 4 + 9 + 2(1)(-1)(3) = 13 - 6 = 7$$
 $$\text{Var}(X + Y) = 4 + 9 + 2(3) = 19$$
 
 **Step 4: scaling.**
-$$\text{Var}(3X) = 9 \times 4 = 36, \qquad \text{Var}(X + 10) = 4$$
+$$\text{Var}(3X) = 9 \times 4 = 36$$
+
+$$\text{Var}(X + 10) = 4$$
 
 **Step 5: correlation.**
 $$r = \frac{\text{Cov}}{\sigma_X\sigma_Y} = \frac{3}{2 \times 3} = 0.5$$
 
-**Why this matters for paired data** (Lesson 11.4): before/after measurements on the same unit are positively correlated. The variance of the difference is smaller than the sum of the variances, which is why a paired test can be much more powerful than an independent-groups test.
+**Why this matters for paired data** (Lesson 11.4):
+
+- Before/after measurements on the same unit are positively correlated.
+- The variance of the difference is smaller than the sum of the variances.
+- That is why a paired test can be much more powerful than an independent-groups test.
 
 ---
 
@@ -86,9 +101,15 @@ For data columns: `=VAR.S(A:A)`, `=COVARIANCE.S(A:A,B:B)`. Check the rule: `=VAR
 
 ## Your turn
 
-Two variables have variances 4 and 9 and covariance 3. Find the variance of their difference. What would an independence assumption change?
+- Two variables have variances 4 and 9 and covariance 3.
+- Find the variance of their difference.
+- What would an independence assumption change?
 
-**Answer:** $4 + 9 - 2(3) = 7$. Assuming independence removes the covariance term and gives 13, overstating the variance of the difference. Use the actual dependence structure.
+**Answer:**
+
+- $4 + 9 - 2(3) = 7$
+- Assuming independence removes the covariance term and gives 13, overstating the variance of the difference.
+- Use the actual dependence structure.
 
 ---
 

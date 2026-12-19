@@ -36,9 +36,18 @@ If the classes are written 60-69, 70-79, ..., there is a gap between 69 and 70. 
 | 80-89 | 8 | 31 |
 | 90-100 | 7 | 38 |
 
-**Step 1 - find the median class.** $n = 38$ and $n/2 = 19$. The classes hold the scores in positions 1-3, 4-8, 9-14 and **15-23**, ... The 19th value is in the **70-79** class.
+**Step 1 - find the median class.**
 
-**Step 2 - collect the values.** $L = 69.5$, $C = 14$, $f = 9$, $h = 10$.
+- $n = 38$ and $n/2 = 19$.
+- The classes hold the scores in positions 1-3, 4-8, 9-14 and **15-23**, ...
+- The 19th value is in the **70-79** class.
+
+**Step 2 - collect the values.**
+
+- $L = 69.5$
+- $C = 14$
+- $f = 9$
+- $h = 10$
 
 **Step 3 - substitute.**
 
@@ -50,7 +59,10 @@ The median is about **75.1**, which is inside the median class 70-79 as it shoul
 
 ![Cumulative frequency curve with the median found at n/2 = 19](figures/grouped_median_ogive.png)
 
-The formula is the same as reading the cumulative frequency curve. Go across from n/2 = 19 to the curve, then straight down. The median lands about 5/9 of the way through the 69.5-79.5 class.
+The formula is the same as reading the cumulative frequency curve.
+
+- Go across from n/2 = 19 to the curve, then straight down.
+- The median lands about 5/9 of the way through the 69.5-79.5 class.
 
 ---
 

@@ -5,7 +5,10 @@
 
 ## Idea
 
-A **frequency polygon** is a line graph of a frequency distribution. Plot the frequency of each class at the class's **midpoint**, then connect the points with straight lines. Add one extra point **at frequency 0** at each end, so the shape closes onto the x-axis.
+A **frequency polygon** is a line graph of a frequency distribution.
+
+- Plot the frequency of each class at the class's **midpoint**, then connect the points with straight lines.
+- Add one extra point **at frequency 0** at each end, so the shape closes onto the x-axis.
 
 ## Steps
 
@@ -33,9 +36,15 @@ No income is below \$20k, and the highest is \$115k, so the classes run from 20k
 | 100k - < 120k | 2 | 110k |
 | **Total** | **20** | |
 
-For example, the 20k-40k class contains 32k, 25k, 39k, 26k and 25k, so its frequency is 5, and its midpoint is $(20 + 40)/2 = 30$k.
+For example, the 20k-40k class:
 
-**Extra end points:** $30 - 20 = 10$k and $110 + 20 = 130$k, both with frequency 0.
+- It contains 32k, 25k, 39k, 26k and 25k, so its frequency is 5.
+- Its midpoint is $(20 + 40)/2 = 30$k.
+
+**Extra end points** (both with frequency 0):
+
+- $30 - 20 = 10$k
+- $110 + 20 = 130$k
 
 | Midpoint | 10k | 30k | 50k | 70k | 90k | 110k | 130k |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -43,7 +52,8 @@ For example, the 20k-40k class contains 32k, 25k, 39k, 26k and 25k, so its frequ
 
 ![Frequency polygon of the incomes drawn over the matching histogram](figures/frequency_polygon.png)
 
-Each point sits at a class **midpoint**, at the height of that class's bar. The two hollow points at 10k and 130k have frequency 0 and bring the polygon down to the axis at both ends.
+- Each point sits at a class **midpoint**, at the height of that class's bar.
+- The two hollow points at 10k and 130k have frequency 0 and bring the polygon down to the axis at both ends.
 
 ---
 

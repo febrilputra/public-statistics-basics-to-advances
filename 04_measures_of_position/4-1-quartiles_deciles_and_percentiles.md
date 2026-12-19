@@ -26,7 +26,10 @@ Quartile:    min           Q1             Q2                  Q3          max
 
 The **70th percentile** is a value such that **70%** of the data is **at or below** it and **30%** is **at or above** it.
 
-*Example:* if your SAT score is at the 70th percentile, you scored as well as or better than 70% of test-takers, and 30% scored as well as or better than you.
+*Example:* if your SAT score is at the 70th percentile:
+
+- you scored as well as or better than 70% of test-takers;
+- 30% scored as well as or better than you.
 
 ---
 
@@ -64,7 +67,9 @@ Both methods agree.
 
 ### Example with even $n = 16$
 
-The video uses a list of 16 numbers shown on screen. The positions that matter are:
+The video uses a list of 16 numbers shown on screen.
+
+The positions that matter are:
 
 | Position | 4 | 5 | 6 | 8 | 9 | 10 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -139,7 +144,11 @@ $$\text{percentile of value } v = \frac{x + 0.5\,y}{n} \times 100$$
 
 ![Cumulative relative frequency step graph with four deciles read off, and the sorted data split into tenths](figures/deciles_from_crf.png)
 
-Reading deciles from the cumulative relative frequency. Where a decile level crosses a flat step, it lands strictly between two values, so take the higher one (D4 = 4, D7 = 9). Where it lands exactly on a step, average the two values on either side (D3 = 3.5, D6 = 8). The row of boxes below shows the same thing with the 20 sorted values.
+Reading deciles from the cumulative relative frequency:
+
+- Where a decile level crosses a flat step, it lands strictly between two values, so take the higher one (D4 = 4, D7 = 9).
+- Where it lands exactly on a step, average the two values on either side (D3 = 3.5, D6 = 8).
+- The row of boxes below shows the same thing with the 20 sorted values.
 
 ---
 

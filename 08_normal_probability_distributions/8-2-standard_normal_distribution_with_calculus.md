@@ -5,7 +5,9 @@
 
 ## More precise empirical-rule percentages
 
-The bell curve runs from $-\infty$ to $+\infty$ with total area 1 (100%). Each half is 50%.
+The bell curve runs from $-\infty$ to $+\infty$ with total area 1 (100%).
+
+Each half is 50%.
 
 | Within | Percent |
 |---|---:|
@@ -33,13 +35,22 @@ $$P(a < X < b) = \int_a^b \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2
 
 There is no simple antiderivative, so evaluate it with a **graphing calculator** or an online tool such as a definite-integral calculator (e.g. Wolfram|Alpha).
 
-**Typing tips:** put the whole exponent in parentheses and include the negative sign. For $\mu = 75$, $\sigma = 7$:
+**Typing tips:**
+
+- Put the whole exponent in parentheses.
+- Include the negative sign.
+
+For $\mu = 75$, $\sigma = 7$:
 
 ```
 e^(-((x-75)^2)/(2*7^2)) / (7*sqrt(2*pi))
 ```
 
-**For "greater than" questions, the upper limit is $+\infty$, not the maximum score.** Integrating up to 100 underestimates the answer. Use a very large number (1,000; 100,000), or ∞ if the tool accepts it, and check that the result has stopped changing.
+**For "greater than" questions, the upper limit is $+\infty$, not the maximum score.**
+
+- Integrating up to 100 underestimates the answer.
+- Use a very large number (1,000; 100,000), or ∞ if the tool accepts it.
+- Check that the result has stopped changing.
 
 ---
 
@@ -74,7 +85,9 @@ Axis marks: 54, 61, 68, **75**, 82, 89, 96 (from $-3\sigma$ to $+3\sigma$).
 
 ![Normal curve with precise empirical-rule percentages, the plus or minus 2 sigma area, and a zoom on the right tail](figures/normal_precise_and_tail.png)
 
-Top: the more precise region percentages. Bottom right: integrating only up to 100 captures the orange part (0.00117) but misses the purple part beyond 100. Integrating to infinity gives the full 0.00135.
+- Top: the more precise region percentages.
+- Bottom right: integrating only up to 100 captures the orange part (0.00117) but misses the purple part beyond 100.
+- Integrating to infinity gives the full 0.00135.
 
 ---
 

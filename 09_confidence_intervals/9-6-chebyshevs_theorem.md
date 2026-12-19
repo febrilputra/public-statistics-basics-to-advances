@@ -24,11 +24,14 @@ $$1 - \frac{1}{k^2}, \qquad k > 1$$
 
 ![Chebyshev bound and normal coverage plotted against k, and the weight example intervals](figures/chebyshev.png)
 
-Left: Chebyshev's guaranteed minimum (orange) is always below the exact share for normal data (blue). For example, it guarantees 75% within 2 SDs, while a normal distribution has 95%. Right: the two intervals from the weight example.
+- Left: Chebyshev's guaranteed minimum (orange) is always below the exact share for normal data (blue). For example, it guarantees 75% within 2 SDs, while a normal distribution has 95%.
+- Right: the two intervals from the weight example.
 
 ## Chebyshev on other famous distributions
 
-"Any distribution" is a strong claim, so here it is tested on six very different shapes. Each one is rescaled to the same mean $\mu$ and standard deviation $\sigma$, so the axis reads directly in SDs from the mean.
+"Any distribution" is a strong claim, so here it is tested on six very different shapes.
+
+Each one is rescaled to the same mean $\mu$ and standard deviation $\sigma$, so the axis reads directly in SDs from the mean.
 
 ![Six distributions rescaled to the same mean and SD (normal, uniform, bimodal, exponential, Student t with 3 degrees of freedom, and a three-point worst case) with the region within 2 SDs shaded and a bar comparing each share inside 2 SDs with Chebyshev's 75 percent floor](figures/chebyshev_distributions.png)
 
@@ -48,11 +51,23 @@ Left: Chebyshev's guaranteed minimum (orange) is always below the exact share fo
 
 ![Share within k SDs plotted against k from 1 to 4 for the six distributions, all lying on or above the orange Chebyshev curve 1 minus 1 over k squared, with the three-point worst case touching it at k = 2](figures/chebyshev_coverage_by_k.png)
 
-The orange curve is the floor $1 - 1/k^2$. Each coloured line shows the true share within $k$ SDs for one shape, and none dips below the floor. The dashed worst case touches it at $k = 2$, which is why Chebyshev's theorem is sometimes called "sharp".
+- The orange curve is the floor $1 - 1/k^2$.
+- Each coloured line shows the true share within $k$ SDs for one shape, and none dips below the floor.
+- The dashed worst case touches it at $k = 2$, which is why Chebyshev's theorem is sometimes called "sharp".
 
-**What "sharp" means.** A bound is *sharp* (or *tight*) when it can't be improved. Suppose someone proposed a stronger rule, such as "at least 80% of any data lies within $2\sigma$". The worst case breaks it, because it has only 75%. So 75% is the best guarantee that holds for every possible shape. Real data usually beats it easily, but no universal rule can promise more.
+**What "sharp" means.**
 
-**A worst case for any $k$.** The example above touches the floor only at $k = 2$ because it was built for $k = 2$. The same recipe works for any $k > 1$:
+- A bound is *sharp* (or *tight*) when it can't be improved.
+- Suppose someone proposed a stronger rule, such as "at least 80% of any data lies within $2\sigma$".
+- The worst case breaks it, because it has only 75%.
+- So 75% is the best guarantee that holds for every possible shape.
+- Real data usually beats it easily, but no universal rule can promise more.
+
+**A worst case for any $k$.**
+
+The example above touches the floor only at $k = 2$ because it was built for $k = 2$.
+
+The same recipe works for any $k > 1$:
 
 | Value | $\mu - k\sigma$ | $\mu$ | $\mu + k\sigma$ |
 |---|---:|---:|---:|
@@ -65,7 +80,10 @@ $$\text{variance} = \frac{1}{2k^2}(k\sigma)^2 + \frac{1}{2k^2}(k\sigma)^2 = \fra
 
 - **Exactly $1/k^2$ of the data sits $k\sigma$ from the mean**, so the share strictly inside $\mu \pm k\sigma$ is exactly $1 - 1/k^2$, right on the floor.
 
-With $k = 2$ this gives $\tfrac18$, $\tfrac34$, $\tfrac18$, the worst case in the figures. With $k = 3$ it gives $\tfrac1{18}$ at each end and $\tfrac89$ at $\mu$, which touches the floor at 88.9%. So the bound is sharp at every $k$; each worst-case example just touches the curve at its own $k$.
+- With $k = 2$ this gives $\tfrac18$, $\tfrac34$, $\tfrac18$, the worst case in the figures.
+- With $k = 3$ it gives $\tfrac1{18}$ at each end and $\tfrac89$ at $\mu$, which touches the floor at 88.9%.
+
+So the bound is sharp at every $k$; each worst-case example just touches the curve at its own $k$.
 
 ## Finding $k$
 
@@ -87,12 +105,16 @@ Both ends are 25 lb from the mean, so
 $$k = \frac{x - \mu}{\sigma} = \frac{195 - 170}{10} = 2.5$$
 $$1 - \frac{1}{k^2} = 1 - \frac{1}{2.5^2} = 1 - \frac{1}{6.25} = 0.84$$
 
-**At least 84%** of residents weigh between 145 and 195 lb. The real figure could be 86%, 89%, 95%, ...
+**At least 84%** of residents weigh between 145 and 195 lb.
+
+The real figure could be 86%, 89%, 95%, ...
 
 **(b) The city has 200,000 residents. What is the minimum number weighing between 140 and 200 lb?**
 
 Both ends are 30 lb from the mean, so
-$$k = \frac{x - \mu}{\sigma} = \frac{200 - 170}{10} = 3, \qquad 1 - \frac{1}{k^2} = 1 - \frac19 = \frac89 \approx 0.889$$
+$$k = \frac{x - \mu}{\sigma} = \frac{200 - 170}{10} = 3$$
+
+$$1 - \frac{1}{k^2} = 1 - \frac19 = \frac89 \approx 0.889$$
 
 $$\left(1 - \frac{1}{k^2}\right) \times N = \frac89 \times 200{,}000 \approx 177{,}778 \text{ people}$$
 

@@ -27,7 +27,10 @@ Data: 12, 7, 14, 5, 7, 11, 9 → sorted: 5, 7, 7, **9**, 11, 12, 14
 
 ![Dot plots of the four examples with mean, median, mode and range](figures/mean_median_mode_examples.png)
 
-All four examples on number lines. In Example 2 every value appears once, so there is no mode. In Example 4 the large values (36, 38, 48) pull the mean (22.9) well to the right of the median (18).
+All four examples on number lines.
+
+- In Example 2 every value appears once, so there is no mode.
+- In Example 4 the large values (36, 38, 48) pull the mean (22.9) well to the right of the median (18).
 
 ## Example 2 - odd $n$, no mode
 

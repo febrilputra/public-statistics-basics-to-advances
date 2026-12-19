@@ -20,7 +20,9 @@ Once $B$ is known to have happened, $B$ becomes the new sample space.
 
 ## Example 1 - a die
 
-$S = \{1, \dots, 6\}$, $\;A$ = odd = $\{1, 3, 5\}$, $\;B = \{3, 4, 5\}$
+- $S = \{1, \dots, 6\}$
+- $A$ = odd = $\{1, 3, 5\}$
+- $B = \{3, 4, 5\}$
 
 **Shortcut:** of the 3 outcomes in $B$, two (3 and 5) are in $A$:
 $$P(A \mid B) = \frac{n(A \cap B)}{n(B)} = \frac23$$
@@ -32,7 +34,11 @@ $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{2/6}{3/6} = \frac23 \;✓$$
 
 ## Example 2 - Venn diagram (algebra and chemistry)
 
-A school has **500** students. **150** take algebra ($A$), **80** take chemistry ($C$), and **30** take both.
+A school has **500** students.
+
+- **150** take algebra ($A$).
+- **80** take chemistry ($C$).
+- **30** take both.
 
 The four regions of the Venn diagram (two overlapping circles inside a box of 500):
 
@@ -60,13 +66,22 @@ $$P(A \mid C) = \frac{n(A \cap C)}{n(C)} = \frac{30}{80} = \frac38 = 0.375$$
 
 ![Venn diagrams of algebra and chemistry students with the given group shaded](figures/conditional_venn.png)
 
-The given group shrinks the sample space. P(chemistry | algebra) only looks at the 150 algebra students, and P(algebra | chemistry) only at the 80 chemistry students, so the same overlap of 30 gives two different answers.
+The given group shrinks the sample space.
+
+- P(chemistry | algebra) only looks at the 150 algebra students.
+- P(algebra | chemistry) only looks at the 80 chemistry students.
+- So the same overlap of 30 gives two different answers.
 
 ---
 
 ## Example 3 - contingency table (birds in a zoo)
 
-200 birds: 70 male with brown eyes, 100 female with brown eyes, 20 male with blue eyes, 10 female with blue eyes.
+200 birds:
+
+- 70 male with brown eyes;
+- 100 female with brown eyes;
+- 20 male with blue eyes;
+- 10 female with blue eyes.
 
 | | Blue eyes | Brown eyes | **Total** |
 |---|---:|---:|---:|
@@ -94,7 +109,12 @@ $$P(Bl \mid F) = \frac{n(Bl \text{ and } F)}{n(F)} = \frac{10}{110} = \frac{1}{1
 
 ![Three copies of the bird table, each highlighting a different numerator and denominator](figures/contingency_conditional.png)
 
-The numerator is always one cell. What changes is the denominator: the grand total for a joint probability, or one row or column total for a conditional probability.
+The numerator is always one cell.
+
+What changes is the denominator:
+
+- the grand total for a joint probability;
+- or one row or column total for a conditional probability.
 
 ---
 

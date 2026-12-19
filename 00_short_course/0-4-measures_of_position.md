@@ -4,7 +4,9 @@
 
 ## The one idea
 
-Quartiles, deciles and percentiles cut sorted data into equal parts, so they tell you where a value stands. The five numbers min, $Q_1$, median, $Q_3$, max make a box plot, which shows center, spread, outliers and skew in one picture.
+- Quartiles, deciles and percentiles cut sorted data into equal parts, so they tell you where a value stands.
+- The five numbers min, $Q_1$, median, $Q_3$, max make a box plot.
+- The box plot shows center, spread, outliers and skew in one picture.
 
 ![Box plots of both worked examples with their data](../04_measures_of_position/figures/box_plot_examples.png)
 
@@ -12,15 +14,44 @@ Quartiles, deciles and percentiles cut sorted data into equal parts, so they tel
 
 ## The fundamental concepts
 
-**1. Quartiles, deciles and percentiles.** Quartiles split the data into 4 parts, deciles into 10, percentiles into 100; $Q_2 = D_5 = P_{50}$ = median. The location of $P_k$ is $\frac{k}{100}(n + 1)$. Software uses slightly different rules, so small differences are normal. *(Lesson 4.1)*
+**1. Quartiles, deciles and percentiles.**
 
-**2. The interquartile range.** Find the median, then $Q_1$ and $Q_3$ as the medians of the two halves: $\text{IQR} = Q_3 - Q_1$. Values beyond $Q_1 - 1.5\,\text{IQR}$ or $Q_3 + 1.5\,\text{IQR}$ are outliers. *(Lesson 4.2)*
+- Quartiles split the data into 4 parts, deciles into 10, percentiles into 100.
+- $Q_2 = D_5 = P_{50}$ = median.
+- The location of $P_k$ is $\frac{k}{100}(n + 1)$.
+- Software uses slightly different rules, so small differences are normal.
 
-**3. Quartile deviation.** QD $= \text{IQR}/2$ ignores the extreme quarter at each end. The coefficient of quartile deviation $(Q_3 - Q_1)/(Q_3 + Q_1)$ is unitless. *(Lesson 4.3)*
+*(Lesson 4.1)*
 
-**4. Box-and-whisker plots.** The box runs from $Q_1$ to $Q_3$ with a line at the median; whiskers reach the most extreme non-outliers; outliers are plotted as points. *(Lesson 4.4)*
+**2. The interquartile range.**
 
-**5. Skewness and modes.** Symmetric: mean = median = mode. Right skew: mean > median > mode, and the longer side of the box plot points right. Distributions can be unimodal, bimodal or multimodal. *(Lesson 4.5)*
+- Find the median, then $Q_1$ and $Q_3$ as the medians of the two halves: $\text{IQR} = Q_3 - Q_1$.
+- Values beyond $Q_1 - 1.5\,\text{IQR}$ or $Q_3 + 1.5\,\text{IQR}$ are outliers.
+
+*(Lesson 4.2)*
+
+**3. Quartile deviation.**
+
+- QD $= \text{IQR}/2$ ignores the extreme quarter at each end.
+- The coefficient of quartile deviation $(Q_3 - Q_1)/(Q_3 + Q_1)$ is unitless.
+
+*(Lesson 4.3)*
+
+**4. Box-and-whisker plots.**
+
+- The box runs from $Q_1$ to $Q_3$ with a line at the median.
+- Whiskers reach the most extreme non-outliers.
+- Outliers are plotted as points.
+
+*(Lesson 4.4)*
+
+**5. Skewness and modes.**
+
+- Symmetric: mean = median = mode.
+- Right skew: mean > median > mode, and the longer side of the box plot points right.
+- Distributions can be unimodal, bimodal or multimodal.
+
+*(Lesson 4.5)*
 
 ![Seven box plots showing symmetric, right-skewed and left-skewed shapes](../04_measures_of_position/figures/skewness_box_plots.png)
 
@@ -40,7 +71,10 @@ Quartiles, deciles and percentiles cut sorted data into equal parts, so they tel
 
 With $Q_1 = 4$ and $Q_3 = 9$, find the quartile deviation and its coefficient.
 
-**Answers:** QD $= 5/2 = 2.5$; CQD $= 5/13 = 0.385$.
+**Answers:**
+
+- QD $= 5/2 = 2.5$
+- CQD $= 5/13 = 0.385$
 
 ## Where it leads
 

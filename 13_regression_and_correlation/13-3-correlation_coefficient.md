@@ -5,22 +5,36 @@
 
 ## The big picture: how well does a line describe the data?
 
-Lesson 13.1 found the best straight line through a set of points. But a "best" line exists for **any** set of points, even a random cloud. We also need to know **how well** that line describes the data. Lesson 13.2's covariance shows the direction, but its size depends on the units, so it can't tell us that either. That is the job of the **correlation coefficient** $r$.
+Lesson 13.1 found the best straight line through a set of points.
+
+- But a "best" line exists for **any** set of points, even a random cloud.
+- We also need to know **how well** that line describes the data.
+- Lesson 13.2's covariance shows the direction, but its size depends on the units, so it can't tell us that either.
+
+That is the job of the **correlation coefficient** $r$.
 
 **1. One number for direction and strength.** $r$ is always between −1 and +1.
 
 - The **sign** gives the direction. It is the same as the sign of the slope: $+$ for an upward trend, $-$ for a downward one.
 - The **size** gives the strength: how tightly the points hug the line. $|r| = 1$ means every point is exactly on the line, and $r \approx 0$ means no straight-line pattern.
 
-**2. $r$ has no units.** Hours and points, or dollars and kilograms: $r$ comes out the same whatever units you measure in. That makes it easy to compare relationships across different studies.
+**2. $r$ has no units.**
+
+- Hours and points, or dollars and kilograms: $r$ comes out the same whatever units you measure in.
+- That makes it easy to compare relationships across different studies.
 
 **3. Where the formula comes from.** $r$ is the covariance (Lesson 13.2) divided by both standard deviations (Lesson 13.4):
 
 $$r = \frac{\text{cov}(x, y)}{s_x\,s_y}$$
 
-Write out the covariance and both SDs in terms of sums and the $n - 1$ factors cancel. What's left is the computational formula in this lesson, which needs only the column sums.
+- Write out the covariance and both SDs in terms of sums and the $n - 1$ factors cancel.
+- What's left is the computational formula in this lesson, which needs only the column sums.
 
-**4. $r^2$: how much the line explains.** Squaring $r$ gives the **coefficient of determination**: the share of the variation in $y$ that the line accounts for. In this lesson's example $r = 0.998$, so $r^2 \approx 0.996$. The line explains about 99.6% of the ups and downs in $y$, and only 0.4% is left over as scatter.
+**4. $r^2$: how much the line explains.**
+
+- Squaring $r$ gives the **coefficient of determination**: the share of the variation in $y$ that the line accounts for.
+- In this lesson's example $r = 0.998$, so $r^2 \approx 0.996$.
+- The line explains about 99.6% of the ups and downs in $y$, and only 0.4% is left over as scatter.
 
 **5. Three ways to misread $r$.**
 
@@ -30,13 +44,17 @@ Write out the covariance and both SDs in terms of sums and the $n - 1$ factors c
 2. **$r \approx 0$ doesn't mean "no relationship".** It only means no **straight-line** relationship. Points on a perfect curve can have $r = 0$.
 3. **Outliers matter.** One unusual point can change $r$ a lot. Always look at the scatter plot, not only the number.
 
-And always: **correlation is not causation.** A strong $r$ says the variables move together. It doesn't say that one causes the other.
+And always: **correlation is not causation.**
+
+- A strong $r$ says the variables move together.
+- It doesn't say that one causes the other.
 
 ---
 
 ## What $r$ tells you
 
-The **correlation coefficient** $r$ (sometimes written $\rho$) measures the **strength and direction of the linear relationship** between two variables. $-1 \le r \le 1$.
+- The **correlation coefficient** $r$ (sometimes written $\rho$) measures the **strength and direction of the linear relationship** between two variables.
+- $-1 \le r \le 1$.
 
 | $r$ | Picture | Relationship |
 |---|---|---|
@@ -46,11 +64,14 @@ The **correlation coefficient** $r$ (sometimes written $\rho$) measures the **st
 | smaller (e.g. 0.6-0.7) | Points more scattered around the line | Weaker linear relationship |
 | ≈ 0 | Random cloud of points | No linear relationship |
 
-The **sign** of $r$ matches the sign of the slope. The **size** of $r$ shows how tightly the points hug the line.
+- The **sign** of $r$ matches the sign of the slope.
+- The **size** of $r$ shows how tightly the points hug the line.
 
 ![Six scatter plots with correlations from +1 to −1, plus the lesson data](figures/correlation_examples.png)
 
-The closer r is to ±1, the more tightly the points line up. The sign follows the direction of the trend. The lesson's data (orange) is almost a perfect line, r = 0.998.
+- The closer r is to ±1, the more tightly the points line up.
+- The sign follows the direction of the trend.
+- The lesson's data (orange) is almost a perfect line, r = 0.998.
 
 ## Formula
 
@@ -72,7 +93,12 @@ $n$ = number of $(x, y)$ pairs.
 | 6 | 14 | 84 | 36 | 196 |
 | **Sum** | **48** | **211** | **91** | **490** |
 
-$\sum x = 21$, $\;\sum y = 48$, $\;\sum xy = 211$, $\;\sum x^2 = 91$, $\;\sum y^2 = 490$, $\;n = 6$
+- $\sum x = 21$
+- $\sum y = 48$
+- $\sum xy = 211$
+- $\sum x^2 = 91$
+- $\sum y^2 = 490$
+- $n = 6$
 
 **Numerator:** $n\sum xy - \sum x\sum y = 6(211) - 21(48) = 1266 - 1008 = 258$
 

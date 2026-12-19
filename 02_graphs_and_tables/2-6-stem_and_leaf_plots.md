@@ -29,11 +29,14 @@ Sorted data: 7, 8, 13, 13, 15, 17, 22, 24, 25, 27, 28, 32, 32, 32, 36, 43
 | 3 | 2 2 2 6 |
 | 4 | 3 |
 
-Key: `1 | 3 = 13`. Single-digit numbers use a stem of 0 (`0 | 7 = 7`).
+Key: `1 | 3 = 13`.
+
+Single-digit numbers use a stem of 0 (`0 | 7 = 7`).
 
 ![Stem-and-leaf plot of example 1 next to a histogram of the same data](figures/stem_and_leaf_as_histogram.png)
 
-Example 1 as a stem-and-leaf plot (each box is one leaf) next to a histogram of the same 16 values with classes 0-9, 10-19, .... Turn the stem-and-leaf plot 90 degrees counter-clockwise and the rows of leaves become the bars.
+- Example 1 as a stem-and-leaf plot (each box is one leaf) next to a histogram of the same 16 values with classes 0-9, 10-19, ....
+- Turn the stem-and-leaf plot 90 degrees counter-clockwise and the rows of leaves become the bars.
 
 ---
 
@@ -49,7 +52,9 @@ Data: 72, 76, 85, 88, 89, 93, 97, 102, 108, 113, 115
 | 10 | 2 8 |
 | 11 | 3 5 |
 
-Key: `8 | 5 = 85`, `10 | 2 = 102`. For three-digit numbers, the stem holds the first **two** digits.
+Key: `8 | 5 = 85`, `10 | 2 = 102`.
+
+For three-digit numbers, the stem holds the first **two** digits.
 
 ---
 
@@ -72,7 +77,9 @@ Data: 1.2, 1.5, 1.8, 2.3, 2.4, 2.7, 2.9, 3.2, 3.6, 4.1, 4.5, 5.8, 7.6, 9.3, 10.6
 | 11 | |
 | 12 | 4 |
 
-Key: `1 | 2 = 1.2`, `12 | 4 = 12.4`. The empty stems 6, 8 and 11 show there are no values in those ranges.
+Key: `1 | 2 = 1.2`, `12 | 4 = 12.4`.
+
+The empty stems 6, 8 and 11 show there are no values in those ranges.
 
 ---
 

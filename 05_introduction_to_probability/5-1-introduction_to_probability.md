@@ -19,7 +19,10 @@ $$0 \le P(A) \le 1$$
 | 1 | Certain, it always happens (100%) |
 | 0.3 | 30% chance: about 3 times in 10 tries, or 30 in 100 |
 
-*Example:* if 20% of a city's residents drive a blue car, then picking 100 people at random should give **about 20** blue-car drivers, and picking 1,000 should give about 200.
+*Example:* if 20% of a city's residents drive a blue car, then:
+
+- picking 100 people at random should give **about 20** blue-car drivers;
+- picking 1,000 should give about 200.
 
 ---
 
@@ -67,7 +70,12 @@ $$P = \frac{\text{favorable outcomes}}{\text{total outcomes}} = \frac38 = 0.375 
 
 ![Tree diagram of three coin flips with the 8 outcomes and which ones count for each question](figures/three_coin_tree.png)
 
-Every path through the tree is one of the 8 equally likely outcomes. Count the ticks: 4 outcomes have at least two tails (4/8 = 1/2), and 3 have exactly one tail (3/8).
+Every path through the tree is one of the 8 equally likely outcomes.
+
+Count the ticks:
+
+- 4 outcomes have at least two tails (4/8 = 1/2);
+- 3 have exactly one tail (3/8).
 
 ---
 
@@ -85,7 +93,12 @@ $S = \{1, 2, 3, 4, 5, 6\}$
 
 ![Six die faces with the favorable outcomes highlighted for five events](figures/die_events.png)
 
-The favorable faces for each die question. Note how "at most 4" includes 4, while "greater than 3" leaves 3 out.
+The favorable faces for each die question.
+
+Note how:
+
+- "at most 4" includes 4;
+- "greater than 3" leaves 3 out.
 
 ---
 

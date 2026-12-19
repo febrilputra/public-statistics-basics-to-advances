@@ -11,13 +11,16 @@ $$\bar x = \frac{x_1 + x_2 + \dots + x_n}{n} \quad\Longrightarrow\quad x_n = n\,
 
 In words: **missing value = (number of values × desired mean) − (sum of the known values).**
 
-$n\bar x$ is the **total** the scores must add up to. Subtract what you already have, and the remainder is the value you need.
+- $n\bar x$ is the **total** the scores must add up to.
+- Subtract what you already have, and the remainder is the value you need.
 
 ---
 
 ## Example 1 - what score is needed on exam 5?
 
-Kristen scored **82, 89, 85, 96** on her first four chemistry exams. What does she need on the fifth exam to average **90**?
+Kristen scored **82, 89, 85, 96** on her first four chemistry exams.
+
+What does she need on the fifth exam to average **90**?
 
 $$90 = \frac{82 + 89 + 85 + 96 + x_5}{5}$$
 
@@ -35,7 +38,9 @@ The needed score (orange) has to make up for the scores below the target line an
 
 ## Example 2 - what score is needed on exam 7?
 
-Jim's first six exam scores are **76, 83, 69, 78, 85, 84**. What does he need on the seventh exam to average **80**?
+Jim's first six exam scores are **76, 83, 69, 78, 85, 84**.
+
+What does he need on the seventh exam to average **80**?
 
 $$x_n = n\,\bar x - (x_1 + \dots + x_{n-1}) \;\Rightarrow\; x_7 = 7(80) - (76 + 83 + 69 + 78 + 85 + 84) = 560 - 475 = 85$$
 

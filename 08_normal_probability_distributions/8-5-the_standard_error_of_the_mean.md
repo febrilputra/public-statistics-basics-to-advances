@@ -5,7 +5,9 @@
 
 ## Formula
 
-The **standard error of the mean (SE)** is the standard deviation of the sampling distribution of $\bar x$. It measures how much sample means vary from sample to sample.
+The **standard error of the mean (SE)** is the standard deviation of the sampling distribution of $\bar x$.
+
+It measures how much sample means vary from sample to sample.
 
 | You know | Standard error |
 |---|---|
@@ -59,11 +61,13 @@ Plot the means of many samples to get the **sampling distribution of the mean**,
 - With $n = 25$ it is wider and shorter.
 - With $n = 50$ (or 100) it is **narrower and taller**.
 
-A smaller SE means the sample means cluster more tightly around $\mu$, so any one sample mean is a **more accurate** estimate.
+- A smaller SE means the sample means cluster more tightly around $\mu$.
+- So any one sample mean is a **more accurate** estimate.
 
 ![Five ages with s and SE bars, and sampling distributions for n = 25 and n = 100](figures/standard_error.png)
 
-Left: the SD describes how spread out the five ages are, while the SE describes how much the mean of five ages would vary. Right: going from n = 25 to n = 100 halves the SE, so the curve of sample means gets twice as narrow.
+- Left: the SD describes how spread out the five ages are, while the SE describes how much the mean of five ages would vary.
+- Right: going from n = 25 to n = 100 halves the SE, so the curve of sample means gets twice as narrow.
 
 ---
 

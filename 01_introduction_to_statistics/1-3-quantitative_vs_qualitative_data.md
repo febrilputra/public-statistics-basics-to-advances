@@ -23,7 +23,9 @@ The same tree as above, with an example in each box.
 
 ## Quantitative data - numbers
 
-Quantitative data is **numerical**, such as 5, 8 or 12. It comes in two forms.
+Quantitative data is **numerical**, such as 5, 8 or 12.
+
+It comes in two forms.
 
 ### Discrete - things you **count**
 
@@ -42,7 +44,10 @@ Quantitative data is **numerical**, such as 5, 8 or 12. It comes in two forms.
 
 ## Qualitative data - words
 
-Qualitative data is **descriptive**. It comes from **observation** and is described with **words, not numbers**. It often involves the five senses:
+- Qualitative data is **descriptive**.
+- It comes from **observation** and is described with **words, not numbers**.
+
+It often involves the five senses:
 
 | Sense | Example |
 |---|---|

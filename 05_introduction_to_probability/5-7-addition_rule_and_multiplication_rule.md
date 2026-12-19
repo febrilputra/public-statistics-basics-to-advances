@@ -46,14 +46,21 @@ $$P(A \text{ and } B) = P(A \mid B)\,P(B) = 0.40 \times 0.70 = 0.28 = 28\%$$
 $$P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) = 0.30 + 0.70 - 0.28 = 0.72 = 72\%$$
 
 **(c) Are the events independent?**
-$P(A \mid B) = 0.40$ but $P(A) = 0.30$. They are not equal, so the events are **not independent**: taking biology makes algebra more likely.
+
+- $P(A \mid B) = 0.40$ but $P(A) = 0.30$.
+- They are not equal, so the events are **not independent**: taking biology makes algebra more likely.
 
 **(d) Are the events mutually exclusive?**
-$P(A \text{ and } B) = 0.28 \ne 0$, so they are **not mutually exclusive**: she can take both.
+
+- $P(A \text{ and } B) = 0.28 \ne 0$, so they are **not mutually exclusive**.
+- She can take both.
 
 ![Venn diagram with probabilities and an area diagram of Sarah's course choices](figures/addition_multiplication_rules.png)
 
-Left: the four regions add up to 1 (0.02 + 0.28 + 0.42 + 0.28). Right: the same probabilities as areas. Within the biology column, algebra fills 40%, which is higher than the overall 30% (red line), so the events are not independent.
+- Left: the four regions add up to 1 (0.02 + 0.28 + 0.42 + 0.28).
+- Right: the same probabilities as areas.
+- Within the biology column, algebra fills 40%, which is higher than the overall 30% (red line).
+- So the events are not independent.
 
 ---
 

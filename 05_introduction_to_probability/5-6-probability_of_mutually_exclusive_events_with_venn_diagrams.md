@@ -9,7 +9,10 @@ Events $A$ and $B$ are **mutually exclusive** if they **cannot happen at the sam
 
 $$A \cap B = \varnothing \quad\Longleftrightarrow\quad P(A \text{ and } B) = 0$$
 
-**Venn diagram:** mutually exclusive events are drawn as **separate, non-overlapping** circles. Events that are not mutually exclusive are drawn as **overlapping** circles.
+**Venn diagram:**
+
+- Mutually exclusive events are drawn as **separate, non-overlapping** circles.
+- Events that are not mutually exclusive are drawn as **overlapping** circles.
 
 ---
 
@@ -41,25 +44,36 @@ $$P(A \text{ or } B) = P(A) + P(B)$$
 
 ## Example 1 - overlapping events
 
-$A = \{1, 2, 3, 4\}$, $\;B = \{3, 4, 5\}$. They share 3 and 4, so they are **not** mutually exclusive.
+- $A = \{1, 2, 3, 4\}$
+- $B = \{3, 4, 5\}$
+- They share 3 and 4, so they are **not** mutually exclusive.
 
-Venn diagram regions: $A$ only = {1, 2}, both = {3, 4}, $B$ only = {5}, outside both = {6}.
+Venn diagram regions:
+
+- $A$ only = {1, 2}
+- Both = {3, 4}
+- $B$ only = {5}
+- Outside both = {6}
 
 $$P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) = \frac46 + \frac36 - \frac26 = \frac56$$
 
-Without subtracting $\tfrac26$ you would get $\tfrac76$, which is more than 1 and therefore impossible. The subtraction removes the double-counted 3 and 4.
+- Without subtracting $\tfrac26$ you would get $\tfrac76$, which is more than 1 and therefore impossible.
+- The subtraction removes the double-counted 3 and 4.
 
 **Check:** $A \cup B = \{1, 2, 3, 4, 5\}$, which is 5 of 6 outcomes ✓
 
 ![Venn diagrams of overlapping events and of mutually exclusive events](figures/mutually_exclusive.png)
 
-Overlapping circles share outcomes, so the overlap must be subtracted once. Separate circles share nothing, so P(A or B) is simply P(A) + P(B).
+- Overlapping circles share outcomes, so the overlap must be subtracted once.
+- Separate circles share nothing, so P(A or B) is simply P(A) + P(B).
 
 ---
 
 ## Example 2 - mutually exclusive events
 
-$B = \{3, 4, 5\}$, $\;C = \{6\}$. They share nothing, so they are mutually exclusive and the circles don't overlap.
+- $B = \{3, 4, 5\}$
+- $C = \{6\}$
+- They share nothing, so they are mutually exclusive and the circles don't overlap.
 
 $$P(B \text{ or } C) = P(B) + P(C) - P(B \text{ and } C) = \frac36 + \frac16 - 0 = \frac46 = \frac23$$
 

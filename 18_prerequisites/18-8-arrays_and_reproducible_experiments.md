@@ -5,7 +5,8 @@
 
 ## The big picture: small coding slips change the statistical question
 
-The simulations and figures in Chapters 14–18 are made with Python (NumPy, SciPy, Matplotlib). A few habits prevent most mistakes.
+- The simulations and figures in Chapters 14–18 are made with Python (NumPy, SciPy, Matplotlib).
+- A few habits prevent most mistakes.
 
 **1. Know the shape, and which axis you average over.** A simulation often stores results in a 2-D array with shape `(experiments, observations)`, e.g. 1,000 experiments of 20 observations each: shape `(1000, 20)`.
 
@@ -13,13 +14,23 @@ The simulations and figures in Chapters 14–18 are made with Python (NumPy, Sci
 - `samples.mean(axis=0)` gives one mean per column: 20 numbers.
 - `samples.mean()` (no axis) gives one number: the mean of all 20,000 values.
 
-**2. Variance: NumPy divides by $n$ unless told otherwise.** `np.var(x)` and `np.std(x)` use `ddof=0` and divide by $n$, which is the **population** formula. The usual **sample** variance divides by $n - 1$ (Lesson 3.13): use `np.var(x, ddof=1)`. pandas' `.var()` and Excel's `VAR.S` already use $n - 1$. Always check which one you're getting.
+**2. Variance: NumPy divides by $n$ unless told otherwise.**
+
+- `np.var(x)` and `np.std(x)` use `ddof=0` and divide by $n$, which is the **population** formula.
+- The usual **sample** variance divides by $n - 1$ (Lesson 3.13): use `np.var(x, ddof=1)`.
+- pandas' `.var()` and Excel's `VAR.S` already use $n - 1$.
+- Always check which one you're getting.
 
 ![Left: a 6-by-5 grid of numbers (6 experiments, 5 observations each) with one orange mean per row from mean(axis=1) and one green mean per column from mean(axis=0). Right: bars of the average variance estimate over 20,000 samples of size 5 from a population with σ² = 4: np.var(x) with ddof=0 gives 3.19, too small, while np.var(x, ddof=1) gives 3.99, matching the true value](figures/arrays_axes_and_ddof.png)
 
-Left: `axis=1` collapses each row (one mean per experiment). `axis=0` collapses each column. Right: dividing by $n$ underestimates the variance by the factor $(n - 1)/n$, which is 0.8 for $n = 5$. Dividing by $n - 1$ is right on target.
+- Left: `axis=1` collapses each row (one mean per experiment). `axis=0` collapses each column.
+- Right: dividing by $n$ underestimates the variance by the factor $(n - 1)/n$, which is 0.8 for $n = 5$. Dividing by $n - 1$ is right on target.
 
-**3. Missing values are not zeros.** A `NaN` (not a number) means "unknown". `np.mean` returns `nan` if any value is missing, and `np.nanmean` skips them. Silently dropping rows can also make two models use **different** observations, and then comparisons like the F-test of Lesson 14.4 are invalid.
+**3. Missing values are not zeros.**
+
+- A `NaN` (not a number) means "unknown".
+- `np.mean` returns `nan` if any value is missing, and `np.nanmean` skips them.
+- Silently dropping rows can also make two models use **different** observations, and then comparisons like the F-test of Lesson 14.4 are invalid.
 
 **4. Reproducibility.**
 
@@ -56,7 +67,11 @@ print(means.std(ddof=1))                      # about 10/sqrt(20) = 2.24
 print(samples.std(ddof=1))                    # about 10: spread of single values
 ```
 
-**Step 2: why the two SDs differ.** `samples.std` measures the spread of **individual** observations ($\sigma = 10$). `means.std` measures the spread of **means of 20** ($\sigma/\sqrt{20} = 2.24$, Lesson 18.3). Mixing them up is the SD vs SE confusion.
+**Step 2: why the two SDs differ.**
+
+- `samples.std` measures the spread of **individual** observations ($\sigma = 10$).
+- `means.std` measures the spread of **means of 20** ($\sigma/\sqrt{20} = 2.24$, Lesson 18.3).
+- Mixing them up is the SD vs SE confusion.
 
 **Step 3: the ddof bias.** Draw 20,000 samples of size 5 from a population with $\sigma^2 = 4$:
 
@@ -75,9 +90,15 @@ print(samples.std(ddof=1))                    # about 10: spread of single value
 
 ## Your turn
 
-What does `samples.mean(axis=1)` return if `samples.shape == (1000, 20)`? Why is the SD of those values different from the SD of all 20,000 values?
+What does `samples.mean(axis=1)` return if `samples.shape == (1000, 20)`?
 
-**Answer:** It returns 1,000 means, one per experiment, each from 20 observations. With independent sampling, their SD is about the original SD divided by $\sqrt{20}$. It describes how much a **mean** varies, not how much a single observation varies.
+Why is the SD of those values different from the SD of all 20,000 values?
+
+**Answer:**
+
+- It returns 1,000 means, one per experiment, each from 20 observations.
+- With independent sampling, their SD is about the original SD divided by $\sqrt{20}$.
+- It describes how much a **mean** varies, not how much a single observation varies.
 
 ---
 

@@ -5,19 +5,26 @@
 
 ## The big picture: two different promises about the sample mean
 
-Lessons 8.3 and 8.4 introduced these two theorems. This lesson puts them side by side, because they are often mixed up.
+- Lessons 8.3 and 8.4 introduced these two theorems.
+- This lesson puts them side by side, because they are often mixed up.
 
-**1. Law of large numbers (LLN): where the mean goes.** For independent observations from the same distribution with mean $\mu$, the sample mean $\bar x_n$ gets closer and closer to $\mu$ as $n$ grows. It is the reason a long-run average, a simulation estimate (Lesson 15.5) or a casino's profit is predictable.
+**1. Law of large numbers (LLN): where the mean goes.**
+
+- For independent observations from the same distribution with mean $\mu$, the sample mean $\bar x_n$ gets closer and closer to $\mu$ as $n$ grows.
+- It is the reason a long-run average, a simulation estimate (Lesson 15.5) or a casino's profit is predictable.
 
 **2. Central limit theorem (CLT): the shape of the error.** For independent observations with mean $\mu$ and a finite, non-zero SD $\sigma$:
 
 $$\frac{\bar X - \mu}{\sigma/\sqrt n} \;\approx\; N(0, 1) \quad \text{for large } n$$
 
-The **distribution of the sample mean** becomes approximately normal, centred at $\mu$, with standard deviation $\sigma/\sqrt n$ (Lesson 18.3). This is what justifies z- and t-based intervals and tests for means even when the raw data aren't normal.
+- The **distribution of the sample mean** becomes approximately normal, centred at $\mu$, with standard deviation $\sigma/\sqrt n$ (Lesson 18.3).
+- This is what justifies z- and t-based intervals and tests for means even when the raw data aren't normal.
 
 ![Four panels for exponential waiting times with mean 2. LLN: three running means that wander at first and then settle on the dashed line at 2. CLT n = 1: a histogram that is strongly right-skewed. CLT n = 5: the histogram of means is less skewed, with a normal curve of SD 0.89 overlaid. CLT n = 30: the histogram of means is close to the normal curve with SD 0.37](figures/lln_and_clt.png)
 
-Left: three running means start far apart and settle on 2 (the LLN). Right three panels: averaging 1, 5 and 30 skewed waiting times. The distribution of the **mean** narrows like $2/\sqrt n$ and looks more normal as $n$ grows (the CLT).
+- Left: three running means start far apart and settle on 2 (the LLN).
+- Right three panels: averaging 1, 5 and 30 skewed waiting times.
+- The distribution of the **mean** narrows like $2/\sqrt n$ and looks more normal as $n$ grows (the CLT).
 
 **3. What the theorems do NOT say.**
 
@@ -40,7 +47,8 @@ $$\bar X_n \to \mu \quad \text{(LLN)}, \qquad \bar X \approx N\!\left(\mu,\ \fra
 
 ## Example
 
-Waiting times follow an exponential distribution with mean $\mu = 2$ minutes and SD $\sigma = 2$ minutes. The distribution is strongly right-skewed (skewness 2).
+- Waiting times follow an exponential distribution with mean $\mu = 2$ minutes and SD $\sigma = 2$ minutes.
+- The distribution is strongly right-skewed (skewness 2).
 
 **Step 1: the SD of the mean for several $n$.**
 
@@ -54,11 +62,18 @@ Waiting times follow an exponential distribution with mean $\mu = 2$ minutes and
 (For exponential data the skewness of the mean also shrinks like $2/\sqrt n$.)
 
 **Step 2: a probability using the CLT.** For $n = 30$, what is $P(\bar x > 2.5)$?
-$$z = \frac{2.5 - 2}{0.365} = 1.37, \qquad P(Z > 1.37) = 0.085$$
+$$z = \frac{2.5 - 2}{0.365} = 1.37$$
 
-So about 8.5% of samples of 30 waiting times would average more than 2.5 minutes. Because a little skew remains at $n = 30$, the exact value is slightly different (about 0.09). That's the "approximately" in the CLT.
+$$P(Z > 1.37) = 0.085$$
 
-**Step 3: the LLN in action.** Each running mean in the left panel wanders a lot for the first 10–20 observations, then stays within a few tenths of 2 after about 1,000.
+- So about 8.5% of samples of 30 waiting times would average more than 2.5 minutes.
+- Because a little skew remains at $n = 30$, the exact value is slightly different (about 0.09).
+- That's the "approximately" in the CLT.
+
+**Step 3: the LLN in action.**
+
+- Each running mean in the left panel wanders a lot for the first 10–20 observations.
+- It then stays within a few tenths of 2 after about 1,000.
 
 ---
 
@@ -70,9 +85,13 @@ So about 8.5% of samples of 30 waiting times would average more than 2.5 minutes
 
 ## Your turn
 
-For the same waiting times, what is the SD of the mean of $n = 100$ observations? Roughly what range covers the middle 95% of such means?
+- For the same waiting times, what is the SD of the mean of $n = 100$ observations?
+- Roughly what range covers the middle 95% of such means?
 
-**Answer:** $2/\sqrt{100} = 0.2$. By the CLT, about 95% of means fall within $2 \pm 1.96(0.2)$, i.e. between **1.61 and 2.39** minutes.
+**Answer:**
+
+- $2/\sqrt{100} = 0.2$
+- By the CLT, about 95% of means fall within $2 \pm 1.96(0.2)$, i.e. between **1.61 and 2.39** minutes.
 
 ---
 

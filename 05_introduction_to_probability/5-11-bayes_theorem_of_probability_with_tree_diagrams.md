@@ -24,11 +24,21 @@ Bayes' theorem gives a conditional probability when you know the **reverse** one
 ## Example 1 - slips of paper (checking the formula)
 
 A bottle holds slips numbered 1-9, each equally likely to be drawn.
-$A = \{1, 2, 3, 4, 5\}$, $\;B = \{4, 5, 6, 7, 8, 9\}$, $\;A \cap B = \{4, 5\}$
 
-Venn regions: $A$ only = {1, 2, 3}; both = {4, 5}; $B$ only = {6, 7, 8, 9}.
+- $A = \{1, 2, 3, 4, 5\}$
+- $B = \{4, 5, 6, 7, 8, 9\}$
+- $A \cap B = \{4, 5\}$
 
-- $P(A) = \tfrac59$, $\;P(B) = \tfrac69$
+Venn regions:
+
+- $A$ only = {1, 2, 3}
+- Both = {4, 5}
+- $B$ only = {6, 7, 8, 9}
+
+Probabilities:
+
+- $P(A) = \tfrac59$
+- $P(B) = \tfrac69$
 - $P(B \mid A)$: of $A$'s 5 numbers, 2 are in $B$, so $\tfrac25$
 
 **Using Bayes:**
@@ -69,7 +79,8 @@ $$P(+) = P(C)P(+ \mid C) + P(C')P(+ \mid C') = 0.1140 + 0.0528 = 0.1668$$
 
 $$P(C \mid +) = \frac{P(+ \mid C)\,P(C)}{P(+)} = \frac{0.95 \times 0.12}{0.1668} = \frac{0.114}{0.1668} \approx 0.683$$
 
-A man with a positive test has about a **68.3%** chance of having cancer, so about **31.7%** of positive results are false alarms ($1 - 0.683$).
+- A man with a positive test has about a **68.3%** chance of having cancer.
+- So about **31.7%** of positive results are false alarms ($1 - 0.683$).
 
 ### Same answer with counts (imagine 10,000 men)
 
@@ -85,7 +96,8 @@ The choice of 10,000 doesn't matter, because only the ratio counts.
 
 ![Bayes tree for the screening test and bars of 10,000 men and of the positive tests](figures/bayes_tree_and_counts.png)
 
-Out of 10,000 men, 1,668 test positive, but only 1,140 of them have cancer. Restricting to the positive tests gives P(C | +) = 1,140 / 1,668 ≈ 0.683.
+- Out of 10,000 men, 1,668 test positive, but only 1,140 of them have cancer.
+- Restricting to the positive tests gives P(C | +) = 1,140 / 1,668 ≈ 0.683.
 
 ---
 

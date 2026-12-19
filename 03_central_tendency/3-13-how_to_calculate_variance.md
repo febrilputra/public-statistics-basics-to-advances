@@ -34,7 +34,8 @@ $$s^2 = \frac{\sum (x - \bar x)^2}{n - 1} = \frac{56}{7 - 1} = \frac{56}{6} \app
 
 ## What variance tells you
 
-Variance measures **spread**: how far the data lies from the mean. A **larger variance means the data is more spread out**.
+- Variance measures **spread**: how far the data lies from the mean.
+- A **larger variance means the data is more spread out**.
 
 ### Example 2 - same mean, different spread
 
@@ -43,7 +44,8 @@ Variance measures **spread**: how far the data lies from the mean. A **larger va
 | 6, 7, 8, 9, 10 | 4, 6, 8, 10, 12 |
 | mean = 40/5 = **8** | mean = 40/5 = **8** |
 
-On a number line, both sets are centered at 8. Set 1 runs from 6 to 10, while set 2 is more spread out, from 4 to 12.
+- On a number line, both sets are centered at 8.
+- Set 1 runs from 6 to 10, while set 2 is more spread out, from 4 to 12.
 
 ```
 Set 1:          •  •  •  •  •
@@ -62,7 +64,8 @@ Set 2's variance is four times larger, because its points sit farther from the m
 
 ![Squared deviations drawn as squares for two data sets with the same mean](figures/variance_as_squares.png)
 
-Each squared deviation is drawn as an actual square with side |x - 8|. Doubling the distances in Set 2 makes every square four times bigger, so the variance rises from 2.5 to 10.
+- Each squared deviation is drawn as an actual square with side |x - 8|.
+- Doubling the distances in Set 2 makes every square four times bigger, so the variance rises from 2.5 to 10.
 
 ---
 

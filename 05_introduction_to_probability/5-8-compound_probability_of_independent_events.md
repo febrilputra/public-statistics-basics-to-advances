@@ -54,7 +54,9 @@ $$P = \frac{\text{favorable cards}}{\text{cards}} = \frac{6 \times 2}{52} = \fra
 
 **(c) P(red king first, then a diamond), *without* replacement**
 
-This is **dependent**: how many diamonds are left depends on *which* red king was drawn. Split it into two cases and add them (the cases are mutually exclusive):
+This is **dependent**: how many diamonds are left depends on *which* red king was drawn.
+
+Split it into two cases and add them (the cases are mutually exclusive):
 
 | Case | First card | Second card | Probability |
 |---|---|---|---|
@@ -69,7 +71,10 @@ $$P = P(\text{case 1}) + P(\text{case 2}) = \frac{1}{204} + \frac{1}{221} = \fra
 
 ![Card grids highlighting queens and black cards 4 to 9, plus the two cases for a red king then a diamond](figures/cards.png)
 
-Counting favorable cards in the deck. For part (c) the number of diamonds left depends on which red king was taken first, so the two cases are worked out separately and added.
+Counting favorable cards in the deck.
+
+- For part (c) the number of diamonds left depends on which red king was taken first.
+- So the two cases are worked out separately and added.
 
 ---
 

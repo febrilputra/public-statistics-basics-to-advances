@@ -38,7 +38,8 @@ $$\text{MAD} = \frac{\sum |x - \bar x|}{n} = \frac{38}{6} = 6\tfrac{1}{3} \appro
 
 ![Distances of each value from the mean drawn as bars](figures/mean_absolute_deviation.png)
 
-Each bar is the distance of one value from the mean of 12. The mean absolute deviation is the average bar length, (7 + 3 + 0 + 4 + 6)/5 = 4.
+- Each bar is the distance of one value from the mean of 12.
+- The mean absolute deviation is the average bar length, (7 + 3 + 0 + 4 + 6)/5 = 4.
 
 ---
 
@@ -58,7 +59,8 @@ Each absolute deviation is a distance from the mean 12 on the number line:
 |---|---:|---:|---:|---:|---:|
 | Distance from 12 | 7 | 3 | 0 | 4 | 6 |
 
-The MAD is the average of these five distances: $(7 + 3 + 0 + 4 + 6)/5 = 4$. On average, each value is **4 units** from the mean.
+- The MAD is the average of these five distances: $(7 + 3 + 0 + 4 + 6)/5 = 4$.
+- On average, each value is **4 units** from the mean.
 
 ---
 

@@ -52,13 +52,16 @@ We are 95% confident that the mean weight of all the school's students is betwee
 
 ![t curves with 2 and 9 degrees of freedom compared with the normal curve, and the t critical values for 19 degrees of freedom](figures/t_vs_normal.png)
 
-Left: t has heavier tails than the normal curve, especially with few degrees of freedom. Right: for $\nu = 19$ the 95% critical value is 2.093, a bit further out than z = 1.96, so t intervals are slightly wider.
+- Left: t has heavier tails than the normal curve, especially with few degrees of freedom.
+- Right: for $\nu = 19$ the 95% critical value is 2.093, a bit further out than z = 1.96, so t intervals are slightly wider.
 
 ---
 
 ## Example 2 - chemistry scores, 90% CI
 
-The class has 500 students. 10 scores were sampled: 76, 84, 69, 92, 58, 89, 73, 97, 85, 77.
+The class has 500 students.
+
+10 scores were sampled: 76, 84, 69, 92, 58, 89, 73, 97, 85, 77.
 
 **(a) Sample mean and SD**
 

@@ -18,15 +18,22 @@
 | **Reject** ${\color{#0072B2}H_0}$ | ❌ **Type I error** ($\alpha$) | ✅ Correct (power $= 1 - \beta$) |
 | **Fail to reject** ${\color{#0072B2}H_0}$ | ✅ Correct | ❌ **Type II error** ($\beta$) |
 
-We can't control whether ${\color{#0072B2}H_0}$ is true. We only control the decision. (The video sometimes says "accept ${\color{#0072B2}H_0}$"; the standard wording is "fail to reject ${\color{#0072B2}H_0}$".)
+We can't control whether ${\color{#0072B2}H_0}$ is true. We only control the decision.
+
+(The video sometimes says "accept ${\color{#0072B2}H_0}$"; the standard wording is "fail to reject ${\color{#0072B2}H_0}$".)
 
 ![Decision table of the four outcomes and two overlapping normal curves showing alpha, beta and power](figures/type_i_and_type_ii_errors.png)
 
-Left: the four combinations of decision and truth, each tagged with its confusion-matrix name (TP, TN, FP, FN). Right: if ${\color{#0072B2}H_0}$ is true, the red tail beyond the critical value (α) is the chance of a false alarm. If ${\color{#0072B2}H_0}$ is false, the orange area left of the critical value (β) is the chance of missing the effect, and the green area is the power.
+- Left: the four combinations of decision and truth, each tagged with its confusion-matrix name (TP, TN, FP, FN).
+- Right:
+  - If ${\color{#0072B2}H_0}$ is true, the red tail beyond the critical value (α) is the chance of a false alarm.
+  - If ${\color{#0072B2}H_0}$ is false, the orange area left of the critical value (β) is the chance of missing the effect, and the green area is the power.
 
 ## Same idea as a confusion matrix (TP, TN, FP, FN)
 
-The decision table is the same thing as a **confusion matrix** (used for medical tests and machine learning). Just treat:
+The decision table is the same thing as a **confusion matrix** (used for medical tests and machine learning).
+
+Just treat:
 
 - **Reject ${\color{#0072B2}H_0}$** as a **positive** result: the test raises an alarm, "something is going on".
 - **${\color{#0072B2}H_0}$ false** as **actually positive**: the effect is really there.
@@ -36,7 +43,10 @@ The decision table is the same thing as a **confusion matrix** (used for medical
 | **Reject** ${\color{#0072B2}H_0}$ (test says **positive**) | **False Positive (FP)** = Type I error | **True Positive (TP)** = correct (power) |
 | **Fail to reject** ${\color{#0072B2}H_0}$ (test says **negative**) | **True Negative (TN)** = correct | **False Negative (FN)** = Type II error |
 
-How to read the names: the second word (**Positive** / **Negative**) is what the test said. The first word (**True** / **False**) says whether the test was right.
+How to read the names:
+
+- The second word (**Positive** / **Negative**) is what the test said.
+- The first word (**True** / **False**) says whether the test was right.
 
 | Hypothesis-testing name | Confusion-matrix name | Rate |
 |---|---|---|
@@ -45,14 +55,19 @@ How to read the names: the second word (**Positive** / **Negative**) is what the
 | Power | True Positive | $1 - \beta = \dfrac{TP}{TP + FN}$, the **sensitivity** (also called **recall**) |
 | Correctly keeping ${\color{#0072B2}H_0}$ | True Negative | $1 - \alpha = \dfrac{TN}{TN + FP}$, the **specificity** |
 
-**Medical test example.** ${\color{#0072B2}H_0}$: *the patient does not have the disease.* A positive test result = reject ${\color{#0072B2}H_0}$.
+**Medical test example.** ${\color{#0072B2}H_0}$: *the patient does not have the disease.*
+
+A positive test result = reject ${\color{#0072B2}H_0}$.
 
 - **False positive (Type I):** a healthy person is told they're sick.
 - **False negative (Type II):** a sick person is told they're healthy.
 
 > **Memory trick: the boy who cried wolf.** First the villagers believe him when there is no wolf: a **false positive** (Type I). Later they ignore him when the wolf is real: a **false negative** (Type II).
 
-*Note:* in machine learning, the confusion matrix often puts the **actual** values in the rows and the **predicted** values in the columns, the opposite of the table above. The four names stay the same; only the layout flips.
+*Note:*
+
+- In machine learning, the confusion matrix often puts the **actual** values in the rows and the **predicted** values in the columns, the opposite of the table above.
+- The four names stay the same; only the layout flips.
 
 ## How to identify the error type
 
@@ -74,7 +89,10 @@ ${\color{#0072B2}H_0}$: *John's used car is safe to drive.*
 | C | Thinks it may not be safe, and it is **not** safe | Good | — |
 | D | Thinks it may not be safe, but it **is** safe | Bad | ${\color{#0072B2}H_0}$ true, rejected → **Type I** |
 
-**Which error is worse?** The Type II error (A): he drives an unsafe car and could be badly hurt. The Type I error (D) only means he stays home unnecessarily.
+**Which error is worse?**
+
+- The Type II error (A): he drives an unsafe car and could be badly hurt.
+- The Type I error (D) only means he stays home unnecessarily.
 
 ---
 
@@ -89,7 +107,11 @@ ${\color{#0072B2}H_0}$: *The defendant is innocent* (presumed innocent).
 | C | Jury says **not guilty**, but he is **not** innocent | Bad | ${\color{#0072B2}H_0}$ false, not rejected → **Type II** |
 | D | Jury says not guilty, and he **is** innocent | Good | — |
 
-**Which error is worse?** Usually the Type I error: an innocent person goes to prison. Letting a guilty person go free (Type II) is also bad, but courts are designed to avoid convicting the innocent. This is partly a judgment call.
+**Which error is worse?**
+
+- Usually the Type I error: an innocent person goes to prison.
+- Letting a guilty person go free (Type II) is also bad, but courts are designed to avoid convicting the innocent.
+- This is partly a judgment call.
 
 ---
 

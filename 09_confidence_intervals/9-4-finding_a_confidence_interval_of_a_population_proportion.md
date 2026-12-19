@@ -5,13 +5,19 @@
 
 ## The big idea
 
-You want to know what **fraction** of a large group has some property, for example "what percent of students at this university own a laptop?" Asking everyone (maybe 10,000 people) is too much work, so you ask a **sample** instead.
+You want to know what **fraction** of a large group has some property, for example "what percent of students at this university own a laptop?"
 
-The sample gives you **one estimate**. Because it's only a sample, that estimate is probably a little off. A confidence interval turns the single estimate into a **range** and says how confident you are that the true value is inside it:
+Asking everyone (maybe 10,000 people) is too much work, so you ask a **sample** instead.
+
+- The sample gives you **one estimate**.
+- Because it's only a sample, that estimate is probably a little off.
+
+A confidence interval turns the single estimate into a **range** and says how confident you are that the true value is inside it:
 
 $$\underbrace{\hat p}_{\text{your estimate}} \;\pm\; \underbrace{E}_{\text{margin of error}}$$
 
-Earlier lessons did this for a **mean** (an average of numbers). This lesson does the same thing for a **proportion** (a percentage of yes answers).
+- Earlier lessons did this for a **mean** (an average of numbers).
+- This lesson does the same thing for a **proportion** (a percentage of yes answers).
 
 ---
 
@@ -32,7 +38,9 @@ The letters are the most confusing part of this lesson, so here they all are in 
 
 > **$p$ vs $\hat p$:** $p$ (no hat) is the true answer for the whole population, which you never actually know. $\hat p$ (with hat) is what your sample gave you. The confidence interval is a range of believable values for $p$, built around $\hat p$.
 
-$\hat p$ and $\hat q$ always add up to 1. If 73% said yes, then 27% said no.
+$\hat p$ and $\hat q$ always add up to 1.
+
+If 73% said yes, then 27% said no.
 
 ---
 
@@ -73,9 +81,13 @@ Common $z$ values:
 
 ## Step 3 in detail - why check $n\hat p\hat q \ge 10$?
 
-Each person gives one of two answers (yes or no), so the number of yeses follows a **binomial distribution**. The confidence interval formula uses the **normal** (bell) curve instead, because $z$ values come from the normal curve.
+- Each person gives one of two answers (yes or no), so the number of yeses follows a **binomial distribution**.
+- The confidence interval formula uses the **normal** (bell) curve instead, because $z$ values come from the normal curve.
 
-That's only allowed when the binomial distribution looks enough like a bell curve, which happens when the sample is big enough and $\hat p$ isn't too close to 0 or 1. The rule of thumb $n\hat p\hat q \ge 10$ tests this.
+That's only allowed when the binomial distribution looks enough like a bell curve.
+
+- That happens when the sample is big enough and $\hat p$ isn't too close to 0 or 1.
+- The rule of thumb $n\hat p\hat q \ge 10$ tests this.
 
 > Many textbooks use a slightly different check: $n\hat p \ge 10$ **and** $n\hat q \ge 10$, meaning at least 10 yeses and at least 10 noes. Use whichever your course uses.
 
@@ -83,13 +95,22 @@ That's only allowed when the binomial distribution looks enough like a bell curv
 
 ## Step 4 in detail - finding $z$ from the confidence level
 
-**The picture.** A 95% confidence level means the middle 95% of the bell curve, between $-z$ and $+z$. The other 5% is split equally between the two tails: 2.5% on the left and 2.5% on the right.
+**The picture.**
+
+- A 95% confidence level means the middle 95% of the bell curve, between $-z$ and $+z$.
+- The other 5% is split equally between the two tails: 2.5% on the left and 2.5% on the right.
 
 ![Three panels: the middle 95% of a bell curve with 2.5% tails, the area 0.975 to the left of +1.96, and a z-table excerpt with 0.9750 highlighted at row 1.9, column 0.06](figures/proportion_z_lookup.png)
 
-The three steps for 95%. Left: the confidence level is the middle area, and the leftover 5% is split into two 2.5% tails. Middle: the z-table measures from the far left, so the area it wants also includes the left tail, 0.975 in total. Right: 0.9750 sits in row 1.9 and column 0.06, so z = 1.96.
+The three steps for 95%.
 
-A z-table gives the area to the **left** of a z-score. The area to the left of $+z$ is the middle 95% plus the left tail 2.5%:
+- Left: the confidence level is the middle area, and the leftover 5% is split into two 2.5% tails.
+- Middle: the z-table measures from the far left, so the area it wants also includes the left tail, 0.975 in total.
+- Right: 0.9750 sits in row 1.9 and column 0.06, so z = 1.96.
+
+A z-table gives the area to the **left** of a z-score.
+
+The area to the left of $+z$ is the middle 95% plus the left tail 2.5%:
 
 $$\text{CL} + \frac{1 - \text{CL}}{2} = 0.95 + 0.025 = 0.975$$
 
@@ -103,7 +124,14 @@ $$\text{area to the left} = \frac{1 + \text{CL}}{2} = \frac{1 + 0.95}{2} = \frac
 - Column: 0.06
 - So $z = 1.9 + 0.06 = 1.96$
 
-**If the exact area isn't in the table**, take the two closest entries and average their z-scores. For example, for 90% the area to the left is 0.95. The table has 0.9495 (at $z = 1.64$) and 0.9505 (at $z = 1.65$). 0.95 is exactly halfway, so
+**If the exact area isn't in the table**, take the two closest entries and average their z-scores.
+
+For example, for 90%:
+
+- The area to the left is 0.95.
+- The table has 0.9495 (at $z = 1.64$) and 0.9505 (at $z = 1.65$).
+
+0.95 is exactly halfway, so
 
 $$z = \frac{1.64 + 1.65}{2} = 1.645$$
 
@@ -123,15 +151,22 @@ For why $\hat p\hat q$ appears here, see "The logic behind the formulas" in Less
 
 ## Example 1 - laptop ownership
 
-800 randomly selected college students at university XYZ were asked if they own a laptop. 584 said yes.
+800 randomly selected college students at university XYZ were asked if they own a laptop.
+
+584 said yes.
 
 ### (a) Can the binomial distribution be approximated by a normal distribution?
 
-**Write down what you know.** $n = 800$ and $x = 584$. The true proportion $p$ (all students at the university) is unknown, so we estimate it with $\hat p$.
+**Write down what you know.**
+
+- $n = 800$ and $x = 584$.
+- The true proportion $p$ (all students at the university) is unknown, so we estimate it with $\hat p$.
 
 **Find $\hat p$ and $\hat q$.**
 
-$$\hat p = \frac{x}{n} = \frac{584}{800} = 0.73 \qquad \hat q = 1 - \hat p = 1 - 0.73 = 0.27$$
+$$\hat p = \frac{x}{n} = \frac{584}{800} = 0.73$$
+
+$$\hat q = 1 - \hat p = 1 - 0.73 = 0.27$$
 
 So 73% of the sample said yes and 27% said no.
 
@@ -162,7 +197,10 @@ $$\boxed{0.6992 < p < 0.7608}$$
 
 ![The laptop interval on a number line: p-hat = 0.73 in the middle, with E = 0.0308 reaching out to 0.6992 on the left and 0.7608 on the right](figures/proportion_interval_anatomy.png)
 
-The interval is built outward from the sample result. The dot is p̂ = 0.73, and each arm is one margin of error, so the two ends are p̂ − E = 0.6992 and p̂ + E = 0.7608.
+The interval is built outward from the sample result.
+
+- The dot is p̂ = 0.73, and each arm is one margin of error.
+- So the two ends are p̂ − E = 0.6992 and p̂ + E = 0.7608.
 
 **Interpretation.** We are 95% confident that between about **69.9% and 76.1%** of **all** students at university XYZ own a laptop.
 
@@ -170,15 +208,24 @@ The margin of error is 0.0308, about **±3.1 percentage points**.
 
 ### (c) What sample size gives a 2% margin of error at 90% confidence?
 
-This time we're **not** building an interval. We're asking how many people we would need to survey.
+This time we're **not** building an interval.
 
-**What changes.** $\hat p = 0.73$ and $\hat q = 0.27$ stay the same. The margin of error is now $E = 2\% = 0.02$, the confidence level is 90%, and $n$ is the unknown.
+We're asking how many people we would need to survey.
+
+**What changes.**
+
+- $\hat p = 0.73$ and $\hat q = 0.27$ stay the same.
+- The margin of error is now $E = 2\% = 0.02$.
+- The confidence level is 90%.
+- $n$ is the unknown.
 
 **Solve the margin of error formula for $n$.**
 
 $$E = z\sqrt{\frac{\hat p\hat q}{n}}$$
 
-Square both sides. The square and the square root cancel:
+Square both sides.
+
+The square and the square root cancel:
 
 $$E^2 = \frac{z^2\,\hat p\hat q}{n}$$
 
@@ -190,7 +237,10 @@ Divide both sides by $E^2$:
 
 $$n = \frac{z^2\,\hat p\,\hat q}{E^2}$$
 
-**Find $z$ for 90%.** The area to the left is $(1 + 0.90)/2 = 0.95$, which gives $z = 1.645$. This is the "average two table values" case from Step 4.
+**Find $z$ for 90%.**
+
+- The area to the left is $(1 + 0.90)/2 = 0.95$, which gives $z = 1.645$.
+- This is the "average two table values" case from Step 4.
 
 **Plug in.** Don't forget to square **both** $z$ and $E$:
 
@@ -204,35 +254,51 @@ $$n = 1334 \text{ students}$$
 
 ![Three proportion confidence intervals drawn on a number line](figures/proportion_intervals.png)
 
-The three intervals from the lesson. The dot is p̂, the midpoint, and each arm is the margin of error E. The 99% car interval is the widest, because higher confidence uses a larger z.
+The three intervals from the lesson.
+
+- The dot is p̂, the midpoint, and each arm is the margin of error E.
+- The 99% car interval is the widest, because higher confidence uses a larger z.
 
 ---
 
 ## Example 2 - car ownership
 
-500 residents in town ABC were asked if they own a car. 405 said yes.
+500 residents in town ABC were asked if they own a car.
+
+405 said yes.
 
 **Write down what you know and find $\hat p$, $\hat q$.**
 
-$$n = 500, \quad x = 405, \quad \hat p = \frac{x}{n} = \frac{405}{500} = 0.81, \quad \hat q = 1 - \hat p = 1 - 0.81 = 0.19$$
+$$n = 500, \quad x = 405$$
+
+$$\hat p = \frac{x}{n} = \frac{405}{500} = 0.81$$
+
+$$\hat q = 1 - \hat p = 1 - 0.81 = 0.19$$
 
 So 81% of the sample own a car.
 
 ### (a) 99% confidence interval
 
-**Find $z$.** The area to the left is $(1 + 0.99)/2 = 1.99/2 = 0.995$. In the table, 0.995 falls between $z = 2.57$ and $z = 2.58$, so average them:
+**Find $z$.**
+
+- The area to the left is $(1 + 0.99)/2 = 1.99/2 = 0.995$.
+- In the table, 0.995 falls between $z = 2.57$ and $z = 2.58$, so average them:
 
 $$z = \frac{2.57 + 2.58}{2} = 2.575$$
 
 **Find the margin of error.**
 
-$$\frac{\hat p\,\hat q}{n} = \frac{0.81 \times 0.19}{500} = \frac{0.1539}{500} = 0.0003078 \qquad \sqrt{\frac{\hat p\,\hat q}{n}} = \sqrt{0.0003078} = 0.01754$$
+$$\frac{\hat p\,\hat q}{n} = \frac{0.81 \times 0.19}{500} = \frac{0.1539}{500} = 0.0003078$$
+
+$$\sqrt{\frac{\hat p\,\hat q}{n}} = \sqrt{0.0003078} = 0.01754$$
 
 $$E = z\sqrt{\frac{\hat p\,\hat q}{n}} = 2.575 \times 0.01754 \approx 0.0452$$
 
 **Build the interval.**
 
-$$\hat p - E = 0.81 - 0.0452 = 0.7648 \qquad \hat p + E = 0.81 + 0.0452 = 0.8552$$
+$$\hat p - E = 0.81 - 0.0452 = 0.7648$$
+
+$$\hat p + E = 0.81 + 0.0452 = 0.8552$$
 
 $$\boxed{0.7648 < p < 0.8552}$$
 
@@ -242,7 +308,10 @@ $$\boxed{0.7648 < p < 0.8552}$$
 
 ### (b) What sample size gives a 3% margin of error at 98% confidence?
 
-**Find $z$.** The area to the left is $(1 + 0.98)/2 = 1.98/2 = 0.99$. The closest table entry is 0.9901, at $z = 2.33$.
+**Find $z$.**
+
+- The area to the left is $(1 + 0.98)/2 = 1.98/2 = 0.99$.
+- The closest table entry is 0.9901, at $z = 2.33$.
 
 **Plug in**, with $E = 3\% = 0.03$:
 
@@ -254,9 +323,13 @@ $$n = \frac{z^2\,\hat p\,\hat q}{E^2} = \frac{(2.33)^2(0.81)(0.19)}{(0.03)^2} = 
 
 ## Example 3 - working backwards from an interval
 
-Some number of people in Texas were asked if they own a house. The 95% confidence interval for the true proportion of homeowners was $(0.62383,\; 0.67217)$.
+Some number of people in Texas were asked if they own a house.
 
-This time the interval is **given**, and we work back to find the pieces that built it. The key fact is that every confidence interval has the shape
+The 95% confidence interval for the true proportion of homeowners was $(0.62383,\; 0.67217)$.
+
+This time the interval is **given**, and we work back to find the pieces that built it.
+
+The key fact is that every confidence interval has the shape
 
 $$(\hat p - E,\;\; \hat p + E)$$
 
@@ -264,7 +337,12 @@ so $\hat p$ sits **exactly in the middle**, and $E$ is the distance from the mid
 
 ![The Texas interval from 0.62383 to 0.67217, with p-hat at the midpoint, an arm of length E on each side, and the full width 0.04834 equal to 2E](figures/proportion_working_backwards.png)
 
-Only the two ends are given. Because the interval is p̂ ± E, p̂ is the point halfway between them (0.648), and E is half of the full width (0.04834 / 2 = 0.02417).
+Only the two ends are given.
+
+Because the interval is p̂ ± E:
+
+- p̂ is the point halfway between them (0.648);
+- E is half of the full width (0.04834 / 2 = 0.02417).
 
 ### (a) What is the sample proportion?
 
@@ -286,7 +364,9 @@ Both methods give the same answer.
 
 ### (c) How many people were surveyed?
 
-That's $n$, so use the sample-size formula. At 95% confidence $z = 1.96$, and $\hat q = 1 - \hat p = 1 - 0.648 = 0.352$:
+- That's $n$, so use the sample-size formula.
+- At 95% confidence $z = 1.96$.
+- $\hat q = 1 - \hat p = 1 - 0.648 = 0.352$
 
 $$n = \frac{z^2\,\hat p\,\hat q}{E^2} = \frac{(1.96)^2(0.648)(0.352)}{(0.02417)^2} = \frac{3.8416 \times 0.228096}{0.000584189} = \frac{0.87625}{0.000584189} \approx 1499.95$$
 
@@ -296,7 +376,9 @@ So about **1500 people** were surveyed.
 
 ### (d) How many said yes?
 
-$\hat p$ is the **fraction** who said yes, and $x$ is the **number** who said yes. Since $\hat p = x/n$, multiply both sides by $n$:
+$\hat p$ is the **fraction** who said yes, and $x$ is the **number** who said yes.
+
+Since $\hat p = x/n$, multiply both sides by $n$:
 
 $$x = n\,\hat p = 1500 \times 0.648 = 972$$
 

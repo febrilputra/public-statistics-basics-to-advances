@@ -15,7 +15,9 @@
 
 ## Example 1 - two-tailed z-test (a bottling machine)
 
-A machine is supposed to dispense **80 mL**. An employee thinks the mean is not 80 mL. A sample of **40** bottles has $\bar x = 78$ mL and $s = 2.5$ mL.
+- A machine is supposed to dispense **80 mL**.
+- An employee thinks the mean is not 80 mL.
+- A sample of **40** bottles has $\bar x = 78$ mL and $s = 2.5$ mL.
 
 **(a) Hypotheses**
 $${\color{#0072B2}H_0}: \mu = 80 \qquad {\color{#D55E00}H_a}: \mu \ne 80$$
@@ -27,17 +29,25 @@ $${\color{#0072B2}H_0}: \mu = 80 \qquad {\color{#D55E00}H_a}: \mu \ne 80$$
 
 $$z = \frac{\bar x - \mu}{s/\sqrt n} = \frac{78 - 80}{2.5/\sqrt{40}} = \frac{-2}{0.39528} \approx -5.06$$
 
-$-5.06 < -1.96$, so the statistic is far into the left rejection region. **Reject ${\color{#0072B2}H_0}$.** At the 5% significance level there is strong evidence that the machine does not dispense 80 mL on average.
+- $-5.06 < -1.96$, so the statistic is far into the left rejection region.
+- **Reject ${\color{#0072B2}H_0}$.**
+
+At the 5% significance level there is strong evidence that the machine does not dispense 80 mL on average.
 
 ![Two-tailed z-test and left-tailed t-test with the test statistics in the rejection regions](figures/z_and_t_test_examples.png)
 
-Both worked examples. The bottling statistic (−5.06) is so extreme it lies off the chart. The battery test uses a t-distribution with 9 degrees of freedom, so its left critical value is −2.821, not a z value.
+Both worked examples.
+
+- The bottling statistic (−5.06) is so extreme it lies off the chart.
+- The battery test uses a t-distribution with 9 degrees of freedom, so its left critical value is −2.821, not a z value.
 
 ---
 
 ## Example 2 - left-tailed t-test (car batteries)
 
-The company says its batteries last **2 or more years** on average. An engineer thinks it's less. A sample of **10** batteries has $\bar x = 1.8$ years and $s = 0.15$ years.
+- The company says its batteries last **2 or more years** on average.
+- An engineer thinks it's less.
+- A sample of **10** batteries has $\bar x = 1.8$ years and $s = 0.15$ years.
 
 **(a) Hypotheses**
 $${\color{#0072B2}H_0}: \mu \ge 2 \qquad {\color{#D55E00}H_a}: \mu < 2$$
@@ -50,7 +60,10 @@ $${\color{#0072B2}H_0}: \mu \ge 2 \qquad {\color{#D55E00}H_a}: \mu < 2$$
 
 $$t = \frac{\bar x - \mu}{s/\sqrt n} = \frac{1.8 - 2}{0.15/\sqrt{10}} = \frac{-0.2}{0.047434} \approx -4.22$$
 
-$-4.22 < -2.821$, which is in the rejection region. **Reject ${\color{#0072B2}H_0}$.** At the 1% significance level there is enough evidence that the mean battery life is less than 2 years.
+- $-4.22 < -2.821$, which is in the rejection region.
+- **Reject ${\color{#0072B2}H_0}$.**
+
+At the 1% significance level there is enough evidence that the mean battery life is less than 2 years.
 
 > **Wording:** the video sometimes says "accept the null hypothesis". The standard phrasing is **"fail to reject ${\color{#0072B2}H_0}$"**. Not rejecting doesn't prove ${\color{#0072B2}H_0}$ is true.
 

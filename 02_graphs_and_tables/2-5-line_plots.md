@@ -5,7 +5,9 @@
 
 ## Idea
 
-A **line plot** is the same idea as a dot plot. Draw a number line and put an **X** above a value each time it appears in the data.
+A **line plot** is the same idea as a dot plot.
+
+Draw a number line and put an **X** above a value each time it appears in the data.
 
 ---
 
@@ -29,13 +31,16 @@ The data contains: three 0s, five 1s, two 2s, one 3, four 4s, two 5s.
 
 ![Line plots of example 1 and of the car-ownership survey](figures/line_plots.png)
 
-Left: the line plot from Example 1. Right: the car survey from Example 2; the orange X's are the 24 people who own at least two cars.
+- Left: the line plot from Example 1.
+- Right: the car survey from Example 2; the orange X's are the 24 people who own at least two cars.
 
 ---
 
 ## Example 2 - reading a line plot
 
-A survey asked everyone in a 55-and-older community how many cars they own. The line plot shows:
+A survey asked everyone in a 55-and-older community how many cars they own.
+
+The line plot shows:
 
 | Cars owned ($x$) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

@@ -47,7 +47,9 @@ $$P(X > 30) = \text{width} \times \text{height} = (40 - 30) \times \frac{1}{40} 
 - $P(X > 45) = 0$, outside the range.
 
 **(f) Mean and standard deviation**
-$$\mu = \frac{a + b}{2} = \frac{0 + 40}{2} = 20, \qquad \sigma = \frac{b - a}{\sqrt{12}} = \frac{40}{\sqrt{12}} \approx 11.55$$
+$$\mu = \frac{a + b}{2} = \frac{0 + 40}{2} = 20$$
+
+$$\sigma = \frac{b - a}{\sqrt{12}} = \frac{40}{\sqrt{12}} \approx 11.55$$
 
 **(g) 85th percentile**
 
@@ -58,7 +60,9 @@ This is reasonable: the 75th percentile is 30, so the 85th must lie between 30 a
 
 ![Uniform rectangles for the train and test examples with shaded probability regions](figures/uniform_probabilities.png)
 
-Each probability is the width of the shaded strip divided by the total width. Strips of equal width (26 to 35 and 36 to 45) have equal probability. For the conditional question, the given part (X > 30) becomes the new total width.
+- Each probability is the width of the shaded strip divided by the total width.
+- Strips of equal width (26 to 35 and 36 to 45) have equal probability.
+- For the conditional question, the given part (X > 30) becomes the new total width.
 
 ---
 
@@ -77,7 +81,11 @@ $$P(26 < X < 35) = \frac{\text{width}}{b - a} = \frac{35 - 26}{25} = \frac{9}{25
 The width is the same as in (c), so the probability is the same.
 
 **(e) Mean (= median), variance, standard deviation**
-$$\mu = \frac{a + b}{2} = \frac{20 + 45}{2} = 32.5, \qquad \sigma^2 = \frac{(b - a)^2}{12} = \frac{25^2}{12} = \frac{625}{12} \approx 52.08, \qquad \sigma = \sqrt{\sigma^2} \approx 7.217$$
+$$\mu = \frac{a + b}{2} = \frac{20 + 45}{2} = 32.5$$
+
+$$\sigma^2 = \frac{(b - a)^2}{12} = \frac{25^2}{12} = \frac{625}{12} \approx 52.08$$
+
+$$\sigma = \sqrt{\sigma^2} \approx 7.217$$
 
 **(f) Third quartile ($Q_3$ = 75th percentile)**
 $$0.75 = (K - 20)\cdot\frac{1}{25} \;\Rightarrow\; K - 20 = 18.75 \;\Rightarrow\; K = 38.75 \text{ minutes}$$

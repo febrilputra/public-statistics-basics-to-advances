@@ -9,9 +9,14 @@
 
 $$\binom{g}{2} = \frac{g(g - 1)}{2}$$
 
-pairs: 3 pairs for 3 groups, 10 pairs for 5 groups, 45 pairs for 10 groups. Testing each pair at 0.05 brings back the multiple testing problem of Lesson 16.1. A significant ANOVA does **not** license unadjusted tests of every pair.
+pairs: 3 pairs for 3 groups, 10 pairs for 5 groups, 45 pairs for 10 groups.
 
-**2. Use the ANOVA's noise estimate.** ANOVA assumes all groups share one noise variance, estimated by $MS_W$ with $n_T - g$ degrees of freedom. A pairwise comparison uses that same estimate:
+- Testing each pair at 0.05 brings back the multiple testing problem of Lesson 16.1.
+- A significant ANOVA does **not** license unadjusted tests of every pair.
+
+**2. Use the ANOVA's noise estimate.** ANOVA assumes all groups share one noise variance, estimated by $MS_W$ with $n_T - g$ degrees of freedom.
+
+A pairwise comparison uses that same estimate:
 
 $$\text{SE}(\bar y_j - \bar y_k) = \sqrt{MS_W\left(\frac{1}{n_j} + \frac{1}{n_k}\right)}, \qquad t = \frac{\bar y_j - \bar y_k}{\text{SE}}, \qquad \text{df} = n_T - g$$
 
@@ -27,9 +32,14 @@ $$(\bar y_j - \bar y_k) \pm q_{0.05}(g, n_T - g)\sqrt{\frac{MS_W}{n}} \quad \tex
 
 ![Left: dot plot of the three layouts with group means 5, 7 and 9. Right: for B − A, C − A and C − B, a blue Tukey 95% interval and a grey unadjusted interval; Tukey intervals [0.39, 3.61], [2.39, 5.61] and [0.39, 3.61] are wider than the unadjusted [0.69, 3.31], [2.69, 5.31] and [0.69, 3.31]; all intervals lie to the right of the red zero line](figures/pairwise_comparisons.png)
 
-Tukey's intervals (blue) are wider than unadjusted ones (grey), because they hold **together** with 95% confidence. Every interval still misses 0, so all three layouts differ from each other.
+- Tukey's intervals (blue) are wider than unadjusted ones (grey), because they hold **together** with 95% confidence.
+- Every interval still misses 0, so all three layouts differ from each other.
 
-**4. Planned contrasts can be sharper.** If, **before** seeing the data, you planned one specific question, such as "new layout C vs the average of A and B", test just that one contrast. The coefficients of a contrast add to zero, e.g. $\bar y_C - \tfrac12\bar y_A - \tfrac12\bar y_B$. One planned test needs no multiple-testing correction, and it doesn't require a significant overall F first.
+**4. Planned contrasts can be sharper.**
+
+- If, **before** seeing the data, you planned one specific question, such as "new layout C vs the average of A and B", test just that one contrast.
+- The coefficients of a contrast add to zero, e.g. $\bar y_C - \tfrac12\bar y_A - \tfrac12\bar y_B$.
+- One planned test needs no multiple-testing correction, and it doesn't require a significant overall F first.
 
 ---
 
@@ -47,7 +57,12 @@ $$\text{Tukey HSD half-width} = q_{0.05}(g, n_T - g)\sqrt{\frac{MS_W}{n}}$$
 
 ## Example
 
-Layouts A, B, C (Lesson 17.1): means 5, 7, 9, $n = 4$ each, $MS_W = 0.667$, df $= 9$.
+Layouts A, B, C (Lesson 17.1):
+
+- Means 5, 7, 9
+- $n = 4$ each
+- $MS_W = 0.667$
+- df $= 9$
 
 **Step 1: pooled SE** (the same for every pair, since all $n = 4$).
 $$\text{SE} = \sqrt{0.667\left(\tfrac14 + \tfrac14\right)} = \sqrt{0.333} = 0.577$$
@@ -71,9 +86,15 @@ $$\text{HSD} = 3.948\sqrt{\frac{0.667}{4}} = 3.948(0.408) = 1.61$$
 | C − A | 4 | $4 \pm 1.61 = [2.39,\ 5.61]$ | no |
 | C − B | 2 | $2 \pm 1.61 = [0.39,\ 3.61]$ | no |
 
-**Conclusion:** all three layouts differ. C is slowest, A fastest, and each step is about 2 minutes, though with only 4 runs per layout the gaps could be anywhere from about 0.4 to 3.6 minutes.
+**Conclusion:**
 
-For comparison, an unadjusted 95% interval uses $t_{0.025, 9} = 2.262$: $2 \pm 2.262(0.577) = 2 \pm 1.31 = [0.69, 3.31]$. It is narrower, but it doesn't protect the family.
+- All three layouts differ.
+- C is slowest, A fastest, and each step is about 2 minutes, though with only 4 runs per layout the gaps could be anywhere from about 0.4 to 3.6 minutes.
+
+For comparison, an unadjusted 95% interval uses $t_{0.025, 9} = 2.262$:
+
+- $2 \pm 2.262(0.577) = 2 \pm 1.31 = [0.69, 3.31]$
+- It is narrower, but it doesn't protect the family.
 
 ---
 
@@ -85,9 +106,15 @@ Excel has no Tukey function. Compute $t$ by hand and get the p-values with `=T.D
 
 ## Your turn
 
-A significant omnibus F test is followed by a statement: "The group with the largest sample mean is higher than every other group." Is that justified by the F test alone?
+A significant omnibus F test is followed by a statement: "The group with the largest sample mean is higher than every other group."
 
-**Answer:** No. The F test only says that **at least one** mean differs. Claims about particular pairs need pairwise comparisons with suitable error control (Tukey, Holm) or pre-planned contrasts.
+Is that justified by the F test alone?
+
+**Answer:**
+
+- No.
+- The F test only says that **at least one** mean differs.
+- Claims about particular pairs need pairwise comparisons with suitable error control (Tukey, Holm) or pre-planned contrasts.
 
 ---
 

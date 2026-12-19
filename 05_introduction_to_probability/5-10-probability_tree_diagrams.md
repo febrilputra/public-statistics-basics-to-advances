@@ -15,9 +15,13 @@
 
 ## Problem 1 - with replacement (independent)
 
-A bag holds **8 red** and **12 blue** marbles (20 total). Two marbles are drawn **with replacement**.
+A bag holds **8 red** and **12 blue** marbles (20 total).
 
-$P(R) = \tfrac{\text{red}}{\text{total}} = \tfrac{8}{20} = \tfrac25$, $\;P(B) = \tfrac{\text{blue}}{\text{total}} = \tfrac{12}{20} = \tfrac35$. These stay the same on every draw.
+Two marbles are drawn **with replacement**.
+
+- $P(R) = \tfrac{\text{red}}{\text{total}} = \tfrac{8}{20} = \tfrac25$
+- $\;P(B) = \tfrac{\text{blue}}{\text{total}} = \tfrac{12}{20} = \tfrac35$
+- These stay the same on every draw.
 
 ```
                  2/5   R  →  RR : 2/5 · 2/5 = 4/25
@@ -48,13 +52,18 @@ $$P(RB) + P(BR) = \frac{6}{25} + \frac{6}{25} = \frac{12}{25} = 0.48 = 48\%$$
 
 ![Two-draw probability trees with and without replacement](figures/marble_trees.png)
 
-Multiply along each path to get its probability, then add the paths that match the question. Without replacement, the second-draw branches change depending on the first draw.
+- Multiply along each path to get its probability.
+- Then add the paths that match the question.
+- Without replacement, the second-draw branches change depending on the first draw.
 
 ---
 
 ## Problem 2 - without replacement (dependent)
 
-A bag holds **5 red** and **10 blue** marbles (15 total). Sally draws two **without replacement**, so the second-draw probabilities depend on the first draw.
+A bag holds **5 red** and **10 blue** marbles (15 total).
+
+- Sally draws two **without replacement**.
+- So the second-draw probabilities depend on the first draw.
 
 ```
                   4/14 = 2/7   R   →  RR : 1/3 · 2/7   = 2/21
@@ -76,7 +85,9 @@ $$P(RB) + P(BR) = \frac{5}{21} + \frac{5}{21} = \frac{10}{21} \approx 0.476 = 47
 
 ## Problem 3 - three draws with replacement
 
-**3 blue**, **7 red** (10 total). Megan draws 3 **with replacement**: $P(R) = 0.7$, $P(B) = 0.3$ every time.
+**3 blue**, **7 red** (10 total).
+
+Megan draws 3 **with replacement**: $P(R) = 0.7$, $P(B) = 0.3$ every time.
 
 There are $2^3 = 8$ outcomes: RRR, RRB, RBR, RBB, BRR, BRB, BBR, BBB.
 
@@ -95,13 +106,18 @@ $$3 \times P(R)\,P(B)^2 = 3 \times (0.7)(0.3)(0.3) = 3 \times 0.063 = 0.189 = 18
 
 ![Three-draw tree with leaf probabilities, and a car tree with counts](figures/three_draws_and_cars.png)
 
-Left: the 8 outcomes of three draws. Exactly two blue is three separate paths. Right: multiplying the counts by the branch percentages turns the tree into counts.
+- Left: the 8 outcomes of three draws. Exactly two blue is three separate paths.
+- Right: multiplying the counts by the branch percentages turns the tree into counts.
 
 ---
 
 ## Problem 4 - percentages on a tree
 
-There are **5,000** cars in a neighborhood. **40%** are black and **60%** are white. **75%** of the black cars are sedans (the rest SUVs). **20%** of the white cars are SUVs (the rest sedans).
+There are **5,000** cars in a neighborhood.
+
+- **40%** are black and **60%** are white.
+- **75%** of the black cars are sedans (the rest SUVs).
+- **20%** of the white cars are SUVs (the rest sedans).
 
 ```
                           0.75  sedan   1,500

@@ -3,7 +3,9 @@
 > **Video:** [Statistics - Formulas and Equations](https://www.youtube.com/watch?v=FP6qS5d3Ly4) by The Organic Chemistry Tutor
 > **Chapter:** [3 - Central Tendency](https://www.video-tutor.net/central-tendency-and-variation.html)
 
-A reference sheet of the basic formulas used at the start of a statistics course. Later lessons in this chapter work through each one in detail.
+A reference sheet of the basic formulas used at the start of a statistics course.
+
+Later lessons in this chapter work through each one in detail.
 
 ---
 
@@ -24,7 +26,12 @@ A reference sheet of the basic formulas used at the start of a statistics course
 
 ![Dot plot of the example data with median, mean, mode, range and both quartile conventions](figures/summary_numbers.png)
 
-The example data as a dot plot with the median (7), mode (5), mean (6.78) and range (10) marked. The two bars at the bottom show why quartiles can differ between textbooks: keeping the median in both halves gives Q1 = 5 and Q3 = 9, while leaving it out gives Q1 = 4 and Q3 = 9.5.
+The example data as a dot plot with the median (7), mode (5), mean (6.78) and range (10) marked.
+
+The two bars at the bottom show why quartiles can differ between textbooks:
+
+- keeping the median in both halves gives Q1 = 5 and Q3 = 9;
+- leaving it out gives Q1 = 4 and Q3 = 9.5.
 
 ---
 
@@ -51,7 +58,10 @@ For any two positive numbers:
 
 $$\text{HM} \le \text{GM} \le \text{AM} \le \text{RMS}, \qquad \text{GM} = \sqrt{\text{AM} \cdot \text{HM}}$$
 
-**Quick check with $a = 4$, $b = 9$:** AM = 6.5, GM = 6, HM = $72/13 \approx 5.54$, RMS = $\sqrt{48.5} \approx 6.96$. The order is 5.54 ≤ 6 ≤ 6.5 ≤ 6.96 ✓, and $\sqrt{6.5 \times 5.54} = 6$ ✓.
+**Quick check with $a = 4$, $b = 9$:**
+
+- AM = 6.5, GM = 6, HM = $72/13 \approx 5.54$, RMS = $\sqrt{48.5} \approx 6.96$.
+- The order is 5.54 ≤ 6 ≤ 6.5 ≤ 6.96 ✓, and $\sqrt{6.5 \times 5.54} = 6$ ✓.
 
 ### For $n$ numbers
 
@@ -76,7 +86,8 @@ With $n = 2$ the geometric-mean formula becomes $(ab)^{1/2} = \sqrt{ab}$.
 | Standard deviation | $s$ | $\sigma$ |
 | Variance | $s^2$ | $\sigma^2$ |
 
-Example: a city has $N = 10{,}000$ residents, but a study surveys $n = 300$ of them. $n$ and $N$ are different numbers.
+- Example: a city has $N = 10{,}000$ residents, but a study surveys $n = 300$ of them.
+- $n$ and $N$ are different numbers.
 
 ---
 
@@ -96,7 +107,8 @@ Example: a city has $N = 10{,}000$ residents, but a study surveys $n = 300$ of t
 
 $$\text{CV}_{\text{sample}} = \frac{s}{\bar x} \times 100\%, \qquad \text{CV}_{\text{population}} = \frac{\sigma}{\mu} \times 100\%$$
 
-The CV expresses the standard deviation as a **percentage of the mean**. A CV of 0.25 (25%) means the standard deviation is 25% of the mean.
+- The CV expresses the standard deviation as a **percentage of the mean**.
+- A CV of 0.25 (25%) means the standard deviation is 25% of the mean.
 
 ---
 

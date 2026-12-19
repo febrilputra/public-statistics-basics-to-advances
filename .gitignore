@@ -12,3 +12,5 @@ __pycache__/
 
 # Local Indonesian translations, in every directory.
 #*_Indonesian.md
+# Local safety copy kept when PDF notes could not be carried over (scripts/export_markdown.pl)
+*.before_update.pdf

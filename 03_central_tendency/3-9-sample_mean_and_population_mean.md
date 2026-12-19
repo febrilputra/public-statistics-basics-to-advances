@@ -12,7 +12,8 @@ Weighing all 100,000 residents is impractical, so we weigh a sample of 100 and u
 
 ![A large population of dots with a small sample highlighted](figures/population_and_sample.png)
 
-The population is everyone (grey dots); the sample is the small group actually measured (orange). The sample mean x-bar is used to estimate the population mean mu.
+- The population is everyone (grey dots); the sample is the small group actually measured (orange).
+- The sample mean x-bar is used to estimate the population mean mu.
 
 ---
 
@@ -26,7 +27,8 @@ $$\bar x = \frac{\sum_{i=1}^{n} x_i}{n} = \frac{x_1 + x_2 + \dots + x_n}{n}$$
 
 $$\mu = \frac{\sum_{i=1}^{N} x_i}{N} = \frac{x_1 + x_2 + \dots + x_N}{N}$$
 
-The formulas look the same. The only difference is **lowercase $n$** (sample size) versus **capital $N$** (population size).
+- The formulas look the same.
+- The only difference is **lowercase $n$** (sample size) versus **capital $N$** (population size).
 
 | | Symbol | Size | Called a |
 |---|:---:|:---:|---|
@@ -37,7 +39,9 @@ The formulas look the same. The only difference is **lowercase $n$** (sample siz
 
 ## Bigger samples give better estimates
 
-We want $\bar x$ to be as close as possible to $\mu$. **Increasing the sample size** makes $\bar x$ a better estimate of $\mu$. Going from $n = 100$ to $n = 1{,}000$ gives a more accurate estimate, but it is ten times as much work.
+- We want $\bar x$ to be as close as possible to $\mu$.
+- **Increasing the sample size** makes $\bar x$ a better estimate of $\mu$.
+- Going from $n = 100$ to $n = 1{,}000$ gives a more accurate estimate, but it is ten times as much work.
 
 > **Trade-off:** more accuracy requires more data, and more data requires more effort.
 

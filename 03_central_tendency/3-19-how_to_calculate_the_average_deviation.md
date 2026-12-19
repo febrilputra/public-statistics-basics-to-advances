@@ -27,7 +27,10 @@ Data: 8, 12, 15, 18, 19, 23, 31
 
 $$A = \frac{\sum (x - \bar x)}{n} = \frac{-10 - 6 - 3 + 0 + 1 + 5 + 13}{7} = \frac{0}{7} = 0$$
 
-The positives and negatives cancel: $-6$ with $1 + 5$, and $-10 - 3 = -13$ with $+13$.
+The positives and negatives cancel:
+
+- $-6$ with $1 + 5$
+- $-10 - 3 = -13$ with $+13$
 
 ---
 
@@ -42,7 +45,9 @@ This holds for **every** data set: the mean is exactly the balance point of the 
 
 ![Signed deviations as arrows to the left and right of the mean, balancing on a beam](figures/deviations_cancel.png)
 
-The leftward pulls (-10, -6, -3) add to -19 and the rightward pulls (+1, +5, +13) add to +19, so the signed deviations always total zero. The mean is the point where the data balance.
+- The leftward pulls (-10, -6, -3) add to -19 and the rightward pulls (+1, +5, +13) add to +19.
+- So the signed deviations always total zero.
+- The mean is the point where the data balance.
 
 ---
 

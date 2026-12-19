@@ -16,11 +16,15 @@ That histogram is the **sampling distribution of the sample means**, and it is *
 | Normal | Normal for **any** $n$ |
 | Anything else (uniform, exponential, skewed, irregular, ...) | Approximately normal when $n$ is large enough. **$n \ge 30$** is the usual rule of thumb |
 
-*Example:* in a town of 100,000, take repeated samples of 30 people and record each sample's mean age (41.8, 39.6, 40.5, ...). Those means form a bell curve even if individual ages do not.
+*Example:*
+
+- In a town of 100,000, take repeated samples of 30 people and record each sample's mean age (41.8, 39.6, 40.5, ...).
+- Those means form a bell curve even if individual ages do not.
 
 ![Histograms of simulated sample means from a uniform and an exponential population for n = 5 and n = 30](figures/central_limit_theorem.png)
 
-Neither population is normal, yet the sample means pile up into a bell shape. With n = 30 they match the normal curve N(μ, σ/√n) closely, even for the skewed exponential population, where n = 5 is still visibly lopsided.
+- Neither population is normal, yet the sample means pile up into a bell shape.
+- With n = 30 they match the normal curve N(μ, σ/√n) closely, even for the skewed exponential population, where n = 5 is still visibly lopsided.
 
 ---
 
@@ -36,7 +40,10 @@ Neither population is normal, yet the sample means pile up into a bell shape. Wi
 | $\sigma_{\bar x}$ | SD of the sampling distribution, the **standard error**: $\sigma_{\bar x} = \dfrac{\sigma}{\sqrt n}$ |
 | $n$ | Sample size |
 
-**Law of large numbers link:** as $n$ grows, $\bar x$ gets closer to $\mu$. For example, mean ages from samples of 10, 50, 100 and 1,000 people might be 32, 38.5, 35.3 and 36.1, approaching the true 36.
+**Law of large numbers link:**
+
+- As $n$ grows, $\bar x$ gets closer to $\mu$.
+- For example, mean ages from samples of 10, 50, 100 and 1,000 people might be 32, 38.5, 35.3 and 36.1, approaching the true 36.
 
 ---
 
@@ -44,7 +51,8 @@ Neither population is normal, yet the sample means pile up into a bell shape. Wi
 
 $$\sigma_{\bar x} = \frac{\sigma}{\sqrt n}$$
 
-$n$ is in the denominator, so **a larger sample gives a smaller standard error**. The sampling distribution becomes **taller and narrower**: $n = 50$ is narrower than $n = 30$, which is narrower than $n = 10$.
+- $n$ is in the denominator, so **a larger sample gives a smaller standard error**.
+- The sampling distribution becomes **taller and narrower**: $n = 50$ is narrower than $n = 30$, which is narrower than $n = 10$.
 
 ---
 
@@ -56,7 +64,8 @@ $n$ is in the denominator, so **a larger sample gives a smaller standard error**
 | The **mean** of $n$ values | $\bar X \sim N\!\left(\mu, \dfrac{\sigma}{\sqrt n}\right)$ | $z = \dfrac{\bar x - \mu}{\sigma/\sqrt n}$ |
 | The **sum** of $n$ values | $\sum X \sim N\!\left(n\mu, \sqrt n\,\sigma\right)$ | $z = \dfrac{\sum x - n\mu}{\sqrt n\,\sigma}$ |
 
-Then use the z-table (left area); right area = 1 − left area. To go from a percentile back to a value: $\bar x = \mu + z\,\dfrac{\sigma}{\sqrt n}$.
+- Then use the z-table (left area); right area = 1 − left area.
+- To go from a percentile back to a value: $\bar x = \mu + z\,\dfrac{\sigma}{\sqrt n}$.
 
 ### Reminders from earlier lessons
 
@@ -71,7 +80,10 @@ Then use the z-table (left area); right area = 1 − left area. To go from a per
 $$z = \frac{x - \mu}{\sigma} = \frac{65 - 74}{6.8} \approx -1.32 \;\Rightarrow\; P = 0.09342 \approx 9.34\%$$
 
 **(b) The mean of 50 students is above 75**
-$$\sigma_{\bar x} = \frac{\sigma}{\sqrt n} = \frac{6.8}{\sqrt{50}} \approx 0.9617, \qquad z = \frac{\bar x - \mu}{\sigma_{\bar x}} = \frac{75 - 74}{0.9617} \approx 1.04$$
+$$\sigma_{\bar x} = \frac{\sigma}{\sqrt n} = \frac{6.8}{\sqrt{50}} \approx 0.9617$$
+
+$$z = \frac{\bar x - \mu}{\sigma_{\bar x}} = \frac{75 - 74}{0.9617} \approx 1.04$$
+
 $$P(\bar X > 75) = 1 - P(z < 1.04) = 1 - 0.85083 = 0.14917 \approx 14.9\%$$
 
 **(c) Distribution of the mean of 50 scores**
@@ -83,14 +95,21 @@ $$\bar x = \mu + z\,\sigma_{\bar x} = 74 + 0.84(0.9617) \approx 74.81$$
 
 ![Wide normal curve for one score next to a narrow curve for the mean of 50 scores](figures/one_value_vs_sample_mean.png)
 
-Example 1 on a shared axis. A question about one student uses σ = 6.8. A question about the mean of 50 students uses the much smaller standard error 6.8/√50 ≈ 0.96.
+Example 1 on a shared axis.
+
+- A question about one student uses σ = 6.8.
+- A question about the mean of 50 students uses the much smaller standard error 6.8/√50 ≈ 0.96.
 
 ---
 
 ## Example 2 - carbs in a snack bar: uniform from 21 g to 29 g, $n = 100$
 
 **(a) One bar**
-$$X \sim U(21, 29), \qquad \mu = \frac{a + b}{2} = \frac{21 + 29}{2} = 25, \qquad \sigma = \frac{b - a}{\sqrt{12}} = \frac{29 - 21}{\sqrt{12}} \approx 2.3094$$
+$$X \sim U(21, 29)$$
+
+$$\mu = \frac{a + b}{2} = \frac{21 + 29}{2} = 25$$
+
+$$\sigma = \frac{b - a}{\sqrt{12}} = \frac{29 - 21}{\sqrt{12}} \approx 2.3094$$
 
 **(b) Mean of 100 bars.** By the CLT ($n \ge 30$) it is **normal**, even though one bar is uniform:
 $$\bar X \sim N\!\left(\mu,\; \frac{\sigma}{\sqrt n}\right) = N\!\left(25,\; \frac{2.3094}{\sqrt{100}}\right) = N(25,\; 0.23094)$$
@@ -112,10 +131,14 @@ $$z = \frac{\sum x - n\mu}{\sqrt n\,\sigma} = \frac{2540 - 2500}{23.094} \approx
 ## Example 3 - car lifetimes: exponential with mean 7 years, $n = 40$ cars
 
 **(a) Rate and SD (one car)**
-$$\lambda = \frac17 \text{ per year}, \qquad \sigma = \mu = 7 \text{ years}$$
+$$\lambda = \frac17 \text{ per year}$$
+
+$$\sigma = \mu = 7 \text{ years}$$
 
 **(b) Distribution of the mean lifetime of 40 cars** (CLT: normal)
-$$\sigma_{\bar x} = \frac{\sigma}{\sqrt n} = \frac{7}{\sqrt{40}} \approx 1.1068, \qquad \bar X \sim N(7,\; 1.1068)$$
+$$\sigma_{\bar x} = \frac{\sigma}{\sqrt n} = \frac{7}{\sqrt{40}} \approx 1.1068$$
+
+$$\bar X \sim N(7,\; 1.1068)$$
 
 **(c) P(sample mean < 6.5 years)**
 $$z = \frac{\bar x - \mu}{\sigma_{\bar x}} = \frac{6.5 - 7}{1.1068} \approx -0.45 \;\Rightarrow\; P = 0.32636 \approx 32.6\%$$

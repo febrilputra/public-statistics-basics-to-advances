@@ -32,7 +32,11 @@ Ten students: five took test A and five took test B.
 
 ### Step 1 - means
 
-$$\bar x = \frac{\sum x}{n}: \qquad \bar x_A = \frac{419}{5} = 83.8, \qquad \bar x_B = \frac{389}{5} = 77.8$$
+$$\bar x = \frac{\sum x}{n}$$
+
+$$\bar x_A = \frac{419}{5} = 83.8$$
+
+$$\bar x_B = \frac{389}{5} = 77.8$$
 
 ### Step 2 - standard deviations
 
@@ -72,7 +76,9 @@ $$\text{CV}_B = \frac{s_B}{\bar x_B} \times 100\% = \frac{11.10}{77.8} \times 10
 
 ![Dot plots of test A and test B with mean plus-or-minus one standard deviation bands](figures/coefficient_of_variation.png)
 
-Test B's scores are far more spread out. Its band (mean +- s) is almost three times as wide, and relative to its mean its spread is 14.3% versus 4.7% for test A.
+- Test B's scores are far more spread out.
+- Its band (mean +- s) is almost three times as wide.
+- Relative to its mean, its spread is 14.3% versus 4.7% for test A.
 
 ---
 

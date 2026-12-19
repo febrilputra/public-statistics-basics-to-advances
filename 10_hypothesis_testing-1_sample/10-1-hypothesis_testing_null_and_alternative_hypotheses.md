@@ -30,21 +30,33 @@ The researcher tries to gather enough evidence to **reject** ${\color{#0072B2}H_
 
 ## Why the signs go this way
 
-**1. ${\color{#0072B2}H_0}$ gets the equality because the math needs one exact number.** A test starts by assuming ${\color{#0072B2}H_0}$ is true, then asks: "If that were true, how surprising is my sample?" To measure "how surprising" you need one specific value to plug into the formula.
+**1. ${\color{#0072B2}H_0}$ gets the equality because the math needs one exact number.**
+
+A test starts by assuming ${\color{#0072B2}H_0}$ is true, then asks: "If that were true, how surprising is my sample?"
+
+To measure "how surprising" you need one specific value to plug into the formula.
 
 - $\mu = 10$ gives you 10, so you can calculate.
 - $\mu < 10$ doesn't. Is it 9.9? 7? 2? You can't compute anything from that.
 
-So the exact number (the equality) always lives in ${\color{#0072B2}H_0}$. Even when ${\color{#0072B2}H_0}$ is $\ge$ or $\le$, the calculation uses the boundary value, the "=" part.
+So the exact number (the equality) always lives in ${\color{#0072B2}H_0}$.
 
-**2. ${\color{#0072B2}H_0}$ gets the benefit of the doubt.** Think of a courtroom:
+Even when ${\color{#0072B2}H_0}$ is $\ge$ or $\le$, the calculation uses the boundary value, the "=" part.
+
+**2. ${\color{#0072B2}H_0}$ gets the benefit of the doubt.**
+
+Think of a courtroom:
 
 - ${\color{#0072B2}H_0}$ = **innocent** (the default, believed until proven otherwise)
 - ${\color{#D55E00}H_a}$ = **guilty** (what the prosecutor has to prove)
 
-The researcher is the prosecutor. The burden of proof is on ${\color{#D55E00}H_a}$, so ${\color{#D55E00}H_a}$ gets the strict claim ($\ne$, $<$, $>$).
+The researcher is the prosecutor.
 
-**3. Together they cover every possibility, with no overlap.** That's why they come in fixed pairs:
+The burden of proof is on ${\color{#D55E00}H_a}$, so ${\color{#D55E00}H_a}$ gets the strict claim ($\ne$, $<$, $>$).
+
+**3. Together they cover every possibility, with no overlap.**
+
+That's why they come in fixed pairs:
 
 | ${\color{#0072B2}H_0}$ | ${\color{#D55E00}H_a}$ | Together |
 |---|---|---|
@@ -52,9 +64,15 @@ The researcher is the prosecutor. The burden of proof is on ${\color{#D55E00}H_a
 | $\ge$ | $<$ | at least, or below → everything |
 | $\le$ | $>$ | at most, or above → everything |
 
-**Example.** A company says its battery lasts **at least 10 hours**. You suspect it's less.
+**Example.**
+
+- A company says its battery lasts **at least 10 hours**.
+- You suspect it's less.
+
 $${\color{#0072B2}H_0}: \mu \ge 10 \qquad {\color{#D55E00}H_a}: \mu < 10$$
-${\color{#0072B2}H_0}$ is the company's claim (status quo, includes the "="). ${\color{#D55E00}H_a}$ is your suspicion (strict).
+
+- ${\color{#0072B2}H_0}$ is the company's claim (status quo, includes the "=").
+- ${\color{#D55E00}H_a}$ is your suspicion (strict).
 
 ## What "fail to reject" means
 
@@ -71,7 +89,10 @@ ${\color{#0072B2}H_0}$ is the company's claim (status quo, includes the "="). ${
 
 ## Only two decisions: reject or fail to reject
 
-There are only **two** possible decisions about ${\color{#0072B2}H_0}$. "Accept ${\color{#0072B2}H_0}$" is **not** a third option; it's just a wrong way of saying "fail to reject". A test can only collect evidence **against** ${\color{#0072B2}H_0}$, never evidence **for** it.
+There are only **two** possible decisions about ${\color{#0072B2}H_0}$.
+
+- "Accept ${\color{#0072B2}H_0}$" is **not** a third option; it's just a wrong way of saying "fail to reject".
+- A test can only collect evidence **against** ${\color{#0072B2}H_0}$, never evidence **for** it.
 
 The courtroom has the same two verdicts:
 
@@ -80,7 +101,11 @@ The courtroom has the same two verdicts:
 
 There's no "innocent" verdict, just as there's no "accept ${\color{#0072B2}H_0}$".
 
-**Reject ${\color{#0072B2}H_0}$ means you support ${\color{#D55E00}H_a}$.** ${\color{#0072B2}H_0}$ and ${\color{#D55E00}H_a}$ cover every possibility with no overlap. If you have strong evidence that ${\color{#0072B2}H_0}$ is wrong, the only option left is ${\color{#D55E00}H_a}$. It doesn't work the other way: failing to reject ${\color{#0072B2}H_0}$ says nothing in favor of ${\color{#0072B2}H_0}$.
+**Reject ${\color{#0072B2}H_0}$ means you support ${\color{#D55E00}H_a}$.**
+
+- ${\color{#0072B2}H_0}$ and ${\color{#D55E00}H_a}$ cover every possibility with no overlap.
+- If you have strong evidence that ${\color{#0072B2}H_0}$ is wrong, the only option left is ${\color{#D55E00}H_a}$.
+- It doesn't work the other way: failing to reject ${\color{#0072B2}H_0}$ says nothing in favor of ${\color{#0072B2}H_0}$.
 
 | Decision | What you can say about ${\color{#D55E00}H_a}$ |
 |---|---|
@@ -101,24 +126,44 @@ There's no "innocent" verdict, just as there's no "accept ${\color{#0072B2}H_0}$
 
 ## Examples
 
-**1. Calculator mass.** Company XYZ's calculators average **450 g**. An engineer thinks the average is different and weighs 50 calculators.
+**1. Calculator mass.**
+
+- Company XYZ's calculators average **450 g**.
+- An engineer thinks the average is different and weighs 50 calculators.
+
 $${\color{#0072B2}H_0}: \mu = 450 \qquad {\color{#D55E00}H_a}: \mu \ne 450$$
 ("Average" means a mean.)
 
-**2. Graduation rate.** Teachers believe **at least 80%** of students graduate. A student disagrees.
-$${\color{#0072B2}H_0}: p \ge 0.80 \qquad {\color{#D55E00}H_a}: p < 0.80$$
-("Percent" means a proportion. "At least 80%" means 80% or more.)
+**2. Graduation rate.**
 
-**3. GPA.** A teacher wants to test whether the mean GPA is **different from 2.7**. Here it is easier to start with ${\color{#D55E00}H_a}$, the teacher's claim.
+- Teachers believe **at least 80%** of students graduate.
+- A student disagrees.
+
+$${\color{#0072B2}H_0}: p \ge 0.80 \qquad {\color{#D55E00}H_a}: p < 0.80$$
+("Percent" means a proportion.
+"At least 80%" means 80% or more.)
+
+**3. GPA.**
+
+- A teacher wants to test whether the mean GPA is **different from 2.7**.
+- Here it is easier to start with ${\color{#D55E00}H_a}$, the teacher's claim.
+
 $${\color{#0072B2}H_0}: \mu = 2.7 \qquad {\color{#D55E00}H_a}: \mu \ne 2.7$$
 
-**4. Vehicle ownership.** The share of residents who own a vehicle is **no more than 75%**. A researcher disagrees and surveys 100 residents.
+**4. Vehicle ownership.**
+
+- The share of residents who own a vehicle is **no more than 75%**.
+- A researcher disagrees and surveys 100 residents.
+
 $${\color{#0072B2}H_0}: p \le 0.75 \qquad {\color{#D55E00}H_a}: p > 0.75$$
-("No more than" means ≤. Surveying 100 residents gives the sample size, which is not part of either hypothesis.)
+("No more than" means ≤.
+Surveying 100 residents gives the sample size, which is not part of either hypothesis.)
 
 ![Number lines showing the values covered by H0 and Ha for the four examples](figures/hypotheses_number_lines.png)
 
-${\color{#0072B2}H_0}$ and ${\color{#D55E00}H_a}$ always cover every possible value between them. ${\color{#0072B2}H_0}$ holds the boundary value (the equality). With "≠", ${\color{#0072B2}H_0}$ is a single point and ${\color{#D55E00}H_a}$ is everything else.
+- ${\color{#0072B2}H_0}$ and ${\color{#D55E00}H_a}$ always cover every possible value between them.
+- ${\color{#0072B2}H_0}$ holds the boundary value (the equality).
+- With "≠", ${\color{#0072B2}H_0}$ is a single point and ${\color{#D55E00}H_a}$ is everything else.
 
 ---
 

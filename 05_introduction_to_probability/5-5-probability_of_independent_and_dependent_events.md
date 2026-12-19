@@ -5,14 +5,17 @@
 
 ## Notation: "A then B" as an intersection
 
-The video says "$P(A$ then $B)$". Formally this is an **intersection** ("and"), with the order recorded by subscripts:
+The video says "$P(A$ then $B)$".
+
+Formally this is an **intersection** ("and"), with the order recorded by subscripts:
 
 - $A_1$ = "$A$ happens on the 1st draw"
 - $B_2$ = "$B$ happens on the 2nd draw"
 
 $$P(A \text{ then } B) = P(A_1 \cap B_2)$$
 
-The symbol $\cap$ means "and". Since $A \cap B = B \cap A$, the order ("then") comes from the subscripts, not from $\cap$.
+- The symbol $\cap$ means "and".
+- Since $A \cap B = B \cap A$, the order ("then") comes from the subscripts, not from $\cap$.
 
 ### The multiplication rule (general form)
 
@@ -20,7 +23,9 @@ From the definition of conditional probability, $P(B \mid A) = \dfrac{P(A \cap B
 
 $$P(A_1 \cap B_2) = P(A_1) \cdot P(B_2 \mid A_1)$$
 
-This always holds. $P(B_2 \mid A_1)$ reads "the probability of $B$ on the 2nd draw, **given** $A$ on the 1st".
+This always holds.
+
+$P(B_2 \mid A_1)$ reads "the probability of $B$ on the 2nd draw, **given** $A$ on the 1st".
 
 ## Definitions
 
@@ -69,7 +74,8 @@ After one green marble is removed, there are **5 green** out of **24**.
 
 ![Bags of marbles before and after the first draw, with and without replacement](figures/with_without_replacement.png)
 
-With replacement the second bag is identical to the first, so the draws are independent. Without replacement one marble is missing, so the second probability uses 24 marbles.
+- With replacement the second bag is identical to the first, so the draws are independent.
+- Without replacement one marble is missing, so the second probability uses 24 marbles.
 
 ---
 

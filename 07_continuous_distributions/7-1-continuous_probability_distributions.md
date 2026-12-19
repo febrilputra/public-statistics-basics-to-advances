@@ -5,9 +5,12 @@
 
 ## Continuous random variables
 
-A **continuous** random variable $X$ can take **any** value in a range, such as 2, 3.5 or 4.68. A **discrete** one is restricted to specific values, such as 1, 2, 3, ...
+- A **continuous** random variable $X$ can take **any** value in a range, such as 2, 3.5 or 4.68.
+- A **discrete** one is restricted to specific values, such as 1, 2, 3, ...
 
-The curve of a continuous distribution is its **probability density function (PDF)**, $f(x)$. Its height above the x-axis at $x$ is $f(x)$.
+The curve of a continuous distribution is its **probability density function (PDF)**, $f(x)$.
+
+Its height above the x-axis at $x$ is $f(x)$.
 
 ## The key rules
 
@@ -21,11 +24,14 @@ The curve of a continuous distribution is its **probability density function (PD
 5. Therefore $<$ and $\le$ give the **same** probability:
    $$P(X < a) = P(X \le a), \qquad P(b < X < c) = P(b \le X \le c)$$
 
-The **normal distribution** (bell curve) is the most important example. It is covered in Chapter 8.
+The **normal distribution** (bell curve) is the most important example.
+
+It is covered in Chapter 8.
 
 ![One density curve shaded for a left area, an area between two values, a right area, and a single value](figures/probability_is_area.png)
 
-Every probability question about a continuous variable is a shaded area under the density curve. A single value is a vertical line with no width, so its probability is 0.
+- Every probability question about a continuous variable is a shaded area under the density curve.
+- A single value is a vertical line with no width, so its probability is 0.
 
 ---
 

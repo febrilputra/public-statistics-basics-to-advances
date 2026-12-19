@@ -5,7 +5,11 @@
 
 ## Idea
 
-A **dot plot** is a picture of a frequency table. Draw a number line from the lowest to the highest value, then stack **one dot per data value** above it. The height of each stack equals the frequency.
+A **dot plot** is a picture of a frequency table.
+
+- Draw a number line from the lowest to the highest value.
+- Then stack **one dot per data value** above it.
+- The height of each stack equals the frequency.
 
 ---
 
@@ -47,7 +51,10 @@ Data (16 values): 5, 8, 3, 6, 8, 5, 8, 2, 3, 8, 5, 8, 3, 5, 7, 6
 
 ![Dot plots of the two examples](figures/dot_plots.png)
 
-The two dot plots from this lesson. The tallest stack (orange) is the mode. In Example 1 the 8th and 9th values are a 5 and a 6, so the median is 5.5 (dashed line).
+The two dot plots from this lesson.
+
+- The tallest stack (orange) is the mode.
+- In Example 1 the 8th and 9th values are a 5 and a 6, so the median is 5.5 (dashed line).
 
 ---
 

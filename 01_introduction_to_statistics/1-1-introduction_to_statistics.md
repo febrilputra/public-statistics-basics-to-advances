@@ -3,7 +3,15 @@
 > **Video:** [Introduction to Statistics](https://www.youtube.com/watch?v=XZo4xyJXCak) by The Organic Chemistry Tutor
 > **Chapter:** [1 - Introduction to Statistics](https://www.video-tutor.net/introduction-to-statistics.html)
 
-This lesson is a fast tour of the basic tools of **descriptive statistics**. It covers summarizing a data set with single numbers (mean, median, mode, range, quartiles), spotting outliers, and drawing the data (box plots, dot plots, stem-and-leaf plots, frequency tables, histograms). Each topic comes back in more detail in later chapters.
+This lesson is a fast tour of the basic tools of **descriptive statistics**.
+
+It covers:
+
+- summarizing a data set with single numbers (mean, median, mode, range, quartiles);
+- spotting outliers;
+- drawing the data (box plots, dot plots, stem-and-leaf plots, frequency tables, histograms).
+
+Each topic comes back in more detail in later chapters.
 
 ---
 
@@ -74,7 +82,8 @@ Sorted: 5, 7, 8, 10, 11, **13**, 14, 16, 16, 17, 27 ($n = 11$)
 - $\text{IQR} = Q_3 - Q_1 = 16 - 8 = 8$
 - Fences: $Q_1 - 1.5\,\text{IQR} = 8 - 1.5(8) = -4$ and $Q_3 + 1.5\,\text{IQR} = 16 + 1.5(8) = 28$
 
-27 looks far from the rest, but it is inside $[-4, 28]$, so it is **not** an outlier. A value of 29 would have been.
+- 27 looks far from the rest, but it is inside $[-4, 28]$, so it is **not** an outlier.
+- A value of 29 would have been.
 
 ---
 
@@ -89,30 +98,43 @@ A box plot draws the **five-number summary**:
 
 ### The four possible shapes: is the min or the max an outlier?
 
-Check the minimum against the lower fence and the maximum against the upper fence. That gives four cases:
+Check the minimum against the lower fence and the maximum against the upper fence.
 
-**(a) Neither is an outlier.** The whiskers go all the way to the min and the max.
+That gives four cases:
+
+**(a) Neither is an outlier.**
+
+The whiskers go all the way to the min and the max.
 
 ```
  min           Q1      Q2      Q3               max
   |-------------[=======|=======]----------------|
 ```
 
-**(b) Only the max is an outlier.** The right whisker stops at the largest value that is **not** an outlier, and the max is drawn as a separate point.
+**(b) Only the max is an outlier.**
+
+- The right whisker stops at the largest value that is **not** an outlier.
+- The max is drawn as a separate point.
 
 ```
  min           Q1      Q2      Q3     largest non-outlier     max (outlier)
   |-------------[=======|=======]-----------|                    *
 ```
 
-**(c) Only the min is an outlier.** The left whisker stops at the smallest value that is **not** an outlier, and the min is drawn as a separate point.
+**(c) Only the min is an outlier.**
+
+- The left whisker stops at the smallest value that is **not** an outlier.
+- The min is drawn as a separate point.
 
 ```
  min (outlier)     smallest non-outlier   Q1      Q2      Q3          max
   *                        |---------------[=======|=======]-----------|
 ```
 
-**(d) Both are outliers.** Both whiskers stop short, and the min and max are both drawn as separate points.
+**(d) Both are outliers.**
+
+- Both whiskers stop short.
+- The min and max are both drawn as separate points.
 
 ```
  min (outlier)   smallest           Q1      Q2      Q3       largest      max (outlier)
@@ -121,13 +143,19 @@ Check the minimum against the lower fence and the maximum against the upper fenc
 
 > The **whisker ends** are therefore not always the min and max. They are always the most extreme values that are **inside** the fences.
 
-The same four cases, drawn to scale from the worked examples below. The dots above each box are the actual data; outliers are orange.
+The same four cases, drawn to scale from the worked examples below.
+
+- The dots above each box are the actual data.
+- Outliers are orange.
 
 ![Box plots for the four cases: no outliers, max is an outlier, min is an outlier, both are outliers](figures/box_plot_outliers.png)
 
 ### Worked example for case (a) - Example 3 data, no outliers
 
-Using Example 3 from Section 2: min = 5, $Q_1 = 8$, $Q_2 = 13$, $Q_3 = 16$, max = 27, fences $[-4, 28]$. Both 5 and 27 are inside the fences, so the whiskers reach the min and the max.
+Using Example 3 from Section 2: min = 5, $Q_1 = 8$, $Q_2 = 13$, $Q_3 = 16$, max = 27, fences $[-4, 28]$.
+
+- Both 5 and 27 are inside the fences.
+- So the whiskers reach the min and the max.
 
 ```
                 +---------|-----+
@@ -148,7 +176,14 @@ Sorted data: 13, 16, 18 | 18, 22, 23 | 25, 28, 29 | 31, 38, 50
 - $\text{IQR} = Q_3 - Q_1 = 30 - 18 = 12$
 - Fences: $Q_1 - 1.5\,\text{IQR} = 18 - 1.5(12) = 0$ and $Q_3 + 1.5\,\text{IQR} = 30 + 1.5(12) = 48$
 
-So **50 is an outlier**. In the plot, the box runs from 18 to 30 with the median at 24. The left whisker goes down to 13, and the right whisker stops at **38**, the largest value that is not an outlier. 50 is drawn as a separate dot.
+So **50 is an outlier**.
+
+In the plot:
+
+- the box runs from 18 to 30 with the median at 24;
+- the left whisker goes down to 13;
+- the right whisker stops at **38**, the largest value that is not an outlier;
+- 50 is drawn as a separate dot.
 
 ```
                   +-----|-----+
@@ -171,7 +206,10 @@ Sorted data ($n = 11$): **2**, 15, 17, 18, 19, **20**, 21, 22, 23, 25, 26
 - $\text{IQR} = Q_3 - Q_1 = 23 - 17 = 6$
 - Fences: $Q_1 - 1.5\,\text{IQR} = 17 - 1.5(6) = 8$ and $Q_3 + 1.5\,\text{IQR} = 23 + 1.5(6) = 32$
 
-**2 is below 8, so the min is an outlier.** The left whisker stops at **15**, the smallest value that is not an outlier. The max, 26, is inside the fences, so the right whisker reaches it.
+**2 is below 8, so the min is an outlier.**
+
+- The left whisker stops at **15**, the smallest value that is not an outlier.
+- The max, 26, is inside the fences, so the right whisker reaches it.
 
 ```
                                   +-----|-----+
@@ -213,15 +251,21 @@ Change the largest value in the last data set from 26 to **40**: 2, 15, 17, 18, 
 
 ![Left-skewed, symmetric and right-skewed distributions with their mean, median and mode, and the matching box plots](figures/skewness.png)
 
-In each panel the box plot is on the same scale as the curve above it. In the skewed panels, the longer side of the box and the longer whisker point toward the tail.
+- In each panel the box plot is on the same scale as the curve above it.
+- In the skewed panels, the longer side of the box and the longer whisker point toward the tail.
 
-*The figures in this note were drawn for these notes. [`figures/make_figures.ipynb`](figures/make_figures.ipynb) recreates them with matplotlib, and SVG versions ([skewness](figures/skewness.svg), [box plots](figures/box_plot_outliers.svg), [histogram](figures/histogram_vs_bar_graph.svg)) are in the same folder.*
+*The figures in this note were drawn for these notes.*
+
+*[`figures/make_figures.ipynb`](figures/make_figures.ipynb) recreates them with matplotlib.*
+
+*SVG versions ([skewness](figures/skewness.svg), [box plots](figures/box_plot_outliers.svg), [histogram](figures/histogram_vs_bar_graph.svg)) are in the same folder.*
 
 ---
 
 ## 5. Dot plots
 
-Draw a number line and put one dot above a value each time it appears. The tallest column of dots is the **mode**.
+- Draw a number line and put one dot above a value each time it appears.
+- The tallest column of dots is the **mode**.
 
 **Example 5.** Data: 5, 8, 3, 7, 1, 5, 3, 2, 3, 3, 8, 5
 
@@ -242,7 +286,9 @@ The tallest column is above 3, so the **mode is 3**.
 
 ## 6. Stem-and-leaf plots
 
-Split each number into a **stem** (the leading digit or digits) and a **leaf** (the last digit). Write the leaves in order, and keep a stem even if it has no leaves. Always add a **key**.
+- Split each number into a **stem** (the leading digit or digits) and a **leaf** (the last digit).
+- Write the leaves in order, and keep a stem even if it has no leaves.
+- Always add a **key**.
 
 **Example 6.** Data: 4, 9, 13, 13, 17, 21, 36, 38, 38, 56
 
@@ -282,7 +328,9 @@ Key: 1 | 6 = 1.6
 
 ## 7. Frequency tables and the mean
 
-A **frequency table** lists each value and how many times it occurs. Multiplying each value by its frequency lets you find the mean without writing every number out:
+A **frequency table** lists each value and how many times it occurs.
+
+Multiplying each value by its frequency lets you find the mean without writing every number out:
 
 $$\bar x = \frac{\sum (x \cdot f)}{\sum f}$$
 
@@ -304,7 +352,9 @@ $$\bar x = \frac{\sum x f}{\sum f} = \frac{100}{12} \approx 8.33$$
 
 ## 8. Histograms
 
-A **histogram** looks like a bar graph, but its bars **touch**. Each bar covers a range of values (a *class*), and its height is the frequency. A bar graph has gaps between its bars and is used for separate categories.
+- A **histogram** looks like a bar graph, but its bars **touch**.
+- Each bar covers a range of values (a *class*), and its height is the frequency.
+- A bar graph has gaps between its bars and is used for separate categories.
 
 **Example 10.** Test scores: 65, 72, 93, 68, 76, 98, 84, 85, 79, 88, 90, 82, 83, 87, 78
 
@@ -322,9 +372,14 @@ Then draw adjacent bars of heights 2, 4, 6 and 3 over the classes 60-70, 70-80, 
 
 ![Histogram of the 15 test scores next to a bar graph of the same counts by letter grade](figures/histogram_vs_bar_graph.png)
 
-On the left, the histogram's bars sit on a **number line** and touch, because the classes run straight into each other (70 is where 60-69 ends and 70-79 starts). The orange ticks under the axis are the 15 individual scores, so you can see which bar each one falls into. On the right, the same counts are drawn as a **bar graph** of the letter grades D, C, B and A, which are separate categories, so the bars have gaps.
+- On the left, the histogram's bars sit on a **number line** and touch, because the classes run straight into each other (70 is where 60-69 ends and 70-79 starts).
+- The orange ticks under the axis are the 15 individual scores, so you can see which bar each one falls into.
+- On the right, the same counts are drawn as a **bar graph** of the letter grades D, C, B and A, which are separate categories, so the bars have gaps.
 
-The tallest bar is 80-89, so most students got a B. The shape has a longer tail on the low side (60s), so it leans slightly left.
+Reading the histogram:
+
+- The tallest bar is 80-89, so most students got a B.
+- The shape has a longer tail on the low side (60s), so it leans slightly left.
 
 ---
 
@@ -363,7 +418,8 @@ You can check this by writing all 20 sorted values in a row and marking every 10
    10%   20%   30%   40%   50%   60%   70%   80%   90%  100%
 ```
 
-The 60% mark sits between a 5 and a 6 (→ 5.5). The 20% mark sits between two 3s (→ 3).
+- The 60% mark sits between a 5 and a 6 (→ 5.5).
+- The 20% mark sits between two 3s (→ 3).
 
 > Textbooks and software use several slightly different percentile rules, so small differences between methods are normal.
 

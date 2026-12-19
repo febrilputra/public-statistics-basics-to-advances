@@ -5,7 +5,8 @@
 
 ## Idea
 
-**Cumulative relative frequency (CRF)** is a **running total** of the relative frequencies. For each value, it gives the fraction of the data that is **less than or equal to** that value.
+- **Cumulative relative frequency (CRF)** is a **running total** of the relative frequencies.
+- For each value, it gives the fraction of the data that is **less than or equal to** that value.
 
 $$\text{CRF}_k = \text{RF}_1 + \text{RF}_2 + \dots + \text{RF}_k$$
 
@@ -40,7 +41,9 @@ The data has 25 values with these counts (there are no 4s or 7s):
 
 ![Relative frequency bars with the cumulative relative frequency drawn as steps](figures/cumulative_relative_frequency.png)
 
-The cumulative relative frequency only changes at data values, so it is drawn as steps: flat until the next value, then a jump equal to that value's relative frequency. It never goes down and it ends at 1.00. Read it as "the fraction of the data at or below this value" (e.g. 0.80 of the values are 6 or less).
+- The cumulative relative frequency only changes at data values, so it is drawn as steps: flat until the next value, then a jump equal to that value's relative frequency.
+- It never goes down and it ends at 1.00.
+- Read it as "the fraction of the data at or below this value" (e.g. 0.80 of the values are 6 or less).
 
 ---
 

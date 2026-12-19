@@ -3,11 +3,17 @@
 > **Video:** [Probability Distribution Formulas](https://www.youtube.com/watch?v=KMLR_lOnVmI) by The Organic Chemistry Tutor
 > **Chapter:** [6 - Discrete Probability Distributions](https://www.video-tutor.net/discrete-probability-distributions.html)
 
-A reference sheet for the distributions in Chapters 6 and 7. Throughout, $p$ = probability of success and $q = 1 - p$ = probability of failure.
+A reference sheet for the distributions in Chapters 6 and 7.
+
+Throughout, $p$ = probability of success and $q = 1 - p$ = probability of failure.
 
 ![Example graphs of the binomial, geometric, Poisson, uniform and exponential distributions](figures/distribution_shapes.png)
 
-What each distribution looks like. The three discrete ones (top) give probability as the height of a bar at a whole number. The two continuous ones (bottom) give probability as the area under the curve, and the total area is always 1. The dashed lines mark each mean.
+What each distribution looks like:
+
+- The three discrete ones (top) give probability as the height of a bar at a whole number.
+- The two continuous ones (bottom) give probability as the area under the curve, and the total area is always 1.
+- The dashed lines mark each mean.
 
 ---
 
@@ -29,7 +35,11 @@ $X$ = the trial on which the **first success** happens.
 
 $$P(X = n) = q^{\,n-1}p$$
 
-*Why:* for the first success to be on trial 4, trials 1-3 must fail ($q \cdot q \cdot q$) and trial 4 must succeed ($p$), so $P(X = 4) = q^3p$.
+*Why:* for the first success to be on trial 4:
+
+- trials 1-3 must fail ($q \cdot q \cdot q$);
+- trial 4 must succeed ($p$);
+- so $P(X = 4) = q^3p$.
 
 | Probability | Formula |
 |---|---|
@@ -65,7 +75,9 @@ $$P(X = n) = \frac{\mu^n e^{-\mu}}{n!} = \frac{\lambda^n e^{-\lambda}}{n!}$$
 
 ## 4. Uniform distribution (continuous)
 
-$X$ is equally likely to be anywhere between $a$ and $b$. The graph is a **rectangle** of width $b - a$, and its total area must be 1:
+$X$ is equally likely to be anywhere between $a$ and $b$.
+
+The graph is a **rectangle** of width $b - a$, and its total area must be 1:
 
 $$\text{area} = \text{base} \times \text{height} = (b - a) \cdot f(x) = 1 \;\Rightarrow\; f(x) = \frac{1}{b - a}$$
 
@@ -83,7 +95,10 @@ For example, $P(a \le X \le c) = \dfrac{c - a}{b - a}$ and $P(c \le X \le b) = \
 
 ## 5. Exponential distribution (continuous)
 
-Waiting times. $\lambda$ = rate parameter, and $\mu = 1/\lambda$.
+Waiting times.
+
+- $\lambda$ = rate parameter.
+- $\mu = 1/\lambda$.
 
 $$f(x) = \lambda e^{-\lambda x}, \quad x \ge 0$$
 
