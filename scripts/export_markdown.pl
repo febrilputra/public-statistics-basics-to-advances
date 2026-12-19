@@ -11,11 +11,19 @@
 #   perl scripts/export_markdown.pl                       # every chapter
 #   perl scripts/export_markdown.pl 09_confidence_intervals 05_introduction_to_probability
 # Set CHROME to the chrome.exe path if Chrome is not in the default location.
+#
+# Your annotations survive an update. If a PDF you are about to replace has notes
+# drawn on it (pen, highlights, text boxes, from Drawboard PDF, Acrobat, Edge...),
+# scripts/carry_annotations.py moves each one onto the same words or figure in the
+# new PDF; notes whose text or figure changed go on a page at the end. That step
+# needs Python with PyMuPDF (pip install pymupdf); set PYTHON to that python.exe if
+# it is not found. Without it, an annotated PDF is kept as <name>.before_update.pdf.
 use strict; use warnings;
 use MIME::Base64 qw(encode_base64);
 use File::Basename qw(dirname);
 use File::Spec;
 use Cwd qw(abs_path);
+use File::Copy qw(copy);
 
 my $ROOT = dirname(dirname(abs_path(__FILE__)));
 my $WORK = (($ENV{TEMP} // File::Spec->tmpdir) =~ tr{\\}{/}r) . '/stats-markdown-export';
@@ -107,8 +115,42 @@ $JS</script></body></html>
 HTML
 }
 
+# Python with PyMuPDF, for carrying annotations over (first that works: $PYTHON, a nearby .venv, python, py).
+my $PYTHON;
+sub python {
+  return $PYTHON if defined $PYTHON;
+  $PYTHON = '';
+  for my $py (grep { defined && length } $ENV{PYTHON},
+              map({ ("$ROOT/$_/Scripts/python.exe", "$ROOT/$_/bin/python") } '.venv', '../.venv', '../../.venv'),
+              'python', 'python3', 'py') {
+    next if $py =~ m{[\\/]} && !-e $py;
+    if (system($py, '-c', 'import pymupdf') == 0 or system($py, '-c', 'import fitz') == 0) { $PYTHON = $py; last }
+  }
+  warn "  (no Python with PyMuPDF found: annotated PDFs will be kept as *.before_update.pdf; pip install pymupdf)\n" unless $PYTHON;
+  return $PYTHON;
+}
+
+sub looks_annotated {
+  my $raw = slurp(shift);
+  return $raw =~ m{/Subtype\s*/(?:Ink|Highlight|FreeText|Underline|StrikeOut|Squiggly|Square|Circle|Line|Polygon|PolyLine|Stamp|Caret)\b};
+}
+
+# Move the notes drawn on the previous PDF onto the new one (see scripts/carry_annotations.py).
+sub carry_annotations {
+  my ($prev, $pdf) = @_;
+  my $py = python();
+  return if $py && system($py, "$ROOT/scripts/carry_annotations.py", winpath($prev), winpath($pdf)) == 0;
+  return unless looks_annotated($prev);
+  (my $keep = $pdf) =~ s/\.pdf$/.before_update.pdf/;
+  copy($prev, $keep);
+  print "    your annotated copy was kept as ", $keep =~ s{.*/}{}r, "\n";
+}
+
 sub print_pdf {
   my ($html, $pdf) = @_;
+  my $prev = "$WORK/previous.pdf";
+  unlink $prev;
+  copy($pdf, $prev) if -s $pdf;
   unlink $pdf;
   my @cmd = ($CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
     '--generate-pdf-document-outline', '--virtual-time-budget=20000', '--run-all-compositor-stages-before-draw',
@@ -116,6 +158,8 @@ sub print_pdf {
   system(@cmd) == 0 or warn "chrome failed for $html\n";
   my $ok = -s $pdf;
   printf "  %-80s %s\n", $pdf =~ s{.*/([^/]+/[^/]+/[^/]+)$}{$1}r, $ok ? sprintf('%d KB', $ok / 1024) : 'MISSING';
+  if (!$ok && -s $prev) { copy($prev, $pdf); print "    (kept the previous PDF)\n"; }
+  carry_annotations($prev, $pdf) if $ok && -s $prev;
   return $ok;
 }
 

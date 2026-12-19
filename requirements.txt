@@ -3,3 +3,5 @@
 numpy==2.5.3
 scipy==1.18.1
 matplotlib==3.11.2
+# Keeps your PDF annotations when a lesson is exported again (scripts/carry_annotations.py).
+pymupdf==2.1

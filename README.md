@@ -210,6 +210,7 @@ Other tools (they need Perl and Google Chrome, and an internet connection for th
 
 - `perl formula_sheet/00_febril/make_formula_sheet.pl` rebuilds the formula sheet HTML and PDF.
 - `perl scripts/export_markdown.pl` exports every lesson to its chapter's `pdf_version/` folder. Add a folder name, e.g. `perl scripts/export_markdown.pl 14_multiple_regression`, for one chapter.
+- **Your PDF annotations survive updates.** If you draw on a lesson PDF (pen, highlights, text boxes, in Drawboard PDF, Acrobat or Edge) and that lesson is exported again, `scripts/carry_annotations.py` moves each note onto the same words or figure in the new PDF, even if they moved down or to another page. Notes whose text or figure changed are not guessed into place: they go, as a picture with the old text around them, on a page headed "Notes kept from an earlier version" at the end of that PDF. Needs Python with PyMuPDF (`pip install pymupdf`); set `PYTHON` to its `python.exe` if it is not found. Save in your PDF app without flattening the annotations.
 - `python scripts/check_links.py` checks that every local link and image in the notes exists. GitHub Actions runs it, together with the figure scripts, on every push.
 
 ## Archived chapters
