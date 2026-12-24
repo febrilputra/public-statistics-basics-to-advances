@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14_multiple_regression</title>
+<style>
+:root{--blue:#0072B2;--orange:#D55E00;--green:#009E73;--red:#C0392B;--ink:#222;--muted:#5a5f66;--line:#dfe3e8;--bg:#f4f6f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;color-scheme:light}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--blue)}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav div{max-width:1180px;margin:auto;padding:8px 20px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px}
+nav a:hover{background:var(--bg)}
+nav a.on{background:var(--blue);color:#fff}
+header,main,footer{max-width:1180px;margin:auto;padding:0 20px}
+header{padding-top:30px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px}
+header ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.chapters{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:14.5px}
+.chapters>*{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;text-decoration:none}
+.chapters b{border-color:var(--blue);color:var(--blue)}
+section{margin-top:44px}
+h2{font-size:24px;margin:0 0 4px}
+.btn{display:inline-block;border:1px solid #b9c0c8;border-radius:8px;padding:6px 14px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+a.btn:hover{border-color:var(--blue);background:var(--bg)}
+.btn.pdf{border-color:var(--blue);color:var(--blue)}
+button.btn{cursor:pointer;font-family:inherit;line-height:inherit}
+.btn.notes{border-color:#007a5a;color:#007a5a}
+.btn.off{color:#6b7280;border-style:dashed;background:none}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:18px}
+.pager .btn span,.pager small{display:block}
+.pager small{font-weight:400;font-size:13px;color:var(--muted)}
+.pager .pdfs{text-align:center}
+.pager .next{text-align:right}
+.lesson{font-size:14.5px;color:var(--muted);margin:8px 0 14px}
+.lesson{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#pdf{position:fixed;inset:0 0 0 auto;width:50vw;z-index:20;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column}
+#pdf[hidden],#tip[hidden]{display:none}
+#pdf .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+#pdf .bar b{flex:1}
+#pdf iframe{flex:1;width:100%;border:0}
+body.split{padding-right:50vw}
+#tip{position:fixed;left:20px;bottom:20px;z-index:30;max-width:min(560px,calc(100vw - 40px));background:#fff;border:1px solid var(--blue);border-radius:12px;padding:14px 18px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:14.5px}
+#tip p,#tip ul{margin:6px 0}
+#tip ul{padding-left:20px}
+#tip code{display:block;background:var(--bg);padding:8px 10px;border-radius:6px;margin:6px 0;overflow-wrap:anywhere;user-select:all}
+@media(max-width:1000px){#pdf{width:100vw;border:0}body.split{padding-right:0}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 22px}
+h3{font-size:19px;margin:0 0 6px}
+.card ul{margin:4px 0 0;padding-left:20px}
+.idea{max-width:80ch}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px 26px;margin:16px 0 6px;padding:14px 16px;background:var(--bg);border-radius:10px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl input[type=range]{width:100%;accent-color:var(--blue);margin:4px 0 0;height:24px;cursor:pointer}
+.ctl select,.ctl input[type=text]{width:100%;margin-top:4px;padding:6px 8px;font:inherit;font-size:14.5px;border:1px solid #b9c0c8;border-radius:7px;background:#fff;color:var(--ink)}
+.ctl input.bad{border-color:var(--red);outline-color:var(--red)}
+.ctl.check label{justify-content:flex-start;align-items:center;cursor:pointer;height:100%}
+.ctl.check input{width:18px;height:18px;accent-color:var(--blue)}
+.ctl[hidden]{display:none}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:8px;border:1px solid #b9c0c8;background:#fff;color:var(--ink);cursor:pointer}
+button.play{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button.play.running{background:var(--orange);border-color:var(--orange)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #56B4E9;outline-offset:2px}
+canvas{display:block;width:100%;touch-action:pan-y}
+canvas.drag{cursor:ew-resize}
+.hint{font-size:13.5px;color:var(--muted);margin:2px 0 0}
+.read{margin-top:12px;padding:12px 16px;border-left:4px solid var(--blue);background:#f7fafc;border-radius:0 8px 8px 0;font-variant-numeric:tabular-nums;overflow-x:auto}
+.read p{margin:3px 0}
+.read table{border-collapse:collapse;margin:8px 0;font-size:14.5px}
+.read th,.read td{border:1px solid var(--line);padding:4px 11px;text-align:center;background:#fff}
+.tb{overflow-x:auto}
+.read td.hi{background:#FBE3D6;font-weight:700}
+.read th{background:var(--bg)}
+.m{font-family:Cambria,"Times New Roman",serif;font-size:1.08em}
+.fr{display:inline-block;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px}
+.fr>span{display:block;padding:0 4px}
+.fr>span:first-child{border-bottom:1.3px solid currentColor}
+.int{font-size:1.75em;line-height:1;vertical-align:middle}
+.lim{display:inline-flex;flex-direction:column;justify-content:space-between;height:3em;font-size:.72em;line-height:1.1;vertical-align:middle;margin:0 5px 0 1px}
+.case{margin:10px 0;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.case.on{border-color:var(--orange);box-shadow:inset 4px 0 0 var(--orange)}
+.parts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}
+.part{border:1px dashed #b9c0c8;border-radius:8px;padding:2px 10px 5px;color:var(--muted);text-align:center}
+.part small{display:block;font-size:13px}
+.part.keep{border:1.5px solid var(--orange);background:#FDF1E9;color:var(--ink)}
+.part.keep small{color:#8a2f00;font-weight:600}
+.steps{display:grid;grid-template-columns:max-content 1fr;gap:6px 28px;align-items:center;margin-top:4px}
+.steps small{font-size:14px;color:var(--muted)}
+.pill{display:inline-block;background:#e3e8ee;border-radius:20px;padding:1px 12px;font-weight:600;font-size:14.5px;margin-right:6px}
+.pill.yes{background:#D5EFE6;color:#00543d}
+.pill.no{background:#FBE3D6;color:#8a2f00}
+.try{margin-top:14px}
+.try b{font-size:15px}
+footer{padding:20px 20px 50px;color:var(--muted);font-size:14.5px}
+@media(max-width:640px){.steps{grid-template-columns:1fr;gap:2px}.steps small{margin-bottom:8px}}
+@media(max-width:640px){header,main,footer{padding-left:12px;padding-right:12px}.card{padding:16px 13px}.pager{gap:8px;grid-template-columns:1fr 1fr}.pager .pdfs{grid-column:1/3;grid-row:2}.pager .btn{padding:6px 9px}.pager small{font-size:12px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<script>
+const COURSE = {"name": "Statistics", "scheme": "statistics-notes", "chapters": [{"name": "Introduction to Statistics", "dir": "01_introduction_to_statistics", "short": "0-1-introduction_to_statistics"}, {"name": "Graphs and Tables", "dir": "02_graphs_and_tables", "short": "0-2-graphs_and_tables"}, {"name": "Central Tendency", "dir": "03_central_tendency", "short": "0-3-central_tendency"}, {"name": "Measures of Position", "dir": "04_measures_of_position", "short": "0-4-measures_of_position"}, {"name": "Introduction to Probability", "dir": "05_introduction_to_probability", "short": "0-5-introduction_to_probability"}, {"name": "Discrete Probability Distributions", "dir": "06_discrete_probability_distributions", "short": "0-6-discrete_probability_distributions"}, {"name": "Continuous Distributions", "dir": "07_continuous_distributions", "short": "0-7-continuous_distributions"}, {"name": "Normal Probability Distributions", "dir": "08_normal_probability_distributions", "short": "0-8-normal_probability_distributions"}, {"name": "Confidence Intervals", "dir": "09_confidence_intervals", "short": "0-9-confidence_intervals"}, {"name": "Hypothesis Testing - 1 Sample", "dir": "10_hypothesis_testing-1_sample", "short": "0-10-hypothesis_testing_1_sample"}, {"name": "Hypothesis Testing - 2 Samples", "dir": "11_hypothesis_testing-2_samples", "short": "0-11-hypothesis_testing_2_samples"}, {"name": "The Chi-Square Distribution", "dir": "12_the_chi-square_distribution", "short": "0-12-the_chi_square_distribution"}, {"name": "Regression & Correlation", "dir": "13_regression_and_correlation", "short": "0-13-regression_and_correlation"}, {"name": "Multiple Regression", "dir": "14_multiple_regression", "short": "0-14-multiple_regression"}, {"name": "Power and Power Analysis", "dir": "15_power_and_power_analysis", "short": "0-15-power_and_power_analysis"}, {"name": "P-Value Pitfalls and Multiple Testing", "dir": "16_p_value_pitfalls", "short": "0-16-p_value_pitfalls"}, {"name": "ANOVA and ANCOVA", "dir": "17_anova_and_ancova", "short": "0-17-anova_and_ancova"}, {"name": "Mathematical and Python Prerequisites", "dir": "18_prerequisites", "short": "0-18-prerequisites"}]};
+/* Small engine for the interactive chapter pages: controls, play buttons, and a canvas plot.
+   A chapter calls Lab.page({...}); each card has controls, draw(g, p) and read(p). */
+const C = {blue:'#0072B2', orange:'#D55E00', green:'#009E73', yellow:'#E69F00', sky:'#56B4E9', pink:'#CC79A7',
+  red:'#C0392B', ink:'#222222', muted:'#5a5f66', grid:'#e9ecef', axis:'#8a9097'};
+const SER = [C.blue, C.orange, C.green, C.pink, C.yellow, C.sky, C.red, '#6A51A3'];
+const PI = Math.PI, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const u = t => t >= -1e-9 ? 1 : 0;                                   // unit step
+const range = (a, b) => Array.from({length: Math.max(0, b - a + 1)}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const sum = a => a.reduce((s, v) => s + v, 0);
+function num(v, d = 2) {                                             // tidy number with a real minus sign
+  if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '?';
+  if (Math.abs(v) >= 1e5) return v.toExponential(1).replace('e+', '×10^').replace('-', '−');
+  let s = (+v.toFixed(d)).toString(); if (s === '-0') s = '0';
+  if (s === '0' && d >= 3 && Math.abs(v) > 1e-9) return '≈0';
+  return s.replace('-', '−');
+}
+const sgn = (v, d) => v < 0 ? '− ' + num(-v, d) : '+ ' + num(v, d);    // "+ 3" or "− 3"
+const area = (f, a, b, n = 2000) => { let s = 0, h = (b - a) / n; for (let i = 0; i < n; i++) s += f(a + (i + .5) * h); return s * h; };
+const conv = (x, h) => { const y = Array(x.length + h.length - 1).fill(0); x.forEach((a, i) => h.forEach((b, j) => y[i + j] += a * b)); return y; };
+const EX = a => a === 0 ? '1' : `e<sup>${a > 0 ? '−' : ''}${Math.abs(a) === 1 ? '' : num(Math.abs(a))}t</sup>`;               // e^(−at), tidy
+const tidy = s => String(s).replace(/(^|[+−=(>] ?)1 ?(?=e<sup>)/g, '$1').replace(/([+−(] )1(?=s\b)/g, '$1');      // 1 e^… → e^…, 1s → s
+const M = s => `<span class="m">${tidy(s)}</span>`;
+const FR = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const LIM = (lo, hi) => `<span class="lim"><span>${hi}</span><span>${lo}</span></span>`, INT = (lo, hi) => `<span class="int">∫</span>${LIM(lo, hi)}`;   // integral sign with its limits
+const YES = s => `<span class="pill yes">✓ ${s}</span>`, NO = s => `<span class="pill no">✗ ${s}</span>`;
+const TABLE = (head, rows, hi) => `<div class="tb"><table>${head ? `<tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>` : ''}${rows.map((r, i) => `<tr>${r.map((c, j) => `<td${hi && hi(i, j) ? ' class="hi"' : ''}>${typeof c === 'number' ? num(c, 4) : c}</td>`).join('')}</tr>`).join('')}</table></div>`;   // hi(row, col): highlight that cell
+const rng = seed => { let a = seed * 2654435761 >>> 0; const r = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; r.n = (m = 0, s = 1) => m + s * Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * PI * r()); return r; };   // r() is uniform on 0…1, r.n(m, s) is normal; same seed, same numbers
+const TAG = s => `<span class="pill">${s}</span>`;
+const P = (...a) => a.filter(Boolean).map(s => `<p>${s}</p>`).join('');
+
+// complex numbers as [re, im]
+const Z = {add: (a, b) => [a[0] + b[0], a[1] + b[1]], sub: (a, b) => [a[0] - b[0], a[1] - b[1]], mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]],
+  div: (a, b) => { const d = b[0] ** 2 + b[1] ** 2; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, abs: a => Math.hypot(a[0], a[1]), arg: a => Math.atan2(a[1], a[0]), exp: t => [Math.cos(t), Math.sin(t)],
+  roots: (b, c) => { const d = b * b - 4 * c; return d >= 0 ? [[(-b + Math.sqrt(d)) / 2, 0], [(-b - Math.sqrt(d)) / 2, 0]] : [[-b / 2, Math.sqrt(-d) / 2], [-b / 2, -Math.sqrt(-d) / 2]]; },
+  str: (a, d = 2) => Math.abs(a[1]) < 1e-9 ? num(a[0], d) : `${num(a[0], d)} ${sgn(a[1], d).replace(' ', ' j')}`,
+  pair: (r, d = 2) => Math.abs(r[0][1]) > 1e-9 ? `${num(r[0][0], d)} ± j${num(Math.abs(r[0][1]), d)}` : Math.abs(r[0][0] - r[1][0]) < 1e-9 ? `${num(r[0][0], d)} (twice)` : `${num(r[0][0], d)} and ${num(r[1][0], d)}`};
+const DEG = 180 / PI, sinc = v => Math.abs(v) < 1e-9 ? 1 : Math.sin(PI * v) / (PI * v), dB = v => 20 * Math.log10(Math.max(v, 1e-12));
+const lerp = (y, dt, a = 0) => t => { const i = (t - a) / dt; if (i < 0) return NaN; const j = Math.min(y.length - 2, Math.floor(i)); return y[j] + (y[j + 1] - y[j]) * Math.min(1, i - j); };
+function ode2(a1, a0, f, y0, v0, T, dt = .005) {                      // y'' + a1 y' + a0 y = f(t), returns [y(t), y'(t)]
+  let y = y0, v = v0; const Y = [y], V = [v], g = (t, y, v) => f(t) - a1 * v - a0 * y;
+  for (let t = 0; t < T; t += dt) { const h = dt, e = t + 1e-9, k1 = v, l1 = g(e, y, v), k2 = v + h * l1 / 2, l2 = g(e + h / 2, y + h * k1 / 2, k2), k3 = v + h * l2 / 2, l3 = g(e + h / 2, y + h * k2 / 2, k3), k4 = v + h * l3, l4 = g(e + h * .999, y + h * k3, k4);
+    y += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6; v += h * (l1 + 2 * l2 + 2 * l3 + l4) / 6; Y.push(y); V.push(v); } return [lerp(Y, dt), lerp(V, dt)];
+}
+
+function ticks(a, b, n) {
+  const raw = (b - a) / n, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p;
+  const st = (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p, out = [];
+  for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + st * 1e-6; v += st) out.push(Math.abs(v) < st * 1e-6 ? 0 : v);
+  return out;
+}
+
+const parts = s => String(s).split(/_\{([^}]*)\}/);                      // odd items are subscripts
+function wide(c, s) { const f = c.font, z = parseFloat(f.match(/([\d.]+)px/)[1]); let w = 0; parts(s).forEach((q, i) => { c.font = i % 2 ? f.replace(/[\d.]+px/, z * .76 + 'px') : f; w += c.measureText(q).width; }); c.font = f; return w; }
+function put(c, s, x, y, halo) { const f = c.font, z = parseFloat(f.match(/([\d.]+)px/)[1]); parts(s).forEach((q, i) => { c.font = i % 2 ? f.replace(/[\d.]+px/, z * .76 + 'px') : f; const Y = i % 2 ? y + z * .28 : y; if (halo) c.strokeText(q, x, Y); c.fillText(q, x, Y); x += c.measureText(q).width; }); c.font = f; }
+
+class Axis {
+  constructor(g, r, o) {
+    Object.assign(this, {g, c: g.c, r, o, series: []});
+    [this.x0, this.x1] = o.x; [this.y0, this.y1] = o.y;
+    if (o.equal) {                                                    // same scale on both axes (circles stay round)
+      const s = Math.max((this.x1 - this.x0) / r.w, (this.y1 - this.y0) / r.h);
+      const cx = (this.x0 + this.x1) / 2, cy = (this.y0 + this.y1) / 2;
+      this.x0 = cx - s * r.w / 2; this.x1 = cx + s * r.w / 2; this.y0 = cy - s * r.h / 2; this.y1 = cy + s * r.h / 2;
+    }
+    const c = this.c; c.save(); c.font = g.font(12.5); c.lineWidth = 1;
+    const dec = t => t.length > 1 ? Math.max(0, Math.min(6, Math.ceil(-Math.log10(Math.abs(t[1] - t[0])) - 1e-9) + 1)) : 2, tick = (v, d) => num(Math.abs(v) < 1e-9 ? 0 : +v.toFixed(d), Math.min(d, 6)).replace('≈0', '0');
+    const xt = o.xt || ticks(this.x0, this.x1, clamp(r.w / 62, 3, 12)), yt = o.yt || ticks(this.y0, this.y1, clamp(r.h / 42, 2, 8));
+    c.strokeStyle = C.grid; c.beginPath();
+    if (!o.bare) {
+      for (const v of xt) { const X = this.X(v); c.moveTo(X, r.y); c.lineTo(X, r.y + r.h); }
+      for (const v of yt) { const Y = this.Y(v); c.moveTo(r.x, Y); c.lineTo(r.x + r.w, Y); }
+      c.stroke();
+      c.strokeStyle = C.axis; c.beginPath();
+      if (this.y0 <= 0 && this.y1 >= 0) { c.moveTo(r.x, this.Y(0)); c.lineTo(r.x + r.w, this.Y(0)); }
+      if (!o.cat && this.x0 <= 0 && this.x1 >= 0) { c.moveTo(this.X(0), r.y); c.lineTo(this.X(0), r.y + r.h); }
+      c.stroke();
+      c.fillStyle = C.muted; c.textAlign = 'center'; c.textBaseline = 'top';
+      for (const v of xt) { const s = o.xf ? o.xf(v) : tick(v, dec(xt)); c.fillText(s, Math.min(this.X(v), g.w - c.measureText(s).width / 2 - 1), r.y + r.h + 5); }
+      c.textAlign = 'right'; c.textBaseline = 'middle';
+      for (const v of yt) c.fillText(o.yf ? o.yf(v) : tick(v, dec(yt)), r.x - 6, this.Y(v));
+      if (o.xl) { c.textAlign = 'right'; c.textBaseline = 'top'; c.fillStyle = C.ink; c.fillText(o.xl, r.x + r.w, r.y + r.h + 20); }
+    }
+    if (o.title) { c.font = g.font(14.5, true); c.fillStyle = C.ink; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+      let t = o.title, size = 14.5; while (wide(c, t) > r.w + 30 && size > 10) { size -= .5; c.font = g.font(size, true); }
+      put(c, t, r.x - 30, r.y - 31); }
+    c.restore();
+  }
+  X(v) { return this.r.x + (v - this.x0) / (this.x1 - this.x0) * this.r.w; }
+  Y(v) { return this.r.y + this.r.h - (v - this.y0) / (this.y1 - this.y0) * this.r.h; }
+  ix(px) { return this.x0 + (px - this.r.x) / this.r.w * (this.x1 - this.x0); }
+  iy(py) { return this.y0 + (this.r.y + this.r.h - py) / this.r.h * (this.y1 - this.y0); }
+  clip(fn) { const c = this.c, r = this.r; c.save(); c.beginPath(); c.rect(r.x - 1, r.y - 1, r.w + 2, r.h + 2); c.clip(); fn(c); c.restore(); }
+  reg(name, color, fn, kind) { if (name) this.series.push({name, color, fn, kind}); }
+  path(f, a, b) {
+    const c = this.c, n = Math.max(2, Math.round((this.X(b) - this.X(a)) * 1.5)), lim = this.r.h * 6; let pen = false; c.beginPath();
+    for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x); if (y === null || isNaN(y)) { pen = false; continue; }
+      const Y = clamp(this.Y(y), this.r.y - lim, this.r.y + lim); pen ? c.lineTo(this.X(x), Y) : c.moveTo(this.X(x), Y); pen = true; }
+  }
+  line(f, color, o = {}) {                                            // f: function or [[x,y],...]
+    this.clip(c => { c.strokeStyle = color; c.lineWidth = o.w || 2.4; c.globalAlpha = o.a ?? 1; c.lineJoin = 'round'; if (o.dash) c.setLineDash(o.dash);
+      if (typeof f === 'function') { const a = Math.max(o.from ?? this.x0, this.x0), b = Math.min(o.to ?? this.x1, this.x1); if (b > a) { this.path(f, a, b); c.stroke(); } }
+      else { c.beginPath(); f.forEach(([x, y], i) => i ? c.lineTo(this.X(x), this.Y(y)) : c.moveTo(this.X(x), this.Y(y))); c.stroke(); } });
+    if (typeof f === 'function') this.reg(o.name, color, x => (x < (o.from ?? -1e9) || x > (o.to ?? 1e9)) ? null : f(x), o.dash ? 'dash' : 'line');
+    else if (o.name) this.series.push({name: o.name, color, kind: o.dash ? 'dash' : 'line'});
+    return this;
+  }
+  fill(f, a, b, color, alpha = .25) {
+    a = Math.max(a, this.x0); b = Math.min(b, this.x1); if (b <= a) return this;
+    this.clip(c => { this.path(f, a, b); c.lineTo(this.X(b), this.Y(0)); c.lineTo(this.X(a), this.Y(0)); c.closePath(); c.fillStyle = color; c.globalAlpha = alpha; c.fill(); }); return this;
+  }
+  rect(x, y, w, h, color, alpha = .25, edge) {
+    this.clip(c => { c.fillStyle = color; c.globalAlpha = alpha; const X = this.X(x), Y = this.Y(y + h), W = this.X(x + w) - X, H = this.Y(y) - Y; c.fillRect(X, Y, W, H);
+      if (edge) { c.globalAlpha = 1; c.strokeStyle = edge; c.lineWidth = 1.2; c.strokeRect(X, Y, W, H); } }); return this;
+  }
+  stem(ns, xs, color, o = {}) {
+    this.clip(c => { c.globalAlpha = o.a ?? 1; ns.forEach((n, i) => { const v = xs[i]; if (v === null || v === undefined || isNaN(v)) return;
+      const X = this.X(n + (o.dx || 0)), Y = this.Y(v); c.strokeStyle = color; c.lineWidth = o.w || 2.4; c.beginPath(); c.moveTo(X, this.Y(0)); c.lineTo(X, Y); c.stroke();
+      c.beginPath(); c.arc(X, Y, o.r || 5, 0, 7); c.fillStyle = o.open ? '#fff' : color; c.fill(); c.lineWidth = o.open ? 2 : 1.5; c.strokeStyle = o.open ? color : '#fff'; c.stroke(); }); });
+    this.reg(o.name, color, x => { const i = ns.indexOf(Math.round(x)); return i < 0 ? null : xs[i]; }, 'stem'); return this;
+  }
+  bars(xs, hs, color, o = {}) {                                       // xs: centres, o.w: width in x units, color: one colour or fn(i); o.base: start of each bar
+    const w = o.w || .8, base = i => o.base ? o.base[i] : 0; this.clip(c => { hs.forEach((h, i) => { if (!h) return; const X = this.X(xs[i] - w / 2 + (o.dx || 0)), W = this.X(xs[i] + w / 2 + (o.dx || 0)) - X, Y0 = this.Y(base(i)), Y1 = this.Y(base(i) + h), gap = o.touch ? .5 : 0; c.globalAlpha = o.a ?? .85; c.fillStyle = typeof color === 'function' ? color(i) : color; c.fillRect(X + gap, Math.min(Y0, Y1), Math.max(1, W - 2 * gap), Math.abs(Y1 - Y0)); }); });
+    if (o.name) this.reg(o.name, typeof color === 'function' ? color(0) : color, x => { const i = xs.findIndex(v => Math.abs(v + (o.dx || 0) - x) <= w / 2); return i < 0 ? null : hs[i]; }, 'bar'); return this;
+  }
+  pts(ps, color, o = {}) { this.clip(c => { c.globalAlpha = o.a ?? 1; ps.forEach(([x, y]) => { c.beginPath(); c.arc(this.X(x), this.Y(y), o.r || 5, 0, 7); c.fillStyle = o.open ? '#fff' : color; c.fill(); c.lineWidth = o.open ? 2 : 1.2; c.strokeStyle = o.open ? color : '#fff'; c.stroke(); }); }); if (o.name) this.series.push({name: o.name, color, kind: 'stem'}); return this; }   // scatter plot
+  box(y, q, color, o = {}) { const h = o.h || .5, [mn, q1, md, q3, mx] = q; this.rect(q1, y - h / 2, q3 - q1, h, color, .22, color); for (const [a, b] of [[mn, q1], [q3, mx]]) this.line([[a, y], [b, y]], color, {w: 2}); for (const v of [mn, mx]) this.line([[v, y - h / 4], [v, y + h / 4]], color, {w: 2}); this.line([[md, y - h / 2], [md, y + h / 2]], color, {w: 3.5}); (o.out || []).forEach(v => this.ring(v, y, color, 4.5)); if (o.name) this.series.push({name: o.name, color, kind: 'line'}); return this; }   // box plot at height y; q = [whisker, Q1, median, Q3, whisker]
+  dot(x, y, color, o = {}) { this.clip(c => { c.beginPath(); c.arc(this.X(x), this.Y(y), o.r || 6.5, 0, 7); c.fillStyle = color; c.fill(); c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke(); }); return this; }
+  cross(x, y, color = C.red, s = 7) { const c = this.c, X = this.X(x), Y = this.Y(y); this.clip(() => { for (const [q, w] of [['#fff', 6], [color, 3]]) { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); c.moveTo(X - s, Y - s); c.lineTo(X + s, Y + s); c.moveTo(X + s, Y - s); c.lineTo(X - s, Y + s); c.stroke(); } }); return this; }
+  ring(x, y, color = C.blue, s = 7) { const c = this.c; this.clip(() => { c.beginPath(); c.arc(this.X(x), this.Y(y), s, 0, 7); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = color; c.lineWidth = 3; c.stroke(); }); return this; }
+  circle(r = 1, color = C.axis, o = {}) { return this.line(range(0, 120).map(i => [r * Math.cos(i * PI / 60), r * Math.sin(i * PI / 60)]), color, {w: 1.5, ...o}); }
+  arrow(x0, y0, x1, y1, color, o = {}) {
+    const c = this.c, X0 = this.X(x0), Y0 = this.Y(y0), X1 = this.X(x1), Y1 = this.Y(y1), L = Math.hypot(X1 - X0, Y1 - Y0); if (L < 1) return this;
+    const a = Math.atan2(Y1 - Y0, X1 - X0), h = Math.min(o.head || 11, L); c.save(); c.globalAlpha = o.a ?? 1; c.strokeStyle = c.fillStyle = color; c.lineWidth = o.w || 2.6; if (o.dash) c.setLineDash(o.dash);
+    c.beginPath(); c.moveTo(X0, Y0); c.lineTo(X1 - h * .7 * Math.cos(a), Y1 - h * .7 * Math.sin(a)); c.stroke(); c.setLineDash([]);
+    c.beginPath(); c.moveTo(X1, Y1); c.lineTo(X1 - h * Math.cos(a - .42), Y1 - h * Math.sin(a - .42)); c.lineTo(X1 - h * Math.cos(a + .42), Y1 - h * Math.sin(a + .42)); c.fill(); c.restore();
+    if (o.name) this.series.push({name: o.name, color, kind: 'line'}); return this;
+  }
+  vline(x, color, o = {}) { if (x < this.x0 - 1e-9 || x > this.x1 + 1e-9) return this; this.line([[x, this.y0], [x, this.y1]], color, {w: o.w || 1.8, dash: o.solid ? null : [6, 5]});
+    if (o.text) this.text(x, this.y1, o.text, {dx: (x - this.x0) > .72 * (this.x1 - this.x0) ? -6 : 6, dy: 4, align: (x - this.x0) > .72 * (this.x1 - this.x0) ? 'right' : 'left', base: 'top', bold: true}); return this; }
+  hline(y, color, o = {}) { this.line([[this.x0, y], [this.x1, y]], color, {w: o.w || 1.8, dash: o.solid ? null : [6, 5]});
+    if (o.text) this.text(this.x1, y, o.text, {dx: -4, dy: -4, align: 'right', base: 'bottom', bold: true}); return this; }
+  text(x, y, s, o = {}) {                                             // text with a white halo, kept inside the plot
+    const c = this.c; c.save(); c.font = this.g.font(o.size || 13, o.bold); const w = wide(c, s), al = o.align || 'center';
+    let X = this.X(x) + (o.dx || 0), Y = this.Y(y) + (o.dy || 0), left = al === 'center' ? X - w / 2 : al === 'right' ? X - w : X;
+    if (!o.free) left = clamp(left, this.r.x + 2, Math.max(this.r.x + 2, this.r.x + this.r.w - w - 2));
+    c.textAlign = 'left'; c.textBaseline = o.base || 'middle'; c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = 'rgba(255,255,255,.9)'; c.fillStyle = o.color || C.ink; put(c, s, left, Y, true); c.restore(); return this;
+  }
+  finish(hover) {
+    const c = this.c, r = this.r, seen = [], g = this.g; c.save();
+    for (const s of this.series) if (!seen.some(q => q.name === s.name)) seen.push(s);
+    if (seen.length > 1 || this.o.legend) { c.font = g.font(12.5); c.textBaseline = 'middle'; c.textAlign = 'left'; let x = r.x - 30; const y = r.y - 16;
+      const full = sum(seen.map(s => wide(c, s.name) + 38)); if (full > r.w + 40) c.font = g.font(Math.max(9.5, 12.5 * (r.w + 40) / full));
+      for (const s of seen) { c.strokeStyle = c.fillStyle = s.color; c.lineWidth = 3; c.setLineDash(s.kind === 'dash' ? [5, 3] : []);
+        if (s.kind === 'stem') { c.beginPath(); c.arc(x + 8, y, 4.5, 0, 7); c.fill(); } else if (s.kind === 'bar') c.fillRect(x + 3, y - 5, 11, 10); else { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 17, y); c.stroke(); }
+        c.fillStyle = C.ink; put(c, s.name, x + 22, y); x += wide(c, s.name) + 36; } }
+    c.setLineDash([]);
+    if (hover && hover.x >= r.x && hover.x <= r.x + r.w && hover.y >= r.y && hover.y <= r.y + r.h && !this.o.nohover) {
+      let x = this.ix(hover.x); const disc = seen.length && seen.every(s => s.kind === 'stem'); if (disc) x = Math.round(x);
+      const rows = seen.filter(s => s.fn).map(s => [s, s.fn(x)]).filter(q => q[1] !== null && !isNaN(q[1]));
+      if (rows.length) { const X = this.X(x); c.strokeStyle = C.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(X, r.y); c.lineTo(X, r.y + r.h); c.stroke();
+        for (const [s, v] of rows) if (v >= this.y0 && v <= this.y1) { c.beginPath(); c.arc(X, this.Y(v), 4.5, 0, 7); c.fillStyle = s.color; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke(); }
+        const vn = (this.o.xl || 't').split(' ')[0], L = [`${vn} = ${num(this.o.xv ? this.o.xv(x) : x)}`, ...rows.map(([s, v]) => `${s.name}: ${num(v, 3)}`)]; c.font = g.font(12.5);
+        const w = Math.max(...L.map(s => wide(c, s))) + 32, h = L.length * 18 + 10, bx = X + 12 + w > g.w ? X - 12 - w : X + 12, by = clamp(hover.y - h / 2, 2, g.h - h - 2);
+        c.fillStyle = 'rgba(255,255,255,.96)'; c.strokeStyle = '#b9c0c8'; c.beginPath(); c.roundRect(bx, by, w, h, 6); c.fill(); c.stroke();
+        c.textAlign = 'left'; c.textBaseline = 'middle'; L.forEach((s, i) => { c.fillStyle = C.ink; put(c, s, bx + (i ? 22 : 9), by + 14 + i * 18); if (i) { c.fillStyle = rows[i - 1][0].color; c.fillRect(bx + 9, by + 10 + i * 18, 8, 8); } }); } }
+    c.restore();
+  }
+}
+
+const Lab = {cards: [],
+  page(ch) {
+    const names = COURSE.chapters.map(c => c.name), slug = i => COURSE.chapters[i].dir;          // COURSE is written by build.py from course.json
+    const pdf = (dir, file, name) => `<button type="button" class="btn pdf" data-pdf="../${dir}/${file}.pdf" data-name="${name}">View PDF here</button> <a class="btn pdf app" href="${COURSE.scheme}:${slug(ch.n - 1)}/${dir}/${file}.pdf">Open in PDF app</a> <a class="btn app notes" title="My own notes for ${name}. Blank lined paper until I write in it." href="${COURSE.scheme}:${slug(ch.n - 1)}/${dir}/${file.replace(/^(\d+-\d+)-/, '$1b-notes_')}.pdf">Open notes</a>`;
+    const go = (i, cls, s) => names[i] ? `<a class="btn ${cls}" href="../../${slug(i)}/interactive/${slug(i)}.html"><span>${s}</span><small>${i + 1}. ${names[i]}</small></a>` : `<span class="btn ${cls} off"><span>${s}</span><small>${i < 0 ? 'This is the first chapter' : 'This is the last chapter'}</small></span>`;
+    const pager = where => `<div class="pager" role="navigation" aria-label="Chapters, ${where}">${go(ch.n - 2, 'prev', '← Previous')}<div class="pdfs">${pdf('short_course', COURSE.chapters[ch.n - 1].short, `Short course ${ch.n}`)}<small>Short course ${ch.n}: the chapter in one short lesson</small></div>${go(ch.n, 'next', 'Next →')}</div>`;
+    document.title = `Chapter ${ch.n}: ${names[ch.n - 1]} (interactive)`;
+    const nav = document.createElement('nav'); nav.innerHTML = '<div>' + ch.lessons.map(l => `<a href="#l${l.id}">${l.id} ${l.short}</a>`).join('') + '</div>'; document.body.append(nav);
+    const head = document.createElement('header');
+    head.innerHTML = `<h1>Chapter ${ch.n}: ${names[ch.n - 1]}</h1><ul><li>Move a slider and the graph, the formula and the numbers all change together.</li><li>Press <b>Play</b> to animate. Move the pointer over a graph to read its values.</li></ul>
+      <div class="chapters">${names.map((s, i) => i + 1 === ch.n ? `<b>${i + 1}. ${s}</b>` : `<a href="../../${slug(i)}/interactive/${slug(i)}.html" title="${s}">${i + 1}</a>`).join('')}</div>${pager('top')}`; document.body.append(head);
+    const main = document.createElement('main'); document.body.append(main);
+    for (const l of ch.lessons) { const s = document.createElement('section'); s.id = 'l' + l.id;
+      s.innerHTML = `<h2>${l.id} ${l.title}</h2><p class="lesson">${pdf('detailed_course', l.file, `Lesson ${l.id}`)} <span>Full lesson ${l.id}</span></p>`; main.append(s); l.cards.forEach(c => Lab.card(s, c, l.id)); }
+    const f = document.createElement('footer'); f.innerHTML = pager('bottom') + `<p>Part of my ${COURSE.name} notes. This page works offline.</p>`; document.body.append(f);
+    Lab.pdf();
+    const links = [...nav.querySelectorAll('a')], secs = [...main.children];
+    const spy = () => { let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 160) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); }; addEventListener('scroll', spy, {passive: true}); spy();
+  },
+  pdf() {                                                             // the PDF panel beside the page, and the link to the PDF app
+    const box = document.createElement('aside'), tip = document.createElement('div'); let from = null, timer = 0; box.id = 'pdf'; box.hidden = true; box.setAttribute('aria-label', 'PDF');
+    box.innerHTML = '<div class="bar"><b></b><a class="btn" target="_blank">New tab</a><button type="button" class="btn">✕ Close</button></div><iframe title="PDF"></iframe>'; document.body.append(box);
+    tip.id = 'tip'; tip.hidden = true; tip.setAttribute('role', 'status'); document.body.append(tip);
+    const root = location.protocol === 'file:' ? decodeURIComponent(location.pathname).replace(/^\/(?=[A-Za-z]:)/, '').split('/').slice(0, -3).join('\\') + '\\' : '';
+    tip.innerHTML = '<b>Did the PDF not open in your app?</b><ul><li><b>Chrome or Edge:</b> tick <b>Always allow</b>, then click <b>Open</b>. It will not ask again.</li><li><b>VS Code:</b> a normal click is blocked there. Right-click the button and choose <b>Open Link in External Browser</b>.</li><li><b>First time on this Windows PC:</b> run this once in PowerShell. Skip it if it already said "Done":</li></ul><code></code><p><b>View PDF here</b> always works without setup.</p><button type="button" class="btn">OK</button>';
+    tip.querySelector('code').textContent = `powershell -ExecutionPolicy Bypass -File "${root}scripts\\interactive\\enable_open_in_app.ps1"`;
+    const [close, frame, tab] = [box.querySelector('button'), box.querySelector('iframe'), box.querySelector('a')], keep = f => { const s = from && from.closest('section'); f(); if (s) s.scrollIntoView(); };
+    const shut = () => { if (box.hidden) return; keep(() => { box.hidden = true; document.body.classList.remove('split'); frame.removeAttribute('src'); }); if (from) from.focus({preventScroll: true}); };
+    close.onclick = shut; tip.querySelector('button').onclick = () => tip.hidden = true; addEventListener('keydown', e => { if (e.key === 'Escape') { shut(); tip.hidden = true; } });
+    addEventListener('blur', () => clearTimeout(timer));                // the window loses focus when the app opens or the browser asks
+    document.addEventListener('click', e => { const b = e.target.closest('[data-pdf]'), a = e.target.closest('a.app');
+      if (b) { from = b; keep(() => { box.hidden = false; document.body.classList.add('split'); }); box.querySelector('b').textContent = b.dataset.name; tab.href = b.dataset.pdf; frame.src = b.dataset.pdf + '#navpanes=0&view=FitH'; close.focus({preventScroll: true}); }
+      if (a) { tip.hidden = true; clearTimeout(timer); timer = setTimeout(() => tip.hidden = false, 2000); } });
+  },
+  card(parent, d, lesson) {
+    const el = document.createElement('article'); el.className = 'card'; const p = {}, ui = {}; let raf = 0, playing = null, hover = null, axes = [], down = false;
+    el.innerHTML = `<h3>${d.title}</h3><div class="idea">${d.idea}</div><div class="controls"></div><div class="buttons"></div><canvas role="img" aria-label="${d.title.replace(/<[^>]+>/g, '')}"></canvas>${d.hint ? `<p class="hint">${d.hint}</p>` : ''}<div class="read"></div>${d.try ? `<div class="try"><b>Try this</b><ul>${d.try.map(s => `<li>${s}</li>`).join('')}</ul></div>` : ''}`;
+    parent.append(el); const box = el.querySelector('.controls'), cv = el.querySelector('canvas'), read = el.querySelector('.read'), btns = el.querySelector('.buttons');
+    const show = c => { const e = ui[c.id]; if (!e) return; if (c.type === 'select') e.inp.value = p[c.id]; else if (c.type === 'check') e.inp.checked = p[c.id]; else if (c.type === 'list') { if (document.activeElement !== e.inp) e.inp.value = p[c.id].join(', '); }
+      else { e.inp.value = p[c.id]; e.out.textContent = c.show ? c.show(p[c.id], p) : num(p[c.id], c.d ?? 2) + (c.unit ? ' ' + c.unit : ''); } };
+    const byId = id => d.controls.find(c => c.id === id);
+    const set = (id, v, raw) => { const c = byId(id); if (!c.type) { v = clamp(v, c.min, c.max); if (!raw) v = +(c.min + Math.round((v - c.min) / c.step) * c.step).toFixed(6); } p[id] = v; if (d.fix) d.fix(p, id); d.controls.forEach(show); queue(); };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    d.controls.forEach((c, i) => { p[c.id] = c.type === 'list' ? [...c.value] : c.value; const w = document.createElement('div'); w.className = 'ctl' + (c.type === 'check' ? ' check' : ''); const id = `c${Lab.cards.length}_${i}`; let inp, out;
+      if (c.type === 'select') { w.innerHTML = `<label for="${id}">${c.label}</label><select id="${id}">${c.options.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`; inp = w.querySelector('select'); inp.onchange = () => { stop(); set(c.id, inp.value); }; }
+      else if (c.type === 'check') { w.innerHTML = `<label><input type="checkbox" id="${id}"> ${c.label}</label>`; inp = w.querySelector('input'); inp.onchange = () => set(c.id, inp.checked); }
+      else if (c.type === 'list') { w.innerHTML = `<label for="${id}">${c.label}</label><input type="text" id="${id}" autocomplete="off" inputmode="text">`; inp = w.querySelector('input');
+        inp.oninput = () => { const v = inp.value.replace(/−/g, '-').split(/[,\s]+/).filter(Boolean).map(Number), ok = v.length >= (c.least || 1) && v.length <= (c.max || 8) && (!c.ok || c.ok(v)) && v.every(q => isFinite(q) && Math.abs(q) <= (c.lim || 9)); inp.classList.toggle('bad', !ok); if (ok) set(c.id, v); }; inp.onblur = () => { inp.classList.remove('bad'); show(c); }; }
+      else { w.innerHTML = `<label for="${id}"><span>${c.label}</span><output for="${id}"></output></label><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="any">`; inp = w.querySelector('input'); inp.step = c.step; out = w.querySelector('output'); inp.oninput = () => { if (playing && playing.id === c.id) stop(); set(c.id, +inp.value); }; }
+      ui[c.id] = {inp, out, w}; box.append(w); });
+    const stop = () => { if (playing) { playing.b.classList.remove('running'); playing.b.textContent = '▶ ' + playing.label; playing = null; } };
+    const plays = d.play ? [].concat(d.play) : [];
+    plays.forEach(q => { q = {...q, label: q.label || 'Play'}; const b = document.createElement('button'); b.type = 'button'; b.className = 'play'; b.textContent = '▶ ' + q.label; b.onclick = () => { if (playing && playing.b === b) return stop(); stop();
+        const c = byId(q.id), from = q.from ?? c.min, to = typeof q.to === 'function' ? q.to(p) : q.to ?? c.max; let f = (p[q.id] - from) / (to - from); if (f >= .995 || f < 0) f = 0; if (q.before) q.before(p, set);
+        playing = {id: q.id, b, label: q.label}; const me = playing; b.classList.add('running'); b.textContent = '❚❚ Pause'; let last = performance.now();
+        const tick = now => { if (playing !== me) return; f = Math.min(1, f + Math.min(.1, (now - last) / 1000) / q.secs); last = now; set(q.id, from + (to - from) * f, !q.snap); if (f >= 1) { if (q.loop) f = 0; else return stop(); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }; btns.append(b); });
+    const rb = document.createElement('button'); rb.type = 'button'; rb.textContent = 'Reset'; rb.onclick = () => { stop(); d.controls.forEach(c => p[c.id] = c.type === 'list' ? [...c.value] : c.value); d.controls.forEach(show); queue(); }; btns.append(rb);
+    function draw() {
+      raf = 0; d.controls.forEach(c => { if (c.when) ui[c.id].w.hidden = !c.when(p); });
+      const W = cv.clientWidth || 900, dpr = Math.min(2.5, devicePixelRatio || 1), narrow = W < 640, cols = narrow ? 1 : d.cols || 1, count = d.panels || (d.cols || 1) * (d.rows || 1), rows = Math.ceil(count / cols), rh = d.rowH || 270, H = rows * rh;
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px'; }
+      const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); axes = [];
+      const wide = !narrow && d.widths; const g = {c, w: W, h: H, narrow, font: (s, b) => `${b ? '600 ' : ''}${s}px "Segoe UI",system-ui,Roboto,Arial,sans-serif`,
+        ax(i, o) { const col = i % cols, row = Math.floor(i / cols), tot = wide ? sum(d.widths) : cols, x = (wide ? sum(d.widths.slice(0, col)) : col) / tot * W, w = (wide ? d.widths[col] : 1) / tot * W;
+          const a = new Axis(g, {x: x + (d.left || 40), y: row * rh + 50, w: w - (d.left || 40) - (col === cols - 1 ? 8 : 20), h: rh - 50 - 40}, o); a.i = i; axes[i] = a; return a; }};
+      d.draw(g, p); axes.forEach(a => a.finish(hover)); read.innerHTML = d.read ? d.read(p) : ''; read.hidden = !d.read;
+    }
+    const pos = e => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+    const at = q => axes.find(a => a && q.x >= a.r.x - 12 && q.x <= a.r.x + a.r.w + 12 && q.y >= a.r.y - 12 && q.y <= a.r.y + a.r.h + 12);
+    const grab = (q, start = false) => { const a = down; if (!a) return; for (const k of [].concat(d.drag || [])) { if (k.ax !== a.i) continue; if (k.fn) { const v = k.fn(p, a.ix(q.x), a.iy(q.y), start, a); if (v) { stop(); for (const id in v) set(id, v[id]); } } else if (k.list) { const L = p[k.list], c = byId(k.list), i = Math.round(a.ix(q.x)) - (k.n0 || 0); if (i >= 0 && i < L.length) { const v = [...L], lim = c.lim || 9; v[i] = clamp(Math.round(a.iy(q.y) * 2) / 2, Math.max(-lim, a.y0), Math.min(lim, a.y1)); if (!c.ok || c.ok(v)) set(k.list, v); } } else { if (k.x) { stop(); set(k.x, a.ix(q.x)); } if (k.y) set(k.y, a.iy(q.y)); } } };
+    const can = a => a && [].concat(d.drag || []).some(k => k.ax === a.i);
+    cv.addEventListener('pointerdown', e => { const a = at(pos(e)); if (can(a)) { down = a; cv.setPointerCapture(e.pointerId); hover = null; grab(pos(e), true); } });
+    cv.addEventListener('pointermove', e => { const q = pos(e); if (down) { down = axes[down.i]; return grab(q); } hover = q; cv.classList.toggle('drag', !!can(at(q))); queue(); });
+    cv.addEventListener('pointerup', () => down = false); cv.addEventListener('pointercancel', () => down = false); cv.addEventListener('pointerleave', () => { hover = null; queue(); });
+    d.controls.forEach(show); new ResizeObserver(queue).observe(cv.parentElement); draw(); Lab.cards.push({d, p, set, draw, read, el, lesson, axes: () => axes});
+  }};
+
+/* Probability functions and data summaries for the chapter pages. x can be any number, p is between 0 and 1. */
+function lgam(x) { if (x < .5) return Math.log(PI / Math.abs(Math.sin(PI * x))) - lgam(1 - x); x -= 1; const g = [.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]; let a = g[0]; for (let i = 1; i < 9; i++) a += g[i] / (x + i); const t = x + 7.5; return .5 * Math.log(2 * PI) + (x + .5) * Math.log(t) - t + Math.log(a); }
+const fact = n => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }, nCr = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }, nPr = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r *= n - i; return r; };
+function gamP(a, x) {                                                  // regularised lower incomplete gamma P(a, x)
+  if (x <= 0) return 0; const e = Math.exp(a * Math.log(x) - x - lgam(a)); if (x < a + 1) { let s = 1 / a, t = s; for (let n = 1; n < 2000; n++) { t *= x / (a + n); s += t; if (t < s * 1e-16) break; } return s * e; }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d; for (let i = 1; i < 2000; i++) { const an = -i * (i - a); b += 2; d = 1 / (an * d + b || 1e-300); c = b + an / c || 1e-300; const q = d * c; h *= q; if (Math.abs(q - 1) < 1e-15) break; } return 1 - e * h;
+}
+function betaI(x, a, b) {                                              // regularised incomplete beta I_x(a, b)
+  if (x <= 0) return 0; if (x >= 1) return 1; if (x > (a + 1) / (a + b + 2)) return 1 - betaI(1 - x, b, a); const e = Math.exp(lgam(a + b) - lgam(a) - lgam(b) + a * Math.log(x) + b * Math.log(1 - x)) / a, f = v => Math.abs(v) < 1e-300 ? 1e-300 : v; let c = 1, d = 1 / f(1 - (a + b) * x / (a + 1)), h = d;
+  for (let m = 1; m < 2000; m++) { let q = m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)); d = 1 / f(1 + q * d); c = f(1 + q / c); h *= d * c; q = -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1)); d = 1 / f(1 + q * d); c = f(1 + q / c); const s = d * c; h *= s; if (Math.abs(s - 1) < 1e-15) break; } return e * h;
+}
+const normPdf = (x, m = 0, s = 1) => Math.exp(-.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * PI)), normCdf = (x, m = 0, s = 1) => { const z = (x - m) / s, g = gamP(.5, z * z / 2) / 2; return z < -5 ? tailQ(-z) : z < 0 ? .5 - g : .5 + g; };
+const tailQ = z => { let d = 0; for (let k = 60; k > 0; k--) d = k / (z + d); return normPdf(z) / (z + d); };                          // far right tail of the normal curve
+const solve = (F, p, lo, hi) => { for (let i = 0; i < 200 && hi - lo > 1e-13 * Math.max(1, Math.abs(lo)); i++) { const m = (lo + hi) / 2; F(m) < p ? lo = m : hi = m; } return (lo + hi) / 2; };
+const normInv = (p, m = 0, s = 1) => p <= 0 ? -Infinity : p >= 1 ? Infinity : m + s * solve(normCdf, p, -40, 40);
+const tPdf = (t, v) => Math.exp(lgam((v + 1) / 2) - lgam(v / 2) - .5 * Math.log(v * PI) - (v + 1) / 2 * Math.log(1 + t * t / v)), tCdf = (t, v) => { const q = betaI(v / (v + t * t), v / 2, .5) / 2; return t > 0 ? 1 - q : q; }, tInv = (p, v) => p === .5 ? 0 : p < .5 ? -tInv(1 - p, v) : solve(t => tCdf(t, v), p, 0, 1e7);
+const chiPdf = (x, k) => x < 0 ? 0 : x === 0 ? (k < 2 ? Infinity : k === 2 ? .5 : 0) : Math.exp((k / 2 - 1) * Math.log(x) - x / 2 - k / 2 * Math.log(2) - lgam(k / 2)), chiCdf = (x, k) => gamP(k / 2, x / 2), chiInv = (p, k) => solve(x => chiCdf(x, k), p, 0, 1e4);
+const fPdf = (x, a, b) => x < 0 ? 0 : x === 0 ? (a < 2 ? Infinity : a === 2 ? 1 : 0) : Math.exp(lgam((a + b) / 2) - lgam(a / 2) - lgam(b / 2) + a / 2 * Math.log(a / b) + (a / 2 - 1) * Math.log(x) - (a + b) / 2 * Math.log(1 + a * x / b)), fCdf = (x, a, b) => x <= 0 ? 0 : betaI(a * x / (a * x + b), a / 2, b / 2), fInv = (p, a, b) => solve(x => fCdf(x, a, b), p, 0, 1e5);
+const binom = (k, n, p) => k < 0 || k > n ? 0 : p <= 0 ? +(k === 0) : p >= 1 ? +(k === n) : Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p)), poisson = (k, L) => k < 0 ? 0 : L <= 0 ? +(k === 0) : Math.exp(k * Math.log(L) - L - lgam(k + 1)), geom = (k, p) => k < 1 ? 0 : p * (1 - p) ** (k - 1);   // geom: first success on try k
+const nct = (t, v, d) => { let s = 0; const n = 400, a = 1e-9, sd = 1 / Math.sqrt(2 * v), lo = Math.max(a, 1 - 9 * sd), hi = 1 + 9 * sd, h = (hi - lo) / n; for (let i = 0; i < n; i++) { const u = lo + (i + .5) * h, lf = Math.log(2) + v / 2 * Math.log(v / 2) - lgam(v / 2) + (v - 1) * Math.log(u) - v * u * u / 2; s += normCdf(t * u - d) * Math.exp(lf) * h; } return s; };   // P(T < t) of the non-central t, for exact power
+// data
+const sorted = x => [...x].sort((a, b) => a - b), mean = x => sum(x) / x.length, median = x => { const s = sorted(x), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }, varS = x => { const m = mean(x); return sum(x.map(v => (v - m) ** 2)) / (x.length - 1); }, sdS = x => Math.sqrt(varS(x)), varP = x => { const m = mean(x); return sum(x.map(v => (v - m) ** 2)) / x.length; }, sdP = x => Math.sqrt(varP(x));
+const modes = x => { const c = new Map(); x.forEach(v => c.set(v, (c.get(v) || 0) + 1)); const m = Math.max(...c.values()); return m === 1 ? [] : [...c].filter(q => q[1] === m).map(q => q[0]).sort((a, b) => a - b); };       // [] = no mode
+const cov = (x, y) => { const a = mean(x), b = mean(y); return sum(x.map((v, i) => (v - a) * (y[i] - b))) / (x.length - 1); }, corr = (x, y) => cov(x, y) / (sdS(x) * sdS(y)), fitLine = (x, y) => { const b = cov(x, y) / varS(x); return {b, a: mean(y) - b * mean(x)}; };
+function linsolve(A, b) { const n = b.length, m = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let k = i; for (let j = i + 1; j < n; j++) if (Math.abs(m[j][i]) > Math.abs(m[k][i])) k = j; [m[i], m[k]] = [m[k], m[i]]; if (Math.abs(m[i][i]) < 1e-12) return Array(n).fill(NaN); for (let j = 0; j < n; j++) if (j !== i) { const f = m[j][i] / m[i][i]; for (let q = i; q <= n; q++) m[j][q] -= f * m[i][q]; } } return m.map((r, i) => r[n] / r[i]); }
+const ols = (X, y) => { const k = X[0].length, r = range(0, k - 1), b = linsolve(r.map(i => r.map(j => sum(X.map(q => q[i] * q[j])))), r.map(i => sum(X.map((q, n) => q[i] * y[n])))), fit = X.map(q => sum(q.map((v, i) => v * b[i]))), m = mean(y), sse = sum(y.map((v, i) => (v - fit[i]) ** 2)), sst = sum(y.map(v => (v - m) ** 2)); return {b, fit, sse, sst, r2: 1 - sse / sst}; };   // rows of X start with 1 for the intercept
+
+/* Chapter 14 cards. Shared helpers come from scripts/interactive/lab.js and stats.js. */
+const tm = (b, s, d = 2) => `${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? '' : num(Math.abs(b), d)}${s}`;          // "+ 2x", "− x"
+const pr = v => v < 0 ? `(${num(v, 3)})` : num(v, 3);                                                            // negative numbers in brackets
+const pv = p => p < .0001 ? '&lt; 0.0001' : '= ' + num(p, 4);
+
+Lab.page({n: 14, lessons: [
+{id: '14.1', short: 'Several predictors', title: 'Introduction to Multiple Regression', file: '14-1-introduction_to_multiple_regression', cards: [
+  {title: 'Each slope changes one thing and keeps the rest fixed',
+   idea: `<ul><li>${M('ŷ = b₀ + b₁x + b₂z')}, with x = batch size − c and z = 1 for a coated batch.</li><li>${M('b₁')}: one more item, same coating. ${M('b₂')}: coated instead of uncoated, same size.</li><li><b>Centring</b> (subtracting c) changes what ${M('b₀')} describes. The slopes and the predictions stay the same.</li></ul>`,
+   controls: [{id: 's', label: 'Batch size', min: 1, max: 10, step: 1, value: 6, unit: 'items'}, {id: 'z', type: 'check', label: 'Coated (z = 1)', value: false}, {id: 'b1', label: 'Slope b₁ (minutes per item)', min: 0, max: 4, step: .5, value: 2}, {id: 'b2', label: 'Coating b₂ (minutes)', min: -3, max: 6, step: .5, value: 3}, {id: 'c', label: 'Centre c: x = size − c', min: 0, max: 8, step: 1, value: 5}],
+   play: [{id: 's', secs: 6, label: 'Grow the batch', snap: true}, {id: 'c', secs: 6, label: 'Move the centre', snap: true}], cols: 2, widths: [1.3, 1], rowH: 300, drag: {ax: 0, x: 's'}, hint: 'Drag the left graph to change the batch size.',
+   draw(g, p) { const f = (s, z) => 10 + p.b1 * (s - 5) + p.b2 * z, all = [0, 10].flatMap(s => [f(s, 0), f(s, 1)]), z = +p.z, b0 = f(p.c, 0), y = f(p.s, z), lo = Math.min(0, ...all), hi = Math.max(24, ...all) + 2;
+    g.ax(0, {x: [0, 10.4], y: [lo - .05 * hi, hi], title: 'Predicted time ŷ (minutes)', xl: 'batch size (items)', xt: range(0, 10)}).rect(4, lo - 9, 2, hi - lo + 20, C.green, .1).line(s => f(s, 0), C.blue, {name: 'uncoated, z = 0'}).line(s => f(s, 1), C.pink, {name: 'coated, z = 1'}).vline(p.c, C.muted, {text: 'x = 0'}).text(5, lo, 'data: 4 to 6 items', {dy: -8, size: 12}).ring(p.c, b0, C.green, 6).dot(p.s, y, C.orange, {r: 8}).text(p.s, y, num(y), {dy: -17, bold: true});
+    const h = [b0, p.b1 * (p.s - p.c), p.b2 * z], a = g.ax(1, {x: [-.6, 3.6], y: [Math.min(0, b0, b0 + h[1], y) * 1.15, Math.max(20, b0, b0 + h[1], y) * 1.15], title: 'The three parts add up to ŷ', cat: true, xt: [0, 1, 2, 3], xf: v => ['b₀', 'b₁x', 'b₂z', 'ŷ'][v], nohover: true}); a.bars([0, 1, 2, 3], [...h, y], i => [C.green, C.blue, C.pink, C.orange][i], {base: [0, b0, b0 + h[1], 0], w: .6}); [[0, b0], [b0, b0 + h[1]], [b0 + h[1], y], [0, y]].forEach(([q, r], i) => a.text(i, Math.max(q, r), i === 3 ? num(y) : i ? sgn(h[i]) : num(b0), {dy: -10, bold: true})); },
+   read(p) { const b0 = 10 + p.b1 * (p.c - 5), x = p.s - p.c, z = +p.z, y = b0 + p.b1 * x + p.b2 * z; return P(M(`ŷ = ${num(b0)} ${tm(p.b1, 'x')} ${tm(p.b2, 'z')}`), M(`x = ${p.s} − ${p.c} = ${num(x)}, &nbsp; z = ${z}`), M(`ŷ = ${num(b0)} ${sgn(p.b1)}(${num(x)}) ${sgn(p.b2)}(${z}) = <b>${num(y)} minutes</b>`), `${M(`b₀ = ${num(b0)}`)} is the prediction for an uncoated batch of ${p.c} item${p.c === 1 ? '' : 's'}${p.c === 0 ? '. That batch does not exist.' : '.'}`, p.s < 4 || p.s > 6 ? NO(`${p.s} item${p.s === 1 ? '' : 's'}: outside the data (4 to 6), this is extrapolation`) : YES('inside the range of the data')); },
+   try: ['The start-up values are the lesson example: 6 items, uncoated, ŷ = 12.', '4 items, coated: x = −1 and ŷ = 11. 8 items, coated: ŷ = 19, but that is extrapolation.', 'Set c = 0: b₀ becomes 0, the time for a batch of 0 items. ŷ and both slopes stay the same.']},
+  {title: 'Two numerical predictors: least squares fits a plane',
+   idea: `<ul><li>With ${M('x₁')} = batch size and ${M('x₂')} = staff experience, the model is a flat plane.</li><li>The red sticks are the residuals ${M('y − ŷ')}. Least squares makes ${M('SSE = Σ(y − ŷ)²')} as small as possible.</li><li>Then ${M(`s² = ${FR('SSE', 'n − K')}`)} estimates the noise. K counts all coefficients, also ${M('b₀')}.</li></ul>`,
+   controls: [{id: 'b1', label: 'Slope b₁ (size)', min: -2, max: 5, step: .1, value: 0}, {id: 'b2', label: 'Slope b₂ (experience)', min: -3, max: 2, step: .1, value: 0}, {id: 'best', type: 'check', label: 'Use the least squares plane', value: false}, {id: 'n', label: 'Number of batches n', min: 4, max: 30, step: 1, value: 20}, {id: 'w', label: 'Turn the picture', min: 0, max: 360, step: 1, value: 35, unit: '°'}],
+   play: [{id: 'w', secs: 10, label: 'Turn the plane'}, {id: 'b1', secs: 6, label: 'Tilt the plane'}], cols: 2, widths: [1.25, 1], rowH: 340,
+   D(p) { const r = rng(14), d = range(1, 30).map(() => [2 + Math.floor(r() * 7), Math.round(r() * 100) / 10, r.n(0, 1.2)]).map(([a, b, e]) => [a, b, Math.round((14 + 2 * (a - 5) - .5 * b + e) * 10) / 10]).slice(0, p.n), y = d.map(q => q[2]), f = ols(d.map(q => [1, q[0], q[1]]), y), b = p.best ? f.b : [mean(y) - p.b1 * mean(d.map(q => q[0])) - p.b2 * mean(d.map(q => q[1])), p.b1, p.b2], h = q => b[0] + b[1] * q[0] + b[2] * q[1]; return {d, f, b, h, sse: sum(d.map(q => (q[2] - h(q)) ** 2))}; },
+   draw(g, p) { const {d, f, b, h, sse} = this.D(p), t = p.w / DEG, cs = Math.cos(t), sn = Math.sin(t), pj = (a, e, y) => { const X = (a - 5) / 4, Y = (e - 5) / 5, Zv = (y - 12) / 11; return [X * cs - Y * sn, Zv * .95 + (X * sn + Y * cs) * .32]; }, a = g.ax(0, {x: [-1.55, 1.55], y: [-1.65, 1.65], bare: true, title: 'Data, plane and residuals', nohover: true}), L = (P0, P1, c, o) => a.line([pj(...P0), pj(...P1)], c, o);
+    for (const [q, r] of [[[1, 0], [9, 0]], [[9, 0], [9, 10]], [[9, 10], [1, 10]], [[1, 10], [1, 0]]]) L([...q, 0], [...r, 0], C.axis, {w: 1.2}); const e1 = pj(5, -1.5, 0), e2 = pj(.2, 5, 0); a.text(...e1, 'size x_{1}', {size: 12}).text(...e2, 'experience x_{2}', {size: 12});
+    range(0, 8).forEach(i => { L([1 + i, 0, h([1 + i, 0])], [1 + i, 10, h([1 + i, 10])], C.orange, {w: 1.6, a: .65}); const e = i * 1.25; L([1, e, h([1, e])], [9, e, h([9, e])], C.orange, {w: 1.6, a: .65, name: i ? '' : 'plane ŷ'}); }); d.forEach((q, i) => L(q, [q[0], q[1], h(q)], C.red, {w: 2.4, name: i ? '' : 'residual'})); a.pts(d.map(q => pj(...q)), C.blue, {name: 'batches', r: 5});
+    const S = b1 => { const m = [0, 1].map(j => mean(d.map(q => q[j]))), my = mean(d.map(q => q[2])); return sum(d.map(q => (q[2] - my - b1 * (q[0] - m[0]) - b[2] * (q[1] - m[1])) ** 2)); }; const top = Math.max(S(-2), S(5), 100) * 1.08; g.ax(1, {x: [-2, 5], y: [0, top], title: 'SSE for each slope b_{1} (b_{2} as set)', xl: 'b₁'}).line(S, C.orange, {name: 'SSE'}).hline(f.sse, C.green, {text: 'smallest SSE'}).dot(b[1], sse, C.red); },
+   read(p) { const {f, b, sse} = this.D(p), K = 3; return P(M(`ŷ = ${num(b[0])} ${tm(b[1], 'x₁')} ${tm(b[2], 'x₂')}`), M(`SSE = Σ(y − ŷ)² = <b>${num(sse)}</b>`) + ` &nbsp; smallest possible: ${M(num(f.sse))} ` + (sse < f.sse * 1.001 + .001 ? YES('least squares plane') : NO('not yet the best plane')), `K = 3 coefficients (${M('b₀, b₁, b₂')}), n = ${p.n} rows, so ${M(`n − K = ${p.n - K}`)} degrees of freedom are left.`, M(`s² = ${FR(num(sse), `${p.n} − 3`)} = ${num(sse / (p.n - K), 3)}, &nbsp; s = <b>${num(Math.sqrt(sse / (p.n - K)), 3)} minutes</b>`)); },
+   try: ['Move b₁ and then b₂ until SSE is as small as you can get it. Then tick the box and compare.', 'Best plane with n = 30: the slopes come close to 2 and −0.5, the values used to make these data.', 'n = 4: only 1 degree of freedom is left, so s is a poor estimate of the noise.']}]},
+
+{id: '14.2', short: 'Dummy variables', title: 'Dummy Variables for Categories', file: '14-2-dummy_variables_for_categories', cards: [
+  {title: 'One dummy gives two parallel lines',
+   idea: `<ul><li>${M('z = 1')} for coated, ${M('z = 0')} for uncoated (the reference group).</li><li>${M('ŷ = b₀ + b₁x + b₂z')} is two lines with the same slope. ${M('b₂')} is the gap between them.</li><li>These data are balanced: each size has the same number of coated and uncoated batches. So plain averages give the coefficients.</li></ul>`,
+   controls: [{id: 'u', type: 'list', label: 'Uncoated times (4, 4, 6, 6 items)', value: [7, 9, 11, 13], least: 4, max: 4, lim: 20, ok: v => v.every(q => q >= 0)}, {id: 'c', type: 'list', label: 'Coated times (4, 4, 6, 6 items)', value: [10, 12, 14, 16], least: 4, max: 4, lim: 20, ok: v => v.every(q => q >= 0)}, {id: 'ref', type: 'select', label: 'Reference group (gets 0)', value: 'u', options: [['u', 'Uncoated is 0'], ['c', 'Coated is 0']]}],
+   drag: {ax: 0, fn(p, x, y, start) { const q = [...p.u, ...p.c]; if (start) this.i = q.reduce((b, v, i) => { const e = k => Math.abs([-1, -1, 1, 1][k % 4] - x) * 8 + Math.abs(q[k] - y); return e(i) < e(b) ? i : b; }, 0); q[this.i] = clamp(Math.round(y * 2) / 2, 0, 20); return {u: q.slice(0, 4), c: q.slice(4)}; }}, hint: 'Drag the points up and down, or type the times.', cols: 2, widths: [1.3, 1], rowH: 310,
+   F(p) { const X = [-1, -1, 1, 1], b1 = (mean([p.u[2], p.u[3], p.c[2], p.c[3]]) - mean([p.u[0], p.u[1], p.c[0], p.c[1]])) / 2, b2 = mean(p.c) - mean(p.u), my = mean([...p.u, ...p.c]), b0 = my - b2 / 2, rs = [p.u.map((v, i) => v - b0 - b1 * X[i]), p.c.map((v, i) => v - b0 - b2 - b1 * X[i])]; return {X, b0, b1, b2, my, rs, sse: sum(rs.flat().map(v => v * v))}; },
+   draw(g, p) { const {X, b0, b1, b2, rs} = this.F(p), U = x => b0 + b1 * x, a = g.ax(0, {x: [-2, 2], y: [0, 20.5], title: 'Preparation time (minutes)', xl: 'x = size − 5', xt: [-2, -1, 0, 1, 2]}); a.line(U, C.blue, {name: 'uncoated line'}).line(x => U(x) + b2, C.pink, {name: 'coated line'}); X.forEach((x, i) => { a.line([[x, p.u[i]], [x, U(x)]], C.red, {w: 2, dash: [3, 3]}).line([[x, p.c[i]], [x, U(x) + b2]], C.red, {w: 2, dash: [3, 3]}); });
+    a.pts(X.map((x, i) => [x, p.u[i]]), C.blue, {name: 'uncoated', r: 6}).pts(X.map((x, i) => [x, p.c[i]]), C.pink, {name: 'coated', r: 6}); if (Math.abs(b2) > .3) a.arrow(0, U(0), 0, U(0) + b2, C.ink); a.text(0, U(0) + b2 / 2, `gap b_{2} = ${num(b2)}`, {dx: 10, align: 'left', bold: true});
+    const m = [mean([p.u[0], p.u[1], p.c[0], p.c[1]]), mean([p.u[2], p.u[3], p.c[2], p.c[3]]), mean(p.u), mean(p.c)], b = g.ax(1, {x: [-.6, 3.6], y: [0, 20.5], cat: true, title: 'Averages of four batches', xt: [0, 1, 2, 3], xf: v => ['4 items', '6 items', 'uncoated', 'coated'][v]}).bars([0, 1, 2, 3], m, i => [C.green, C.green, C.blue, C.pink][i], {w: .6}); m.forEach((v, i) => b.text(i, v, num(v, 3), {dy: -10, bold: true})); },
+   read(p) { const {b0, b1, b2, my, sse} = this.F(p), a4 = mean([p.u[0], p.u[1], p.c[0], p.c[1]]), a6 = mean([p.u[2], p.u[3], p.c[2], p.c[3]]), r = p.ref === 'c';
+    return P(`Slope: ${M(`b₁ = ${FR(`${num(a6, 3)} − ${num(a4, 3)}`, '6 − 4')} = <b>${num(b1, 3)}</b>`)} minutes per item`, `Gap: ${M(`b₂ = ${num(mean(p.c), 3)} − ${num(mean(p.u), 3)} = <b>${num(b2, 3)}</b>`)} minutes`, `Intercept: ${M(`b₀ = ȳ − b₁x̄ − b₂z̄ = ${num(my, 4)} − ${pr(b1)}(0) − ${pr(b2)}(0.5) = <b>${num(b0, 3)}</b>`)}`, r ? `Coated as reference, ${M('w = 1 − z')}: ${M(`ŷ = ${num(b0 + b2, 3)} ${tm(b1, 'x', 3)} ${tm(-b2, 'w', 3)}`)}. Same lines, other labels.` : M(`ŷ = ${num(b0, 3)} ${tm(b1, 'x', 3)} ${tm(b2, 'z', 3)}`), M(`SSE = <b>${num(sse, 3)}</b>, &nbsp; s² = ${FR(num(sse, 3), '8 − 3')} = ${num(sse / 5, 3)}, &nbsp; s = <b>${num(Math.sqrt(sse / 5), 3)}</b> minutes`)); },
+   try: ['The start-up values are the lesson example: ŷ = 10 + 2x + 3z, SSE = 8, s = 1.265.', 'Choose coated as the reference: ŷ = 13 + 2x − 3w. The graph does not change.', 'Drag only the coated 6-item points up. The model still draws parallel lines, so the residuals grow.']},
+  {title: 'Three groups need two dummies, not three',
+   idea: `<ul><li>A finish with 3 levels gets ${M('g − 1 = 2')} dummies. The level with all zeros is the reference.</li><li>Each coefficient is the difference: that group minus the reference group.</li><li>With a third dummy the intercept is counted twice. Then many different coefficients give the same predictions: the <b>dummy variable trap</b>.</li></ul>`,
+   controls: [{id: 'm0', label: 'Mean time, none', min: 0, max: 20, step: .5, value: 10}, {id: 'm1', label: 'Mean time, matte', min: 0, max: 20, step: .5, value: 13}, {id: 'm2', label: 'Mean time, gloss', min: 0, max: 20, step: .5, value: 15}, {id: 'ref', type: 'select', label: 'Reference group', value: '0', options: [['0', 'none'], ['1', 'matte'], ['2', 'gloss']], when: p => !p.trap}, {id: 'trap', type: 'check', label: 'Add a third dummy (the trap)', value: false}, {id: 'k', label: 'Intercept b₀ you choose', min: 0, max: 20, step: .5, value: 5, when: p => p.trap}],
+   play: {id: 'k', secs: 6, label: 'Move b₀ in the trap', before: (p, set) => set('trap', true)}, cols: 1, rowH: 290,
+   draw(g, p) { const m = [p.m0, p.m1, p.m2], b0 = p.trap ? p.k : m[+p.ref], a = g.ax(0, {x: [-.7, 2.7], y: [0, 22], cat: true, title: p.trap ? 'Any intercept works: the arrows just get longer or shorter' : 'Arrows: the dummy coefficients', xt: [0, 1, 2], xf: v => ['none', 'matte', 'gloss'][v]}); a.bars([0, 1, 2], m, i => [C.blue, C.pink, C.green][i], {w: .5, a: .55}).hline(b0, C.orange, {text: 'intercept b_{0} = ' + num(b0)}); m.forEach((v, i) => { if (Math.abs(v - b0) > .2) a.arrow(i, b0, i, v, C.ink); if (p.trap || i !== +p.ref) a.text(i, (v + b0) / 2, num(v - b0), {dx: 20, bold: true}); }); },
+   read(p) { const nm = ['none', 'matte', 'gloss'], m = [p.m0, p.m1, p.m2], ref = +p.ref, use = p.trap ? [0, 1, 2] : [0, 1, 2].filter(i => i !== ref), b0 = p.trap ? p.k : m[ref], eq = `ŷ = ${num(b0)} ${use.map(i => tm(m[i] - b0, `d<sub>${nm[i]}</sub>`)).join(' ')}`;
+    return P(M(eq)) + TABLE(['finish', 'intercept column', ...use.map(i => `d<sub>${nm[i]}</sub>`), 'ŷ'], nm.map((s, i) => [s, 1, ...use.map(j => +(i === j)), `${num(b0)} ${use.includes(i) ? sgn(m[i] - b0) : '+ 0'} = ${num(m[i])}`])) + P(p.trap ? NO(`In every row d_none + d_matte + d_gloss = 1 = the intercept column`.replace(/_(\w+)/g, '<sub>$1</sub>')) + ' The software cannot find one unique answer.' : YES('3 groups, 2 dummies, one unique answer') + ` Reference: ${nm[ref]}`); },
+   try: ['The three means are made-up numbers. With none as the reference: ŷ = 10 + 3d (matte) + 5d (gloss).', 'Change the reference: signs and intercept change, the predictions ŷ do not.', 'Tick the trap and move b₀: ŷ stays right for every b₀, so no single answer is the best one.']}]},
+
+{id: '14.3', short: 'Adjusting, interaction', title: 'Adjustment and Interaction Terms', file: '14-3-adjustment_and_interaction_terms', cards: [
+  {title: 'A missing predictor bends the slope',
+   idea: `<ul><li>Coated batches take longer. If the big batches are mostly coated, size and coating travel together.</li><li>Leave coating out, and the size slope also picks up the coating time.</li><li>Put coating in the model (<b>adjust</b> for it), and the slope is the change within a coating group.</li></ul>`,
+   controls: [{id: 'd', label: 'How much bigger the coated batches are', min: -4, max: 4, step: .25, value: 2, unit: 'items'}, {id: 'b1', label: 'True slope within a group', min: 0, max: 4, step: .5, value: 2}, {id: 'b2', label: 'Extra time for coating', min: -3, max: 6, step: .5, value: 3, unit: 'min'}],
+   play: {id: 'd', secs: 8, label: 'Move the coated batches', from: -4}, cols: 2, widths: [1.3, 1], rowH: 310, drag: {ax: 1, x: 'd'}, hint: 'Drag the right graph to move the coated batches.',
+   F(p) { const xu = [-2, -1, 0], xc = xu.map(v => v + p.d), yu = xu.map(x => 10 + p.b1 * x), yc = xc.map(x => 10 + p.b2 + p.b1 * x), x = [...xu, ...xc], y = [...yu, ...yc]; return {xu, xc, yu, yc, x, y, mx: mean(x), my: mean(y), Sxy: cov(x, y) * 5, Sxx: varS(x) * 5, ...fitLine(x, y)}; },
+   draw(g, p) { const f = this.F(p), lo = Math.min(0, ...f.y) - 2, hi = Math.max(20, ...f.y) + 2; g.ax(0, {x: [-6.5, 4.5], y: [lo, hi], title: 'Time against centred batch size', xl: 'x'}).line(x => 10 + p.b1 * x, C.blue, {w: 1.6, dash: [5, 4], name: 'uncoated'}).line(x => 10 + p.b2 + p.b1 * x, C.pink, {w: 1.6, dash: [5, 4], name: 'coated'}).line(x => f.a + f.b * x, C.orange, {w: 3, name: 'coating left out'}).pts(f.xu.map((x, i) => [x, f.yu[i]]), C.blue, {r: 6}).pts(f.xc.map((x, i) => [x, f.yc[i]]), C.pink, {r: 6});
+    const s = d => p.b1 + p.b2 * 1.5 * d / (4 + 1.5 * d * d); g.ax(1, {x: [-4, 4], y: [-2, 6.2], title: 'Slope when coating is left out', xl: 'shift of the coated batches'}).hline(p.b1, C.green, {text: 'slope within a group'}).line(s, C.orange, {name: 'slope'}).dot(p.d, f.b, C.orange); },
+   read(p) { const f = this.F(p), t = q => q.map((x, i) => `${pr(x)}·${pr(i < 0 ? 0 : x)}`), dx = f.x.map(v => v - f.mx), dy = f.y.map(v => v - f.my);
+    return TABLE(['', ...f.xu.map(() => 'uncoated'), ...f.xc.map(() => 'coated')], [['x', ...f.x.map(v => num(v, 3))], ['y', ...f.y.map(v => num(v, 3))], ['x − x̄', ...dx.map(v => num(v, 3))], ['y − ȳ', ...dy.map(v => num(v, 3))]]) + P(M(`x̄ = ${num(f.mx, 3)}, &nbsp; ȳ = ${num(f.my, 3)}`), M(`S<sub>xy</sub> = Σ(x − x̄)(y − ȳ) = ${num(f.Sxy, 3)}, &nbsp; S<sub>xx</sub> = Σ(x − x̄)² = ${num(f.Sxx, 3)}`), `Coating left out: ${M(`slope = ${FR(num(f.Sxy, 3), num(f.Sxx, 3))} = <b>${num(f.b, 3)}</b>`)}`, `Coating in the model: slope <b>${num(p.b1)}</b>. ${Math.abs(f.b - p.b1) < 1e-9 ? YES('no bend') : NO(`the missing predictor adds ${sgn(f.b - p.b1, 3)}`)}`); },
+   try: ['The start-up values are the lesson example: 29 / 10 = 2.9, but the slope within each group is 2.', 'Shift = 0: both groups have the same sizes, and the slope is 2 again.', 'Extra time = 0: coating does not change the time, so leaving it out does no harm.', 'Shift = −2: now the small batches are coated and the slope is too low, 1.1.']},
+  {title: 'An interaction gives each group its own slope',
+   idea: `<ul><li>${M('ŷ = b₀ + b₁x + b₂z + b₃xz')}. The product xz lets the slope depend on the group.</li><li>Slope: ${M('b₁')} for z = 0 and ${M('b₁ + b₃')} for z = 1.</li><li>The gap is ${M('b₂ + b₃x')}. It changes with x, so say at which x you report it.</li></ul>`,
+   controls: [{id: 'b0', label: 'b₀', min: 0, max: 12, step: 1, value: 5}, {id: 'b1', label: 'b₁', min: -3, max: 4, step: .5, value: 2}, {id: 'b2', label: 'b₂', min: -5, max: 5, step: .5, value: -3}, {id: 'b3', label: 'Interaction b₃', min: -4, max: 4, step: .5, value: 4}, {id: 'x', label: 'Read the gap at x', min: -2, max: 3, step: .25, value: 1}],
+   play: [{id: 'b3', secs: 7, label: 'Change the interaction'}, {id: 'x', secs: 6, label: 'Move x'}], cols: 2, rowH: 310, drag: [{ax: 0, x: 'x'}, {ax: 1, x: 'x'}], hint: 'Drag either graph to move x.',
+   draw(g, p) { const f = (x, z) => p.b0 + p.b1 * x + z * (p.b2 + p.b3 * x), G = x => p.b2 + p.b3 * x, v = [-2, 3].flatMap(x => [f(x, 0), f(x, 1)]), a = g.ax(0, {x: [-2, 3], y: [Math.min(-10, ...v) - 1, Math.max(20, ...v) + 1], title: 'Two lines, two slopes', xl: 'x'}).line(x => f(x, 0), C.blue, {name: 'group z = 0'}).line(x => f(x, 1), C.pink, {name: 'group z = 1'}); a.arrow(p.x, f(p.x, 0), p.x, f(p.x, 1), C.ink).dot(p.x, f(p.x, 0), C.blue).dot(p.x, f(p.x, 1), C.pink);
+    const b = g.ax(1, {x: [-2, 3], y: [Math.min(-12, G(-2), G(3)) - 1, Math.max(12, G(-2), G(3)) + 1], title: 'Gap: group 1 minus group 0', xl: 'x'}).line(G, C.orange, {name: 'gap'}).dot(p.x, G(p.x), C.orange); const x0 = -p.b2 / p.b3; if (p.b3 && x0 > -2 && x0 < 3) { b.ring(x0, 0, C.green); a.ring(x0, f(x0, 0), C.green); } b.text(p.x, G(p.x), sgn(G(p.x)), {dy: -18, bold: true}); },
+   read(p) { const G = p.b2 + p.b3 * p.x, x0 = -p.b2 / p.b3; return P(M(`ŷ = ${num(p.b0)} ${tm(p.b1, 'x')} ${tm(p.b2, 'z')} ${tm(p.b3, 'xz')}`), `${M('z = 0')}: ${M(`ŷ = ${num(p.b0)} ${tm(p.b1, 'x')}`)}`, `${M('z = 1')}: ${M(`ŷ = (${num(p.b0)} ${sgn(p.b2)}) + (${num(p.b1)} ${sgn(p.b3)})x = ${num(p.b0 + p.b2)} ${tm(p.b1 + p.b3, 'x')}`)}`, `Gap at x = ${num(p.x)}: ${M(`b₂ + b₃x = ${num(p.b2)} ${sgn(p.b3)}(${num(p.x)}) = <b>${sgn(G)}</b>`)}`, p.b3 === 0 ? 'b₃ = 0: no interaction. The lines are parallel and the gap is the same everywhere.' : `The lines cross where the gap is 0: ${M(`x = −b₂/b₃ = ${num(x0, 3)}`)}`); },
+   try: ['The start-up values are the lesson example: gap −3 at x = 0, 0 at x = 0.75, +1 at x = 1, +5 at x = 2.', 'b₀ = 10, b₁ = 2, b₂ = 3, b₃ = 1: the gap is 2, 3 and 4 at x = −1, 0 and 1.', 'b₃ = 0: parallel lines, as in Lesson 14.2.']}]},
+
+{id: '14.4', short: 'Nested F-test', title: 'Comparing Nested Models with the F-Test', file: '14-4-comparing_nested_models_with_the_f_test', cards: [
+  {title: 'Is the drop in SSE bigger than chance?',
+   idea: `<ul><li>${M(`F = ${FR('(SSE<sub>R</sub> − SSE<sub>F</sub>) / (K<sub>F</sub> − K<sub>R</sub>)', 'SSE<sub>F</sub> / (n − K<sub>F</sub>)')}`)}: improvement per added coefficient, divided by the noise that is left.</li><li>Useless predictors give F near 1. A large F means the drop is more than noise.</li><li>Only large F counts as evidence, so the p-value is always the right tail.</li></ul>`,
+   controls: [{id: 'R', label: 'SSE<sub>R</sub> of the reduced model', min: 2, max: 150, step: 1, value: 26}, {id: 'F', label: 'SSE<sub>F</sub> of the full model', min: 1, max: 150, step: 1, value: 8}, {id: 'kr', label: 'K<sub>R</sub> (coefficients, reduced)', min: 1, max: 6, step: 1, value: 2}, {id: 'kf', label: 'K<sub>F</sub> (coefficients, full)', min: 2, max: 10, step: 1, value: 3}, {id: 'n', label: 'Rows n', min: 5, max: 60, step: 1, value: 8}, {id: 'al', label: 'α', min: .01, max: .1, step: .01, value: .05}],
+   fix(p, id) { if (id === 'R') p.F = Math.min(p.F, p.R); else p.R = Math.max(p.R, p.F); if (id === 'kr') p.kf = Math.max(p.kf, p.kr + 1); else p.kr = Math.min(p.kr, p.kf - 1); if (id === 'n') { p.kf = Math.min(p.kf, p.n - 2); p.kr = Math.min(p.kr, p.kf - 1); } else p.n = Math.max(p.n, p.kf + 2); },
+   play: {id: 'F', secs: 7, label: 'Lower the SSE of the full model', from: 26, to: 1, snap: true}, cols: 3, widths: [.8, 1.2, 1], rowH: 290,
+   V(p) { const a = p.kf - p.kr, b = p.n - p.kf, F = (p.R - p.F) / a / (p.F / b); return {a, b, F, c: fInv(1 - p.al, a, b), pv: 1 - fCdf(F, a, b)}; },
+   draw(g, p) { const {a, b, F, c} = this.V(p), f = x => x <= 0 ? NaN : fPdf(x, a, b), top = Math.max(30, p.R * 1.2), q = g.ax(0, {x: [-.6, 1.6], y: [0, top], cat: true, title: 'SSE', xt: [0, 1], xf: v => ['reduced', 'full'][v], nohover: true}).bars([0, 1], [p.R, p.F], i => [C.blue, C.orange][i], {w: .55}).bars([1], [p.R - p.F], C.green, {w: .55, base: [p.F], a: .3}); q.text(0, p.R, num(p.R), {dy: -10, bold: true}); if (p.R > p.F) q.text(1, p.R, 'drop ' + num(p.R - p.F), {dy: -10, bold: true}); q.text(1, p.F, num(p.F), {dy: p.F > top * .12 ? 12 : -10, bold: true, color: C.ink});
+    const X = clamp(F * 1.15, c * 1.5, c * 2.2), sh = (h, l) => { h.line(f, C.ink, {w: 2, from: .02}).fill(f, F, X, C.red, .45).vline(c, C.green, {text: l ? 'F_{α}' : ''}); if (F <= X) h.vline(F, C.orange, {solid: true, w: 2.4, text: 'F'}); }, pk = Math.max(.6, ...range(1, 60).map(i => f(i / 15))); sh(g.ax(1, {x: [0, X], y: [0, a === 1 ? .8 : pk * 1.15], title: `F distribution, df = (${a}, ${b})`, xl: 'F'}), true); const x0 = c * .7, zt = g.ax(2, {x: [x0, X], y: [0, f(x0) * 1.15], title: 'Zoom on the right tail', xl: 'F'}); sh(zt, true); if (F > X) zt.text(X, f(x0) * .6, `F = ${num(F, 1)} is further right →`, {align: 'right', dx: -4, bold: true}); },
+   read(p) { const {a, b, F, c, pv: q} = this.V(p), t = FR(`(${num(p.R)} − ${num(p.F)}) / (${p.kf} − ${p.kr})`, `${num(p.F)} / (${p.n} − ${p.kf})`); return P(M(`F = ${t} = ${FR(num((p.R - p.F) / a, 3), num(p.F / b, 3))} = <b>${num(F, 3)}</b>`), M(`df = (${a}, ${b}), &nbsp; F<sub>${num(p.al)}</sub> = ${num(c, 2)}, &nbsp; p ${pv(q)}`), F > c ? YES(`${num(F, 2)} > ${num(c, 2)}: reject H₀, the added predictor${a > 1 ? 's help' : ' helps'}`) : NO(`F is not above ${num(c, 2)}: do not reject H₀`), a === 1 ? `One added coefficient, so ${M(`|t| = √F = ${num(Math.sqrt(F), 3)}`)} gives the same p-value.` : ''); },
+   try: ['The start-up values are the lesson example: F = 11.25, critical value 6.61, p = 0.0202.', 'Overall F-test (against the mean only): SSE<sub>R</sub> = 58, K<sub>R</sub> = 1 gives F = 15.625 with df = (2, 5).', 'SSE<sub>R</sub> = 120, SSE<sub>F</sub> = 90, K<sub>R</sub> = 2, K<sub>F</sub> = 4, n = 30: F = 4.333, p = 0.0238.', 'Keep the SSE values of the lesson and raise n to 30: the same drop is now much stronger evidence.']},
+  {title: 'Even a column of random numbers lowers SSE',
+   idea: `<ul><li>Take the 8 batches and the size model (SSE = 26). Now add a column of <b>random numbers</b>.</li><li>SSE goes down every time. So "SSE went down" proves nothing.</li><li>The F values of useless columns follow the F(1, 5) curve. Only about 5% go past 6.61.</li></ul>`,
+   controls: [{id: 'N', label: 'Random columns tried', min: 1, max: 1000, step: 1, value: 1000}, {id: 'seed', label: 'New random numbers', min: 1, max: 50, step: 1, value: 1}],
+   play: {id: 'N', secs: 8, label: 'Try more columns', snap: true}, cols: 2, widths: [.8, 1.4], rowH: 290,
+   V(p) { const r = rng(p.seed + 140), x = [-1, -1, -1, -1, 1, 1, 1, 1], e = [-2.5, -.5, .5, 2.5, -2.5, -.5, .5, 2.5], o = []; for (let i = 0; i < p.N; i++) { const z = x.map(() => r.n()), m1 = (z[0] + z[1] + z[2] + z[3]) / 4, m2 = (z[4] + z[5] + z[6] + z[7]) / 4, w = z.map((v, k) => v - (k < 4 ? m1 : m2)); let a = 0, b = 0; for (let k = 0; k < 8; k++) { a += w[k] * e[k]; b += w[k] * w[k]; } o.push(26 - a * a / b); } return o; },
+   draw(g, p) { const s = this.V(p), L = s[s.length - 1], F = s.map(v => (26 - v) / (v / 5)), a = g.ax(0, {x: [-.6, 2.6], y: [0, 31], cat: true, title: 'SSE', xt: [0, 1, 2], xf: v => ['size only', '+ random', '+ coating'][v], nohover: true}).bars([0, 1, 2], [26, L, 8], i => [C.blue, C.pink, C.orange][i], {w: .6}); [26, L, 8].forEach((v, i) => a.text(i, v, num(v), {dy: -10, bold: true}));
+    const w = .5, bins = range(0, 27).map(i => F.filter(v => v >= i * w && v < (i + 1) * w).length / F.length / w); g.ax(1, {x: [0, 14], y: [0, 1.05], title: `F of ${p.N} random column${p.N > 1 ? 's' : ''} (share per unit of F)`, xl: 'F'}).bars(bins.map((_, i) => (i + .5) * w), bins, C.pink, {name: 'random columns', w, touch: true}).line(x => fPdf(x, 1, 5), C.ink, {name: 'F(1, 5)', from: .02, w: 2}).vline(6.608, C.green, {text: '6.61'}).vline(11.25, C.orange, {text: 'coating 11.25'}); },
+   read(p) { const s = this.V(p), L = s[s.length - 1], F = s.map(v => (26 - v) / (v / 5)), k = F.filter(v => v > 6.608).length; return P(`Last random column: ${M(`F = ${FR(`(26 − ${num(L, 3)}) / 1`, `${num(L, 3)} / 5`)} = ${num((26 - L) / (L / 5), 3)}`)}`, `SSE went down in ${s.filter(v => v < 26).length} of ${p.N} tries. Mean drop: ${M(num(26 - mean(s), 3))}`, `F above 6.61: ${k} of ${p.N} = <b>${num(100 * k / p.N, 1)}%</b>. The test expects 5%.`, `Real predictor (coating): SSE falls to 8 and ${M('F = 11.25')}.`); },
+   try: ['N = 1, then change the random numbers: SSE is always below 26.', 'Press Try more columns: the histogram settles on the F(1, 5) curve.']}]},
+
+{id: '14.5', short: 'R², overfitting', title: 'R², Adjusted R², and Overfitting', file: '14-5-r_squared_adjusted_r_squared_and_overfitting', cards: [
+  {title: 'Adjusted R² charges a price for each coefficient',
+   idea: `<ul><li>${M(`R² = 1 − ${FR('SSE', 'TSS')}`)}: the share of the variation in y that the model explains.</li><li>${M(`R̄² = 1 − ${FR('SSE/(n − K)', 'TSS/(n − 1)')}`)}: the same idea with variances, so every coefficient costs something.</li><li>If a new coefficient does not lower SSE enough, ${M('R̄²')} goes down.</li></ul>`,
+   controls: [{id: 'T', label: 'TSS (total)', min: 10, max: 100, step: 1, value: 58}, {id: 'S', label: 'SSE (left over)', min: 0, max: 100, step: .5, value: 8}, {id: 'n', label: 'Rows n', min: 4, max: 50, step: 1, value: 8}, {id: 'K', label: 'Coefficients K', min: 1, max: 20, step: 1, value: 3}],
+   fix(p, id) { if (id === 'T') p.S = Math.min(p.S, p.T); else p.T = Math.max(p.T, p.S); if (id === 'n') p.K = Math.min(p.K, p.n - 1); else p.n = Math.max(p.n, p.K + 1); }, play: {id: 'K', secs: 6, label: 'Add coefficients', snap: true, to: p => Math.min(20, p.n - 1)}, cols: 2, widths: [.8, 1.4], rowH: 290,
+   draw(g, p) { const adj = K => 1 - p.S / (p.n - K) / (p.T / (p.n - 1)), a = g.ax(0, {x: [-.7, .7], y: [0, Math.max(64, p.T * 1.12)], cat: true, title: 'TSS = explained + SSE', xt: [0], xf: () => 'y', nohover: true}).bars([0], [p.S], C.red, {w: .6, name: 'SSE'}).bars([0], [p.T - p.S], C.green, {w: .6, base: [p.S], name: 'explained'}); a.text(0, p.S / 2, num(p.S), {bold: true}).text(0, (p.S + p.T) / 2, num(p.T - p.S), {bold: true});
+    const m = Math.min(20, p.n - 1), ks = range(1, m), R = 1 - p.S / p.T, lo = Math.max(-2, Math.min(-.2, ...ks.map(adj))); g.ax(1, {x: [.5, Math.max(8, m) + .5], y: [lo * 1.05, 1.1], title: 'Same SSE, more and more coefficients', xl: 'K', xt: m > 10 ? null : range(1, Math.max(8, m))}).line([[.5, R], [99, R]], C.blue, {name: 'R²'}).line(ks.map(k => [k, adj(k)]), C.orange, {w: 1.5}).stem([], [], C.orange, {name: 'adjusted R²'}).pts(ks.map(k => [k, adj(k)]), C.orange, {r: 4}).dot(p.K, adj(p.K), C.orange, {r: 8}); },
+   read(p) { const r = 1 - p.S / p.T, a = 1 - p.S / (p.n - p.K) / (p.T / (p.n - 1)), d = p.n - p.K; return P(M(`R² = 1 − ${FR(num(p.S), num(p.T))} = <b>${num(r, 3)}</b>`), M(`R̄² = 1 − ${FR(`${num(p.S)}/(${p.n} − ${p.K})`, `${num(p.T)}/(${p.n} − 1)`)} = 1 − ${FR(num(p.S / d, 3), num(p.T / (p.n - 1), 3))} = <b>${num(a, 3)}</b>`), `The model explains ${num(100 * r, 1)}% of the squared variation in y.`, p.S === 0 ? 'SSE = 0: every point is on the model, so both are 1.' : d < 2 ? 'No degree of freedom is left for one more coefficient.' : `One more coefficient raises ${M('R̄²')} only if SSE falls below ${M(`${num(p.S)} × ${FR(d - 1, d)} = ${num(p.S * (d - 1) / d, 3)}`)}.`, a < 0 ? NO('adjusted R² is negative: the model is worse than the mean alone') : ''); },
+   try: ['The start-up values are the lesson example: R² = 0.862, adjusted R² = 0.807.', 'Size only: SSE = 26, K = 2 gives 0.552 and 0.477. So coating raised both.', 'Keep SSE = 8 and move K from 3 to 7: R² stays, adjusted R² falls to 0.034.', 'n = 50: the price of a coefficient is small when there are many rows.']},
+  {title: 'Overfitting: better on old data, worse on new data',
+   idea: `<ul><li>Only the first 2 of the 30 predictors are real. The other 28 are random numbers.</li><li>Each extra predictor lowers the <b>training</b> error, because the model also fits the noise.</li><li>The error on <b>new</b> rows shows the truth. It is lowest near the real model.</li></ul>`,
+   controls: [{id: 'p', label: 'Predictors in the model', min: 0, max: 30, step: 1, value: 2}, {id: 'n', label: 'Training rows n', min: 35, max: 200, step: 5, value: 40}, {id: 'seed', label: 'New sample', min: 1, max: 50, step: 1, value: 1}],
+   play: {id: 'p', secs: 9, label: 'Add predictors', snap: true, from: 0}, cols: 2, rowH: 300, drag: [{ax: 0, x: 'p'}, {ax: 1, x: 'p'}], hint: 'Drag either graph to choose the number of predictors.',
+   V(p) { const key = p.n + '|' + p.seed; if (this.key === key) return this.val; const r = rng(p.seed + 706), nt = 500, N = p.n + nt, Xs = range(0, 30).map(j => Float64Array.from({length: N}, () => j ? r.n() : 1)), y = Float64Array.from({length: N}, (_, i) => 4 + 2 * Xs[1][i] - Xs[2][i] + r.n()), Q = [], o = [], n = p.n; let tss = 0;
+    const dot = (a, b) => { let s = 0; for (let i = 0; i < n; i++) s += a[i] * b[i]; return s; }, off = (a, q, c) => { for (let i = 0; i < N; i++) a[i] -= c * q[i]; };
+    for (const c of Xs) { for (const q of Q) off(c, q, dot(c, q)); const L = Math.sqrt(dot(c, c)); for (let i = 0; i < N; i++) c[i] /= L; Q.push(c); off(y, c, dot(y, c)); let a = 0, b = 0; for (let i = 0; i < N; i++) i < n ? a += y[i] ** 2 : b += y[i] ** 2; if (!tss) tss = a; const K = Q.length; o.push({tr: Math.sqrt(a / n), te: Math.sqrt(b / nt), r2: 1 - a / tss, adj: 1 - a / (n - K) / (tss / (n - 1))}); }
+    this.key = key; return this.val = o; },                                      // add one column at a time and remove it from y (Gram-Schmidt), new rows get the same steps
+   draw(g, p) { const v = this.V(p), pt = k => v.map((q, i) => [i, q[k]]), top = Math.max(2.6, ...v.map(q => q.te)) * 1.05; g.ax(0, {x: [-.5, 30.5], y: [0, top], title: 'Typical prediction error (RMSE)', xl: 'predictors in the model'}).vline(2, C.green, {text: 'real model'}).line(pt('tr'), C.blue, {name: 'training rows'}).line(pt('te'), C.red, {name: 'new rows'}).dot(p.p, v[p.p].tr, C.blue).dot(p.p, v[p.p].te, C.red);
+    g.ax(1, {x: [-.5, 30.5], y: [Math.min(0, ...v.map(q => q.adj)) - .02, 1.02], title: 'R² of the training rows', xl: 'predictors in the model'}).vline(2, C.green).line(pt('r2'), C.blue, {name: 'R²'}).line(pt('adj'), C.orange, {name: 'adjusted R²'}).dot(p.p, v[p.p].r2, C.blue).dot(p.p, v[p.p].adj, C.orange); },
+   read(p) { const v = this.V(p), ks = [...new Set([0, 2, 10, 20, 30, p.p])].sort((a, b) => a - b), best = v.reduce((b, q, i) => q.te < v[b].te ? i : b, 0); return TABLE(['predictors', 'training error', 'error on new rows', 'R²', 'adjusted R²'], ks.map(k => [k, num(v[k].tr, 3), num(v[k].te, 3), num(v[k].r2, 3), num(v[k].adj, 3)]), i => ks[i] === p.p) + P(`Lowest error on new rows: ${best} predictors. From 2 to 30 predictors the training error goes ${num(v[2].tr)} → ${num(v[30].tr)}, the new-row error goes ${num(v[2].te)} → ${num(v[30].te)}.`, 'The noise in y has SD 1, so no model can predict new rows with an error much below 1.'); },
+   try: ['Press Play: the blue error keeps falling, the red error turns up after the real predictors.', 'n = 200: more rows, much less overfitting.', 'Try other samples. The numbers change, the pattern stays. (The lesson table comes from another random sample.)']}]},
+
+{id: '14.6', short: 'Multicollinearity', title: 'Multicollinearity and the VIF', file: '14-6-multicollinearity_and_vif', cards: [
+  {title: 'The total is stable, the split is not',
+   idea: `<ul><li>The same study is repeated 400 times. The true slopes are ${M('b₁ = 1')} and ${M('b₂ = 1')}. Each study gives one dot.</li><li>If ${M('x₁')} and ${M('x₂')} move together, one slope can be too high and the other too low.</li><li>The sum ${M('b₁ + b₂')} stays near 2, so the predictions are still fine.</li></ul>`,
+   controls: [{id: 'r', label: 'Correlation r of x₁ and x₂', min: 0, max: .99, step: .01, value: .98}, {id: 'n', label: 'Rows per study n', min: 10, max: 60, step: 5, value: 30}, {id: 'seed', label: 'New sample', min: 1, max: 50, step: 1, value: 1}],
+   play: {id: 'r', secs: 8, label: 'Raise the correlation'}, cols: 2, rowH: 330,
+   V(p) { const key = p.n + '|' + p.seed; if (this.key !== key) { this.key = key; const r = rng(p.seed + 60), n = p.n; this.first = null; this.g = range(1, 400).map(() => { const a = [], e = [], w = []; for (let i = 0; i < n; i++) { a.push(r.n()); e.push(r.n()); w.push(r.n()); } if (!this.first) this.first = [a, e]; const ma = sum(a) / n, me = sum(e) / n; let aa = 0, ee = 0, ae = 0, aw = 0, ew = 0; for (let i = 0; i < n; i++) { const u = a[i] - ma, v = e[i] - me; aa += u * u; ee += v * v; ae += u * v; aw += u * w[i]; ew += v * w[i]; } const D = aa * ee - ae * ae; return [(ee * aw - ae * ew) / D, (aa * ew - ae * aw) / D]; }); }
+    const s = Math.sqrt(1 - p.r ** 2); return {b: this.g.map(([u, v]) => [1 + u - p.r * v / s, 1 + v / s]), b0: this.g.map(([u, v]) => [1 + u, 1 + v]), x: this.first[0].map((v, i) => [v, p.r * v + s * this.first[1][i]])}; },   // slopes solve the same least squares problem, with x₂ = r x₁ + √(1 − r²) e
+   draw(g, p) { const {b, b0, x} = this.V(p), R = Math.max(3, ...b.flat().map(v => Math.abs(v - 1))) * 1.05; g.ax(0, {x: [-3.4, 3.4], y: [-3.4, 3.4], title: `One study: x_{2} against x_{1}, r = ${num(p.r)}`, xl: 'x₁'}).pts(x, C.blue, {r: 5}); g.ax(1, {x: [1 - R, 1 + R], y: [1 - R, 1 + R], title: '400 studies: slope b_{2} against slope b_{1}', xl: 'b₁', nohover: true}).line(v => 2 - v, C.muted, {dash: [6, 5], w: 1.5, name: 'b₁ + b₂ = 2'}).pts(b, C.red, {r: 2.6, a: .55, name: `r = ${num(p.r)}`}).pts(b0, C.green, {r: 2.2, a: .45, name: 'unrelated (r = 0)'}).cross(1, 1, C.ink); },
+   read(p) { const {b, b0} = this.V(p), sd = (q, i) => sdS(q.map(v => v[i])), v = 1 / (1 - p.r ** 2), t = sdS(b.map(q => q[0] + q[1])); return P(`Two predictors, so ${M(`R²<sub>j</sub> = r² = ${num(p.r)}² = ${num(p.r ** 2, 4)}`)}`, M(`VIF = ${FR('1', `1 − ${num(p.r ** 2, 4)}`)} = <b>${num(v, 2)}</b>, &nbsp; √VIF = <b>${num(Math.sqrt(v), 2)}</b>`)) + TABLE(['spread (SD) over 400 studies', 'unrelated predictors', `r = ${num(p.r)}`, 'times larger'], [['b₁', sd(b0, 0), sd(b, 0)], ['b₂', sd(b0, 1), sd(b, 1)]].map(q => [q[0], num(q[1], 3), num(q[2], 3), num(q[2] / q[1], 2)]).concat([['b₁ + b₂', num(sdS(b0.map(q => q[0] + q[1])), 3), num(t, 3), num(t / sdS(b0.map(q => q[0] + q[1])), 2)]])) + P(`${b.filter(q => q[0] < 0 || q[1] < 0).length} of 400 studies give a slope with the wrong sign (below 0).`); },
+   try: ['The start-up values are the lesson example: r = 0.98, VIF = 25.25, each SE about 5 times larger.', 'r = 0.71: VIF is about 2. The cloud is only a little longer.', 'r = 0.98 and n = 60: more rows also shrink the red cloud.']},
+  {title: 'The VIF makes the interval wider',
+   idea: `<ul><li>Regress ${M('x<sub>j</sub>')} on all the other predictors. Its ${M('R²<sub>j</sub>')} gives ${M(`VIF<sub>j</sub> = ${FR('1', '1 − R²<sub>j</sub>')}`)}.</li><li>The standard error of ${M('b<sub>j</sub>')} is multiplied by ${M('√VIF<sub>j</sub>')}, and so is its confidence interval.</li></ul>`,
+   controls: [{id: 'R', label: 'R²<sub>j</sub>: how well the others predict x<sub>j</sub>', min: 0, max: .99, step: .01, value: .8}, {id: 'b', label: 'Slope estimate b<sub>j</sub>', min: -3, max: 3, step: .1, value: 1}, {id: 's', label: 'SE without collinearity', min: .05, max: .5, step: .05, value: .2}],
+   play: {id: 'R', secs: 8, label: 'Raise R²', from: 0}, cols: 2, drag: {ax: 0, x: 'R'}, hint: 'Drag the left graph to change R²<sub>j</sub>.', rowH: 290,
+   draw(g, p) { const v = 1 / (1 - p.R), top = Math.max(22, v * 1.15); g.ax(0, {x: [0, 1], y: [0, top], title: 'VIF', xl: 'R² of x on the others'}).line(x => 1 / (1 - x), C.orange, {to: .995, name: 'VIF'}).pts([[.5, 2], [.8, 5], [.9, 10]], C.muted, {r: 4}).dot(p.R, v, C.orange, {r: 8}).text(p.R, v, num(v, 1), {dy: -17, dx: -12, bold: true});
+    const w = 1.96 * p.s, W = w * Math.sqrt(v), L = Math.max(3, Math.abs(p.b) + W) * 1.08, a = g.ax(1, {x: [-L, L], y: [.3, 2.7], title: '95% confidence interval for b_{j}', xl: 'slope', yt: [1, 2], yf: q => q === 2 ? 'VIF 1' : 'now', nohover: true}).vline(0, C.red, {text: 'no effect'}); [[2, w, C.green], [1, W, C.orange]].forEach(([y, h, c]) => { a.line([[p.b - h, y], [p.b + h, y]], c, {w: 5}).dot(p.b, y, c, {r: 8}); }); },
+   read(p) { const v = 1 / (1 - p.R), se = p.s * Math.sqrt(v), lo = p.b - 1.96 * se, hi = p.b + 1.96 * se; return P(M(`VIF = ${FR('1', `1 − ${num(p.R)}`)} = ${FR('1', num(1 - p.R))} = <b>${num(v, 2)}</b>`), M(`SE(b<sub>j</sub>) = ${num(p.s)} × √${num(v, 2)} = ${num(p.s)} × ${num(Math.sqrt(v), 2)} = <b>${num(se, 3)}</b>`), M(`95% interval ≈ ${num(p.b)} ± 1.96 × ${num(se, 3)} = (${num(lo)}, ${num(hi)})`), lo > 0 || hi < 0 ? YES('0 is outside: the effect is still visible') : NO('0 is inside: the effect of this predictor alone is not clear any more')); },
+   try: ['R² = 0.5, 0.8, 0.9, 0.99 gives VIF = 2, 5, 10, 100, as in the lesson table.', 'b = 1, SE = 0.2: the interval includes 0 once R² reaches 0.85.', 'R² = 1 would divide by 0. That is the m² and ft² example: the two slopes cannot be separated.']}]}
+]});
+</script>
+</body>
+</html>

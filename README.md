@@ -5,6 +5,7 @@ My statistics notes in one place, from the first definitions to multiple regress
 - **Chapters 1–13 (basics)** follow [The Organic Chemistry Tutor's statistics course](https://www.video-tutor.net/statistic.html). Each note covers one video and links to it. Where a video contains a slip, the note says so and gives the corrected value. Chapters 5 to 13 also have a `handwritten_note/` folder.
 - **Chapters 14–18 (advanced)** cover topics the course above does not: multiple regression, power and sample size, p-value pitfalls and multiple testing, ANOVA and ANCOVA, and a mathematical and Python prerequisites toolbox. They follow the topic order of Josh Starmer's *The StatQuest Illustrated Guide to Statistics*, with new explanations, made-up teaching data, and figures drawn by each chapter's `figures/make_figures.py`.
 - Each chapter folder has a `short_course/` folder (the chapter in one short lesson) and a `detailed_course/` folder (every full lesson, and the whole chapter in one PDF). In both, each lesson is there as Markdown (`4-1-….md`), as PDF (`4-1-….pdf`) and with a PDF for my own notes (`4-1b-notes_….pdf`, blank lined paper until I write in it).
+- **Want to play with it?** Every chapter has an [interactive page](#interactive-pages) with sliders and animations.
 - **New to statistics, or revising?** Start with the [short course](00_short_course/README.md): one short lesson per chapter with its fundamental concepts, key formulas and a quick check, 18 in all.
 
 The videos and website belong to The Organic Chemistry Tutor, and *The StatQuest Illustrated Guide to Statistics* belongs to Josh Starmer. These notes are a personal study companion, not affiliated with or endorsed by either. See [References](Reference.md) for attribution and [Publication notes](PUBLICATION.md) for licensing considerations.
@@ -25,6 +26,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 1 - Introduction to Statistics
 
 - **Short lesson:** [Chapter 1 in short](01_introduction_to_statistics/short_course/0-1-introduction_to_statistics.md)
+- **Play with it:** [interactive page for Chapter 1](01_introduction_to_statistics/interactive/01_introduction_to_statistics.html)
 - [Lesson 1.1 - Introduction to Statistics](01_introduction_to_statistics/detailed_course/1-1-introduction_to_statistics.md)
 - [Lesson 1.2 - Descriptive Statistics vs Inferential Statistics](01_introduction_to_statistics/detailed_course/1-2-descriptive_statistics_vs_inferential_statistics.md)
 - [Lesson 1.3 - Quantitative vs Qualitative Data](01_introduction_to_statistics/detailed_course/1-3-quantitative_vs_qualitative_data.md)
@@ -34,6 +36,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 2 - Graphs and Tables
 
 - **Short lesson:** [Chapter 2 in short](02_graphs_and_tables/short_course/0-2-graphs_and_tables.md)
+- **Play with it:** [interactive page for Chapter 2](02_graphs_and_tables/interactive/02_graphs_and_tables.html)
 - [Lesson 2.1 - How to Make a Simple Frequency Table](02_graphs_and_tables/detailed_course/2-1-how_to_make_a_simple_frequency_table.md)
 - [Lesson 2.2 - Relative Frequency Distribution Table](02_graphs_and_tables/detailed_course/2-2-relative_frequency_distribution_table.md)
 - [Lesson 2.3 - Cumulative Relative Frequency Table](02_graphs_and_tables/detailed_course/2-3-cumulative_relative_frequency_table.md)
@@ -47,6 +50,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 3 - Central Tendency
 
 - **Short lesson:** [Chapter 3 in short](03_central_tendency/short_course/0-3-central_tendency.md)
+- **Play with it:** [interactive page for Chapter 3](03_central_tendency/interactive/03_central_tendency.html)
 - [Lesson 3.1 - Statistics Formulas and Equations](03_central_tendency/detailed_course/3-1-statistics_formulas_and_equations.md)
 - [Lesson 3.2 - Mean, Median, Mode, and Range](03_central_tendency/detailed_course/3-2-mean_median_mode_and_range.md)
 - [Lesson 3.3 - How to Calculate the Median Using a Formula](03_central_tendency/detailed_course/3-3-how_to_calculate_the_median_using_a_formula.md)
@@ -70,6 +74,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 4 - Measures of Position
 
 - **Short lesson:** [Chapter 4 in short](04_measures_of_position/short_course/0-4-measures_of_position.md)
+- **Play with it:** [interactive page for Chapter 4](04_measures_of_position/interactive/04_measures_of_position.html)
 - [Lesson 4.1 - Quartiles, Deciles, and Percentiles](04_measures_of_position/detailed_course/4-1-quartiles_deciles_and_percentiles.md)
 - [Lesson 4.2 - How to Find the Interquartile Range](04_measures_of_position/detailed_course/4-2-how_to_find_the_interquartile_range.md)
 - [Lesson 4.3 - The Coefficient of Quartile Deviation](04_measures_of_position/detailed_course/4-3-the_coefficient_of_quartile_deviation.md)
@@ -79,6 +84,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 5 - Introduction to Probability
 
 - **Short lesson:** [Chapter 5 in short](05_introduction_to_probability/short_course/0-5-introduction_to_probability.md)
+- **Play with it:** [interactive page for Chapter 5](05_introduction_to_probability/interactive/05_introduction_to_probability.html)
 - [Lesson 5.1 - Introduction to Probability](05_introduction_to_probability/detailed_course/5-1-introduction_to_probability.md)
 - [Lesson 5.2 - Probability Formulas](05_introduction_to_probability/detailed_course/5-2-probability_formulas.md)
 - [Lesson 5.3 - Probability of Complementary Events](05_introduction_to_probability/detailed_course/5-3-probability_of_complementary_events.md)
@@ -94,6 +100,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 6 - Discrete Probability Distributions
 
 - **Short lesson:** [Chapter 6 in short](06_discrete_probability_distributions/short_course/0-6-discrete_probability_distributions.md)
+- **Play with it:** [interactive page for Chapter 6](06_discrete_probability_distributions/interactive/06_discrete_probability_distributions.html)
 - [Lesson 6.1 - Probability Distribution Formulas](06_discrete_probability_distributions/detailed_course/6-1-probability_distribution_formulas.md)
 - [Lesson 6.2 - Finding the Probability of a Binomial Distribution](06_discrete_probability_distributions/detailed_course/6-2-finding_the_probability_of_a_binomial_distribution.md)
 - [Lesson 6.3 - The Geometric Distribution](06_discrete_probability_distributions/detailed_course/6-3-the_geometric_distribution.md)
@@ -103,6 +110,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 7 - Continuous Distributions
 
 - **Short lesson:** [Chapter 7 in short](07_continuous_distributions/short_course/0-7-continuous_distributions.md)
+- **Play with it:** [interactive page for Chapter 7](07_continuous_distributions/interactive/07_continuous_distributions.html)
 - [Lesson 7.1 - Continuous Probability Distributions](07_continuous_distributions/detailed_course/7-1-continuous_probability_distributions.md)
 - [Lesson 7.2 - Cumulative Distribution Functions and Probability Density Functions](07_continuous_distributions/detailed_course/7-2-cumulative_distribution_functions_and_probability_density_functions.md)
 - [Lesson 7.3 - Probability of a Uniform Distribution](07_continuous_distributions/detailed_course/7-3-probability_of_a_uniform_distribution.md)
@@ -111,6 +119,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 8 - Normal Probability Distributions
 
 - **Short lesson:** [Chapter 8 in short](08_normal_probability_distributions/short_course/0-8-normal_probability_distributions.md)
+- **Play with it:** [interactive page for Chapter 8](08_normal_probability_distributions/interactive/08_normal_probability_distributions.html)
 - [Lesson 8.1 - Standard Normal Distributions](08_normal_probability_distributions/detailed_course/8-1-standard_normal_distributions.md)
 - [Lesson 8.2 - Standard Normal Distribution with Calculus](08_normal_probability_distributions/detailed_course/8-2-standard_normal_distribution_with_calculus.md)
 - [Lesson 8.3 - Law of Large Numbers](08_normal_probability_distributions/detailed_course/8-3-law_of_large_numbers.md)
@@ -120,6 +129,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 9 - Confidence Intervals
 
 - **Short lesson:** [Chapter 9 in short](09_confidence_intervals/short_course/0-9-confidence_intervals.md)
+- **Play with it:** [interactive page for Chapter 9](09_confidence_intervals/interactive/09_confidence_intervals.html)
 - [Lesson 9.1 - Z-Scores, Confidence Intervals, and Margin of Error](09_confidence_intervals/detailed_course/9-1-z_scores_confidence_intervals_and_margin_of_error.md)
 - [Lesson 9.2 - How to Find the Z-score Given the Confidence Intervals](09_confidence_intervals/detailed_course/9-2-how_to_find_the_z_score_given_the_confidence_intervals.md)
 - [Lesson 9.3 - Student's T-Distribution](09_confidence_intervals/detailed_course/9-3-students_t_distribution.md)
@@ -130,6 +140,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 10 - Hypothesis Testing - 1 Sample
 
 - **Short lesson:** [Chapter 10 in short](10_hypothesis_testing-1_sample/short_course/0-10-hypothesis_testing_1_sample.md)
+- **Play with it:** [interactive page for Chapter 10](10_hypothesis_testing-1_sample/interactive/10_hypothesis_testing-1_sample.html)
 - [Lesson 10.1 - Hypothesis Testing - Null and Alternative Hypotheses](10_hypothesis_testing-1_sample/detailed_course/10-1-hypothesis_testing_null_and_alternative_hypotheses.md)
 - [Lesson 10.2 - How to Identify Type I and Type II Errors](10_hypothesis_testing-1_sample/detailed_course/10-2-how_to_identify_type_i_and_type_ii_errors.md)
 - [Lesson 10.3 - One Tailed and Two Tailed Tests](10_hypothesis_testing-1_sample/detailed_course/10-3-one_tailed_and_two_tailed_tests.md)
@@ -141,6 +152,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 11 - Hypothesis Testing - 2 Samples
 
 - **Short lesson:** [Chapter 11 in short](11_hypothesis_testing-2_samples/short_course/0-11-hypothesis_testing_2_samples.md)
+- **Play with it:** [interactive page for Chapter 11](11_hypothesis_testing-2_samples/interactive/11_hypothesis_testing-2_samples.html)
 - [Lesson 11.1 - Hypothesis Testing - Difference of Two Means](11_hypothesis_testing-2_samples/detailed_course/11-1-hypothesis_testing_difference_of_two_means.md)
 - [Lesson 11.2 - How to Find Cohen's D to Determine the Effect Size](11_hypothesis_testing-2_samples/detailed_course/11-2-how_to_find_cohens_d_to_determine_the_effect_size.md)
 - [Lesson 11.3 - Hypothesis Testing with Two Proportions](11_hypothesis_testing-2_samples/detailed_course/11-3-hypothesis_testing_with_two_proportions.md)
@@ -149,6 +161,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 12 - The Chi-Square Distribution
 
 - **Short lesson:** [Chapter 12 in short](12_the_chi-square_distribution/short_course/0-12-the_chi_square_distribution.md)
+- **Play with it:** [interactive page for Chapter 12](12_the_chi-square_distribution/interactive/12_the_chi-square_distribution.html)
 - [Lesson 12.1 - The Chi Square Test](12_the_chi-square_distribution/detailed_course/12-1-the_chi_square_test.md)
 - [Lesson 12.2 - The Chi Square Distribution Test of a Single Standard Deviation](12_the_chi-square_distribution/detailed_course/12-2-the_chi_square_distribution_test_of_a_single_standard_deviation.md)
 - [Lesson 12.3 - Tests of Independence Using Chi-Square Distribution](12_the_chi-square_distribution/detailed_course/12-3-tests_of_independence_using_chi_square_distribution.md)
@@ -156,6 +169,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 13 - Regression & Correlation
 
 - **Short lesson:** [Chapter 13 in short](13_regression_and_correlation/short_course/0-13-regression_and_correlation.md)
+- **Play with it:** [interactive page for Chapter 13](13_regression_and_correlation/interactive/13_regression_and_correlation.html)
 - [Lesson 13.1 - The Least Squares Method](13_regression_and_correlation/detailed_course/13-1-the_least_squares_method.md)
 - [Lesson 13.2 - How to Calculate the Covariance](13_regression_and_correlation/detailed_course/13-2-how_to_calculate_the_covariance.md)
 - [Lesson 13.3 - Correlation Coefficient](13_regression_and_correlation/detailed_course/13-3-correlation_coefficient.md)
@@ -164,6 +178,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 14 - Multiple Regression
 
 - **Short lesson:** [Chapter 14 in short](14_multiple_regression/short_course/0-14-multiple_regression.md)
+- **Play with it:** [interactive page for Chapter 14](14_multiple_regression/interactive/14_multiple_regression.html)
 - [Lesson 14.1 - Introduction to Multiple Regression](14_multiple_regression/detailed_course/14-1-introduction_to_multiple_regression.md)
 - [Lesson 14.2 - Dummy Variables for Categories](14_multiple_regression/detailed_course/14-2-dummy_variables_for_categories.md)
 - [Lesson 14.3 - Adjustment and Interaction Terms](14_multiple_regression/detailed_course/14-3-adjustment_and_interaction_terms.md)
@@ -174,6 +189,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 15 - Power and Power Analysis
 
 - **Short lesson:** [Chapter 15 in short](15_power_and_power_analysis/short_course/0-15-power_and_power_analysis.md)
+- **Play with it:** [interactive page for Chapter 15](15_power_and_power_analysis/interactive/15_power_and_power_analysis.html)
 - [Lesson 15.1 - What Is Statistical Power?](15_power_and_power_analysis/detailed_course/15-1-what_is_statistical_power.md)
 - [Lesson 15.2 - Effect Size for Planning](15_power_and_power_analysis/detailed_course/15-2-effect_size_for_planning.md)
 - [Lesson 15.3 - What Affects Power?](15_power_and_power_analysis/detailed_course/15-3-what_affects_power.md)
@@ -183,6 +199,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 16 - P-Value Pitfalls and Multiple Testing
 
 - **Short lesson:** [Chapter 16 in short](16_p_value_pitfalls/short_course/0-16-p_value_pitfalls.md)
+- **Play with it:** [interactive page for Chapter 16](16_p_value_pitfalls/interactive/16_p_value_pitfalls.html)
 - [Lesson 16.1 - The Multiple Testing Problem](16_p_value_pitfalls/detailed_course/16-1-the_multiple_testing_problem.md)
 - [Lesson 16.2 - FWER and FDR: Two Ways to Count Mistakes](16_p_value_pitfalls/detailed_course/16-2-fwer_and_fdr.md)
 - [Lesson 16.3 - Bonferroni and Holm Corrections](16_p_value_pitfalls/detailed_course/16-3-bonferroni_and_holm_corrections.md)
@@ -192,6 +209,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 17 - ANOVA and ANCOVA
 
 - **Short lesson:** [Chapter 17 in short](17_anova_and_ancova/short_course/0-17-anova_and_ancova.md)
+- **Play with it:** [interactive page for Chapter 17](17_anova_and_ancova/interactive/17_anova_and_ancova.html)
 - [Lesson 17.1 - One-Way ANOVA and Sums of Squares](17_anova_and_ancova/detailed_course/17-1-one_way_anova_and_sums_of_squares.md)
 - [Lesson 17.2 - The ANOVA Table and Effect Size](17_anova_and_ancova/detailed_course/17-2-the_anova_table_and_effect_size.md)
 - [Lesson 17.3 - Post-Hoc Comparisons: Which Groups Differ?](17_anova_and_ancova/detailed_course/17-3-post_hoc_comparisons.md)
@@ -201,6 +219,7 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 ### Chapter 18 - Mathematical and Python Prerequisites
 
 - **Short lesson:** [Chapter 18 in short](18_prerequisites/short_course/0-18-prerequisites.md)
+- **Play with it:** [interactive page for Chapter 18](18_prerequisites/interactive/18_prerequisites.html)
 - [Lesson 18.1 - Sums, Products, and Logarithms](18_prerequisites/detailed_course/18-1-sums_products_and_logarithms.md)
 - [Lesson 18.2 - Probability Rules and Bayes' Theorem](18_prerequisites/detailed_course/18-2-probability_rules_and_bayes_theorem.md)
 - [Lesson 18.3 - Expectation, Variance, and Covariance](18_prerequisites/detailed_course/18-3-expectation_variance_and_covariance.md)
@@ -209,6 +228,21 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 - [Lesson 18.6 - Deriving the Least Squares Line](18_prerequisites/detailed_course/18-6-deriving_the_least_squares_line.md)
 - [Lesson 18.7 - Matrix Notation and R²](18_prerequisites/detailed_course/18-7-matrix_notation_and_r_squared.md)
 - [Lesson 18.8 - Arrays and Reproducible Experiments in Python](18_prerequisites/detailed_course/18-8-arrays_and_reproducible_experiments.md)
+
+## Interactive pages
+
+Each chapter has one HTML page with a small set of cards. Every card shows one idea as a live graph with its own sliders.
+
+- Move a slider: the graph, the formula and the numbers change together.
+- Press **Play** to animate, and drag the graph where a hint says so.
+- Where a card has a data box, type your own numbers to see the result for your data.
+- The start-up values usually match the worked example of the lesson.
+- **Previous** and **Next** go to the neighbouring chapter.
+- The buttons at the top and bottom of a page are for the **short course** lesson of the chapter. The buttons under each lesson title are for that **full lesson**.
+- **View PDF here** shows the PDF beside the sliders. **Open in PDF app** opens it in your default PDF app.
+- **Open notes** opens your own notes in the PDF app, e.g. `short_course/0-9b-notes_confidence_intervals.pdf` at the top and `detailed_course/9-1b-notes_z_scores_confidence_intervals_and_margin_of_error.pdf` under Lesson 9.1. They start as blank lined paper (`scripts/interactive/notes_template.pdf`). If one is missing, the button makes it; an existing file is never overwritten.
+- *Open in PDF app* and *Open notes* work on Windows after a one-time setup, because a browser may not start other programs by itself. Run `powershell -ExecutionPolicy Bypass -File scripts/interactive/enable_open_in_app.ps1` in this folder. It registers a link type for your user account that opens only the PDFs of these notes and makes new notes files. Add `-Remove` to undo it. In Chrome or Edge, tick *Always allow* the first time, and it will not ask again. In the browser inside VS Code, right-click the button and choose *Open Link in External Browser*.
+- The pages need no internet and no installation. Download or clone the repository and open the `.html` file in a browser. (GitHub itself only shows the source code of an HTML file.)
 
 ## Formula sheet
 
@@ -230,6 +264,7 @@ Other tools (they need Perl and Google Chrome, and an internet connection for th
 - `perl formula_sheet/00_febril/make_formula_sheet.pl` rebuilds the formula sheet HTML and PDF.
 - `perl scripts/export_markdown.pl` exports every lesson to a PDF beside it. Add a folder name, e.g. `perl scripts/export_markdown.pl 14_multiple_regression`, for one chapter.
 - **Your PDF annotations survive updates.** If you draw on a lesson PDF (pen, highlights, text boxes, in Drawboard PDF, Acrobat or Edge) and that lesson is exported again, `scripts/carry_annotations.py` moves each note onto the same words or figure in the new PDF, even if they moved down or to another page. Notes whose text or figure changed are not guessed into place: they go, as a picture with the old text around them, on a page headed "Notes kept from an earlier version" at the end of that PDF. Needs Python with PyMuPDF (`pip install pymupdf`); set `PYTHON` to its `python.exe` if it is not found. Save in your PDF app without flattening the annotations.
+- `python scripts/interactive/build.py` rebuilds the interactive pages from each chapter's `interactive/chapter.js` and the shared `scripts/interactive/lab.js`, `stats.js` and `lab.css`. Add a chapter number, e.g. `09`, for one chapter. It needs neither Chrome nor a connection.
 - `python scripts/check_links.py` checks that every local link and image in the notes exists. GitHub Actions runs it, together with the figure scripts, on every push.
 
 ## Archived chapters
