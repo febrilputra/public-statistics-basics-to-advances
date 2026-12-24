@@ -1,6 +1,8 @@
 #!/usr/bin/perl
-# Export every lesson .md to <chapter>/pdf_version/<stem>.pdf, plus one
-# combined <chapter>_md.pdf per chapter (bookmarked, one lesson per new page).
+# Export every lesson .md to a PDF beside it, in <chapter>/short_course/ and
+# <chapter>/detailed_course/, plus one combined detailed_course/<chapter>_md.pdf per
+# chapter (bookmarked, one lesson per new page). The folder 00_short_course gets
+# all short lessons in one PDF.
 #
 # Each lesson becomes an HTML page that renders the Markdown with marked.js and
 # the maths with KaTeX (both loaded from cdn.jsdelivr.net, so this needs an
@@ -26,7 +28,7 @@ use Cwd qw(abs_path);
 use File::Copy qw(copy);
 
 my $ROOT = dirname(dirname(abs_path(__FILE__)));
-my $WORK = (($ENV{TEMP} // File::Spec->tmpdir) =~ tr{\\}{/}r) . '/stats-markdown-export';
+my $WORK = (($ENV{TEMP} // File::Spec->tmpdir) =~ tr{\\}{/}r) . '/' . File::Basename::basename($ROOT) . '-markdown-export';
 my @only = map { s{[\\/]+$}{}r } @ARGV;
 my $CHROME = $ENV{CHROME} // 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 die "Chrome not found at $CHROME (set CHROME to its path)\n" unless -x $CHROME;
@@ -87,10 +89,12 @@ function render(md) {
   });
 }
 const out = document.getElementById('out');
-for (const d of DOCS) {
+for (const [i, d] of DOCS.entries()) {
   const s = document.createElement('section');
   s.className = 'lesson';
   s.innerHTML = render(decode(d));
+  for (const [q, a] of [['img[src]', 'src'], ['a[href]', 'href']])       // links are relative to the lesson's folder
+    for (const e of s.querySelectorAll(q)) if (!e.getAttribute(a).startsWith('#')) e.setAttribute(a, new URL(e.getAttribute(a), BASES[i]).href);
   out.appendChild(s);
 }
 document.fonts.ready.then(() => { document.body.dataset.done = '1'; });
@@ -99,6 +103,7 @@ JS
 sub page {
   my ($title, $base, @mds) = @_;
   my $docs = join ",\n", map { '"' . encode_base64(slurp($_), '') . '"' } @mds;
+  my $bases = join ",\n", map { '"' . fileurl(dirname($_) . '/') . '"' } @mds;   # each lesson's own folder
   return <<"HTML";
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>$title</title>
@@ -110,6 +115,8 @@ sub page {
 <body><main id="out"></main>
 <script>const DOCS = [
 $docs
+], BASES = [
+$bases
 ];
 $JS</script></body></html>
 HTML
@@ -167,22 +174,35 @@ opendir my $dh, $ROOT or die $!;
 my @chapters = sort grep { /^\d\d_/ && -d "$ROOT/$_" } readdir $dh;
 @chapters = grep { my $c = $_; grep { $_ eq $c } @only } @chapters if @only;
 my $fail = 0;
+sub lessons {                                   # the lesson files of one folder, in order
+  my $dir = shift;
+  opendir my $d, $dir or return;
+  return map { "$dir/$_" } sort { lesson_key($a) <=> lesson_key($b) } grep { /^\d+-\d+-.*\.md$/ } readdir $d;
+}
+sub export_pdf {
+  my ($title, $stem, $pdf, @mds) = @_;
+  my $html = "$WORK/$stem.html";
+  open my $fh, '>:raw', $html or die $!; print $fh page($title, fileurl(dirname($mds[0]) . '/'), @mds); close $fh;
+  print_pdf($html, $pdf) or $fail++;
+}
 for my $ch (@chapters) {
   my $dir = "$ROOT/$ch";
-  opendir my $cd, $dir or die $!;
-  my @md = sort { lesson_key($a) <=> lesson_key($b) } grep { /^\d+-\d+-.*\.md$/ } readdir $cd;
-  next unless @md;
-  mkdir "$dir/pdf_version";
-  print "$ch (" . scalar(@md) . " lessons)\n";
-  my $base = fileurl("$dir/");
-  for my $m (@md) {
-    (my $stem = $m) =~ s/\.md$//;
-    my $html = "$WORK/$stem.html";
-    open my $fh, '>:raw', $html or die $!; print $fh page($stem, $base, "$dir/$m"); close $fh;
-    print_pdf($html, "$dir/pdf_version/$stem.pdf") or $fail++;
+  if ($ch =~ /^00_/) {                          # all short lessons in one PDF
+    opendir my $r, $ROOT or die $!;
+    my @short = map { lessons("$ROOT/$_/short_course") } sort grep { /^\d\d_/ } readdir $r;
+    next unless @short;
+    print "$ch (" . scalar(@short) . " short lessons)\n";
+    mkdir "$dir/pdf_version";
+    export_pdf("$ch - Markdown lessons", "${ch}_md", "$dir/pdf_version/${ch}_md.pdf", @short);
+    next;
   }
-  my $html = "$WORK/${ch}_md.html";
-  open my $fh, '>:raw', $html or die $!; print $fh page("$ch - Markdown lessons", $base, map { "$dir/$_" } @md); close $fh;
-  print_pdf($html, "$dir/pdf_version/${ch}_md.pdf") or $fail++;
+  my @short = lessons("$dir/short_course");
+  my @full = lessons("$dir/detailed_course");
+  print "$ch (" . scalar(@short) . " short, " . scalar(@full) . " detailed lessons)\n";
+  for my $m (@short, @full) {
+    (my $stem = $m) =~ s{.*/|\.md$}{}g;
+    export_pdf($stem, $stem, $m =~ s/\.md$/.pdf/r, $m);
+  }
+  export_pdf("$ch - Markdown lessons", "${ch}_md", "$dir/detailed_course/${ch}_md.pdf", @full) if @full;
 }
 print $fail ? "$fail FAILED\n" : "all done\n";

@@ -11,7 +11,7 @@ flowchart TD
     E --> F[Sampling variability and standard error]
 ```
 
-**Learning route:** data types → descriptive summaries → estimation → uncertainty. Prerequisites: sums, squares, and square roots; see [AA](../../18_prerequisites/18-1-sums_products_and_logarithms.md).
+**Learning route:** data types → descriptive summaries → estimation → uncertainty. Prerequisites: sums, squares, and square roots; see [AA](../../18_prerequisites/detailed_course/18-1-sums_products_and_logarithms.md).
 
 ## 1. What is one observation?
 

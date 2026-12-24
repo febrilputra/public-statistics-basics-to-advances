@@ -13,7 +13,7 @@ All prose is written in my own words. In Chapters 1–13 the worked examples fol
 
 The Organic Chemistry Tutor. *Statistics* (video course). [video-tutor.net/statistic.html](https://www.video-tutor.net/statistic.html); videos hosted on YouTube.
 
-Chapters 1–13 are personal study notes on this course: one Markdown note per video (87 lessons), named `chapter-lesson-title.md`. The header of every note links to its original video and to the chapter page below. The notes explain the concepts, formulas and worked examples in my own words, re-check every calculation, and say so where a video contains a slip, giving the corrected value. Figures, `pdf_version/` exports and `handwritten_note/` PDFs were made for these notes.
+Chapters 1–13 are personal study notes on this course: one Markdown note per video (87 lessons), named `chapter-lesson-title.md`. The header of every note links to its original video and to the chapter page below. The notes explain the concepts, formulas and worked examples in my own words, re-check every calculation, and say so where a video contains a slip, giving the corrected value. Figures, the PDF exports of the lessons and `handwritten_note/` PDFs were made for these notes.
 
 The videos and the website belong to The Organic Chemistry Tutor. These notes are an independent study companion and are not affiliated with or endorsed by The Organic Chemistry Tutor. Watch the original videos for the full explanations.
 

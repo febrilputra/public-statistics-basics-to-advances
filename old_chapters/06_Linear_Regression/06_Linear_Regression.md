@@ -11,7 +11,7 @@ flowchart LR
     E --> F[Diagnostics and scope]
 ```
 
-**Learning route:** model → fit → evaluate → infer → predict → check. Prerequisites: Chapters 1–5; [AA](../../18_prerequisites/18-1-sums_products_and_logarithms.md) derives least squares using calculus.
+**Learning route:** model → fit → evaluate → infer → predict → check. Prerequisites: Chapters 1–5; [AA](../../18_prerequisites/detailed_course/18-1-sums_products_and_logarithms.md) derives least squares using calculus.
 
 ## 1. Separate the line from the observations
 
@@ -138,4 +138,4 @@ An unusual predictor value has **leverage**; an observation that substantially c
 
 Reading connection: Starmer (2026), Chapter 6 and Appendix E, [SQ](../../Reference.md#sq-statquest). Definitions: [NIST least squares](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm); diagnostics: [NIST assumptions](https://www.itl.nist.gov/div898/handbook/pri/section2/pri245.htm). All fitted data and figures here are original.
 
-Next: [07 · Multiple regression](../../14_multiple_regression/14-1-introduction_to_multiple_regression.md).
+Next: [07 · Multiple regression](../../14_multiple_regression/detailed_course/14-1-introduction_to_multiple_regression.md).

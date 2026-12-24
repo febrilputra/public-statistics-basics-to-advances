@@ -12,7 +12,7 @@ flowchart TD
     E --> F[Check whether the model is plausible]
 ```
 
-**Learning route:** PMF/PDF/CDF → model notation → five common distributions → more families → likelihood → model checks. Prerequisites: [histograms](../02_Histogram/02_Histogram.md); factorials and logarithms are reviewed in [AA](../../18_prerequisites/18-1-sums_products_and_logarithms.md).
+**Learning route:** PMF/PDF/CDF → model notation → five common distributions → more families → likelihood → model checks. Prerequisites: [histograms](../02_Histogram/02_Histogram.md); factorials and logarithms are reviewed in [AA](../../18_prerequisites/detailed_course/18-1-sums_products_and_logarithms.md).
 
 ## 1. What a distribution specifies
 

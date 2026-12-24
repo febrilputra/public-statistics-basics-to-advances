@@ -135,4 +135,4 @@ An unstandardized mean difference keeps the measurement units. Cohen's $d$ divid
 
 Reading connection: Starmer (2026), Chapter 8, [SQ](../../Reference.md#sq-statquest). Welch and paired extensions: [NIST two-sample t-test](https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm). API choices: [SciPy ttest_ind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html) and [ttest_rel](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html).
 
-Next: [09 · Power and sample size](../../15_power_and_power_analysis/15-1-what_is_statistical_power.md).
+Next: [09 · Power and sample size](../../15_power_and_power_analysis/detailed_course/15-1-what_is_statistical_power.md).

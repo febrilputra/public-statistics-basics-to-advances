@@ -67,7 +67,7 @@ Choose a **significance level** $\alpha$, such as 0.05, before the analysis. A v
 | Null is true | Correct nonrejection | Type I error, false positive |
 | Specified alternative is true | Type II error, false negative | Correct detection |
 
-The Type II error probability $\beta$ depends on a particular alternative, sample size, variability, and test. **Power** is $1-\beta$. It is not a fixed property of a technique irrespective of the study. [Chapter 9](../../15_power_and_power_analysis/15-1-what_is_statistical_power.md) develops power for planning data collection.
+The Type II error probability $\beta$ depends on a particular alternative, sample size, variability, and test. **Power** is $1-\beta$. It is not a fixed property of a technique irrespective of the study. [Chapter 9](../../15_power_and_power_analysis/detailed_course/15-1-what_is_statistical_power.md) develops power for planning data collection.
 
 For the six-job example at $\alpha=0.05$, we fail to reject the sharp null. We can still report the observed difference of $-3$ minutes and explain that the design provides limited resolution. The threshold does not erase the data or make the procedures equivalent.
 

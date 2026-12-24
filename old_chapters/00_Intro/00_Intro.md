@@ -12,7 +12,7 @@ flowchart LR
     A --> Q
 ```
 
-**Learning route:** question → design → description → inference → decision. Read [the prerequisites](../../18_prerequisites/18-1-sums_products_and_logarithms.md) whenever notation or Python gets in the way. This chapter needs only arithmetic.
+**Learning route:** question → design → description → inference → decision. Read [the prerequisites](../../18_prerequisites/detailed_course/18-1-sums_products_and_logarithms.md) whenever notation or Python gets in the way. This chapter needs only arithmetic.
 
 ## 1. Start with a question you can measure
 
