@@ -33,8 +33,8 @@ $$r = \frac{\text{cov}(x, y)}{s_x\,s_y}$$
 **4. $r^2$: how much the line explains.**
 
 - Squaring $r$ gives the **coefficient of determination**: the share of the variation in $y$ that the line accounts for.
-- In this lesson's example $r = 0.998$, so $r^2 \approx 0.996$.
-- The line explains about 99.6% of the ups and downs in $y$, and only 0.4% is left over as scatter.
+- In this lesson's example $r = 0.9984$, so $r^2 \approx 0.997$.
+- The line explains about 99.7% of the ups and downs in $y$, and only 0.3% is left over as scatter.
 
 **5. Three ways to misread $r$.**
 

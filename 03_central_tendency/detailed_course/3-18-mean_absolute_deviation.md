@@ -36,11 +36,6 @@ Data: 7, 11, 14, 19, 22, 29
 
 $$\text{MAD} = \frac{\sum |x - \bar x|}{n} = \frac{38}{6} = 6\tfrac{1}{3} \approx 6.33$$
 
-![Distances of each value from the mean drawn as bars](../figures/mean_absolute_deviation.png)
-
-- Each bar is the distance of one value from the mean of 12.
-- The mean absolute deviation is the average bar length, (7 + 3 + 0 + 4 + 6)/5 = 4.
-
 ---
 
 ## Example 2 - directly with the formula
@@ -50,6 +45,11 @@ Data: 5, 9, 12, 16, 18
 **Mean:** $\bar x = \dfrac{\sum x}{n} = \dfrac{60}{5} = 12$
 
 $$\text{MAD} = \frac{\sum |x - \bar x|}{n} = \frac{|5-12| + |9-12| + |12-12| + |16-12| + |18-12|}{5} = \frac{7 + 3 + 0 + 4 + 6}{5} = \frac{20}{5} = 4$$
+
+![Distances of each value from the mean drawn as bars](../figures/mean_absolute_deviation.png)
+
+- Each bar is the distance of one value from the mean of 12.
+- The mean absolute deviation is the average bar length, (7 + 3 + 0 + 4 + 6)/5 = 4.
 
 ### What it means
 

@@ -72,7 +72,7 @@ $$F = \frac{MS_B}{MS_W} = \frac{SS_B/(g - 1)}{SS_W/(n_T - g)}$$
 
 ![Three panels. A: two non-parallel lines, A: 12 + 0.5x and B: 10 + 0.8x; the B − A gap is −2.0 at x = 0, 0 at x = 6.67 and +1.0 at x = 10. B: method A batches all at low moisture and method B batches all at high moisture, with a shaded empty band around 20% labelled "no data here: comparison at x = 20 is extrapolation". C: a diagram where method and baseline moisture both point to drying time (green: adjust for baseline moisture), and method points to moisture after 1 hour which points to drying time (red: don't adjust for it)](../figures/ancova_assumptions.png)
 
-- A: with an interaction, method B is slower at low x, the same at $x = 6.67$, and faster at high x.
+- A: with an interaction, method B is faster at low x (less time), the same at $x = 6.67$, and slower at high x.
 - B: with no overlap, an "adjusted" comparison is pure extrapolation.
 - C: adjust for baseline variables, not for variables on the path from treatment to outcome.
 

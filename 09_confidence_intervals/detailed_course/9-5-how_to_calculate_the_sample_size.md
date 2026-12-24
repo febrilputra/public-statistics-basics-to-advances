@@ -145,7 +145,8 @@ How many students were sampled?
 
 $$n = \frac{z^2\sigma^2}{E^2} = \frac{(1.96)^2(15)^2}{(5.367)^2} \approx 30.0 \;\Rightarrow\; n = 30 \text{ students}$$
 
-(The mean, 84, isn't needed.)
+- The mean, 84, isn't needed.
+- The exact result is 30.008. We don't round it up to 31: we are working back to a class that already exists, and $E = 5.367$ was itself rounded.
 
 ---
 
