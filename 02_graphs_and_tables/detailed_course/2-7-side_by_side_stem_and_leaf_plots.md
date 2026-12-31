@@ -60,6 +60,29 @@ The heights example makes the comparison easy to see:
 
 Comparing the two sides shows that more boys are in the 60s, while the girls are concentrated in the 50s.
 
+**Put numbers on the comparison.** "Centre" means a typical value. "Spread" means how far apart the values are. Both groups have $n = 10$, so the median is the average of the 5th and the 6th value.
+
+| | Girls | Boys |
+|---|---:|---:|
+| 5th and 6th value | 51 and 52 | 56 and 57 |
+| Median | $\dfrac{51 + 52}{2} = 51.5$ | $\dfrac{56 + 57}{2} = 56.5$ |
+| Range = max − min | $60 - 39 = 21$ | $65 - 37 = 28$ |
+
+- **Centre:** the typical boy is 5 inches taller than the typical girl.
+- **Spread:** the boys' heights are more spread out, 28 inches against 21.
+
+**The same for the ages of Example 1.** Count from the smallest age. On the female side this means from the stem outwards, row by row.
+
+| | Females | Males |
+|---|---:|---:|
+| 5th and 6th value | 32 and 35 | 35 and 35 |
+| Median | $\dfrac{32 + 35}{2} = 33.5$ | $\dfrac{35 + 35}{2} = 35$ |
+| Range = max − min | $65 - 18 = 47$ | $63 - 19 = 44$ |
+
+Here the two groups are nearly the same: the medians differ by only 1.5 years and the ranges by 3.
+
+**If the two groups have different sizes,** do not compare the lengths of the rows directly. A group of 30 has longer rows everywhere. Compare the medians, or compare fractions of each group (Lesson 2.2).
+
 ---
 
 ## Key takeaways

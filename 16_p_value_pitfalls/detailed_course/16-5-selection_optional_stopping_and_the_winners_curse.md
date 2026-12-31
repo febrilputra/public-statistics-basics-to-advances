@@ -25,12 +25,55 @@
 - Not significant? Add 20 more and test again... and stop as soon as $p \le 0.05$.
 - Each individual test is valid, but the **procedure** gives you up to 10 chances to cross the line.
 
+**Two looks, worked out.** Test after 20 and after 40 observations with SD 1. With $S_n$ for the sum of the first $n$ observations, the two test statistics are
+
+$$z_{20} = \frac{S_{20}}{\sqrt{20}}, \qquad z_{40} = \frac{S_{40}}{\sqrt{40}}.$$
+
+*Step 1. Find how much they share.* $S_{40}$ is $S_{20}$ plus 20 new, independent observations. The new part adds no covariance, so only the variance of $S_{20}$ is left:
+
+$$\text{Cov}(S_{20}, S_{40}) = \text{Var}(S_{20}) = 20.$$
+
+*Step 2. Turn it into a correlation.* Divide by both SDs, $\sqrt{20}$ and $\sqrt{40}$:
+
+$$\rho = \frac{20}{\sqrt{20}\sqrt{40}} = \sqrt{\frac{20}{40}} = 0.707.$$
+
+*Step 3. Find the chance that at least one passes 1.96.* For two normal variables with this correlation the computer gives
+
+$$\boxed{P(\text{at least one look significant}) = 0.083}$$
+
+- If the looks were independent it would be $1 - 0.95^2 = 0.0975$. If they were copies it would be 0.05. The truth lies between.
+- So one extra look already lifts the 5% to 8%.
+
 **3. Winner's curse: the biggest estimate is too big.**
 
 - Among many noisy estimates of similar effects, the largest one is likely to be one where the noise happened to push it **up**.
 - Selecting it by size (or by significance) then **overstates** the effect.
 - This is worst when power is low (Chapter 15).
 - Adjusting the p-value doesn't fix this bias in the estimate.
+
+**How big is the winner, typically?** Twenty studies estimate the same true effect 0.2, each with SE 0.15. Write each estimate as $0.2 + 0.15\,Z$. The winner has the largest $Z$, and we look for the value $w$ that it passes half of the time:
+
+$$P(\text{all 20 values of } Z \text{ are below } w) = 0.5.$$
+
+*Step 1. Use independence.* One $Z$ is below $w$ with chance $\Phi(w)$. All 20 are below it with chance
+
+$$\Phi(w)^{20} = 0.5.$$
+
+*Step 2. Take the 20th root.*
+
+$$\Phi(w) = 0.5^{1/20} = 0.966.$$
+
+*Step 3. Read the z-table backwards.* The point with area 0.966 to its left is
+
+$$w = 1.82.$$
+
+*Step 4. Go back to the estimate.*
+
+$$\boxed{0.2 + 0.15(1.82) = 0.47}$$
+
+So a winner more than twice as large as the truth is what we should expect. The figure below shows one with 0.44.
+
+**Selecting by significance does the same.** With SE 0.15, an estimate is significant only above $1.96 \times 0.15 = 0.294$. The truth is 0.2. So every significant positive estimate is at least 47% too big.
 
 ![Three panels. A: p-value paths over 10 looks (every 20 observations) for null studies; red paths cross below p = 0.05 and stop with a star, light-blue paths never cross. B: false positive rate 5.1% for one planned test at n = 200 versus 19.3% for 10 looks with stopping at the first p ≤ 0.05, from 20,000 simulated studies. C: 20 noisy estimates of the same true effect 0.2 with 95% intervals; the largest, the "winner", is 0.44, more than double the truth](../figures/optional_stopping_and_winners_curse.png)
 
@@ -43,6 +86,16 @@
 - Interim looks are not forbidden.
 - A **group-sequential design** fixes the number of looks in advance and uses stricter cutoffs at each look, so that the overall false positive rate stays at 5%.
 - The rule must be planned before the data arrive, and then followed.
+
+**An example of stricter cutoffs.** A Pocock design uses the same stricter cutoff at every look:
+
+| Planned looks | Cutoff for $\lvert z\rvert$ | Same as $p \le$ | Overall false positive rate |
+|---:|---:|---:|---:|
+| 1 | 1.960 | 0.050 | 5% |
+| 2 | 2.178 | 0.029 | 5% |
+| 10 | 2.555 | 0.011 | 5% |
+
+The cutoffs come from a computer search: raise the cutoff until the chance that any look passes it is 5%.
 
 ---
 
@@ -116,6 +169,8 @@ Is this a single test?
 - The visual inspection used the same data to choose among 50 possibilities, so the selection acts like 50 tests.
 - The p-value of 0.01 doesn't account for it.
 - The finding needs confirmation on new data, or an analysis that accounts for the whole search.
+
+How often does this happen with no real pattern at all? For 50 independent plots, the chance that at least one gives $p \le 0.01$ is $1 - 0.99^{50} = 1 - 0.605 = 0.395$. So about 4 in 10 such searches find a "pattern with p = 0.01".
 
 ---
 

@@ -28,6 +28,14 @@ The researcher tries to gather enough evidence to **reject** ${\color{#0072B2}H_
 | "at least", "no less than" | $\ge$ | $<$ |
 | "at most", "no more than" | $\le$ | $>$ |
 
+If the problem tells you the researcher's **suspicion** instead of the accepted claim, start with ${\color{#D55E00}H_a}$ and give ${\color{#0072B2}H_0}$ the opposite sign:
+
+| Suspicion | ${\color{#D55E00}H_a}$ | ${\color{#0072B2}H_0}$ |
+|---|---|---|
+| "less than", "below", "has gone down" | $<$ | $\ge$ |
+| "more than", "above", "has gone up" | $>$ | $\le$ |
+| "different", "has changed" | $\ne$ | $=$ |
+
 ## Why the signs go this way
 
 **1. ${\color{#0072B2}H_0}$ gets the equality because the math needs one exact number.**
@@ -42,6 +50,11 @@ To measure "how surprising" you need one specific value to plug into the formula
 So the exact number (the equality) always lives in ${\color{#0072B2}H_0}$.
 
 Even when ${\color{#0072B2}H_0}$ is $\ge$ or $\le$, the calculation uses the boundary value, the "=" part.
+
+**Why is the boundary enough?** Take ${\color{#0072B2}H_0}: \mu \ge 10$, and suppose the sample mean is 9.
+
+- Compared with the boundary 10, the sample is 1 too low. Compared with 10.5 it is 1.5 too low, and compared with 12 it is 3 too low.
+- So the boundary is the value in ${\color{#0072B2}H_0}$ that fits the sample best. If even 10 does not fit, all the larger values fit even worse, and the whole of ${\color{#0072B2}H_0}$ is rejected.
 
 **2. ${\color{#0072B2}H_0}$ gets the benefit of the doubt.**
 
@@ -81,6 +94,12 @@ $${\color{#0072B2}H_0}: \mu \ge 10 \qquad {\color{#D55E00}H_a}: \mu < 10$$
 - **Courtroom:** the jury says "not guilty", never "innocent". Maybe the person really is innocent, or maybe the prosecutor just didn't have enough evidence. The verdict only says the case wasn't proven.
 - **Lost keys:** you search your room for 30 seconds and don't find your keys. That doesn't prove they aren't there. You just didn't find them. Maybe you didn't look long enough, which in statistics is like having too small a sample.
 - **Battery:** you test 5 batteries and get an average of 9.8 hours. That's a bit below 10, but with only 5 batteries it could easily be random luck. So you fail to reject ${\color{#0072B2}H_0}$. You haven't proven the batteries last 10+ hours. You just can't call the company a liar yet.
+
+**The battery with numbers.** Say one battery has a standard deviation of $\sigma = 0.5$ hours. For the mean of 5 batteries (Lesson 8.4):
+
+$$z = \frac{\bar x - \mu}{\sigma/\sqrt n} = \frac{9.8 - 10}{0.5/\sqrt5} = \frac{-0.2}{0.2236} \approx -0.89, \qquad P(Z < -0.89) \approx 0.187.$$
+
+So even if the true mean is exactly 10 hours, about 19% of all samples of 5 batteries give 9.8 hours or less. That is not surprising at all.
 
 | Decision | Meaning |
 |---|---|

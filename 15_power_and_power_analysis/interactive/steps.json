@@ -1,12 +1,48 @@
 {
 "15-1-what_is_statistical_power": [
 {
+"name": "Where the standard error comes from",
+"q": "<p><strong>Where the standard error comes from.</strong> One measurement has SD <math><mrow><mi>σ</mi></mrow></math>, so the mean of <math><mrow><mi>n</mi></mrow></math> measurements has variance <math><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></math> (Lesson 8.5). We want the spread of the difference:</p>\n<p><math display=\"block\"><mrow><mtext>SE</mtext><mo>=</mo><msqrt><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><msub><mrow class=\"ov\"><mi>x</mi></mrow><mi>B</mi></msub><mo>−</mo><msub><mrow class=\"ov\"><mi>x</mi></mrow><mi>A</mi></msub><mo stretchy=\"false\">)</mo></mrow></msqrt><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Add the two variances.",
+"<p>The groups are independent, so the variances add, also for a difference (Lesson 11.1):</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><msub><mrow class=\"ov\"><mi>x</mi></mrow><mi>B</mi></msub><mo>−</mo><msub><mrow class=\"ov\"><mi>x</mi></mrow><mi>A</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac><mo>+</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow><mi>n</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Take the square root.",
+"<p>The root of <math><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow></math> is <math><mrow><mi>σ</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>SE</mtext><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow><mi>n</mi></mfrac></msqrt><mo>=</mo><mi>σ</mi><msqrt><mfrac><mn>2</mn><mi>n</mi></mfrac></msqrt></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "The power formula, step by step",
+"q": "<p><strong>The power formula, step by step.</strong> Call the observed difference <math><mrow><mi>D</mi><mo>=</mo><msub><mrow class=\"ov\"><mi>x</mi></mrow><mi>B</mi></msub><mo>−</mo><msub><mrow class=\"ov\"><mi>x</mi></mrow><mi>A</mi></msub></mrow></math>. Power is the chance that <math><mrow><mi>D</mi></mrow></math> passes the cutoff:</p>\n<p><math display=\"block\"><mrow><mtext>Power</mtext><mo>≈</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo>&gt;</mo><mtext>cutoff</mtext><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Say where <math><mrow><mi>D</mi></mrow></math> lives.",
+"<p>If the effect is real, we are on the orange curve. It is normal, with centre <math><mrow><mi mathvariant=\"normal\">Δ</mi></mrow></math> and spread SE:</p>\n<p><math display=\"block\"><mrow><mi>D</mi><mo>∼</mo><mi>N</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Δ</mi><mo separator=\"true\">,</mo><mtext>&nbsp;SE</mtext><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Turn <math><mrow><mi>D</mi></mrow></math> into a z-score.",
+"<p>Subtract the centre and divide by the spread (Lesson 8.1). Then the normal table can be used:</p>\n<p><math display=\"block\"><mrow><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>D</mi><mo>−</mo><mi mathvariant=\"normal\">Δ</mi></mrow><mtext>SE</mtext></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Do the same to the cutoff.",
+"<p>Both sides of <math><mrow><mi>D</mi><mo>&gt;</mo><mtext>cutoff</mtext></mrow></math> change in the same way, so the chance stays the same:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo>&gt;</mo><mtext>cutoff</mtext><mo stretchy=\"false\">)</mo><mo>=</mo><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>Z</mi><mo>&gt;</mo><mfrac><mrow><mtext>cutoff</mtext><mo>−</mo><mi mathvariant=\"normal\">Δ</mi></mrow><mtext>SE</mtext></mfrac><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Put in the cutoff.",
+"<p>It is <math><mrow><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mtext> </mtext><mtext>SE</mtext></mrow></math>, and the SE cancels in the first term:</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mtext> </mtext><mtext>SE</mtext><mo>−</mo><mi mathvariant=\"normal\">Δ</mi></mrow><mtext>SE</mtext></mfrac><mo>=</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>−</mo><mfrac><mi mathvariant=\"normal\">Δ</mi><mtext>SE</mtext></mfrac><mspace width=\"1em\"></mspace><mo>⇒</mo><mspace width=\"1em\"></mspace><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>Power</mtext><mo>≈</mo><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>Z</mi><mo>&gt;</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>−</mo><mfrac><mi mathvariant=\"normal\">Δ</mi><mtext>SE</mtext></mfrac><mo fence=\"true\">)</mo></mrow></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li><math><mrow><mi mathvariant=\"normal\">Δ</mi><mi mathvariant=\"normal\">/</mi><mtext>SE</mtext></mrow></math> says how many standard errors the orange centre lies away from 0. The further away, the higher the power.</li>\n<li>We left out the lower cutoff. With <math><mrow><mi mathvariant=\"normal\">Δ</mi><mi mathvariant=\"normal\">/</mi><mtext>SE</mtext><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>0.7071</mn><mo>=</mo><mn>2.83</mn></mrow></math> its share is <math><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&lt;</mo><mo form=\"prefix\">−</mo><mn>1.96</mn><mo>−</mo><mn>2.83</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&lt;</mo><mo form=\"prefix\">−</mo><mn>4.79</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mn>0.0000008</mn></mrow></math>, so nothing is lost.</li>\n</ul>"
+]
+]
+},
+{
 "name": "Example",
 "q": "<p>A workshop compares an old and a new process.</p>\n<ul>\n<li>They want to detect a true saving of <math><mrow><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><mn>2</mn></mrow></math> minutes.</li>\n<li>The SD of times is <math><mrow><mi>σ</mi><mo>=</mo><mn>4</mn></mrow></math> minutes.</li>\n<li>They plan <math><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow></math> per group and a two-sided test at <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>.</li>\n</ul>",
 "s": [
 [
 "Standard error.",
-"<p><math display=\"block\"><mrow><mtext>SE</mtext><mo>=</mo><mn>4</mn><msqrt><mfrac><mn>2</mn><mn>64</mn></mfrac></msqrt><mo>=</mo><mn>4</mn><mo stretchy=\"false\">(</mo><mn>0.17678</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.7071</mn><mtext>&nbsp;minutes</mtext></mrow></math></p>"
+"<p><math display=\"block\"><mrow><mtext>SE</mtext><mo>=</mo><mn>4</mn><msqrt><mfrac><mn>2</mn><mn>64</mn></mfrac></msqrt><mo>=</mo><mn>4</mn><mo stretchy=\"false\">(</mo><mn>0.17678</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.7071</mn><mtext>&nbsp;minutes</mtext></mrow></math></p>\n<p>Here <math><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>64</mn><mo>=</mo><mn>0.03125</mn></mrow></math>, and its square root is 0.17678.</p>"
 ],
 [
 "Cutoff.",
@@ -14,7 +50,7 @@
 ],
 [
 "Power.",
-"<p>If the true difference is 2, the observed difference is centred at 2:\n<math display=\"block\"><mrow><mtext>Power</mtext><mo>≈</mo><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>Z</mi><mo>&gt;</mo><mfrac><mrow><mn>1.386</mn><mo>−</mo><mn>2</mn></mrow><mn>0.7071</mn></mfrac><mo fence=\"true\">)</mo></mrow><mo>=</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&gt;</mo><mo form=\"prefix\">−</mo><mn>0.868</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.807</mn></mrow></math></p>"
+"<p>If the true difference is 2, the observed difference is centred at 2:\n<math display=\"block\"><mrow><mtext>Power</mtext><mo>≈</mo><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>Z</mi><mo>&gt;</mo><mfrac><mrow><mn>1.386</mn><mo>−</mo><mn>2</mn></mrow><mn>0.7071</mn></mfrac><mo fence=\"true\">)</mo></mrow><mo>=</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&gt;</mo><mo form=\"prefix\">−</mo><mn>0.868</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.807</mn></mrow></math></p>\n<ul>\n<li>The top is <math><mrow><mn>1.386</mn><mo>−</mo><mn>2</mn><mo>=</mo><mo form=\"prefix\">−</mo><mn>0.614</mn></mrow></math>, and <math><mrow><mo>−</mo><mn>0.614</mn><mi mathvariant=\"normal\">/</mi><mn>0.7071</mn><mo>=</mo><mo form=\"prefix\">−</mo><mn>0.868</mn></mrow></math>.</li>\n<li>The curve is symmetric, so the area to the right of <math><mrow><mo>−</mo><mn>0.868</mn></mrow></math> equals the area to the left of <math><mrow><mo>+</mo><mn>0.868</mn></mrow></math>. The z-table gives 0.807 for that.</li>\n</ul>"
 ],
 [
 "Β.",
@@ -24,6 +60,28 @@
 }
 ],
 "15-2-effect_size_for_planning": [
+{
+"name": "Where the overlap formula comes from",
+"q": "<p><strong>Where the overlap formula comes from.</strong> Measure everything in standard deviations. Then group A is <math><mrow><mi>N</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></math> and group B is <math><mrow><mi>N</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></math>. The overlap is the area that lies under <strong>both</strong> curves, so it is the area under the lower one:</p>\n<p><math display=\"block\"><mrow><mtext>overlap</mtext><mo>=</mo><mtext>area&nbsp;under&nbsp;the&nbsp;lower&nbsp;of&nbsp;the&nbsp;two&nbsp;curves</mtext><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find where the curves cross.",
+"<p>The two curves are <math><mrow><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math> and <math><mrow><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>d</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math> times the same constant. They are equal when the squares are equal:</p>\n<p><math display=\"block\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>d</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>d</mi><mi>x</mi><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><mspace width=\"1em\"></mspace><mo>⇒</mo><mspace width=\"1em\"></mspace><mn>2</mn><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>d</mi><mn>2</mn></msup><mspace width=\"1em\"></mspace><mo>⇒</mo><mspace width=\"1em\"></mspace><mi>x</mi><mo>=</mo><mfrac><mi>d</mi><mn>2</mn></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Take the part left of the crossing.",
+"<p>There curve B is the lower one. Its centre is <math><mrow><mi>d</mi></mrow></math>, so subtract <math><mrow><mi>d</mi></mrow></math> to get a z-score:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>B</mi><mo>&lt;</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mi>d</mi><mn>2</mn></mfrac></mstyle><mo fence=\"true\">)</mo></mrow><mo>=</mo><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>Z</mi><mo>&lt;</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mi>d</mi><mn>2</mn></mfrac></mstyle><mo>−</mo><mi>d</mi><mo fence=\"true\">)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">Φ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo form=\"prefix\">−</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mi>d</mi><mn>2</mn></mfrac></mstyle><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow></math></p>\n<p><math><mrow><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo></mrow></math> is the area under the standard normal curve to the left of <math><mrow><mi>z</mi></mrow></math>. It is the number in the z-table (Lesson 8.1).</p>"
+],
+[
+"Take the part right of the crossing.",
+"<p>There curve A is the lower one. By symmetry, the area right of <math><mrow><mo>+</mo><mi>d</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></math> equals the area left of <math><mrow><mo>−</mo><mi>d</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>A</mi><mo>&gt;</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mi>d</mi><mn>2</mn></mfrac></mstyle><mo fence=\"true\">)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">Φ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo form=\"prefix\">−</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mi>d</mi><mn>2</mn></mfrac></mstyle><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Add the two parts.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>overlap</mtext><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant=\"normal\">Φ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo form=\"prefix\">−</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mi>d</mi><mn>2</mn></mfrac></mstyle><mo fence=\"true\">)</mo></mrow></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>Check with the three panels:</p>\n<ul>\n<li><math><mrow><mi>d</mi><mo>=</mo><mn>0.2</mn></mrow></math>: <math><mrow><mn>2</mn><mtext> </mtext><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>0.1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>0.4602</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.92</mn></mrow></math>.</li>\n<li><math><mrow><mi>d</mi><mo>=</mo><mn>0.5</mn></mrow></math>: <math><mrow><mn>2</mn><mtext> </mtext><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>0.25</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>0.4013</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.80</mn></mrow></math>.</li>\n<li><math><mrow><mi>d</mi><mo>=</mo><mn>0.8</mn></mrow></math>: <math><mrow><mn>2</mn><mtext> </mtext><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>0.4</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>0.3446</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.69</mn></mrow></math>.</li>\n</ul>"
+]
+]
+},
 {
 "name": "Example",
 "q": "<ul>\n<li>The workshop would adopt the new process only if it saves <strong>at least 2 minutes</strong> on average.</li>\n<li>Past records show the SD of preparation times is about <strong>4 minutes</strong>.</li>\n</ul>",
@@ -43,7 +101,71 @@
 ]
 }
 ],
+"15-3-what_affects_power": [
+{
+"name": "Where the design effect comes from",
+"q": "<p><strong>Where the design effect comes from.</strong> Take <math><mrow><mi>m</mi></mrow></math> batches from one machine. Each has variance <math><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow></math>, and each pair has correlation <math><mrow><mi>ρ</mi></mrow></math> (Greek \"rho\"), so each pair has covariance <math><mrow><mi>ρ</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></math>. We want the variance of their mean:</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>X</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mtext>Var</mtext><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>X</mi><mi>m</mi></msub></mrow><mi>m</mi></mfrac><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find the variance of the sum.",
+"<p>It has <math><mrow><mi>m</mi></mrow></math> variances, plus one covariance for each ordered pair of different batches (Lesson 18.3). There are <math><mrow><mi>m</mi><mo stretchy=\"false\">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></math> of those:</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>X</mi><mi>m</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi>m</mi><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><mi>m</mi><mo stretchy=\"false\">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>ρ</mi><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><msup><mi>m</mi><mn>2</mn></msup></mrow></math>.",
+"<p>A constant comes out of a variance squared:</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>X</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><mi>m</mi><mo stretchy=\"false\">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>ρ</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><msup><mi>m</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>m</mi></mfrac><mtext> </mtext><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mn>1</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>ρ</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Compare with independent batches.",
+"<p>Those would give <math><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mi>m</mi></mrow></math>. The extra factor is the design effect, and it works like a smaller sample:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><msub><mi>n</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mi>n</mi><mrow><mn>1</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>ρ</mi></mrow></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>Example: 10 batches from each of 5 machines, <math><mrow><mi>ρ</mi><mo>=</mo><mn>0.5</mn></mrow></math>. The design effect is <math><mrow><mn>1</mn><mo>+</mo><mn>9</mn><mo stretchy=\"false\">(</mo><mn>0.5</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>5.5</mn></mrow></math>. So the 50 batches are worth only <math><mrow><mn>50</mn><mi mathvariant=\"normal\">/</mi><mn>5.5</mn><mo>=</mo><mn>9.1</mn></mrow></math> independent ones.</li>\n<li><math><mrow><mi>ρ</mi><mo>=</mo><mn>0</mn></mrow></math> gives a design effect of 1: nothing is lost.</li>\n<li><math><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow></math> gives <math><mrow><mi>m</mi></mrow></math>: all batches of one machine are copies, so each machine counts once.</li>\n</ul>"
+]
+]
+}
+],
 "15-4-sample_size_for_comparing_two_means": [
+{
+"name": "The sample size formula, step by step",
+"q": "<p><strong>The sample size formula, step by step.</strong> We start from the power formula of Lesson 15.3:</p>\n<p><math display=\"block\"><mrow><mtext>Power</mtext><mo>≈</mo><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>Z</mi><mo>&gt;</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>−</mo><mi>d</mi><msqrt><mfrac><mi>n</mi><mn>2</mn></mfrac></msqrt><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Ask for the power we want.",
+"<p>The target is <math><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></math>, for example 0.80:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>Z</mi><mo>&gt;</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>−</mo><mi>d</mi><msqrt><mfrac><mi>n</mi><mn>2</mn></mfrac></msqrt><mo fence=\"true\">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>β</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Find the point with area <math><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></math> to its right.",
+"<p><math><mrow><msub><mi>z</mi><mi>β</mi></msub></mrow></math> has area <math><mrow><mi>β</mi></mrow></math> to its right. Its mirror image <math><mrow><mo>−</mo><msub><mi>z</mi><mi>β</mi></msub></mrow></math> has area <math><mrow><mi>β</mi></mrow></math> to its left, so it has <math><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></math> to its right. That is our point:</p>\n<p><math display=\"block\"><mrow><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>−</mo><mi>d</mi><msqrt><mfrac><mi>n</mi><mn>2</mn></mfrac></msqrt><mo>=</mo><mo form=\"prefix\">−</mo><msub><mi>z</mi><mi>β</mi></msub><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Leave the root alone on one side.",
+"<p>Add <math><mrow><mi>d</mi><msqrt><mrow><mi>n</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msqrt></mrow></math> and <math><mrow><msub><mi>z</mi><mi>β</mi></msub></mrow></math> on both sides:</p>\n<p><math display=\"block\"><mrow><mi>d</mi><msqrt><mfrac><mi>n</mi><mn>2</mn></mfrac></msqrt><mo>=</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><mi>d</mi></mrow></math> and square.",
+"<p><math display=\"block\"><mrow><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Multiply by 2.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>n</mi><mo>≈</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>In words: for 80% power the true effect must lie <math><mrow><mn>1.960</mn><mo>+</mo><mn>0.842</mn><mo>=</mo><mn>2.80</mn></mrow></math> standard errors away from 0. The first 1.960 reach the cutoff. The other 0.842 put 80% of the orange curve beyond it.</li>\n<li><math><mrow><mi>n</mi></mrow></math> grows with the wanted power and with a stricter <math><mrow><mi>α</mi></mrow></math>, and it grows fast when <math><mrow><mi>d</mi></mrow></math> is small.</li>\n</ul>"
+]
+]
+},
+{
+"name": "When the sample size is already fixed",
+"q": "<p><strong>When the sample size is already fixed.</strong> Then turn the question around: which effect can we find with 80% power? Start from step 3:</p>\n<p><math display=\"block\"><mrow><mi>d</mi><msqrt><mfrac><mi>n</mi><mn>2</mn></mfrac></msqrt><mo>=</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Solve for <math><mrow><mi>d</mi></mrow></math>.",
+"<p>Multiply by <math><mrow><msqrt><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></msqrt></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>d</mi><mo>=</mo><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><mo stretchy=\"false\">)</mo><msqrt><mfrac><mn>2</mn><mi>n</mi></mfrac></msqrt><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Put in the numbers.",
+"<p>Take <math><mrow><mi>n</mi><mo>=</mo><mn>20</mn></mrow></math> per group:</p>\n<p><math display=\"block\"><mrow><mi>d</mi><mo>=</mo><mn>2.802</mn><msqrt><mfrac><mn>2</mn><mn>20</mn></mfrac></msqrt><mo>=</mo><mn>2.802</mn><mo stretchy=\"false\">(</mo><mn>0.3162</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.886.</mn></mrow></math></p>"
+],
+[
+"Go back to minutes.",
+"<p>With <math><mrow><mi>σ</mi><mo>=</mo><mn>4</mn></mrow></math>, the difference is <math><mrow><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><mi>d</mi><mtext> </mtext><mi>σ</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><mn>0.886</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>3.5</mn><mtext>&nbsp;minutes</mtext><mi mathvariant=\"normal\">.</mi></mrow></math></p>\n<p>So 20 per group is a fair plan only if a 3.5-minute saving is realistic.</p>"
+]
+]
+},
 {
 "name": "Example",
 "q": "<p>Workshop study:</p>\n<ul>\n<li>detect <math><mrow><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><mn>2</mn></mrow></math> minutes with <math><mrow><mi>σ</mi><mo>=</mo><mn>4</mn></mrow></math> (<math><mrow><mi>d</mi><mo>=</mo><mn>0.5</mn></mrow></math>), two-sided <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>, power 80%;</li>\n<li>expect 20% of batches to be unusable.</li>\n</ul>",
@@ -69,6 +191,28 @@
 ],
 "15-5-checking_power_by_simulation": [
 {
+"name": "Where the MC SE comes from",
+"q": "<p><strong>Where the MC SE comes from.</strong> \"Monte Carlo\" is another name for a random simulation. Give each simulated study a number: <math><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow></math> if it rejects, 0 if it does not. The estimated power is the mean of these numbers:</p>\n<p><math display=\"block\"><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>X</mi><mi>B</mi></msub></mrow><mi>B</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find the mean of one <math><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow></math>.",
+"<p>It is 1 with chance <math><mrow><mi>p</mi></mrow></math> and 0 with chance <math><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>×</mo><mi>p</mi><mo>+</mo><mn>0</mn><mo>×</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>p</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Find the variance of one <math><mrow><msub><mi>X</mi><mi>i</mi></msub></mrow></math>.",
+"<p>Weight the squared distances from <math><mrow><mi>p</mi></mrow></math> by their chances, then take out <math><mrow><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mtext> </mtext><mi>p</mi><mo>+</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo>−</mo><mi>p</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>p</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>=</mo><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><mi>B</mi></mrow></math> for the mean.",
+"<p>The studies are independent, so the rule <math><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></math> of Lesson 8.5 holds with <math><mrow><mi>n</mi><mo>=</mo><mi>B</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mrow><mi>B</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Take the root.",
+"<p>We do not know <math><mrow><mi>p</mi></mrow></math>, so we use <math><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover></mrow></math> in its place:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>MC&nbsp;SE</mtext><mo>=</mo><msqrt><mfrac><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo></mrow><mi>B</mi></mfrac></msqrt></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
 "name": "Example",
 "q": "<p>Simulate the workshop plan: <math><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow></math> per group, <math><mrow><mi>σ</mi><mo>=</mo><mn>4</mn></mrow></math>, <math><mrow><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><mn>2</mn></mrow></math>, pooled t-test at <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>.</p>",
 "s": [
@@ -78,7 +222,7 @@
 ],
 [
 "Simulation accuracy.",
-"<p><math display=\"block\"><mrow><mtext>MC&nbsp;SE</mtext><mo>=</mo><msqrt><mfrac><mrow><mn>0.803</mn><mo stretchy=\"false\">(</mo><mn>0.197</mn><mo stretchy=\"false\">)</mo></mrow><mn>10000</mn></mfrac></msqrt><mo>=</mo><msqrt><mn>0.0000158</mn></msqrt><mo>=</mo><mn>0.004</mn></mrow></math></p>"
+"<p><math display=\"block\"><mrow><mtext>MC&nbsp;SE</mtext><mo>=</mo><msqrt><mfrac><mrow><mn>0.803</mn><mo stretchy=\"false\">(</mo><mn>0.197</mn><mo stretchy=\"false\">)</mo></mrow><mn>10000</mn></mfrac></msqrt><mo>=</mo><msqrt><mn>0.0000158</mn></msqrt><mo>=</mo><mn>0.004</mn></mrow></math></p>\n<p>The top is <math><mrow><mn>0.803</mn><mo>×</mo><mn>0.197</mn><mo>=</mo><mn>0.158</mn></mrow></math>. Divide by 10,000 to get 0.0000158. The root is 0.00398.</p>"
 ],
 [
 "Compare with theory.",
@@ -86,7 +230,29 @@
 ],
 [
 "The t cutoff.",
-"<p>With <math><mrow><mi>d</mi><mi>f</mi><mo>=</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>64</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>2</mn><mo>=</mo><mn>126</mn></mrow></math>, the two-sided cutoff is <math><mrow><msub><mi>t</mi><mrow><mn>0.025</mn><mo separator=\"true\">,</mo><mn>126</mn></mrow></msub><mo>=</mo><mn>1.979</mn></mrow></math> (a little more than 1.96).</p>"
+"<p>With <math><mrow><mi>d</mi><mi>f</mi><mo>=</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>64</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>2</mn><mo>=</mo><mn>126</mn></mrow></math>, the two-sided cutoff is <math><mrow><msub><mi>t</mi><mrow><mn>0.025</mn><mo separator=\"true\">,</mo><mn>126</mn></mrow></msub><mo>=</mo><mn>1.979</mn></mrow></math> (a little more than 1.96).</p>\n<p>The two groups have <math><mrow><mn>64</mn><mo>+</mo><mn>64</mn><mo>=</mo><mn>128</mn></mrow></math> observations, and each group mean uses up one degree of freedom: <math><mrow><mn>128</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>126</mn></mrow></math>.</p>"
+]
+]
+},
+{
+"name": "Your turn: How many pairs?",
+"q": "<ol>\n<li>Does 90% power mean that a significant result has a 90% chance of being true?</li>\n<li>Why shouldn't a paired study (before/after on the same 30 machines) just use the independent-groups sample size?</li>\n</ol>\n<p><strong>How many pairs?</strong> Say before and after each have SD <math><mrow><mi>σ</mi><mo>=</mo><mn>4</mn></mrow></math>, their correlation is <math><mrow><mi>ρ</mi><mo>=</mo><mn>0.75</mn></mrow></math>, and we want to find <math><mrow><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><mn>2</mn></mrow></math> with 80% power. We start from the variance of a difference (Lesson 18.3):</p>\n<p><math display=\"block\"><mrow><msubsup><mi>σ</mi><mi>d</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>ρ</mi><mtext> </mtext><mi>σ</mi><mtext> </mtext><mi>σ</mi><mo>=</mo><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find the SD of the differences.",
+"<p><math display=\"block\"><mrow><msub><mi>σ</mi><mi>d</mi></msub><mo>=</mo><msqrt><mrow><mn>2</mn><mo stretchy=\"false\">(</mo><msup><mn>4</mn><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mn>0.75</mn><mo stretchy=\"false\">)</mo></mrow></msqrt><mo>=</mo><msqrt><mn>8</mn></msqrt><mo>=</mo><mn>2.828.</mn></mrow></math></p>"
+],
+[
+"Find the effect size of the differences.",
+"<p><math display=\"block\"><mrow><mi>d</mi><mo>=</mo><mfrac><mi mathvariant=\"normal\">Δ</mi><msub><mi>σ</mi><mi>d</mi></msub></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>2.828</mn></mfrac><mo>=</mo><mn>0.707.</mn></mrow></math></p>"
+],
+[
+"Set up the sample size.",
+"<p>There is one column of differences, so the SE is <math><mrow><msub><mi>σ</mi><mi>d</mi></msub><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></math>. This has no factor 2, so the 2 of Lesson 15.4 disappears:</p>\n<p><math display=\"block\"><mrow><mi>n</mi><mo>≈</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mn>1.960</mn><mo>+</mo><mn>0.842</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mn>0.70</mn><msup><mn>7</mn><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mn>7.85</mn><mn>0.5</mn></mfrac><mo>=</mo><mn>15.7.</mn></mrow></math></p>"
+],
+[
+"Round up.",
+"<p>The quick formula gives 16 pairs. The exact t calculation gives 17.7, so plan</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mn>18</mn><mtext>&nbsp;pairs</mtext></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>Independent groups needed 64 per group for the same 2 minutes.</p>"
 ]
 ]
 }

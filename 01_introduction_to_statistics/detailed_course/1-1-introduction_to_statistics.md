@@ -26,6 +26,20 @@ Each topic comes back in more detail in later chapters.
 
 > **Tip:** always sort the data from smallest to largest first. It makes the median, mode and range easy to read off.
 
+**How to read the symbols:**
+
+- $x$ is any value in the data. $n$ is how many values there are.
+- $\sum$ is the Greek capital letter sigma. It means "add up". So $\sum x$ is the sum of all the values.
+- $\bar x$ is read "x-bar". The bar means "average of the $x$ values".
+- $\approx$ means "about equal to". We use it after rounding.
+
+**What the mean tells you.** It is the equal share. If every value were replaced by $\bar x$, the total would stay the same: $n\,\bar x = \sum x$.
+
+**Where the middle is.** In the sorted list, the middle is at position $\dfrac{n+1}{2}$.
+
+- For $n = 7$ this is position 4. The 4th value is the median, with 3 values on each side.
+- For $n = 8$ this is 4.5. There is no value number 4.5, so you average the 4th and the 5th. Lesson 3.3 shows where this rule comes from.
+
 ### Example 1 - an odd number of values
 
 Data (sorted): 7, 7, 10, 14, 15, 23, 32 ($n = 7$)
@@ -40,9 +54,21 @@ Data (sorted): 7, 7, 10, 14, 15, 23, 32 ($n = 7$)
 Data (sorted): 11, 15, 15, 21, 37, 41, 59, 59 ($n = 8$)
 
 - Mean: $\dfrac{258}{8} = 32.25$
+  - The sum is $11 + 15 + 15 + 21 + 37 + 41 + 59 + 59 = 258$.
 - Median: the two middle values are 21 and 37 → $\dfrac{21+37}{2} = 29$
 - Mode: 15 and 59 both appear twice → **15 and 59** (bimodal)
 - Range: $59 - 11 = 48$
+
+**Mean or median? One extreme value decides.** Take Example 1 and change the largest value from 32 to 320:
+
+| Data | Mean | Median |
+|---|---:|---:|
+| 7, 7, 10, 14, 15, 23, 32 | $108/7 \approx 15.43$ | 14 |
+| 7, 7, 10, 14, 15, 23, **320** | $396/7 \approx 56.57$ | 14 |
+
+- The mean uses the size of every value, so one extreme value pulls it far away.
+- The median uses only the order. The middle value is still the 4th one, so it does not move.
+- We say that the median is **resistant** to extreme values. The mean is not.
 
 ---
 
@@ -62,6 +88,12 @@ $$\text{IQR} = Q_3 - Q_1$$
 
 When $n$ is odd, the overall median is left out of both halves, so the two halves stay the same size.
 
+- $n = 11$: the 6th value is the median. The lower half is values 1 to 5, the upper half is values 7 to 11.
+- $n = 12$: cut between the 6th and the 7th value. The lower half is values 1 to 6, the upper half is values 7 to 12.
+- Then find the median of each half in the usual way.
+
+**What the names mean.** The "25th percentile" is the value with about 25% of the data at or below it. A quarter of the data lies below $Q_1$ and a quarter lies above $Q_3$. So the IQR is the width of the **middle half** of the data.
+
 ### Outliers: the 1.5 × IQR rule
 
 A value is **not** an outlier if it lies inside the "fences":
@@ -69,6 +101,13 @@ A value is **not** an outlier if it lies inside the "fences":
 $$Q_1 - 1.5\,\text{IQR} \quad\le\quad x \quad\le\quad Q_3 + 1.5\,\text{IQR}$$
 
 Anything below the lower fence or above the upper fence is an **outlier**.
+
+**Why 1.5?** This number is an agreement, not something you can prove. The idea is:
+
+- The IQR is the normal spread of the data. A fence sits one and a half of these widths away from $Q_1$ or $Q_3$.
+- With a smaller number, many ordinary values would be flagged. With a larger number, almost nothing would be.
+- For bell-shaped data (Chapter 8), only about 7 values in 1,000 fall outside the fences.
+- An outlier is a value to look at again. It can be a typing mistake, or it can be real.
 
 ### Example 3 - quartiles with odd $n$
 
@@ -249,6 +288,18 @@ Change the largest value in the last data set from 26 to **40**: 2, 15, 17, 18, 
 
 > **Memory aid:** the mean gets pulled toward the tail. A right tail drags the mean to the right of the median.
 
+**Check it on numbers.** Three small data sets, with the quartiles found as in Section 2:
+
+| Data | $Q_2 - Q_1$ | $Q_3 - Q_2$ | Mean | Median | Shape |
+|---|---:|---:|---:|---:|---|
+| 1, 2, 3, 4, 5, 6, 7 | 2 | 2 | 4 | 4 | symmetric |
+| Example 4 (with 50) | 6 | 6 | $311/12 \approx 25.9$ | 24 | skewed right |
+| Case (c) (with 2) | 3 | 3 | $208/11 \approx 18.9$ | 20 | skewed left |
+
+- In Example 4 the box is even, but the right whisker is longer (8 against 5) and the outlier 50 lies on the right. The mean is above the median.
+- In case (c) the outlier 2 lies far to the left. The mean is below the median.
+- So look at the box, the whiskers and the outliers together, and then compare the mean with the median.
+
 ![Left-skewed, symmetric and right-skewed distributions with their mean, median and mode, and the matching box plots](../figures/skewness.png)
 
 - In each panel the box plot is on the same scale as the curve above it.
@@ -334,6 +385,8 @@ Multiplying each value by its frequency lets you find the mean without writing e
 
 $$\bar x = \frac{\sum (x \cdot f)}{\sum f}$$
 
+Why this works: a value that occurs 4 times is added 4 times, and $8 + 8 + 8 + 8 = 4 \times 8 = f \cdot x$. The bottom, $\sum f$, counts all the values, so it is $n$.
+
 **Example 9.** Data: 5, 9, 8, 7, 8, 12, 9, 8, 10, 8, 9, 7
 
 | Value $x$ | Frequency $f$ | $x \cdot f$ |
@@ -347,6 +400,8 @@ $$\bar x = \frac{\sum (x \cdot f)}{\sum f}$$
 | **Total** | **12** | **100** |
 
 $$\bar x = \frac{\sum x f}{\sum f} = \frac{100}{12} \approx 8.33$$
+
+Check by adding the original list: $5+9+8+7+8+12+9+8+10+8+9+7 = 100$ ✓
 
 ---
 
@@ -380,6 +435,7 @@ Reading the histogram:
 
 - The tallest bar is 80-89, so most students got a B.
 - The shape has a longer tail on the low side (60s), so it leans slightly left.
+- The mean agrees: the 15 scores add up to 1228, so $\bar x = 1228/15 \approx 81.9$. The median is the 8th sorted score, 83. The mean is a little below the median ✓
 
 ---
 
@@ -399,6 +455,11 @@ Reading the histogram:
 | 7 | 3 | 0.15 | 0.80 |
 | 8 | 4 | 0.20 | 1.00 |
 | **Total** | **20** | **1.00** | |
+
+How two of the rows are filled in:
+
+- Value 2: relative frequency $= \dfrac{f}{n} = \dfrac{2}{20} = 0.10$. It is the first row, so the cumulative value is also 0.10.
+- Value 3: relative frequency $= \dfrac{7}{20} = 0.35$. Cumulative: $0.10 + 0.35 = 0.45$. So 45% of the data are 3 or less.
 
 ### Reading percentiles from the table
 
@@ -420,6 +481,12 @@ You can check this by writing all 20 sorted values in a row and marking every 10
 
 - The 60% mark sits between a 5 and a 6 (→ 5.5).
 - The 20% mark sits between two 3s (→ 3).
+
+**Why average in one case and not in the other?** Count how many values lie before the mark:
+
+- 60% of 20 values is exactly $0.60 \times 20 = 12$ values. The mark falls **between** the 12th value (5) and the 13th value (6). Any number between them splits the data 60/40, so we take the middle, 5.5.
+- 33% of 20 values is $0.33 \times 20 = 6.6$ values. The mark falls **inside** the 7th value. That value is 3, so the 33rd percentile is 3.
+- 75% of 20 values is 15 values, between the 15th (7) and the 16th (7). The average of 7 and 7 is 7, the same answer as above ✓
 
 > Textbooks and software use several slightly different percentile rules, so small differences between methods are normal.
 

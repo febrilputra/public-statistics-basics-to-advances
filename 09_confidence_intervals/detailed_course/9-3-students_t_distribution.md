@@ -12,6 +12,8 @@
 
 Having only $s$ and a small $n$ are both signs that you need $t$.
 
+(If $\sigma$ is unknown but $n \ge 30$, $t$ is still the exact choice, and $z$ is a good shortcut, because the two are almost equal there. The table in Lesson 10.4 lists all four cases.)
+
 ## Formulas
 
 $$\bar x \pm t_{\nu,\,\alpha/2}\,\frac{s}{\sqrt n}, \qquad \text{EBM} = t_{\nu,\,\alpha/2}\,\frac{s}{\sqrt n}$$
@@ -29,6 +31,47 @@ $$\bar x \pm t_{\nu,\,\alpha/2}\,\frac{s}{\sqrt n}, \qquad \text{EBM} = t_{\nu,\
 ```
 
 **Reading a t-table:** go to the row for $\nu$ and the column for the one-tail area $\alpha/2$.
+
+A small piece of a t-table, with the two rows used below:
+
+| $\nu$ | 0.10 | 0.05 | 0.025 | 0.01 | 0.005 |
+|---:|---:|---:|---:|---:|---:|
+| 9 | 1.383 | 1.833 | 2.262 | 2.821 | 3.250 |
+| 19 | 1.328 | 1.729 | 2.093 | 2.539 | 2.861 |
+| ∞ (the normal curve) | 1.282 | 1.645 | 1.960 | 2.326 | 2.576 |
+
+Each row belongs to one curve. Going down a column, the values shrink towards $z$.
+
+---
+
+## Why do we need a second distribution?
+
+**What $t$ is.** With $\sigma$ known, the z-score has only one random part, $\bar x$. If we put $s$ in the place of $\sigma$, we get a new quantity with **two** random parts:
+
+$$z = \frac{\bar x - \mu}{\sigma/\sqrt n} \qquad\longrightarrow\qquad t = \frac{\bar x - \mu}{s/\sqrt n}.$$
+
+- In some samples $s$ comes out too small. Then the bottom is too small and $t$ is far from 0.
+- So large values are more common for $t$ than for $z$. The curve has **heavier tails**, and the critical value must lie further out.
+- With a large $n$, $s$ is close to $\sigma$, and $t$ becomes the same as $z$.
+- The exact formula of the t curve is beyond this course. Its areas are in the t-table. "Student" was the pen name of W. S. Gosset, who found it.
+
+**What goes wrong with $z$?** Suppose you use $\bar x \pm 1.96\,s/\sqrt n$ and call it a 95% interval. This is the share of intervals that really contain $\mu$:
+
+| $n$ | 1.96 with $s$ really covers | $t$ value that covers 95% |
+|---:|---:|---:|
+| 5 | 87.8% | 2.776 |
+| 10 | 91.8% | 2.262 |
+| 20 | 93.5% | 2.093 |
+| 30 | 94.0% | 2.045 |
+
+**Degrees of freedom.** $s$ is built from the deviations $x - \bar x$, and these always add up to 0:
+
+$$\sum (x - \bar x) = \sum x - n\bar x = n\bar x - n\bar x = 0.$$
+
+- So the last deviation is never free. With three values, if two deviations are $-1$ and $4$, the third must be $-3$.
+- Only $n - 1$ of them can be chosen freely. That number is the degrees of freedom, $\nu = n - 1$.
+
+**The interval** follows from the same five steps as in Lesson 9.1. Only the letters change: $s$ for $\sigma$ and $t_{\nu,\,\alpha/2}$ for $z$. For a small sample the data themselves should be roughly normal, without strong outliers.
 
 ---
 
@@ -49,6 +92,8 @@ $$\text{EBM} = t_{\nu,\,\alpha/2}\,\frac{s}{\sqrt n} = 2.093 \times \frac{4.5}{\
 $$\bar x \pm \text{EBM} = 165 \pm 2.106 \;\Rightarrow\; 162.894 < \mu < 167.106$$
 
 We are 95% confident that the mean weight of all the school's students is between about **162.9 and 167.1 lb**.
+
+(With $z = 1.96$ the margin would be $1.96 \times 4.5/\sqrt{20} \approx 1.972$. That is too narrow for a sample of 20.)
 
 ![t curves with 2 and 9 degrees of freedom compared with the normal curve, and the t critical values for 19 degrees of freedom](../figures/t_vs_normal.png)
 

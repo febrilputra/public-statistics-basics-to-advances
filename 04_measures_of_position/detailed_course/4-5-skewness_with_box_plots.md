@@ -40,6 +40,24 @@ Where the mean, median and mode fall for each shape, with the matching box plot 
 
 The mean is always pulled toward the tail.
 
+**One small data set for each shape.** Nine sorted values each, so the median is the 5th value.
+
+| Shape | Data | Sum | Mean = sum ÷ 9 | Median | Mode |
+|---|---|---:|---:|---:|---:|
+| Symmetric | 1, 2, 2, 3, **3**, 3, 4, 4, 5 | 27 | 3 | 3 | 3 |
+| Skewed right | 1, 2, 2, 2, **3**, 4, 5, 7, 10 | 36 | 4 | 3 | 2 |
+| Skewed left | 1, 4, 6, 7, **8**, 9, 9, 9, 10 | 63 | 7 | 8 | 9 |
+
+- Skewed right: $2 < 3 < 4$, so mode < median < mean ✓.
+- Skewed left: $7 < 8 < 9$, so mean < median < mode ✓.
+
+**Why does the tail pull the mean?** The mean uses the size of every value. The median uses only the order. In the right-skewed data, move the largest value from 10 to 28:
+
+- the sum grows by 18, so the mean goes from $\dfrac{36}{9} = 4$ to $\dfrac{54}{9} = 6$;
+- the 5th value is still 3 and the most frequent value is still 2. The median and the mode do not move.
+
+This order is a rule of thumb for smooth curves with one peak. A small or strange data set can break it, so always look at the graph too.
+
 ---
 
 ## Reading skewness from a box plot
@@ -78,6 +96,18 @@ Any of these indicates right skew:
 ```
 
 - $Q_2 - Q_1 > Q_3 - Q_2$, and/or the left whisker is longer.
+
+**The three small data sets as box plots.** The data are those of the table above, and the halves have 4 values each. None of the three has an outlier.
+
+| Shape | Min | $Q_1$ | $Q_2$ | $Q_3$ | Max | Whiskers left, right | Box parts left, right |
+|---|---:|---:|---:|---:|---:|---|---|
+| Symmetric | 1 | 2 | 3 | 4 | 5 | 1, 1 | 1, 1 |
+| Skewed right | 1 | 2 | 3 | 6 | 10 | 1, 4 | 1, 3 |
+| Skewed left | 1 | 5 | 8 | 9 | 10 | 4, 1 | 3, 1 |
+
+- For example, skewed right: the upper half is 4, 5, 7, 10, so $Q_3 = \dfrac{5 + 7}{2} = 6$. The right part of the box is $Q_3 - Q_2 = 6 - 3 = 3$, and the left part is $Q_2 - Q_1 = 3 - 2 = 1$.
+- Each part holds about 25% of the values. The side with the tail needs more room for its 25%, so it is longer.
+- If the box and the whiskers point to different sides, the box plot does not decide it. Draw a histogram (Lesson 2.8).
 
 ![Seven box plots showing symmetric, right-skewed and left-skewed shapes](../figures/skewness_box_plots.png)
 

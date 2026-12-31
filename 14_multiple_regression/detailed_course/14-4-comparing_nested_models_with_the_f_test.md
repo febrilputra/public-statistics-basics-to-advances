@@ -20,12 +20,26 @@ Fit **both** models separately, on exactly the same rows.
 
 Don't just delete a term from the fitted full equation, because the other coefficients can change when you refit.
 
+In the example below you can see it: the intercept is 10 in the full model, but 11.5 in the reduced one.
+
 **3. The F statistic compares "improvement" with "noise".**
 
 $$F = \frac{\text{drop in SSE per added coefficient}}{\text{leftover noise variance}} = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}$$
 
 - If the new predictors are useless, the top and bottom both estimate the same noise variance, so $F \approx 1$.
 - A large $F$ means the SSE dropped much more than noise alone would explain.
+
+**Why top and bottom estimate the same thing.** Let $\sigma^2$ be the true noise variance.
+
+- **Bottom.** The sample variance divides a sum of squares by its degrees of freedom, and on average gives $\sigma^2$ (Lesson 12.2). In the same way $\text{SSE}_F/(n - K_F)$ is on average $\sigma^2$.
+- **Top.** Each useless coefficient still fits a little noise. It uses up one degree of freedom, and one degree of freedom is worth $\sigma^2$ on average. So the drop is about $(K_F - K_R)\,\sigma^2$. Divide by $K_F - K_R$ and you have $\sigma^2$ again.
+- If a new coefficient is **not** 0, the drop also holds real signal, and the top becomes larger than $\sigma^2$.
+
+**What the F distribution is.** It is the distribution of a ratio of two independent χ² variables (Lesson 12.1), each divided by its own degrees of freedom:
+
+$$F = \frac{\chi^2_{a}/a}{\chi^2_{b}/b}, \qquad \text{df} = (a,\ b).$$
+
+Here $a = K_F - K_R$ belongs to the top and $b = n - K_F$ to the bottom. The unknown $\sigma^2$ is in both, so it cancels. That is why we can use $F$ without knowing the noise. That the two parts are independent for normal errors is proved in more advanced courses.
 
 **4. Use the right tail of the F distribution.** Under ${\color{#0072B2}H_0}$ (all added coefficients are 0) and the usual regression assumptions (independent, normal errors with constant variance), $F$ follows an **F distribution** with
 
@@ -42,6 +56,7 @@ Like the chi-square test in Lesson 12.1, only **large** values are evidence agai
 
 - **One added coefficient:** $F = t^2$, where $t$ is that coefficient's t statistic. The F-test and the t-test give the same p-value.
 - **Overall F-test:** compare the full model with the **mean-only** model $\hat y = \bar y$, whose SSE is the total sum of squares $\text{TSS} = \sum(y - \bar y)^2$. It tests whether **any** predictor helps.
+- The mean-only model has one coefficient ($K = 1$). Its best constant is $\bar y$: the normal equation $\sum (y - b_0) = 0$ gives $b_0 = \sum y/n$.
 
 ---
 
@@ -76,9 +91,11 @@ Same 8 batches as Lesson 14.2.
 
 The reduced model's SSE, row by row:
 
+- Its line: $S_{xy} = \sum xy = 16$ and $S_{xx} = 8$ (Lesson 14.2, $\bar x = 0$), so the slope is $16/8 = 2$ and the intercept is $\bar y - 2(0) = 11.5$.
+
 - At $x = -1$ it predicts 9.5, and the times 7, 9, 10, 12 give residuals −2.5, −0.5, 0.5, 2.5.
-- Their squares add to 13.
-- The same happens at $x = +1$, so $\text{SSE}_R = 26$.
+- Their squares add to $6.25 + 0.25 + 0.25 + 6.25 = 13$.
+- The same happens at $x = +1$: it predicts 13.5, and the times 11, 13, 14, 16 give the same four residuals. So $\text{SSE}_R = 26$.
 
 **Step 2: F statistic.**
 
@@ -101,6 +118,24 @@ $$F = \frac{(26 - 8)/1}{8/5} = \frac{18}{1.6} = 11.25$$
 
 **Check with $t$:** the t statistic for the coating coefficient is $3.354$, and $3.354^2 = 11.25 = F$.
 
+**Where the 3.354 comes from.** We start from the usual form of a t statistic:
+
+$$t = \frac{b_2 - 0}{SE(b_2)}.$$
+
+*Step 1. Write $b_2$ as a difference of two means.* In this balanced data set it is mean coated minus mean uncoated, 4 batches each (Lesson 14.2). Variances add, and the noise variance is $s^2 = 1.6$:
+
+$$SE(b_2) = \sqrt{\frac{s^2}{4} + \frac{s^2}{4}} = \sqrt{\frac{1.6}{2}} = \sqrt{0.8} = 0.894.$$
+
+*Step 2. Divide.*
+
+$$t = \frac{3}{0.894} = 3.354.$$
+
+*Step 3. Square it with letters, to see why it is $F$.*
+
+$$t^2 = \frac{b_2^2}{s^2/2} = \frac{2b_2^2}{s^2} = \frac{2 \times 9}{1.6} = \frac{18}{1.6} = 11.25.$$
+
+**Compare with $F$.** The bottom is the same $s^2$. The top, $2b_2^2 = 18$, is exactly the drop in SSE. The critical values fit too: $t_{0.025,\,5}^2 = 2.571^2 = 6.61$. (For other data the same thing happens, with a different number in the place of the 2.)
+
 **Overall F-test** (full model vs mean only):
 
 $$F = \frac{(58 - 8)/(3 - 1)}{8/5} = \frac{25}{1.6} = 15.625$$
@@ -108,6 +143,9 @@ $$F = \frac{(58 - 8)/(3 - 1)}{8/5} = \frac{25}{1.6} = 15.625$$
 $$\text{df} = (2, 5)$$
 
 $$p \approx 0.007$$
+
+- The 58 is worked out in Lesson 14.5. The top counts two added coefficients, $3 - 1 = 2$.
+- The critical value is $F_{0.05}(2, 5) = 5.79$, and $15.6 > 5.79$. So size and coating together help.
 
 ---
 
@@ -128,6 +166,12 @@ $$p \approx 0.007$$
 Find $F$, its df and the p-value.
 
 **Answer:**
+
+$$F = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}$$
+
+- $K_F - K_R = 4 - 2 = 2$ added coefficients.
+- $n - K_F = 30 - 4 = 26$ degrees of freedom are left.
+
 $$F = \frac{(120 - 90)/2}{90/26} = \frac{15}{3.4615} \approx 4.333$$
 
 $$\text{df} = (2, 26)$$
@@ -135,6 +179,8 @@ $$\text{df} = (2, 26)$$
 $$p = \texttt{F.DIST.RT(4.333, 2, 26)} \approx 0.024$$
 
 At $\alpha = 0.05$ the two added predictors improve the model.
+
+The critical value agrees: $F_{0.05}(2, 26) = 3.37$, and $4.33 > 3.37$. The test says that **at least one** of the two helps. It does not say which one.
 
 ---
 

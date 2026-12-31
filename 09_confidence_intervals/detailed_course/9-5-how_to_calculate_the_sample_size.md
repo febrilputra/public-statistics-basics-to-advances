@@ -15,6 +15,24 @@ $$E = z\sqrt{\frac{\hat p(1-\hat p)}{n}} \;\xrightarrow{\text{square both sides}
 
 It is the mean formula with $\sigma^2$ replaced by $\hat p(1-\hat p)$, as explained below.
 
+**Solving for n, step by step.** The boxed formula for a mean again, with one move per line:
+
+$$E = z\,\frac{\sigma}{\sqrt n}.$$
+
+*Step 1. Multiply by $\sqrt n$.* This brings $n$ out of the denominator:
+
+$$E\sqrt n = z\,\sigma.$$
+
+*Step 2. Divide by $E$.*
+
+$$\sqrt n = \frac{z\,\sigma}{E}.$$
+
+*Step 3. Square both sides.*
+
+$$\boxed{n = \left(\frac{z\,\sigma}{E}\right)^2 = \frac{z^2\sigma^2}{E^2}}$$
+
+For a proportion, put $\sigma = \sqrt{\hat p(1 - \hat p)}$ into the last line.
+
 If $\hat p$ is unknown, use **$\hat p = 0.5$**.
 
 - That makes $\hat p(1 - \hat p)$ as large as possible.
@@ -69,6 +87,10 @@ $$\sigma^2 = E[X^2] - (E[X])^2 = p - p^2 = p(1-p)$$
 
 since $1^2 = 1$ and $0^2 = 0$. Intuitively:
 
+- Here $E[X]$ is the mean of $X$ (not the margin of error $E$): each value times its probability, added up.
+- $E[X] = 1 \cdot p + 0 \cdot (1 - p) = p$, and $E[X^2] = 1^2 \cdot p + 0^2 \cdot (1 - p) = p$ too.
+- The rule "variance = mean of the squares minus square of the mean" is in Lesson 18.3. Lesson 9.4 finds the same result directly from the squared distances.
+
 - If everyone says yes ($p = 1$), every sample looks the same: $p(1-p) = 0$, so there is no uncertainty.
 - If the population is split 50/50, samples can easily tilt either way, so the variation is largest: $p(1-p) = 0.25$.
 
@@ -84,6 +106,10 @@ since $1^2 = 1$ and $0^2 = 0$. Intuitively:
 - In a large one they get diluted.
 - The variance shrinks like $1/n$, so $SE$ shrinks like $1/\sqrt n$.
 - Because of the square root, **halving** the margin of error takes **4 times** as many people.
+
+Check it by putting $E/2$ in the place of $E$:
+
+$$\frac{z^2\sigma^2}{(E/2)^2} = \frac{z^2\sigma^2}{E^2/4} = 4 \cdot \frac{z^2\sigma^2}{E^2}.$$
 
 **5. Turn it around.**
 
@@ -122,6 +148,10 @@ $$f'(\hat p) = 1 - 2\hat p = 0 \;\Rightarrow\; \hat p = 0.5$$
 
 $$\hat p(1-\hat p) = 0.25 - (\hat p - 0.5)^2$$
 
+Check it by opening the square, $(\hat p - 0.5)^2 = \hat p^2 - \hat p + 0.25$:
+
+$$0.25 - (\hat p^2 - \hat p + 0.25) = \hat p - \hat p^2 = \hat p(1 - \hat p).$$
+
 The squared term is never negative, so the product can never exceed 0.25, which happens only at $\hat p = 0.5$.
 
 - Planning for this worst case guarantees $n$ is large enough.
@@ -147,6 +177,26 @@ $$n = \frac{z^2\sigma^2}{E^2} = \frac{(1.96)^2(15)^2}{(5.367)^2} \approx 30.0 \;
 
 - The mean, 84, isn't needed.
 - The exact result is 30.008. We don't round it up to 31: we are working back to a class that already exists, and $E = 5.367$ was itself rounded.
+
+**Planning a survey on a mean.** Now forwards. Scores have $\sigma = 15$. How many students do we need for a margin of error of 2 points at 95% confidence?
+
+$$n = \frac{z^2\sigma^2}{E^2}.$$
+
+*Step 1. Collect the numbers.* 95% gives $z = 1.96$. Also $\sigma = 15$ and $E = 2$.
+
+*Step 2. Put them in.*
+
+$$n = \frac{1.96^2 \times 15^2}{2^2} = \frac{3.8416 \times 225}{4} = \frac{864.36}{4} = 216.09.$$
+
+*Step 3. Round up.*
+
+$$\boxed{n = 217 \text{ students}}$$
+
+*Step 4. Check the margin.* With 217 students it is just below 2. With 216 it is just above:
+
+$$1.96 \times \frac{15}{\sqrt{217}} \approx 1.9958, \qquad 1.96 \times \frac{15}{\sqrt{216}} \approx 2.0004.$$
+
+- Where does $\sigma$ come from before there are data? From an earlier study, or from a small trial sample. If you are not sure, take the larger value: that gives a larger, safer $n$.
 
 ---
 

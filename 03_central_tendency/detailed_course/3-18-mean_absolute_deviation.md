@@ -16,6 +16,8 @@ $$\text{MAD} = \frac{\sum |x - \bar x|}{n}$$
 3. Take **absolute values**, so all distances are positive.
 4. Add them and divide by $n$.
 
+**Reminder:** the absolute value $|\ |$ is the size of a number without its sign. $|-10| = 10$ and $|12| = 12$. On the number line, $|x - \bar x|$ is the distance between $x$ and $\bar x$.
+
 ---
 
 ## Example 1 - with a table
@@ -44,7 +46,9 @@ Data: 5, 9, 12, 16, 18
 
 **Mean:** $\bar x = \dfrac{\sum x}{n} = \dfrac{60}{5} = 12$
 
-$$\text{MAD} = \frac{\sum |x - \bar x|}{n} = \frac{|5-12| + |9-12| + |12-12| + |16-12| + |18-12|}{5} = \frac{7 + 3 + 0 + 4 + 6}{5} = \frac{20}{5} = 4$$
+$$\text{MAD} = \frac{\sum |x - \bar x|}{n} = \frac{|5-12| + |9-12| + |12-12| + |16-12| + |18-12|}{5}$$
+
+$$\text{MAD} = \frac{7 + 3 + 0 + 4 + 6}{5} = \frac{20}{5} = 4$$
 
 ![Distances of each value from the mean drawn as bars](../figures/mean_absolute_deviation.png)
 
@@ -61,6 +65,20 @@ Each absolute deviation is a distance from the mean 12 on the number line:
 
 - The MAD is the average of these five distances: $(7 + 3 + 0 + 4 + 6)/5 = 4$.
 - On average, each value is **4 units** from the mean.
+
+---
+
+## MAD and standard deviation side by side
+
+Both measure a typical distance from the mean. For the data of Example 2 the distances are 7, 3, 0, 4, 6. The MAD takes their ordinary average. The standard deviation squares first and takes the root at the end:
+
+$$\text{MAD} = \frac{7 + 3 + 0 + 4 + 6}{5} = \frac{20}{5} = 4$$
+
+$$\text{SD} = \sqrt{\frac{\sum (x - \bar x)^2}{n}} = \sqrt{\frac{49 + 9 + 0 + 16 + 36}{5}} = \sqrt{\frac{110}{5}} = \sqrt{22} \approx 4.69$$
+
+- We divide by $n$ in both, so that the comparison is fair. As a sample, $s = \sqrt{\dfrac{110}{4}} \approx 5.24$ (Lesson 3.11).
+- The standard deviation is never smaller than the MAD. Reason: it is the root mean square of the distances and the MAD is their arithmetic mean, and $A \le R$ for all lists of numbers (Lesson 3.7).
+- Squaring gives the large distances, 7 and 6, more weight. So one extreme value raises the standard deviation more than the MAD.
 
 ---
 

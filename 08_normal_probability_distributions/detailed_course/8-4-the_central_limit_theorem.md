@@ -47,6 +47,62 @@ That histogram is the **sampling distribution of the sample means**, and it is *
 
 ---
 
+## Where $\mu_{\bar x} = \mu$ and $\sigma_{\bar x} = \sigma/\sqrt n$ come from
+
+We need three rules (Lesson 18.3). $E$ is the mean of a random quantity, and $\text{Var}$ is its variance, the standard deviation squared.
+
+- **Means add:** $E(X + Y) = E(X) + E(Y)$.
+- **Variances add, if the values are independent:** $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)$. Independent means that one value tells you nothing about the other.
+- **A constant factor:** $E(cX) = c\,E(X)$ and $\text{Var}(cX) = c^2\,\text{Var}(X)$. The factor is squared because a variance is made of squared distances.
+
+**The sum of many values.** Each value has mean $\mu$ and variance $\sigma^2$. We start from the sum:
+
+$$\sum X = X_1 + X_2 + \dots + X_n.$$
+
+*Step 1. Add the means.* There are $n$ of them, all equal to $\mu$:
+
+$$E\Big(\sum X\Big) = \mu + \mu + \dots + \mu = n\mu.$$
+
+*Step 2. Add the variances.* There are $n$ of them, all equal to $\sigma^2$:
+
+$$\text{Var}\Big(\sum X\Big) = \sigma^2 + \sigma^2 + \dots + \sigma^2 = n\sigma^2.$$
+
+*Step 3. Take the square root.* This gives the standard deviation of the sum:
+
+$$\boxed{\sigma_{\text{sum}} = \sqrt{n\sigma^2} = \sqrt n\,\sigma}$$
+
+**The mean of many values.** The mean is the sum divided by $n$, so the constant factor is $c = 1/n$:
+
+$$\bar X = \frac{1}{n}\sum X.$$
+
+*Step 1. Find its mean.*
+
+$$\mu_{\bar x} = \frac1n \cdot n\mu = \mu.$$
+
+*Step 2. Find its variance.* The factor is squared:
+
+$$\text{Var}(\bar X) = \frac{1}{n^2} \cdot n\sigma^2 = \frac{\sigma^2}{n}.$$
+
+*Step 3. Take the square root.*
+
+$$\boxed{\sigma_{\bar x} = \frac{\sigma}{\sqrt n}}$$
+
+- With $\sigma = 6$ and $n = 9$: the sum has SD $\sqrt9 \times 6 = 18$, not $9 \times 6 = 54$, because high and low values partly cancel. The mean has SD $6/\sqrt9 = 2$.
+- These two results are true for **every** population shape. Only the **bell shape** needs the central limit theorem.
+
+**Why a bell shape?** The full proof is beyond this course. The idea is counting: a middle result can be made in many ways, an extreme result in only a few. See it with dice. One die is flat, but look at the sums:
+
+| Dice | Number of ways for each sum, from the smallest to the largest | Shape |
+|---:|---|---|
+| 1 | 1, 1, 1, 1, 1, 1 | flat |
+| 2 | 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 | triangle |
+| 3 | 1, 3, 6, 10, 15, 21, 25, 27, 27, 25, 21, 15, 10, 6, 3, 1 | already a bell |
+
+- With 2 dice, the sum 7 has 6 ways (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), but the sum 12 has only one (6+6).
+- The mean is the sum divided by $n$, so it has the same shape.
+
+---
+
 ## Larger $n$ → narrower curve
 
 $$\sigma_{\bar x} = \frac{\sigma}{\sqrt n}$$
@@ -67,7 +123,29 @@ $$\sigma_{\bar x} = \frac{\sigma}{\sqrt n}$$
 - Then use the z-table (left area); right area = 1 − left area.
 - To go from a percentile back to a value: $\bar x = \mu + z\,\dfrac{\sigma}{\sqrt n}$.
 
+**All three rows are the same rule:** (value − its mean) ÷ its standard deviation. Only the mean and the standard deviation change. The percentile formula is the second row solved for $\bar x$: multiply by $\sigma/\sqrt n$, then add $\mu$.
+
+**The mean and the sum give the same z.** Start from the z-score of the sum:
+
+$$z = \frac{\sum x - n\mu}{\sqrt n\,\sigma}.$$
+
+*Step 1. Divide the top by $n$.* Use $\sum x / n = \bar x$:
+
+$$\frac{\sum x - n\mu}{n} = \bar x - \mu.$$
+
+*Step 2. Divide the bottom by $n$ too.* Use $\sqrt n / n = 1/\sqrt n$:
+
+$$\frac{\sqrt n\,\sigma}{n} = \frac{\sigma}{\sqrt n}.$$
+
+*Step 3. Put them together.* This is the z-score of the mean:
+
+$$\boxed{z = \frac{\bar x - \mu}{\sigma/\sqrt n}}$$
+
+So a question about a total can always be turned into a question about a mean.
+
 ### Reminders from earlier lessons
+
+The uniform distribution is in Lesson 7.3 and the exponential distribution in Lesson 7.4.
 
 - **Uniform** $U(a, b)$: $f(x) = \tfrac{1}{b-a}$, $\mu = \tfrac{a+b}{2}$, $\sigma = \tfrac{b-a}{\sqrt{12}}$, probability = base × height.
 - **Exponential**: $f(x) = \lambda e^{-\lambda x}$, $\lambda = 1/\mu$, **$\sigma = \mu$**, $P(X < x) = 1 - e^{-\lambda x}$.
@@ -143,9 +221,11 @@ $$\bar X \sim N(7,\; 1.1068)$$
 **(c) P(sample mean < 6.5 years)**
 $$z = \frac{\bar x - \mu}{\sigma_{\bar x}} = \frac{6.5 - 7}{1.1068} \approx -0.45 \;\Rightarrow\; P = 0.32636 \approx 32.6\%$$
 
+(The exact value, without the CLT, is 34.1%. The exponential distribution is very lopsided, so at $n = 40$ the bell curve is good but not perfect. That is what "approximately normal" means.)
+
 **(d) IQR of the sample mean**
 
-- $Q_1$ (left area 0.25): the table gives $z = -0.67 \to 0.2514$ and $z = -0.68 \to 0.2483$, so use $z \approx -0.675$.
+- $Q_1$ (left area 0.25): the table gives $z = -0.67 \to 0.2514$ and $z = -0.68 \to 0.2483$, so use $z \approx -0.675$. (0.25 lies about halfway between the two areas, so take the average of the two z-values.)
   $$Q_1 = 7 - 0.675(1.1068) \approx 6.253$$
 - $Q_3$ (left area 0.75): $z \approx +0.675$
   $$Q_3 = 7 + 0.675(1.1068) \approx 7.747$$

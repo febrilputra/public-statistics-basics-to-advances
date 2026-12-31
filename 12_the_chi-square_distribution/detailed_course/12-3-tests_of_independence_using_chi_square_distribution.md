@@ -48,7 +48,26 @@ So ${\color{#0072B2}H_0}$ (independence) gives us every expected count, built fr
 - The row and column totals are fixed.
 - In each row, the last cell is forced by the row total, which leaves $c - 1$ free cells per row.
 - The last row is forced by the column totals, which leaves $r - 1$ free rows.
+- Try it on the example below. If you know only the two numbers 76 and 143, the totals give the rest: $310 - 76 - 143 = 91$, then $223 - 76 = 147$, $252 - 143 = 109$ and $155 - 91 = 64$.
 - Here that is $(2 - 1)(3 - 1) = 2$ free cells.
+
+**The same number by counting.** We start from all the cells and take away what is estimated from the table:
+
+$$\text{df} = rc - 1 - (\text{number of estimated shares}).$$
+
+*Step 1. Why $rc - 1$.* There are $rc$ cells and one grand total, as in Lesson 12.1.
+
+*Step 2. Count the estimated shares.* The $r$ row shares add up to 1, so only $r - 1$ are free. In the same way $c - 1$ column shares are free:
+
+$$\text{df} = rc - 1 - (r - 1) - (c - 1).$$
+
+*Step 3. Remove the brackets.*
+
+$$\text{df} = rc - 1 - r + 1 - c + 1 = rc - r - c + 1.$$
+
+*Step 4. Factor.* Multiply out $(r - 1)(c - 1)$ to check:
+
+$$\boxed{\text{df} = (r - 1)(c - 1)}$$
 
 **6. Related, not "causes".**
 
@@ -109,6 +128,8 @@ Example:
 
 - $E_{1,1} = \dfrac{310 \times 223}{630} \approx 109.7$
 - The other cells use their own row and column totals, for example $E_{2,3} = \dfrac{320 \times 155}{630} \approx 78.7$.
+- The remaining four: $\dfrac{310 \times 252}{630} = 124.0$, $\;\dfrac{310 \times 155}{630} = 76.3$, $\;\dfrac{320 \times 223}{630} = 113.3$, $\;\dfrac{320 \times 252}{630} = 128.0$.
+- The small numbers are the place in the table: $E_{2,3}$ is row 2, column 3.
 
 | | 0-2 h | 2-4 h | 4-6 h |
 |---|---:|---:|---:|
@@ -116,6 +137,8 @@ Example:
 | Seniors | 113.3 (≈113) | 128.0 | 78.7 (≈79) |
 
 The rounded values still match every row and column total (e.g. 110 + 124 + 76 = 310).
+
+Every expected count is far above 5, so the χ² curve is a good approximation (Lesson 12.1).
 
 ### Step 4 - test statistic (with the video's rounded expected counts)
 
@@ -131,6 +154,18 @@ $$\text{for example, the first cell: } \frac{(76 - 110)^2}{110} = \frac{1156}{11
 | Seniors, 0-2 | 147 | 113 | 10.23 |
 | Seniors, 2-4 | 109 | 128 | 2.82 |
 | Seniors, 4-6 | 64 | 79 | 2.85 |
+
+The gaps $O - E$ behind the last column are:
+
+| $O - E$ | 0-2 h | 2-4 h | 4-6 h | Sum |
+|---|---:|---:|---:|---:|
+| Freshmen | −34 | 19 | 15 | 0 |
+| Seniors | 34 | −19 | −15 | 0 |
+| **Sum** | 0 | 0 | 0 | 0 |
+
+- Every row and every column adds up to 0, because $O$ and $E$ have the same totals. This is a good check of your table.
+- The sum of the six parts is $10.51 + 2.91 + 2.96 + 10.23 + 2.82 + 2.85 = 32.28$.
+
 | **Total** | | | **≈ 32.3** |
 
 > **Note:** expected counts don't have to be whole numbers. Using the unrounded values (109.73, 124.0, 76.27, 113.27, 128.0, 78.73) gives $\chi^2 \approx 31.7$. The conclusion is the same.
@@ -138,11 +173,23 @@ $$\text{for example, the first cell: } \frac{(76 - 110)^2}{110} = \frac{1156}{11
 ### Step 5 - decision
 
 - $32.3 > 5.99$, which is in the rejection region.
+- For df = 2 the p-value has a short formula, $e^{-\chi^2/2}$ (Lesson 12.1). Here it is $e^{-32.3/2} \approx 0.0000001$, far below 0.05. The critical value comes from the same formula: $e^{-5.99/2} = 0.05$.
 - **Reject ${\color{#0072B2}H_0}$.**
 
 There is strong evidence that study time **depends** on student type.
 
 In the data, seniors are much more likely than freshmen to study only 0-2 hours a day.
+
+**How to see this in the table.** χ² says only that the rows differ. To say **how**, divide each row by its own total:
+
+| | 0-2 h | 2-4 h | 4-6 h |
+|---|---:|---:|---:|
+| Freshmen (of 310) | 24.5% | 46.1% | 29.4% |
+| Seniors (of 320) | 45.9% | 34.1% | 20.0% |
+| All (of 630) | 35.4% | 40.0% | 24.6% |
+
+- For example $76/310 = 24.5\%$ and $147/320 = 45.9\%$. The 0-2 h cells also give the two largest parts of χ², 10.51 and 10.23.
+- In Excel, `=CHISQ.TEST(observed, expected)` gives the p-value from the two tables of counts (without totals).
 
 ![Observed and expected counts for freshmen and seniors by study time, and the chi-square curve with df 2](../figures/test_of_independence.png)
 

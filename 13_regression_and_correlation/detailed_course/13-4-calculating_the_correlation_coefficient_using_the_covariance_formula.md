@@ -21,6 +21,8 @@ $$r = \frac{\text{cov}(x, y)}{s_x\,s_y}$$
 $$r = \frac{1}{n - 1}\sum \frac{x - \bar x}{s_x}\cdot\frac{y - \bar y}{s_y} = \frac{\sum z_x z_y}{n - 1}$$
 
 - So **$r$ is the covariance of the z-scores**.
+- We may put $s_x$ and $s_y$ inside the sum because they are the same fixed numbers for every point.
+- The z-scores have mean 0, so their deviations are the z-scores themselves. That is why no $\bar z$ appears.
 - Standardizing puts both variables on the same scale, so changing units can't affect it.
 
 ![Three scatter plots of the same five points. 1: original units, cov = 8.5, sx = 2.550, sy = 3.391, r = 0.983. 2: the same data with y multiplied by 10, cov = 85, sy = 33.912, r = 0.983 again. 3: the points as z-scores, where the covariance of the z-scores is 0.983, which is r directly. A box shows r = cov/(sx sy) = Σ zx zy/(n − 1)](../figures/from_covariance_to_r.png)
@@ -32,19 +34,43 @@ $$r = \frac{1}{n - 1}\sum \frac{x - \bar x}{s_x}\cdot\frac{y - \bar y}{s_y} = \f
 **3. Why $r$ is always between −1 and +1.**
 
 - The z-scores of each variable have SD 1, so $\sum z_x^2 = \sum z_y^2 = n - 1$.
+- Why: $\sum z_x^2 = \sum \dfrac{(x - \bar x)^2}{s_x^2} = \dfrac{(n - 1)s_x^2}{s_x^2} = n - 1$, because $\sum (x - \bar x)^2 = (n - 1)s_x^2$ by the definition of $s_x$.
+- And from point 2, $\sum z_x z_y = (n - 1)\,r$.
+- Now square a difference: $(z_x - z_y)^2 = z_x^2 + z_y^2 - 2z_xz_y$, and add over all points.
 - A sum of squares can't be negative:
 
 $$0 \le \sum (z_x - z_y)^2 = (n - 1) + (n - 1) - 2(n - 1)\,r = 2(n - 1)(1 - r) \;\Rightarrow\; r \le 1$$
 
-- Using $\sum (z_x + z_y)^2 \ge 0$ the same way gives $r \ge -1$.
+- Last step: $n - 1$ is positive, so $1 - r$ cannot be negative, and $r \le 1$.
+- Using $\sum (z_x + z_y)^2 \ge 0$ the same way gives $r \ge -1$: $\;0 \le (n - 1) + (n - 1) + 2(n - 1)\,r = 2(n - 1)(1 + r)$, so $1 + r \ge 0$.
 - $r = 1$ exactly when every $z_y = z_x$, which means all the points lie on an upward line.
+- In the same way, $r = -1$ exactly when every $z_y = -z_x$, a perfect downward line.
 
 **4. The link back to the line (Lesson 13.1).** The least squares slope is $r$ rescaled into the units of the data:
 
 $$m = r\,\frac{s_y}{s_x}$$
 
+**Why the slope is $r\,s_y/s_x$.** We start from the slope in deviation form (Lesson 13.1):
+
+$$m = \frac{S_{xy}}{S_{xx}} = \frac{\sum (x - \bar x)(y - \bar y)}{\sum (x - \bar x)^2}.$$
+
+*Step 1. Divide top and bottom by $n - 1$.* The top becomes the covariance and the bottom becomes $s_x^2$:
+
+$$m = \frac{\text{cov}(x, y)}{s_x^2}.$$
+
+*Step 2. Replace the covariance.* From $r = \dfrac{\text{cov}(x, y)}{s_x s_y}$ we get $\text{cov}(x, y) = r\,s_x\,s_y$:
+
+$$m = \frac{r\,s_x\,s_y}{s_x^2}.$$
+
+*Step 3. Cancel one $s_x$.*
+
+$$\boxed{m = r\,\frac{s_y}{s_x}}$$
+
+**In words.** If $x$ goes up by one SD of $x$, the line goes up by $r$ SDs of $y$.
+
 - For this lesson's data, $m = 0.9831 \times \dfrac{3.391}{2.550} \approx 1.31$.
 - So the correlation, the covariance and the slope all come from the same building blocks.
+- Step 1 gives the same slope directly: $m = 8.5/6.5 = 1.31$.
 
 ---
 
@@ -88,6 +114,21 @@ $$s_x = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}} = \sqrt{\frac{26}{4}} = \sqrt{6
 $$r = \frac{\text{cov}(x, y)}{s_x\,s_y} = \frac{8.5}{2.54951 \times 3.39116} \approx 0.9831$$
 
 **Mental-math tip:** $34/4 = 32/4 + 2/4 = 8 + 0.5 = 8.5$.
+
+**The same $r$ from the z-scores.** Divide every deviation by its SD (2.550 for $x$, 3.391 for $y$) and multiply:
+
+| $x$ | $y$ | $z_x$ | $z_y$ | $z_x z_y$ |
+|---:|---:|---:|---:|---:|
+| 3 | 4 | −1.177 | −1.180 | 1.388 |
+| 4 | 5 | −0.784 | −0.885 | 0.694 |
+| 6 | 9 | 0 | 0.295 | 0 |
+| 8 | 10 | 0.784 | 0.590 | 0.463 |
+| 9 | 12 | 1.177 | 1.180 | 1.388 |
+| **Sum** | | 0 | 0 | **3.933** |
+
+$$r = \frac{\sum z_x z_y}{n - 1} = \frac{3.933}{4} = 0.983 \;✓$$
+
+In each row the two z-scores are almost equal. That is what a correlation close to 1 looks like.
 
 ![Raw data with quadrant products, and the same points in standardized units near the diagonal](../figures/correlation_from_covariance.png)
 

@@ -14,6 +14,17 @@
 - `samples.mean(axis=0)` gives one mean per column: 20 numbers.
 - `samples.mean()` (no axis) gives one number: the mean of all 20,000 values.
 
+**A small one by hand.** Two experiments (rows) with three observations each (columns):
+
+| | obs 1 | obs 2 | obs 3 | `mean(axis=1)` |
+|---|---:|---:|---:|---:|
+| experiment 1 | 2 | 4 | 6 | **4** |
+| experiment 2 | 1 | 3 | 5 | **3** |
+| `mean(axis=0)` | **1.5** | **3.5** | **5.5** | `mean()` = **3.5** |
+
+- The axis you name is the one that disappears. The shape is `(2, 3)`: axis 0 has length 2, axis 1 has length 3.
+- `axis=1` removes the 3 and leaves 2 numbers. `axis=0` removes the 2 and leaves 3 numbers.
+
 **2. Variance: NumPy divides by $n$ unless told otherwise.**
 
 - `np.var(x)` and `np.std(x)` use `ddof=0` and divide by $n$, which is the **population** formula.
@@ -21,16 +32,44 @@
 - pandas' `.var()` and Excel's `VAR.S` already use $n - 1$.
 - Always check which one you're getting.
 
+- `ddof` means "delta degrees of freedom". It is the number that is subtracted from $n$.
+- Example: $x = (2, 4, 6)$ has mean 4 and squared deviations $4 + 0 + 4 = 8$. `np.var(x)` gives $8/3 = 2.67$, and `np.var(x, ddof=1)` gives $8/2 = 4$.
+
 ![Left: a 6-by-5 grid of numbers (6 experiments, 5 observations each) with one orange mean per row from mean(axis=1) and one green mean per column from mean(axis=0). Right: bars of the average variance estimate over 20,000 samples of size 5 from a population with σ² = 4: np.var(x) with ddof=0 gives 3.19, too small, while np.var(x, ddof=1) gives 3.99, matching the true value](../figures/arrays_axes_and_ddof.png)
 
 - Left: `axis=1` collapses each row (one mean per experiment). `axis=0` collapses each column.
 - Right: dividing by $n$ underestimates the variance by the factor $(n - 1)/n$, which is 0.8 for $n = 5$. Dividing by $n - 1$ is right on target.
+
+**Why dividing by n is too small.** The sample mean lies in the middle of its own sample, so the data are closer to $\bar x$ than to the true mean $\mu$. How much closer? Start from the squared distances to $\mu$, and write $n$ independent observations with variance $\sigma^2$:
+
+$$\sum (x_i - \mu)^2.$$
+
+*Step 1. Go through the sample mean.* Write $x_i - \mu = (x_i - \bar x) + (\bar x - \mu)$ and square. The middle term is 0, because deviations from $\bar x$ add to 0 (Lesson 18.1):
+
+$$\sum (x_i - \mu)^2 = \sum (x_i - \bar x)^2 + n(\bar x - \mu)^2.$$
+
+*Step 2. Take the average over many samples.* Each $(x_i - \mu)^2$ is $\sigma^2$ on average. $(\bar x - \mu)^2$ is the variance of the mean, $\sigma^2/n$ (Lesson 18.3):
+
+$$n\sigma^2 = E\left(\sum (x_i - \bar x)^2\right) + n \times \frac{\sigma^2}{n}.$$
+
+*Step 3. Solve for the part we need.*
+
+$$E\left(\sum (x_i - \bar x)^2\right) = n\sigma^2 - \sigma^2 = (n - 1)\sigma^2.$$
+
+*Step 4. Divide.* Dividing by $n$ is too small on average, and dividing by $n - 1$ is right:
+
+$$\boxed{E\big(\text{np.var}(x)\big) = \frac{n - 1}{n}\,\sigma^2, \qquad E(s^2) = \sigma^2}$$
+
+With $n = 5$ and $\sigma^2 = 4$: $\frac45 \times 4 = 3.2$. The simulation in the figure gives 3.19.
 
 **3. Missing values are not zeros.**
 
 - A `NaN` (not a number) means "unknown".
 - `np.mean` returns `nan` if any value is missing, and `np.nanmean` skips them.
 - Silently dropping rows can also make two models use **different** observations, and then comparisons like the F-test of Lesson 14.4 are invalid.
+
+- Example: the data are 2, NaN, 6. `np.nanmean` gives $(2 + 6)/2 = 4$. Writing 0 for the missing value would give $(2 + 0 + 6)/3 = 2.67$, which is wrong.
+- Why the comparison becomes invalid: a sum of squared errors grows with the number of rows. If one model has 100 rows and the other only 90, its smaller SSE may come from the missing rows and not from a better fit.
 
 **4. Reproducibility.**
 
@@ -99,6 +138,8 @@ Why is the SD of those values different from the SD of all 20,000 values?
 - It returns 1,000 means, one per experiment, each from 20 observations.
 - With independent sampling, their SD is about the original SD divided by $\sqrt{20}$.
 - It describes how much a **mean** varies, not how much a single observation varies.
+
+With an SD of 10 for single values: $10/\sqrt{20} = 10/4.472 = 2.24$.
 
 ---
 

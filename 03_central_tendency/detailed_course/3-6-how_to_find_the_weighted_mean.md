@@ -13,6 +13,22 @@ $$\bar x_w = \frac{\sum w x}{\sum w} = \frac{w_1x_1 + w_2x_2 + \dots + w_nx_n}{w
 
 > **How to decide which is $x$ and which is $w$:** $x$ is the thing you want the *average of*. $w$ is *how much each one counts*.
 
+**Where the formula comes from.** Start from the ordinary mean of 16, 16, 16, 16, 20, 20:
+
+$$\bar x = \frac{16 + 16 + 16 + 16 + 20 + 20}{6} = \frac{4(16) + 2(20)}{4 + 2}$$
+
+- The 16 counts 4 times and the 20 counts 2 times. These counts are the weights.
+- The top adds "how often × value". The bottom counts how many values there are in total.
+- Nothing in this needs whole numbers. So the weights can also be percentages, hours or litres.
+
+**Why you divide by $\sum w$ and not by $n$.** Divide each weight by the total weight. Then you see the share of each value:
+
+$$\bar x_w = \frac{w_1}{\sum w}\,x_1 + \frac{w_2}{\sum w}\,x_2 + \dots$$
+
+- Here the shares are $\dfrac46$ and $\dfrac26$, and shares must add up to 1.
+- Percentages are already shares: 20% means 0.20 of the whole. They add up to 100% = 1, and that is why there is nothing left to divide by.
+- If all weights are equal, $w = 1$, you get the ordinary mean back: $\dfrac{\sum x}{n}$.
+
 ![Weighted values drawn as circles sized by weight, with the balance point marked](../figures/weighted_mean_balance.png)
 
 Picture each value as a weight on a beam.
@@ -21,6 +37,12 @@ The weighted mean is where the beam balances, so it moves toward the heavier wei
 
 - 84.8 instead of 86 for the class averages;
 - 40% instead of 35% for the antifreeze mixture.
+
+**Why the beam balances there.** The pull of each value is its weight times its distance from the balance point. All the pulls together must be 0:
+
+$$\sum w\,(x - \bar x_w) = \sum w x - \bar x_w \sum w = \sum w x - \frac{\sum w x}{\sum w}\sum w = 0$$
+
+Check with the antifreeze of Example 6: $5(20 - 40) + 10(50 - 40) = -100 + 100 = 0$ ✓
 
 ---
 
@@ -48,15 +70,23 @@ $$\bar x_w = \frac{\sum w x}{\sum w} = \frac{8(86) + 7(74) + 5(98)}{8 + 7 + 5} =
 
 > Averaging 86, 74 and 98 directly gives 86, which is wrong because the groups are different sizes.
 
+**Why this is the true class average.** An average of 86 for 8 students means that their scores add up to $8 \times 86 = 688$ (mean = total ÷ count, so total = count × mean). In the same way the other groups have totals 518 and 490. So 1696 is the total of all 20 scores, and dividing by 20 gives the mean of the whole class.
+
 ---
 
 ## Example 3 - percentages as weights
 
 At a college, 20% of students average 140 lb, 35% average 160 lb, 30% average 175 lb, and 15% average 195 lb.
 
-$$\bar x_w = \sum w x \;\;(\text{the weights add up to } 1) = 0.20(140) + 0.35(160) + 0.30(175) + 0.15(195) = 28 + 56 + 52.5 + 29.25 = 165.75 \text{ lb}$$
+$$\bar x_w = \sum w x \qquad (\text{the weights add up to } 1)$$
+
+$$\bar x_w = 0.20(140) + 0.35(160) + 0.30(175) + 0.15(195)$$
+
+$$\bar x_w = 28 + 56 + 52.5 + 29.25 = 165.75 \text{ lb}$$
 
 (The weights add to $1$, so there is nothing to divide by.)
+
+Check: $0.20 + 0.35 + 0.30 + 0.15 = 1.00$ ✓. To turn a percentage into a decimal, divide by 100: $35\% = \dfrac{35}{100} = 0.35$.
 
 ---
 
@@ -110,6 +140,10 @@ $$C = \frac{V_1 C_1 + V_2 C_2}{V_1 + V_2} = \frac{5(20\%) + 10(50\%)}{5 + 10} = 
 
 - The mixture is **40%**, closer to 50% as predicted.
 - The gallons cancel, leaving a percentage.
+
+**Check by counting the antifreeze itself.** The first liquid holds 20% of 5 gal, which is $0.20 \times 5 = 1$ gal of pure antifreeze. The second holds $0.50 \times 10 = 5$ gal. Together there are 6 gal of antifreeze in 15 gal of mixture:
+
+$$C = \frac{\text{antifreeze}}{\text{mixture}} = \frac{1 + 5}{15} = \frac{6}{15} = 0.40 = 40\% \ ✓$$
 
 ---
 

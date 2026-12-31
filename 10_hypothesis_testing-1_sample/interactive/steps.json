@@ -1,0 +1,128 @@
+{
+"10-2-how_to_identify_type_i_and_type_ii_errors": [
+{
+"name": "Finding β, step by step",
+"q": "<p><strong>Finding β, step by step.</strong> For a sample mean we use the z-score of Lesson 8.4:</p>\n<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find the standard error.",
+"<p><math display=\"block\"><mrow><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>=</mo><mfrac><mn>10</mn><msqrt><mn>25</mn></msqrt></mfrac><mo>=</mo><mn>2.</mn></mrow></math></p>"
+],
+[
+"Find the cutoff, with <math><mrow><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle></mrow></math> true.",
+"<p>The right tail must be 0.05, so the left area is 0.95 and <math><mrow><mi>z</mi><mo>=</mo><mn>1.645</mn></mrow></math>. Solve the z-score for <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math>, with <math><mrow><mi>μ</mi><mo>=</mo><mn>100</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msub><mrow class=\"ov\"><mi>x</mi></mrow><mtext>cut</mtext></msub><mo>=</mo><mn>100</mn><mo>+</mo><mn>1.645</mn><mo stretchy=\"false\">(</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>103.29.</mn></mrow></math></p>\n<p>We reject <math><mrow><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle></mrow></math> when the sample mean is above 103.29 g.</p>"
+],
+[
+"Go to the other world.",
+"<p>Now the true mean is 105. The same cutoff has another z-score there:</p>\n<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>103.29</mn><mo>−</mo><mn>105</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mo form=\"prefix\">−</mo><mn>0.855.</mn></mrow></math></p>"
+],
+[
+"Find <math><mrow><mi>β</mi></mrow></math>.",
+"<p>We miss the effect when <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math> lands below the cutoff:</p>\n<p><math display=\"block\"><mrow><mi>β</mi><mo>=</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&lt;</mo><mo form=\"prefix\">−</mo><mn>0.855</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mn>0.196.</mn></mrow></math></p>"
+],
+[
+"Find the power.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>≈</mo><mn>0.804</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>So if the bags really weigh 105 g on average, this test notices it about 80% of the time and misses it about 20% of the time.</p>"
+]
+]
+}
+],
+"10-4-test_statistic_for_means_and_population_proportions": [
+{
+"name": "A test and an interval agree",
+"q": "<p><strong>A test and an interval agree.</strong> Take a two-tailed test at <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>. We write <math><mrow><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo></mrow></math> for the size of the gap without its sign. We reject <math><mrow><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle><mo>:</mo><mi>μ</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow></math> when</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo></mrow><mrow><mi>S</mi><mi>E</mi></mrow></mfrac><mo>&gt;</mo><mn>1.96.</mn></mrow></math></p>",
+"s": [
+[
+"Multiply by the standard error.",
+"<p><math display=\"block\"><mrow><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mo>&gt;</mo><mn>1.96</mn><mtext> </mtext><mi>S</mi><mi>E</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Read the right side.",
+"<p><math><mrow><mn>1.96</mn><mtext> </mtext><mi>S</mi><mi>E</mi></mrow></math> is the margin of error of the 95% confidence interval. So <math><mrow><msub><mi>μ</mi><mn>0</mn></msub></mrow></math> lies further from <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math> than the interval reaches:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>reject&nbsp;</mtext><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><msub><mi>μ</mi><mn>0</mn></msub><mtext>&nbsp;is&nbsp;outside&nbsp;the&nbsp;95%&nbsp;interval&nbsp;</mtext><mrow class=\"ov\"><mi>x</mi></mrow><mo>±</mo><mn>1.96</mn><mtext> </mtext><mi>S</mi><mi>E</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>(The sign <math><mrow><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext></mrow></math> means \"exactly when\".) Check it with the chip bags, <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mn>98</mn></mrow></math> and <math><mrow><msub><mi>μ</mi><mn>0</mn></msub><mo>=</mo><mn>100</mn></mrow></math>:</p>\n<ul>\n<li><math><mrow><mi>n</mi><mo>=</mo><mn>25</mn></mrow></math>: <math><mrow><mn>98</mn><mo>±</mo><mn>1.96</mn><mo stretchy=\"false\">(</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></math> runs from 94.08 to 101.92. It contains 100 → fail to reject ✓.</li>\n<li><math><mrow><mi>n</mi><mo>=</mo><mn>400</mn></mrow></math>: <math><mrow><mn>98</mn><mo>±</mo><mn>1.96</mn><mo stretchy=\"false\">(</mo><mn>0.5</mn><mo stretchy=\"false\">)</mo></mrow></math> runs from 97.02 to 98.98. It does not contain 100 → reject ✓.</li>\n</ul>"
+]
+]
+},
+{
+"name": "A coin test",
+"q": "<p><strong>A coin test.</strong> Is a coin fair? It shows 60 heads in <math><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow></math> flips. <math><mrow><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow></math> and <math><mrow><mstyle mathcolor=\"#D55E00\"><msub><mi>H</mi><mi>a</mi></msub></mstyle><mo>:</mo><mi>p</mi><mo mathvariant=\"normal\">≠</mo><mn>0.5</mn></mrow></math>, with <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>−</mo><mi>p</mi></mrow><msqrt><mrow><mi>p</mi><mi>q</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></msqrt></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find the sample proportion.",
+"<p><math display=\"block\"><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>60</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.60.</mn></mrow></math></p>"
+],
+[
+"Find the standard error from the claim.",
+"<p>With <math><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow></math> and <math><mrow><mi>q</mi><mo>=</mo><mn>0.5</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msqrt><mfrac><mrow><mi>p</mi><mi>q</mi></mrow><mi>n</mi></mfrac></msqrt><mo>=</mo><msqrt><mfrac><mrow><mn>0.5</mn><mo>×</mo><mn>0.5</mn></mrow><mn>100</mn></mfrac></msqrt><mo>=</mo><msqrt><mn>0.0025</mn></msqrt><mo>=</mo><mn>0.05.</mn></mrow></math></p>"
+],
+[
+"Divide the gap by it.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>0.60</mn><mo>−</mo><mn>0.50</mn></mrow><mn>0.05</mn></mfrac><mo>=</mo><mn>2.0</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+],
+[
+"Compare.",
+"<p><math><mrow><mn>2.0</mn><mo>&gt;</mo><mn>1.96</mn></mrow></math>, so we reject <math><mrow><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle></mrow></math>. 60 heads lie 2 standard errors from what a fair coin gives on average.</p>"
+]
+]
+}
+],
+"10-5-hypothesis_testing_problems_z_test_and_t_statistics": [
+{
+"name": "(b) The test at 95% confidence",
+"q": "<p><strong>(b) The test at 95% confidence.</strong> <math><mrow><mi>σ</mi></mrow></math> is unknown and <math><mrow><mi>n</mi><mo>=</mo><mn>16</mn><mo>&lt;</mo><mn>30</mn></mrow></math>, so we use</p>\n<p><math display=\"block\"><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi></mrow><mrow><mi>s</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Choose the tail.",
+"<p><math><mrow><mstyle mathcolor=\"#D55E00\"><msub><mi>H</mi><mi>a</mi></msub></mstyle></mrow></math> uses <math><mrow><mo>&gt;</mo></mrow></math>, so all of <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math> is in the right tail.</p>"
+],
+[
+"Find the critical value.",
+"<p>df <math><mrow><mo>=</mo><mn>16</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>15</mn></mrow></math>. The t-table gives, for the one-tail area 0.05,</p>\n<p><math display=\"block\"><mrow><msub><mi>t</mi><mrow><mn>15</mn><mo separator=\"true\">,</mo><mtext> </mtext><mn>0.05</mn></mrow></msub><mo>=</mo><mn>1.753.</mn></mrow></math></p>"
+],
+[
+"Find the standard error.",
+"<p><math display=\"block\"><mrow><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>=</mo><mfrac><mn>1.0</mn><msqrt><mn>16</mn></msqrt></mfrac><mo>=</mo><mfrac><mn>1.0</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.25.</mn></mrow></math></p>"
+],
+[
+"Compute the test statistic.",
+"<p><math display=\"block\"><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mn>5.4</mn><mo>−</mo><mn>5</mn></mrow><mn>0.25</mn></mfrac><mo>=</mo><mfrac><mn>0.4</mn><mn>0.25</mn></mfrac><mo>=</mo><mn>1.6.</mn></mrow></math></p>"
+],
+[
+"Decide.",
+"<p>The statistic is not beyond the critical value:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mn>1.6</mn><mo>&lt;</mo><mn>1.753</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><mtext>fail&nbsp;to&nbsp;reject&nbsp;</mtext><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>At the 5% level there is not enough evidence that the mean waiting time is more than 5 minutes.</li>\n<li>This does not prove that the clinic is right. The sample mean is above 5, but 16 patients are too few to be sure. The cutoff here is <math><mrow><mn>5</mn><mo>+</mo><mn>1.753</mn><mo stretchy=\"false\">(</mo><mn>0.25</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mn>5.44</mn></mrow></math> minutes.</li>\n</ul>"
+]
+]
+}
+],
+"10-7-hypothesis_testing_solving_problems_with_proportions": [
+{
+"name": "(b) The test at the 5% significance level",
+"q": "<p><strong>(b) The test at the 5% significance level.</strong> We start from the test statistic for a proportion:</p>\n<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><msqrt><mfrac><mrow><msub><mi>p</mi><mn>0</mn></msub><msub><mi>q</mi><mn>0</mn></msub></mrow><mi>n</mi></mfrac></msqrt></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Collect the numbers.",
+"<p>The boundary value of <math><mrow><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle></mrow></math> is 0.80:</p>\n<p><math display=\"block\"><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>74</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.74</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0.80</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><mn>0.20.</mn></mrow></math></p>"
+],
+[
+"Check the size of the sample.",
+"<p><math display=\"block\"><mrow><mi>n</mi><mtext> </mtext><msub><mi>p</mi><mn>0</mn></msub><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><mn>100</mn><mo stretchy=\"false\">(</mo><mn>0.80</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>0.20</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>16</mn><mo>≥</mo><mn>10</mn><mtext>  </mtext><mi mathvariant=\"normal\">✓</mi></mrow></math></p>"
+],
+[
+"Find the critical value.",
+"<p><math><mrow><mstyle mathcolor=\"#D55E00\"><msub><mi>H</mi><mi>a</mi></msub></mstyle></mrow></math> uses <math><mrow><mo>&lt;</mo></mrow></math>, so all of <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math> is in the left tail:</p>\n<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mo form=\"prefix\">−</mo><mn>1.645.</mn></mrow></math></p>"
+],
+[
+"Find the standard error.",
+"<p><math display=\"block\"><mrow><msqrt><mfrac><mrow><mn>0.80</mn><mo>×</mo><mn>0.20</mn></mrow><mn>100</mn></mfrac></msqrt><mo>=</mo><msqrt><mn>0.0016</mn></msqrt><mo>=</mo><mn>0.04.</mn></mrow></math></p>"
+],
+[
+"Compute the test statistic.",
+"<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>0.74</mn><mo>−</mo><mn>0.80</mn></mrow><mn>0.04</mn></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>0.06</mn></mrow><mn>0.04</mn></mfrac><mo>=</mo><mo form=\"prefix\">−</mo><mn>1.5.</mn></mrow></math></p>"
+],
+[
+"Decide.",
+"<p><math><mrow><mo>−</mo><mn>1.5</mn></mrow></math> is not as far left as <math><mrow><mo>−</mo><mn>1.645</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mo>−</mo><mn>1.5</mn><mo>&gt;</mo><mo form=\"prefix\">−</mo><mn>1.645</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><mtext>fail&nbsp;to&nbsp;reject&nbsp;</mtext><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>The p-value is the left area of <math><mrow><mo>−</mo><mn>1.5</mn></mrow></math>, which is 0.0668. It is above 0.05, the same decision.</li>\n<li>At the 5% level there is not enough evidence that fewer than 80% graduate, even though the sample has only 74%.</li>\n</ul>"
+]
+]
+}
+]
+}

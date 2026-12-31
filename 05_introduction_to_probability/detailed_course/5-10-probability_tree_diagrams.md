@@ -11,6 +11,12 @@
 - **Combining paths ("or")** → **add** the path probabilities.
 - All the final path probabilities add up to 1.
 
+**Why multiply along a path?** A path such as "red, then blue" is $R_1 \cap B_2$. The first branch carries $P(R_1)$. The second branch starts after red, so it carries $P(B_2 \mid R_1)$. The multiplication rule (Lesson 5.5) says
+
+$$P(R_1 \cap B_2) = P(R_1) \cdot P(B_2 \mid R_1).$$
+
+**Why add different paths?** Two different paths can never happen together: the first marble is red or blue, not both. They are mutually exclusive, so their probabilities add (Lesson 5.6).
+
 ---
 
 ## Problem 1 - with replacement (independent)
@@ -65,6 +71,13 @@ A bag holds **5 red** and **10 blue** marbles (15 total).
 - Sally draws two **without replacement**.
 - So the second-draw probabilities depend on the first draw.
 
+**Where the branch numbers come from:**
+
+- First draw: $P(R) = \tfrac{5}{15} = \tfrac13$ and $P(B) = \tfrac{10}{15} = \tfrac23$.
+- After a red one, 4 red and 10 blue are left, 14 in total: $\tfrac{4}{14} = \tfrac27$ and $\tfrac{10}{14} = \tfrac57$.
+- After a blue one, 5 red and 9 blue are left, 14 in total: $\tfrac{5}{14}$ and $\tfrac{9}{14}$.
+- The lower paths: $\tfrac23 \cdot \tfrac{5}{14} = \tfrac{10}{42} = \tfrac{5}{21}$ and $\tfrac23 \cdot \tfrac{9}{14} = \tfrac{18}{42} = \tfrac37$.
+
 ```
                   4/14 = 2/7   R   →  RR : 1/3 · 2/7   = 2/21
           R  <                          (4 R, 10 B left)
@@ -80,6 +93,8 @@ $$P(RR) = P(R_1) \cdot P(R_2 \mid R_1) = \frac13 \cdot \frac27 = \frac{2}{21} \a
 
 **(b) P(one red and one blue), in any order**
 $$P(RB) + P(BR) = \frac{5}{21} + \frac{5}{21} = \frac{10}{21} \approx 0.476 = 47.6\%$$
+
+**Check that the four paths add up to 1.** Write $\tfrac37$ as $\tfrac{9}{21}$: $\dfrac{2 + 5 + 5 + 9}{21} = \dfrac{21}{21} = 1$ ✓
 
 ---
 
@@ -103,6 +118,8 @@ $$P(BBB) = P(B)^3 = (0.3)^3 = 0.027 = 2.7\%$$
 
 **(d) P(exactly two blue)**: RBB, BRB, BBR
 $$3 \times P(R)\,P(B)^2 = 3 \times (0.7)(0.3)(0.3) = 3 \times 0.063 = 0.189 = 18.9\%$$
+
+The three paths have the same factors in a different order: $0.7 \cdot 0.3 \cdot 0.3 = 0.3 \cdot 0.7 \cdot 0.3 = 0.3 \cdot 0.3 \cdot 0.7 = 0.063$. So one path times the number of paths is enough. Lesson 6.2 turns this into the binomial formula.
 
 ![Three-draw tree with leaf probabilities, and a car tree with counts](../figures/three_draws_and_cars.png)
 
@@ -130,10 +147,22 @@ There are **5,000** cars in a neighborhood.
 ```
 
 **(a) P(black sedan)**
-$$P(\text{black and sedan}) = \frac{\text{black sedans}}{\text{total}} = \frac{1500}{5000} = 0.30, \quad\text{or along the path: } P(\text{black}) \times P(\text{sedan} \mid \text{black}) = 0.40 \times 0.75 = 0.30 = 30\%$$
+$$P(\text{black and sedan}) = \frac{\text{black sedans}}{\text{total}} = \frac{1500}{5000} = 0.30 = 30\%$$
+
+Going along the path gives the same answer:
+
+$$P(\text{black}) \times P(\text{sedan} \mid \text{black}) = 0.40 \times 0.75 = 0.30$$
 
 **(b) Number of white SUVs**
 $$\text{total} \times P(\text{white}) \times P(\text{SUV} \mid \text{white}) = 5000 \times 0.60 \times 0.20 = 600$$
+
+**(c) P(black | SUV)**: against the direction of the tree
+
+An SUV is given, so only the SUVs count. There are $500 + 600 = 1{,}100$ of them, and 500 are black:
+
+$$P(\text{black} \mid \text{SUV}) = \frac{\text{black SUVs}}{\text{all SUVs}} = \frac{500}{1100} \approx 0.455 = 45.5\%$$
+
+This is not the 25% on the branch. The branch says $P(\text{SUV} \mid \text{black}) = 0.25$, which is the other way round. Turning a condition around is the subject of Lesson 5.11.
 
 ---
 

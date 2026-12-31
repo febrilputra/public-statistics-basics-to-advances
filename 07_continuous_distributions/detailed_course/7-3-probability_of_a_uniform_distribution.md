@@ -24,6 +24,68 @@ $$\text{area} = \text{base} \times \text{height} = (b - a)\,f(x) = 1 \;\Rightarr
 
 ---
 
+## Where the formulas come from
+
+**The mean, step by step.** The mean of a continuous variable is $\int x f(x)\,dx$ (Lesson 6.1). Here $f(x) = \dfrac{1}{b - a}$ is a constant, so it can stand in front:
+
+$$\mu = \frac{1}{b - a}\int_a^b x\,dx$$
+
+*Step 1. Integrate.* The antiderivative of $x$ is $\tfrac{x^2}{2}$, because the slope of $x^2$ is $2x$:
+
+$$\mu = \frac{1}{b - a}\left[\frac{x^2}{2}\right]_a^b = \frac{1}{b - a} \cdot \frac{b^2 - a^2}{2}.$$
+
+*Step 2. Split the difference of squares.* Use $b^2 - a^2 = (b - a)(b + a)$:
+
+$$\mu = \frac{(b - a)(b + a)}{2(b - a)}.$$
+
+*Step 3. Cancel $b - a$.*
+
+$$\boxed{\mu = \frac{a + b}{2}}$$
+
+**Why is it also the median?** The rectangle is the same on both sides of its middle. So half of the area lies to the left of $\tfrac{a + b}{2}$.
+
+**The variance, step by step.** The variance is the average squared distance from the mean:
+
+$$\sigma^2 = \frac{1}{b - a}\int_a^b (x - \mu)^2\,dx$$
+
+*Step 1. Measure from the middle.* Put $u = x - \mu$, so $dx = du$. Call the width $w = b - a$. Then $u$ runs from $-\tfrac w2$ to $\tfrac w2$:
+
+$$\sigma^2 = \frac1w\int_{-w/2}^{w/2} u^2\,du.$$
+
+*Step 2. Integrate.* The antiderivative of $u^2$ is $\tfrac{u^3}{3}$:
+
+$$\sigma^2 = \frac1w\left[\frac{u^3}{3}\right]_{-w/2}^{w/2}.$$
+
+*Step 3. Put in the two ends.* $\left(\tfrac w2\right)^3 = \tfrac{w^3}{8}$, and divided by 3 this is $\tfrac{w^3}{24}$. The lower end has a minus sign, and minus a minus is plus:
+
+$$\sigma^2 = \frac1w\left(\frac{w^3}{24} + \frac{w^3}{24}\right) = \frac1w \cdot \frac{w^3}{12}.$$
+
+*Step 4. Cancel one $w$ and put $b - a$ back.*
+
+$$\boxed{\sigma^2 = \frac{(b - a)^2}{12}}$$
+
+*Step 5. Take the square root.* $\sqrt{12} \approx 3.464$:
+
+$$\sigma = \frac{b - a}{\sqrt{12}} \approx 0.289\,(b - a).$$
+
+So the standard deviation of a uniform distribution is always about 29% of its width.
+
+**The percentile formula, step by step.** The area to the left of $K$ is $k$ percent, and this area is width × height:
+
+$$\frac{k}{100} = (K - a) \cdot \frac{1}{b - a}$$
+
+*Step 1. Multiply both sides by $b - a$.*
+
+$$\frac{k}{100}(b - a) = K - a.$$
+
+*Step 2. Add $a$ on both sides.*
+
+$$\boxed{K = a + \frac{k}{100}(b - a)}$$
+
+In words: start at $a$ and go $k$ percent of the width to the right.
+
+---
+
 ## Example 1 - waiting for a train (0 to 40 minutes)
 
 The wait time is uniformly distributed on $[0, 40]$.
@@ -51,12 +113,16 @@ $$\mu = \frac{a + b}{2} = \frac{0 + 40}{2} = 20$$
 
 $$\sigma = \frac{b - a}{\sqrt{12}} = \frac{40}{\sqrt{12}} \approx 11.55$$
 
+**What this says:** a typical wait is about 11.55 minutes away from 20. One standard deviation around the mean runs from 8.45 to 31.55 minutes. The width is 23.1 of 40 minutes, so it holds $\tfrac{23.1}{40} \approx 58\%$ of the waits.
+
 **(g) 85th percentile**
 
 The area to the left of $K$ must be 0.85:
 $$0.85 = (K - 0) \cdot \frac{1}{40} \;\Rightarrow\; K = 0.85 \times 40 = 34 \text{ minutes}$$
 
 This is reasonable: the 75th percentile is 30, so the 85th must lie between 30 and 40.
+
+(The 75th percentile from the same formula: $K = 0.75 \times 40 = 30$.)
 
 ![Uniform rectangles for the train and test examples with shaded probability regions](../figures/uniform_probabilities.png)
 
@@ -100,6 +166,10 @@ If $X > 40$, then $X > 30$ is automatically true, so the intersection is just $X
 $$= \frac{(45 - 40)\cdot\frac{1}{25}}{(45 - 30)\cdot\frac{1}{25}} = \frac{5}{15} = \frac13 \approx 33.3\%$$
 
 The heights cancel, so a conditional uniform probability is just a **ratio of widths**.
+
+- The first line is the definition of conditional probability (Lesson 5.4).
+- The news "more than 30" cuts off the part from 20 to 30. What is left is again a uniform distribution, now from 30 to 45, with width 15.
+- The news matters: without it, $P(X > 40) = \tfrac{5}{25} = 0.20$. With it, the probability is $\tfrac{5}{15} \approx 0.33$.
 
 ---
 

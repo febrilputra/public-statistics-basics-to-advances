@@ -13,6 +13,39 @@ $$1 - \frac{1}{k^2}, \qquad k > 1$$
 - It works for **all** distributions, not only normal ones.
 - In the video the formula is spoken as "1 over 1 minus k squared". The correct form is **$1 - 1/k^2$**.
 
+## Why it is true
+
+**The proof.** Take $N$ values $x_1, \dots, x_N$ with mean $\mu$ and standard deviation $\sigma$. Start from the definition of the variance, the average squared distance from the mean:
+
+$$\sigma^2 = \frac{(x_1 - \mu)^2 + (x_2 - \mu)^2 + \dots + (x_N - \mu)^2}{N}.$$
+
+*Step 1. Keep only the far values.* Call a value far if its distance from $\mu$ is $k\sigma$ or more. No square is negative, so leaving out the near values can only make the sum smaller:
+
+$$\sigma^2 \ge \frac{\text{sum of } (x - \mu)^2 \text{ over the far values}}{N}.$$
+
+*Step 2. Make every far square as small as possible.* Each one is at least $(k\sigma)^2$. If there are $M$ far values, then
+
+$$\sigma^2 \ge \frac{M\,k^2\sigma^2}{N}.$$
+
+*Step 3. Divide by $k^2\sigma^2$.* This gives the share of far values:
+
+$$\frac{M}{N} \le \frac{1}{k^2}.$$
+
+*Step 4. Look at the rest.* All other values lie within $k$ standard deviations:
+
+$$\boxed{\text{share within } k\sigma = 1 - \frac{M}{N} \ge 1 - \frac{1}{k^2}}$$
+
+- In words: a far value adds a lot to the variance. The variance is fixed, so there can be only a few far values.
+- The proof never uses the shape of the data. That is why it works for all distributions. For a continuous distribution the sum becomes an integral, and the steps are the same.
+
+**Why $k > 1$?** For $k = 1$ the formula gives $1 - 1 = 0$, and for $k = 0.5$ it gives $1 - 4 = -3$. "At least 0%" and "at least −300%" are true, but they tell you nothing.
+
+**A check on ten numbers:** 1, 2, 2, 3, 3, 3, 4, 4, 5, 13.
+
+- The mean is $40/10 = 4$. The squared distances 9, 4, 4, 1, 1, 1, 0, 0, 1, 81 add up to 102, so $\sigma^2 = 102/10 = 10.2$ and $\sigma \approx 3.19$.
+- Within 2 standard deviations means from $4 - 6.39 = -2.39$ to $4 + 6.39 = 10.39$. Only the 13 is outside.
+- So 90% lies inside, and Chebyshev promised at least 75% ✓.
+
 ## Chebyshev vs the empirical rule
 
 | Within | Empirical rule (normal only) | Chebyshev (any distribution, minimum) |
@@ -41,7 +74,7 @@ Each one is rescaled to the same mean $\mu$ and standard deviation $\sigma$, so 
 | Uniform | 86.6% | 100% | 100% |
 | Bimodal (two humps) | 91.6% | 99.4% | ≈ 100% |
 | Exponential (skewed) | 91.8% | 95.0% | 98.2% |
-| Student $t$, 3 df (heavy tails) | 92.0% | 95.9% | 98.6% |
+| Student $t$, 3 df (heavy tails) | 91.9% | 95.9% | 98.6% |
 | Worst case (three points) | 75% | 75% | 100% |
 | **Chebyshev minimum** $1 - 1/k^2$ | **55.6%** | **75%** | **88.9%** |
 
@@ -93,6 +126,8 @@ $$k = \frac{x - \mu}{\sigma}$$
 
 using the upper end $x$ (the lower end gives the same $k$).
 
+(This is $x = \mu + k\sigma$ solved for $k$: take $\mu$ away, then divide by $\sigma$. The lower end is $\mu - k\sigma$, so there you use the distance $\mu - x$.)
+
 ---
 
 ## Example - weights in city XYZ
@@ -121,6 +156,28 @@ $$\left(1 - \frac{1}{k^2}\right) \times N = \frac89 \times 200{,}000 \approx 177
 (The video rounds to 0.889 first and gets 177,800.)
 
 So $P(140 \le X \le 200) \ge 0.889$, and **at least about 177,800** residents weigh between 140 and 200 lb.
+
+**From a percentage back to k.** Which interval surely holds at least 90% of the people? Start from
+
+$$1 - \frac{1}{k^2} = 0.90.$$
+
+*Step 1. Leave the fraction alone.* Take 0.90 away and add $1/k^2$ on both sides:
+
+$$\frac{1}{k^2} = 1 - 0.90 = 0.10.$$
+
+*Step 2. Turn both sides over.*
+
+$$k^2 = \frac{1}{0.10} = 10.$$
+
+*Step 3. Take the square root.*
+
+$$k = \sqrt{10} \approx 3.16.$$
+
+*Step 4. Build the interval.*
+
+$$\boxed{\mu \pm k\sigma = 170 \pm 3.16(10) = 170 \pm 31.6}$$
+
+So at least 90% of the residents weigh between 138.4 and 201.6 lb. If the weights were normal, $170 \pm 16.45$ would already be enough. That is the price for not knowing the shape.
 
 ---
 

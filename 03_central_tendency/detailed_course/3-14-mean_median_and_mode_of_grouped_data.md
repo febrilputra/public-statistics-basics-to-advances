@@ -14,8 +14,18 @@ $$\text{midpoint } m = \frac{\text{lower limit} + \text{upper limit}}{2}$$
 
 $$\bar x \approx \frac{\sum f\,m}{\sum f}$$
 
+**Why the midpoint?** You do not know the real values in a class, so you pretend that each one sits in the middle. Some are really lower and some higher, and these errors mostly cancel.
+
+- A class with frequency $f$ then adds $m + m + \dots = f\,m$ to the total. That is a weighted mean with the frequencies as weights (Lesson 3.6).
+- **How good is the estimate?** In Lesson 2.9, the class 20k to 40k held the incomes 32, 25, 39, 26 and 25 (thousand dollars). Their true sum is 147. With the midpoint we use $5 \times 30 = 150$. That is close.
+- No value can be further from its midpoint than half of the class. So the estimated mean cannot be wrong by more than that either.
+
 - **Modal class:** the interval with the highest frequency.
 - **Median class:** the interval containing the middle value, at position $n/2$. Find it with a **cumulative frequency** column.
+
+**Cumulative frequency** is a running total: it says how many values lie in this class and all the classes before it.
+
+**Why $n/2$ here, and $(n + 1)/2$ in Lesson 3.3?** In a list you look for one exact value, so you need its exact place. With grouped data the exact values are lost anyway. You look for the point that has half of the data, $n/2$, on each side. For finding the class, both rules nearly always give the same answer. In Example 1 below, 19 and 19.5 both lie in the class 70-79.
 
 ---
 
@@ -34,10 +44,15 @@ $$\bar x \approx \frac{\sum f\,m}{\sum f}$$
 - Midpoint example: $(40 + 49)/2 = 44.5$.
 - The last class is $(90 + 100)/2 = 95$.
 
+- First row: $f \cdot m = 3 \times 44.5 = 133.5$.
+- Cumulative column: $3$, then $3 + 5 = 8$, then $8 + 6 = 14$, and so on. The last number must be $n = 38$ ✓
+
 **Mean:**
 $$\bar x \approx \frac{\sum f m}{\sum f} = \frac{2804.5}{38} \approx 73.8$$
 
 This is reasonable: the most common class is 70-79, and the estimate lands there.
+
+The classes are at most 10 points wide from lowest to highest score, so no score is more than 5 points from its midpoint. The true mean therefore lies between about 69 and 79.
 
 **Mode:** the highest frequency is 9, so the modal class is **70-79**.
 

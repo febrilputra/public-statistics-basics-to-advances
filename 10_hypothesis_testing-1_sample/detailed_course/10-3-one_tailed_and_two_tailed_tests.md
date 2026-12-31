@@ -14,6 +14,8 @@
 - If the true mean really is $\mu_0$, sample means still bounce around it by random chance.
 - When we convert the sample mean to a z-score (the **test statistic**, Lesson 10.4), those scores follow the standard normal curve, centered at 0.
 
+($\mu_0$, read "mu zero", is the number that ${\color{#0072B2}H_0}$ claims, for example 100 g.)
+
 **2. Near the middle = normal. Far out in a tail = surprising.**
 
 - Most samples land close to 0.
@@ -56,6 +58,8 @@ Right: the same sample $z = 1.8$ is not far enough for a two-tailed test (line a
 
 > **Pick the direction before looking at the data.** It comes from the research question (the wording of ${\color{#D55E00}H_a}$), not from which way the sample happened to go. Choosing the tail after seeing the data quietly doubles your real false-alarm risk.
 
+Why it doubles: whoever waits for the data uses the cutoff 1.645 when the sample is high and $-1.645$ when it is low. If ${\color{#0072B2}H_0}$ is true, that gives a false alarm in 5% of the samples on the right and in 5% on the left, together 10%.
+
 **Where this lesson fits in a full test:**
 
 1. Write ${\color{#0072B2}H_0}$ and ${\color{#D55E00}H_a}$ (Lesson 10.1).
@@ -76,6 +80,17 @@ Right: the same sample $z = 1.8$ is not far enough for a two-tailed test (line a
 | 0.01 | $\pm 2.576$ | $2.33$ |
 
 (For a left-tailed test, the one-tailed value is negative: for example $-1.645$.)
+
+**How every number in this table is found.** The area to the left of the positive cutoff is $1 - \alpha/2$ for two tails and $1 - \alpha$ for one tail. Look that area up inside the z-table:
+
+| $\alpha$ | Two-tailed: left area | $z$ | One-tailed: left area | $z$ |
+|---:|---:|---:|---:|---:|
+| 0.10 | $1 - 0.05 = 0.95$ | 1.645 | $1 - 0.10 = 0.90$ | 1.28 |
+| 0.05 | $1 - 0.025 = 0.975$ | 1.96 | $1 - 0.05 = 0.95$ | 1.645 |
+| 0.01 | $1 - 0.005 = 0.995$ | 2.576 | $1 - 0.01 = 0.99$ | 2.33 |
+
+- The same z can belong to two tests: 1.645 is the cutoff for two tails at 0.10 and for one tail at 0.05.
+- For 0.995 a table gives about 2.575 (Lesson 9.2), a computer gives 2.576. Both are used.
 
 ---
 
@@ -118,6 +133,16 @@ The **arrow** in ${\color{#D55E00}H_a}$ points to the tail: $<$ → left, $>$ �
 
 The sign in ${\color{#D55E00}H_a}$ decides where α goes: split between both tails for ≠, all in the left tail for <, and all in the right tail for >.
 
+**One sample, three tests.** Suppose the test statistic is $z_c = -1.8$ and $\alpha = 0.05$:
+
+| ${\color{#D55E00}H_a}$ | Reject when | Is it so for $-1.8$? | Decision |
+|---|---|---|---|
+| $\mu \ne \mu_0$ | $z_c < -1.96$ or $z_c > 1.96$ | no, $-1.96 < -1.8 < 1.96$ | fail to reject ${\color{#0072B2}H_0}$ |
+| $\mu < \mu_0$ | $z_c < -1.645$ | yes, $-1.8 < -1.645$ | **reject** ${\color{#0072B2}H_0}$ |
+| $\mu > \mu_0$ | $z_c > 1.645$ | no, the sample points the other way | fail to reject ${\color{#0072B2}H_0}$ |
+
+- Careful with negative numbers: $-1.8$ is **smaller** than $-1.645$, because it lies further left.
+
 ---
 
 ## Example - potato-chip bags
@@ -129,6 +154,16 @@ A company says its chip bags average **100 g**.
   - At 95% confidence, $\alpha = 0.05$ is split into 0.025 per tail, and 0.95 is in the middle.
 - If instead ${\color{#D55E00}H_a}: \mu < 100$ → **left-tailed**, with all 0.05 in the left tail.
 - If instead ${\color{#D55E00}H_a}: \mu > 100$ → **right-tailed**, with all 0.05 in the right tail.
+
+**The cutoffs in grams.** To see them on the scale of the bags, take $\sigma = 10$ g and $n = 25$ bags, so the standard error is $10/\sqrt{25} = 2$ g. Each cutoff lies $z$ standard errors from 100:
+
+$$\bar x_{\text{cut}} = \mu_0 + z\,\frac{\sigma}{\sqrt n}.$$
+
+| Test | Cutoff in grams | Reject ${\color{#0072B2}H_0}$ when the sample mean is |
+|---|---|---|
+| two-tailed | $100 \pm 1.96(2) = 96.08$ and $103.92$ | below 96.08 g or above 103.92 g |
+| left-tailed | $100 - 1.645(2) = 96.71$ | below 96.71 g |
+| right-tailed | $100 + 1.645(2) = 103.29$ | above 103.29 g |
 
 ---
 

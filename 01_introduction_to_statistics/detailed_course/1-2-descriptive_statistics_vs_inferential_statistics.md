@@ -17,6 +17,14 @@ It has two main branches:
 
 You usually learn descriptive statistics first, because inference is built on top of it.
 
+**The words in the right column, in one line each:**
+
+- **Population:** the whole group you want to know about. **Sample:** the part of it that you really ask or measure (Lesson 1.4).
+- **Estimate:** a best guess for a number of the population, made from the sample.
+- **Margin of error:** the "± 2%". It says how far the estimate may be off.
+- **Confidence interval:** the estimate minus and plus the margin of error (Chapter 9).
+- **Hypothesis test:** a check whether the sample speaks against a claim about the population (Chapter 10).
+
 ---
 
 ## Descriptive statistics
@@ -41,6 +49,9 @@ Descriptive statistics describes data in two ways.
   - **Median**: the middle value of the sorted data.
   - **Mode**: the most frequent value.
 - **Measures of spread:** range, variance, standard deviation.
+  - **Range**: highest value minus lowest value (Lesson 3.4).
+  - **Variance**: about the average *squared* distance from the mean (Lesson 3.13).
+  - **Standard deviation**: the square root of the variance. It is a typical distance from the mean (Lesson 3.11).
 
 ---
 
@@ -67,6 +78,12 @@ We want to know what share of them prefer blue cars.
 - Describing the 100 people we surveyed is descriptive statistics.
 - Using them to say something about all 100,000 residents is inferential statistics.
 
+**How to read "95% confident that 20% ± 2%":**
+
+- The interval runs from $20\% - 2\% = 18\%$ to $20\% + 2\% = 22\%$.
+- Another sample of 100 people would give another percentage, so the interval would move a little each time.
+- "95%" describes the method. If you repeated the survey many times, about 95 of every 100 intervals would contain the true percentage of the city.
+
 ### A bigger sample gives a better estimate
 
 - Suppose we survey **1,000** people instead and **21%** say yes.
@@ -79,6 +96,33 @@ We want to know what share of them prefer blue cars.
 | 1,000 | 21% | ± 1% (as stated in the video) |
 
 > **Note:** the margins of error here are illustrative numbers from the video. [Chapter 9](../../09_confidence_intervals/detailed_course) shows how to actually calculate a margin of error for a proportion. With the standard formula, a sample of 100 at 95% confidence gives a margin of about ±8%. The idea is still the same: **more data → smaller margin of error**.
+
+**The real margin of error for 100 people.** This is a preview. Lesson 9.4 explains the formula, so here you only need to see where the ±8% comes from. The formula is
+
+$$E = 1.96\sqrt{\frac{p\,(1 - p)}{n}}.$$
+
+Here $p$ is the share who said yes, written as a decimal, and $n$ is the sample size. The 1.96 belongs to 95% confidence.
+
+*Step 1. Put in the numbers.* 20 of 100 said yes, so $p = 0.20$ and $1 - p = 0.80$:
+
+$$E = 1.96\sqrt{\frac{0.20 \times 0.80}{100}}$$
+
+*Step 2. Work out the part under the root.*
+
+$$\frac{0.20 \times 0.80}{100} = \frac{0.16}{100} = 0.0016$$
+
+*Step 3. Take the root.*
+
+$$\sqrt{0.0016} = 0.04$$
+
+*Step 4. Multiply by 1.96.*
+
+$$\boxed{E = 1.96 \times 0.04 = 0.0784 \approx 8\%}$$
+
+For the 1,000 people with $p = 0.21$, the same steps give $E = 1.96\sqrt{0.21 \times 0.79/1000} \approx 0.025 = 2.5\%$.
+
+- Ten times more people did **not** make the margin ten times smaller. The $n$ is under a square root, so the margin shrinks by $\sqrt{10} \approx 3.2$.
+- To halve the margin you need **four** times as many people, because $\sqrt 4 = 2$.
 
 ---
 

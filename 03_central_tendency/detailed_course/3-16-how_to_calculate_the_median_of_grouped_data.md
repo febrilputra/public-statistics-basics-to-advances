@@ -23,6 +23,36 @@ If the classes are written 60-69, 70-79, ..., there is a gap between 69 and 70. 
 - upper boundary of 70-79 = $\dfrac{79 + 80}{2} = 79.5$
 - width $h = 79.5 - 69.5 = 10$, **not** $79 - 70 = 9$
 
+The class 70-79 contains the **ten** scores 70, 71, ..., 79, so a width of 10 is right. If the classes already touch (20k to 40k, 40k to 60k), limits and boundaries are the same, and there is nothing to correct.
+
+### Where the formula comes from
+
+The table says that 9 scores lie in 70-79, but not where. We assume that they are spread evenly over the class. Then "part of the scores" is the same as "part of the width".
+
+**Deriving the grouped median.** Call the median $M$. Going from $L$ to $M$ covers the same part of the width as it covers of the scores:
+
+$$\frac{\text{distance walked}}{\text{class width}} = \frac{\text{values passed}}{\text{values in the class}}$$
+
+*Step 1. Write the left side.* We walk from $L$ to $M$, and the class is $h$ wide:
+
+$$\frac{M - L}{h} = \frac{\text{values passed}}{\text{values in the class}}$$
+
+*Step 2. Write the right side.* The median has $\dfrac n2$ values below it. Before the class there are already $C$ values. So in the class we still pass $\dfrac n2 - C$ of its $f$ values:
+
+$$\frac{M - L}{h} = \frac{\frac n2 - C}{f}$$
+
+*Step 3. Multiply both sides by $h$.*
+
+$$M - L = \left(\frac{\frac n2 - C}{f}\right) h$$
+
+*Step 4. Add $L$ on both sides.*
+
+$$\boxed{M = L + \left(\frac{\frac n2 - C}{f}\right) h}$$
+
+- In words: start at the lower boundary and walk the missing part of the way through the class.
+- This method, a straight line between two known points, is called **linear interpolation**.
+- The answer is an estimate, because the scores are not really spread evenly.
+
 ---
 
 ## Example
@@ -63,6 +93,40 @@ The formula is the same as reading the cumulative frequency curve.
 
 - Go across from n/2 = 19 to the curve, then straight down.
 - The median lands about 5/9 of the way through the 69.5-79.5 class.
+
+---
+
+## Example 2 - student weights
+
+The table of Lesson 3.14, Example 2:
+
+| Weight (lb) | $f$ | Cumulative $f$ |
+|---|---:|---:|
+| 120-139 | 6 | 6 |
+| 140-159 | 8 | **14** ← $C$ |
+| **160-179** | **12** | 26 ← median class |
+| 180-199 | 7 | 33 |
+| 200-220 | 3 | 36 |
+
+**Median weight.** We start from the formula:
+
+$$\text{median} = L + \left(\frac{\frac n2 - C}{f}\right) h$$
+
+*Step 1. Find the median class.* $\dfrac n2 = \dfrac{36}{2} = 18$. The class 160-179 holds positions 15 to 26, so it is this one.
+
+*Step 2. Find the boundaries and the width.*
+
+$$L = \frac{159 + 160}{2} = 159.5, \qquad \text{upper} = \frac{179 + 180}{2} = 179.5, \qquad h = 179.5 - 159.5 = 20$$
+
+*Step 3. Put in the numbers.* $C = 14$ and $f = 12$:
+
+$$\text{median} = 159.5 + \left(\frac{18 - 14}{12}\right)(20)$$
+
+*Step 4. Calculate.*
+
+$$\boxed{\text{median} = 159.5 + \frac{80}{12} \approx 159.5 + 6.67 = 166.2 \text{ lb}}$$
+
+Check: we need 4 of the 12 values, one third of the class. One third of 20 lb is 6.67 lb ✓
 
 ---
 

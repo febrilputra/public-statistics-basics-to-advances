@@ -38,6 +38,26 @@ The positives and negatives cancel:
 
 $$\sum (x - \bar x) = \sum x - n\bar x = \sum x - \sum x = 0$$
 
+**The same line, slowly.** We start from the sum of all the deviations:
+
+$$\sum (x - \bar x) = (x_1 - \bar x) + (x_2 - \bar x) + \dots + (x_n - \bar x)$$
+
+*Step 1. Sort the terms.* Put all the $x$ values together and all the $\bar x$ together:
+
+$$\sum (x - \bar x) = (x_1 + x_2 + \dots + x_n) - (\bar x + \bar x + \dots + \bar x)$$
+
+*Step 2. Count the $\bar x$.* There are $n$ of them, one for each value:
+
+$$\sum (x - \bar x) = \sum x - n\,\bar x$$
+
+*Step 3. Use the definition of the mean.* From $\bar x = \dfrac{\sum x}{n}$ we get $n\,\bar x = \sum x$:
+
+$$\boxed{\sum (x - \bar x) = \sum x - \sum x = 0}$$
+
+**Only the mean does this.** Measure from another number $c$, and the sum is $\sum x - n\,c = n(\bar x - c)$. In the example with $c = 15$: $126 - 7(15) = 21$, which is $7(18 - 15)$ and not 0 ✓
+
+**With a rounded mean** the sum is not exactly 0. For 1, 2, 2 the mean is $\dfrac53 \approx 1.67$. The deviations $-0.67 + 0.33 + 0.33$ add to $-0.01$. That is rounding, not a mistake.
+
 This holds for **every** data set: the mean is exactly the balance point of the data. So the signed average deviation **cannot** measure spread, which is why statistics uses:
 
 - the **mean absolute deviation**, which uses absolute values, and

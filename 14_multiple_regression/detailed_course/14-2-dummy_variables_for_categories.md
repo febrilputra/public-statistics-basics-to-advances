@@ -14,6 +14,8 @@ The trick is a **dummy variable** (also called an *indicator*): a column that is
 - uncoated ($z = 0$): $\hat y = b_0 + b_1x$
 - coated ($z = 1$): $\hat y = (b_0 + b_2) + b_1x$
 
+The second line comes from $b_0 + b_1x + b_2 \cdot 1$, with the two fixed numbers put together. In the first line $b_2 \cdot 0 = 0$, so $b_2$ disappears.
+
 Same slope $b_1$, different heights.
 
 $b_2$ is the vertical gap between them: the coated-minus-uncoated difference **at the same batch size**.
@@ -27,9 +29,22 @@ $b_2$ is the vertical gap between them: the coated-minus-uncoated difference **a
 
 - A finish with three levels (none, matte, gloss) needs two dummies, `d_matte` and `d_gloss`.
 - "None" is the row where both are 0.
+
+**Example with three finishes.** The model $\hat y = 10 + 2x + 1.5\,d_\text{matte} + 4\,d_\text{gloss}$ is three parallel lines:
+
+| Finish | $d_\text{matte}$ | $d_\text{gloss}$ | Line |
+|---|---:|---:|---|
+| none | 0 | 0 | $\hat y = 10 + 2x$ |
+| matte | 1 | 0 | $\hat y = 11.5 + 2x$ |
+| gloss | 0 | 1 | $\hat y = 14 + 2x$ |
+
+- 1.5 is matte minus none, and 4 is gloss minus none. Gloss minus matte is the difference of the two, $4 - 1.5 = 2.5$.
+- Do **not** use one column with the codes 0, 1, 2. That would force matte to lie exactly halfway between none and gloss.
+
 - A third dummy for "none" would equal $1 - d_\text{matte} - d_\text{gloss}$.
 - It repeats the intercept column, so the software can't separate the coefficients.
 - This is the **dummy variable trap**.
+- In every row, exactly one of the three dummies is 1, so $d_\text{none} + d_\text{matte} + d_\text{gloss} = 1$. That is the intercept column. You could add 5 to $b_0$ and take 5 from each dummy coefficient, and no prediction would change.
 
 ![Left: eight batches plotted as preparation time against batch size, blue circles uncoated and orange squares coated, with two parallel fitted lines. A black arrow shows the 3-minute gap, a green step shows +1 item gives +2 minutes, and dotted red residuals are all 1 minute. Right: a table coding uncoated as z = 0 and coated as z = 1, and a second table coding three finishes with two dummies, with a warning about the dummy variable trap](../figures/dummy_variable_parallel_lines.png)
 
@@ -92,6 +107,7 @@ $$b_2 = 13 - 10 = 3 \text{ minutes}$$
 **Step 3: the intercept $b_0$.**
 
 - The overall mean is $\bar y = 92/8 = 11.5$, at $\bar x = 0$ and $\bar z = 0.5$.
+- Here 92 is the sum of all 8 times. $\bar x = 0$ because four batches have $x = -1$ and four have $x = +1$. $\bar z = 4/8$ because four of the eight are coated.
 - The fitted plane passes through the point of means (like Lesson 13.1's line), so
 
 $$b_0 = \bar y - b_1\bar x - b_2\bar z = 11.5 - 2(0) - 3(0.5) = 10$$
@@ -116,11 +132,48 @@ $$s = \sqrt{1.6} \approx 1.26 \text{ minutes}$$
 
 $n = 8$ batches and $K = 3$ coefficients, so 5 degrees of freedom are left for the noise.
 
+**The numbers without the balance trick.** For data that are not balanced, the averages above do not work, but the normal equations always do. We start from
+
+$$\text{SSE} = \sum (y - b_0 - b_1x - b_2z)^2.$$
+
+*Step 1. Set the slope to 0 in each direction.* This goes as in Lesson 13.1. The residuals must add up to 0 by themselves, after multiplying by $x$, and after multiplying by $z$:
+
+$$\sum (y - b_0 - b_1x - b_2z) = 0$$
+
+$$\sum x(y - b_0 - b_1x - b_2z) = 0$$
+
+$$\sum z(y - b_0 - b_1x - b_2z) = 0$$
+
+*Step 2. Split the sums.* Remember $z^2 = z$, because $z$ is 0 or 1:
+
+$$\sum y = nb_0 + b_1\sum x + b_2\sum z$$
+
+$$\sum xy = b_0\sum x + b_1\sum x^2 + b_2\sum xz$$
+
+$$\sum zy = b_0\sum z + b_1\sum xz + b_2\sum z$$
+
+*Step 3. Calculate the sums from the 8 batches.* For example $\sum xy = -(7 + 9 + 10 + 12) + (11 + 13 + 14 + 16) = -38 + 54 = 16$, and $\sum zy = 10 + 12 + 14 + 16 = 52$:
+
+$$\sum x = 0, \quad \sum x^2 = 8, \quad \sum z = 4, \quad \sum xz = 0$$
+
+$$\sum y = 92, \quad \sum xy = 16, \quad \sum zy = 52$$
+
+*Step 4. Put them in.*
+
+$$92 = 8b_0 + 4b_2, \qquad 16 = 8b_1, \qquad 52 = 4b_0 + 4b_2.$$
+
+*Step 5. Solve.* The middle equation gives $b_1 = 2$. Subtract the third from the first: $40 = 4b_0$, so $b_0 = 10$. Then $4b_2 = 52 - 40 = 12$, so $b_2 = 3$:
+
+$$\boxed{b_0 = 10, \qquad b_1 = 2, \qquad b_2 = 3}$$
+
+**Why the plane goes through the means.** Divide the first equation of Step 2 by $n$: $\bar y = b_0 + b_1\bar x + b_2\bar z$. That is what Step 3 of the example used.
+
 **Changing the reference group.** Let $w = 1 - z$ (1 = uncoated). Substitute $z = 1 - w$:
 
 $$\hat y = 10 + 2x + 3(1 - w) = 13 + 2x - 3w$$
 
 - Now the intercept describes a coated batch of 5, and the dummy coefficient is −3 (uncoated minus coated).
+- Multiply out to see it: $3(1 - w) = 3 - 3w$, and $10 + 3 = 13$.
 - The predictions haven't changed.
 
 ---
@@ -141,6 +194,7 @@ How many dummy columns do you need, and what does each coefficient compare?
 
 - Two.
 - If morning is the reference, the coefficients are afternoon − morning and night − morning, each at the same values of the other predictors.
+- As an equation: $\hat y = b_0 + b_1x + b_2\,d_\text{afternoon} + b_3\,d_\text{night}$. Morning has both dummies 0, so its height is $b_0$. Afternoon has $b_0 + b_2$ and night has $b_0 + b_3$. Subtract $b_0$, and $b_2$ and $b_3$ are left.
 
 ---
 

@@ -30,11 +30,14 @@ $$r = \frac{\text{cov}(x, y)}{s_x\,s_y}$$
 - Write out the covariance and both SDs in terms of sums and the $n - 1$ factors cancel.
 - What's left is the computational formula in this lesson, which needs only the column sums.
 
+(The steps are written out under "Where the formula comes from" below. Lesson 13.4 explains why $r$ cannot leave the range from −1 to +1.)
+
 **4. $r^2$: how much the line explains.**
 
 - Squaring $r$ gives the **coefficient of determination**: the share of the variation in $y$ that the line accounts for.
 - In this lesson's example $r = 0.9984$, so $r^2 \approx 0.997$.
 - The line explains about 99.7% of the ups and downs in $y$, and only 0.3% is left over as scatter.
+- "Variation" here means the squared distances from the average, $\sum (y - \bar y)^2$. The proof that the share is exactly $r^2$ is at the end of the example.
 
 **5. Three ways to misread $r$.**
 
@@ -42,6 +45,9 @@ $$r = \frac{\text{cov}(x, y)}{s_x\,s_y}$$
 
 1. **Steep ≠ strong.** $r$ measures how tightly the points hug the line, not how steep the line is. A flat, tight pattern can have a bigger $r$ than a steep, scattered one.
 2. **$r \approx 0$ doesn't mean "no relationship".** It only means no **straight-line** relationship. Points on a perfect curve can have $r = 0$.
+
+   - A small case: $x = -2, -1, 0, 1, 2$ and $y = x^2 = 4, 1, 0, 1, 4$. Here $\sum x = 0$ and $\sum xy = -8 - 1 + 0 + 1 + 8 = 0$. So the top of the formula is $5(0) - 0(10) = 0$ and $r = 0$, although $x$ fixes $y$ completely.
+
 3. **Outliers matter.** One unusual point can change $r$ a lot. Always look at the scatter plot, not only the number.
 
 And always: **correlation is not causation.**
@@ -55,6 +61,7 @@ And always: **correlation is not causation.**
 
 - The **correlation coefficient** $r$ (sometimes written $\rho$) measures the **strength and direction of the linear relationship** between two variables.
 - $-1 \le r \le 1$.
+- Many books keep $\rho$ (Greek "rho") for the true value in the population and $r$ for the value from a sample.
 
 | $r$ | Picture | Relationship |
 |---|---|---|
@@ -78,6 +85,52 @@ And always: **correlation is not causation.**
 $$r = \frac{n\sum xy - \sum x\sum y}{\sqrt{\left[n\sum x^2 - \left(\sum x\right)^2\right]\left[n\sum y^2 - \left(\sum y\right)^2\right]}}$$
 
 $n$ = number of $(x, y)$ pairs.
+
+**Where the formula comes from.** We start from the covariance divided by both standard deviations:
+
+$$r = \frac{\text{cov}(x, y)}{s_x\,s_y}.$$
+
+*Step 1. Write out all three.* Short names: $S_{xy} = \sum (x - \bar x)(y - \bar y)$, $S_{xx} = \sum (x - \bar x)^2$ and $S_{yy} = \sum (y - \bar y)^2$:
+
+$$r = \frac{\dfrac{S_{xy}}{n - 1}}{\sqrt{\dfrac{S_{xx}}{n - 1}}\,\sqrt{\dfrac{S_{yy}}{n - 1}}}.$$
+
+*Step 2. Join the two roots.* $\sqrt{n - 1}\cdot\sqrt{n - 1} = n - 1$:
+
+$$r = \frac{S_{xy}/(n - 1)}{\sqrt{S_{xx}S_{yy}}/(n - 1)}.$$
+
+*Step 3. Cancel $n - 1$.*
+
+$$r = \frac{S_{xy}}{\sqrt{S_{xx}\,S_{yy}}}.$$
+
+*Step 4. Multiply top and bottom by $n$.* Under the root, $n$ becomes $n^2 = n \cdot n$, one for each factor:
+
+$$r = \frac{n\,S_{xy}}{\sqrt{\left[n\,S_{xx}\right]\left[n\,S_{yy}\right]}}.$$
+
+*Step 5. Use the column sums.* From Lesson 13.1, $n S_{xy} = n\sum xy - \sum x\sum y$ and $n S_{xx} = n\sum x^2 - \left(\sum x\right)^2$. The same holds for $y$:
+
+$$\boxed{r = \frac{n\sum xy - \sum x\sum y}{\sqrt{\left[n\sum x^2 - \left(\sum x\right)^2\right]\left[n\sum y^2 - \left(\sum y\right)^2\right]}}}$$
+
+**Why points exactly on a line give $+1$ or $-1$.** We start from a perfect line with slope $m$:
+
+$$y = mx + b.$$
+
+*Step 1. Find the deviations of $y$.* The $b$ cancels:
+
+$$y - \bar y = (mx + b) - (m\bar x + b) = m(x - \bar x).$$
+
+*Step 2. Put this in the sums.*
+
+$$S_{xy} = m\,S_{xx}, \qquad S_{yy} = m^2\,S_{xx}.$$
+
+*Step 3. Put the sums in $r$.*
+
+$$r = \frac{m\,S_{xx}}{\sqrt{S_{xx}\cdot m^2 S_{xx}}} = \frac{m\,S_{xx}}{\lvert m\rvert\,S_{xx}} = \frac{m}{\lvert m\rvert}.$$
+
+*Step 4. Read it.*
+
+$$\boxed{r = +1 \text{ if } m > 0, \qquad r = -1 \text{ if } m < 0}$$
+
+**So steepness does not count.** The size of $m$ has cancelled. The lines $y = 0.1x$ and $y = 100x$ both have $r = 1$. For a flat line, $m = 0$, all $y$ values are equal, $S_{yy} = 0$, and $r$ does not exist (0 divided by 0).
 
 ---
 
@@ -111,6 +164,38 @@ $n$ = number of $(x, y)$ pairs.
 $$r = \frac{n\sum xy - \sum x\sum y}{\sqrt{\left[n\sum x^2 - \left(\sum x\right)^2\right]\left[n\sum y^2 - \left(\sum y\right)^2\right]}} = \frac{258}{258.42} \approx 0.998$$
 
 A **very strong positive** linear relationship: as $x$ increases, $y$ increases almost exactly along a straight line.
+
+**In Excel:** `=CORREL(xs, ys)` gives 0.998 and `=RSQ(ys, xs)` gives $r^2 = 0.997$.
+
+**Why $r^2$ is the explained share.** Before we use $x$, the best guess for every point is $\bar y$, and the total squared miss is $S_{yy}$. With the line it is SSE (Lesson 13.1). We start from
+
+$$\text{SSE} = \sum (y - \hat y)^2, \qquad \hat y = mx + b, \quad b = \bar y - m\bar x, \quad m = \frac{S_{xy}}{S_{xx}}.$$
+
+*Step 1. Write the residual with deviations.*
+
+$$y - \hat y = y - mx - \bar y + m\bar x = (y - \bar y) - m(x - \bar x).$$
+
+*Step 2. Square and add over all points.*
+
+$$\text{SSE} = S_{yy} - 2m\,S_{xy} + m^2 S_{xx}.$$
+
+*Step 3. Put in $m = S_{xy}/S_{xx}$.* Then $m\,S_{xy} = \dfrac{S_{xy}^2}{S_{xx}}$ and $m^2 S_{xx} = \dfrac{S_{xy}^2}{S_{xx}}$, the same number:
+
+$$\text{SSE} = S_{yy} - \frac{S_{xy}^2}{S_{xx}}.$$
+
+*Step 4. Divide by $S_{yy}$.* Use Step 3 of the derivation of $r$, squared: $r^2 = \dfrac{S_{xy}^2}{S_{xx}S_{yy}}$:
+
+$$\frac{\text{SSE}}{S_{yy}} = 1 - r^2.$$
+
+*Step 5. Solve for $r^2$.*
+
+$$\boxed{r^2 = 1 - \frac{\text{SSE}}{S_{yy}}}$$
+
+**Check on this example.** Divide the sums above by $n = 6$: $S_{xy} = 258/6 = 43$, $S_{xx} = 105/6 = 17.5$ and $S_{yy} = 636/6 = 106$.
+
+- $\text{SSE} = 106 - \dfrac{43^2}{17.5} = 106 - 105.657 = 0.343$.
+- $r^2 = 1 - \dfrac{0.343}{106} = 0.997$, and $0.9984^2 = 0.997$ ✓.
+- Of the 106 units of squared variation in $y$, the line leaves only 0.343.
 
 ---
 

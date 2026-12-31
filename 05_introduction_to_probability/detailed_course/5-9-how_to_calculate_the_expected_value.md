@@ -11,6 +11,21 @@ $$E(X) = \sum x\,P(x) = x_1p_1 + x_2p_2 + \dots + x_np_n$$
 
 - $x$ = the value of each outcome (gains positive, losses **negative**)
 - $p$ = its probability, as a **decimal**; all the $p$'s add up to 1
+- $\sum$ means "add up over all outcomes" (Lesson 18.1).
+
+**Where the formula comes from.** Play $N$ times, with $N$ very large. The average result per trial is
+
+$$\text{average} = \frac{\text{total of all results}}{N}$$
+
+*Step 1. Count how often each value appears.* A probability is the share of trials in the long run. So the value $x_1$ appears about $Np_1$ times, $x_2$ about $Np_2$ times, and so on.
+
+*Step 2. Add up all results.* Each value counts as many times as it appears:
+
+$$\text{total} \approx x_1(Np_1) + x_2(Np_2) + \dots + x_n(Np_n).$$
+
+*Step 3. Divide by $N$.* Every term has the factor $N$, so it cancels:
+
+$$\boxed{E(X) = x_1p_1 + x_2p_2 + \dots + x_np_n}$$
 
 **Steps:**
 
@@ -19,6 +34,14 @@ $$E(X) = \sum x\,P(x) = x_1p_1 + x_2p_2 + \dots + x_np_n$$
 - add.
 
 **Expected total over $n$ trials** = $n \times E(X)$.
+
+This is the average per trial times the number of trials.
+
+**A quick example with a die.** Each face has probability $\tfrac16$:
+
+$$E(X) = 1\cdot\tfrac16 + 2\cdot\tfrac16 + 3\cdot\tfrac16 + 4\cdot\tfrac16 + 5\cdot\tfrac16 + 6\cdot\tfrac16 = \frac{21}{6} = 3.5$$
+
+A die never shows 3.5. It is the average of many rolls, not a result of one roll.
 
 ---
 
@@ -39,6 +62,26 @@ $$E(X) = \sum x\,P(x) = 500(0.20) + (-100)(0.80) = 100 - 80 = \$20 \text{ per ga
 
 (The probability of losing comes from the complement: $1 - 0.20 = 0.80$.)
 
+**Check with 100 games.** About 20 wins bring $20 \times 500 = 10{,}000$ dollars. About 80 losses cost $80 \times 100 = 8{,}000$ dollars. The total is $+2{,}000$ dollars, which is 20 dollars per game ✓.
+
+**When is the game fair?** A game is **fair** when $E(X) = 0$: in the long run nobody gains. Which loss $L$ would make Lisa's game fair?
+
+$$E(X) = 500(0.20) - L(0.80) = 0$$
+
+*Step 1. Multiply out the first term.*
+
+$$100 - 0.80L = 0.$$
+
+*Step 2. Move the loss to the other side.*
+
+$$0.80L = 100.$$
+
+*Step 3. Divide by 0.80.*
+
+$$L = \frac{100}{0.80} = \boxed{125}$$
+
+With a loss of 125 dollars the game is fair. She loses only 100, so the game is good for her. In a real casino $E(X)$ is negative for the player.
+
 ![Rectangles of width probability and height value for both expected value examples](../figures/expected_value_area.png)
 
 - Each outcome becomes a rectangle with area x times p.
@@ -55,6 +98,8 @@ Company XYZ:
 - loses **\$500** on each one returned as defective.
 
 **3 in 100** laptops are defective.
+
+So $P(\text{defective}) = \tfrac{3}{100} = 0.03$, and $P(\text{works}) = 1 - 0.03 = 0.97$.
 
 | Outcome | Value $x$ | Probability $p$ | $x \cdot p$ |
 |---|---:|---:|---:|

@@ -13,7 +13,18 @@ $$u = \frac{\text{max} - \text{min}}{2}, \qquad \text{result} = \bar x \pm u$$
 - Going up by $u$ reaches roughly the top of the data, and going down by $u$ reaches roughly the bottom.
 - So $\bar x \pm u$ spans about the whole range.
 
+**Why half of the range.** The data runs from min to max, so its length is $\text{max} - \text{min}$. An interval $\bar x \pm u$ reaches $u$ down and $u$ up, so its length is $2u$. Set the two lengths equal:
+
+$$2u = \text{max} - \text{min} \quad\Rightarrow\quad u = \frac{\text{max} - \text{min}}{2}$$
+
+- The fit is exact only when the mean lies exactly halfway between min and max. That point is the midrange (Lesson 3.4).
+- When the mean lies a little higher or lower, the interval shifts, and one end of the data can stick out.
+
 The uncertainty is usually **rounded to one significant figure**.
+
+- **Significant figures** are the digits that carry information. You start counting at the first digit that is not 0.
+- One significant figure: $9.5 \to 10$, $\ 4.5 \to 5$, $\ 0.237 \to 0.2$, $\ 1340 \to 1000$. A digit 5 or higher after the kept digit rounds up.
+- Why only one: $u$ is a rough guess of the error. A second digit would pretend that you know the error better than you do.
 
 > This "half the range" rule is a quick estimate common in lab courses. Later chapters use the standard deviation and the standard error as more formal measures of uncertainty.
 
@@ -33,6 +44,8 @@ Check:
 - $87 - 10 = 77$
 - $87 + 10 = 97$
 - So every score lies inside this interval.
+
+Without rounding, the interval would be $87 \pm 9.5$, from 77.5 to 96.5. The lowest score, 77, would be just outside, because the mean 87 lies a little above the midrange $\dfrac{96 + 77}{2} = 86.5$. Here the rounding up helps.
 
 ![Data with the mean plus-or-minus uncertainty interval shaded](../figures/mean_plus_minus_uncertainty.png)
 
@@ -54,6 +67,10 @@ $$v = \bar x \pm u = 49.6 \pm 5$$
 - The maximum 55 sits just outside it, so the summary is close but not perfect.
 
 > **Significant-figure note:** many lab manuals also round the mean to the same decimal place as the uncertainty, giving $50 \pm 5$.
+
+**How to round to the same place.** The uncertainty 5 has its last digit in the ones place. So the mean is rounded to the ones place too: $49.6 \to 50$. If $u$ were 0.2, the mean would keep one decimal. The reason: when the value is unsure by 5, the ".6" means nothing.
+
+**When this method fails.** One extreme value makes $u$ very large. For 1, 1, 1, 1, 11 we get $\bar x = \dfrac{15}{5} = 3$ and $u = \dfrac{11 - 1}{2} = 5$. The interval $3 \pm 5$ goes from $-2$ to $8$. It includes negative values that never occurred and misses the 11. For such data use the standard deviation (Lesson 3.11) or the quartiles (Chapter 4).
 
 ---
 

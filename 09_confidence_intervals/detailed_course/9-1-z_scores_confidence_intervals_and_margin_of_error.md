@@ -11,6 +11,33 @@ $$\bar x - z\,\frac{\sigma}{\sqrt n} \;<\; \mu \;<\; \bar x + z\,\frac{\sigma}{\
 
 $$\text{EBM} = z\,\frac{\sigma}{\sqrt n}$$
 
+**Where the interval comes from.** The sample mean follows a normal curve with mean $\mu$ and standard deviation $\sigma/\sqrt n$ (Lesson 8.4). So its z-score is a standard normal value:
+
+$$Z = \frac{\bar x - \mu}{\sigma/\sqrt n}.$$
+
+*Step 1. Mark the middle area.* Choose $z$ so that the area between $-z$ and $+z$ is the confidence level CL, for example 0.95. Then with probability CL
+
+$$-z < \frac{\bar x - \mu}{\sigma/\sqrt n} < z.$$
+
+*Step 2. Multiply all three parts by $\sigma/\sqrt n$.* It is positive, so the signs $<$ stay:
+
+$$-z\,\frac{\sigma}{\sqrt n} < \bar x - \mu < z\,\frac{\sigma}{\sqrt n}.$$
+
+*Step 3. Take $\bar x$ away from all three parts.* This leaves $-\mu$ alone in the middle:
+
+$$-\bar x - z\,\frac{\sigma}{\sqrt n} < -\mu < -\bar x + z\,\frac{\sigma}{\sqrt n}.$$
+
+*Step 4. Multiply by $-1$.* This turns every $<$ into $>$:
+
+$$\bar x + z\,\frac{\sigma}{\sqrt n} > \mu > \bar x - z\,\frac{\sigma}{\sqrt n}.$$
+
+*Step 5. Write it from small to large.*
+
+$$\boxed{\bar x - z\,\frac{\sigma}{\sqrt n} < \mu < \bar x + z\,\frac{\sigma}{\sqrt n}}$$
+
+- In words: if $\bar x$ is less than one EBM away from $\mu$, then $\mu$ is less than one EBM away from $\bar x$. We know $\bar x$, so we draw the interval around it.
+- The random part is $\bar x$, not $\mu$. The true mean stays where it is, and the interval moves from sample to sample.
+
 ## Finding the critical z-value
 
 The area to the **left** of the positive critical value $z$ is
@@ -18,6 +45,11 @@ The area to the **left** of the positive critical value $z$ is
 $$\text{left area} = \frac{\text{CL} + 1}{2}$$
 
 where CL is the confidence level as a decimal.
+
+- The **critical value** is the z-score at the edge of the middle area.
+- Why this formula: the area left of $+z$ is the middle area CL plus the left tail. Both tails together are $1 - \text{CL}$, so one tail is half of that:
+
+$$\text{CL} + \frac{1 - \text{CL}}{2} = \frac{2\,\text{CL} + 1 - \text{CL}}{2} = \frac{\text{CL} + 1}{2}.$$
 
 Look this area up in a z-table that gives **left** areas.
 
@@ -96,6 +128,18 @@ $$\text{EBM} = z\,\frac{\sigma}{\sqrt n}$$
 | **Larger** sample size $n$ | **Smaller** | $\sqrt n$ is in the denominator |
 
 To get a smaller margin of error, **lower the confidence level** or **increase the sample size**.
+
+**The same with numbers.** Take the physics test of Example 1, $\sigma = 5.4$, and change one thing at a time:
+
+| Confidence | $n$ | $\text{EBM} = z\,\sigma/\sqrt n$ |
+|---:|---:|---:|
+| 90% | 50 | $1.645 \times 0.76368 = 1.256$ |
+| **95%** | **50** | $1.96 \times 0.76368 = 1.497$ |
+| 99% | 50 | $2.575 \times 0.76368 = 1.966$ |
+| 95% | 200 | $1.96 \times 0.38184 = 0.748$ |
+
+- Four times as many students give half the margin, because $\sqrt4 = 2$.
+- A larger $\sigma$ makes the EBM larger too, but $\sigma$ belongs to the population. You cannot choose it.
 
 The EBM is half the width of the confidence interval.
 

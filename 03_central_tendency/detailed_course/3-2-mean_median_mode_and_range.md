@@ -21,7 +21,9 @@
 Data: 12, 7, 14, 5, 7, 11, 9 → sorted: 5, 7, 7, **9**, 11, 12, 14
 
 - Mean: $\dfrac{65}{7} \approx 9.29$
+  - The sum is $5 + 7 + 7 + 9 + 11 + 12 + 14 = 65$.
 - Median: **9**
+  - Three values lie before it (5, 7, 7) and three after it (11, 12, 14).
 - Mode: **7** (the only value that appears twice)
 - Range: $14 - 5 = 9$
 
@@ -37,6 +39,7 @@ All four examples on number lines.
 Data: 6, 14, 8, 5, 3, 11, 9 → sorted: 3, 5, 6, **8**, 9, 11, 14
 
 - Mean: $\dfrac{56}{7} = 8$
+  - The sum is $3 + 5 + 6 + 8 + 9 + 11 + 14 = 56$.
 - Median: **8**
 - Mode: **none**, since every value appears once
 - Range: $14 - 3 = 11$
@@ -46,6 +49,7 @@ Data: 6, 14, 8, 5, 3, 11, 9 → sorted: 3, 5, 6, **8**, 9, 11, 14
 Data: 6, 8, 5, 5, 9, 8, 10, 8 → sorted: 5, 5, 6, **8, 8**, 8, 9, 10
 
 - Mean: $\dfrac{59}{8} = 7.375$
+  - The sum is $5 + 5 + 6 + 8 + 8 + 8 + 9 + 10 = 59$.
 - Mode: **8** (appears three times)
 - Median: the two middle values are both 8 → $\dfrac{8+8}{2} = 8$
 - Range: $10 - 5 = 5$
@@ -56,9 +60,24 @@ Data: 12, 15, 21, 4, 36, 15, 11, 48, 29, 38
 Sorted: 4, 11, 12, 15, **15, 21**, 29, 36, 38, 48
 
 - Mean: $\dfrac{229}{10} = 22.9$
+  - The sum is $4 + 11 + 12 + 15 + 15 + 21 + 29 + 36 + 38 + 48 = 229$.
 - Mode: **15**
 - Median: $\dfrac{15 + 21}{2} = 18$, the midpoint of the two middle values
 - Range: $48 - 4 = 44$
+
+## Example 5 - more than one mode
+
+Data (sorted): 2, 2, 4, 5, 5, 7, 9
+
+- Both 2 and 5 appear twice, and no value appears more often. So there are two modes, **2 and 5** (bimodal).
+- You do **not** average them. The average 3.5 is not even in the data, so it cannot be "the most frequent value".
+
+## What the four numbers say
+
+- **Mean:** the equal share. $n\,\bar x$ gives back the total. In Example 2, $7 \times 8 = 56$.
+- **Median:** the halfway point. Half of the values lie on each side.
+- **Mode:** the value you meet most often. It is the only one that also works for words, such as the most common colour.
+- **Range:** how wide the data is. It uses only two values, so one extreme value changes it a lot.
 
 ---
 

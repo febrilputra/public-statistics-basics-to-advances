@@ -16,6 +16,51 @@ Solve for $n$:
 
 $$n \approx \frac{2\,(z_{\alpha/2} + z_{\beta})^2}{d^2} \quad \text{per group}$$
 
+**The sample size formula, step by step.** We start from the power formula of Lesson 15.3:
+
+$$\text{Power} \approx P\!\left(Z > z_{\alpha/2} - d\sqrt{\frac{n}{2}}\right).$$
+
+*Step 1. Ask for the power we want.* The target is $1 - \beta$, for example 0.80:
+
+$$P\!\left(Z > z_{\alpha/2} - d\sqrt{\frac{n}{2}}\right) = 1 - \beta.$$
+
+*Step 2. Find the point with area $1 - \beta$ to its right.* $z_\beta$ has area $\beta$ to its right. Its mirror image $-z_\beta$ has area $\beta$ to its left, so it has $1 - \beta$ to its right. That is our point:
+
+$$z_{\alpha/2} - d\sqrt{\frac{n}{2}} = -z_\beta.$$
+
+*Step 3. Leave the root alone on one side.* Add $d\sqrt{n/2}$ and $z_\beta$ on both sides:
+
+$$d\sqrt{\frac{n}{2}} = z_{\alpha/2} + z_\beta.$$
+
+*Step 4. Divide by $d$ and square.*
+
+$$\frac{n}{2} = \frac{(z_{\alpha/2} + z_\beta)^2}{d^2}.$$
+
+*Step 5. Multiply by 2.*
+
+$$\boxed{n \approx \frac{2\,(z_{\alpha/2} + z_\beta)^2}{d^2}}$$
+
+- In words: for 80% power the true effect must lie $1.960 + 0.842 = 2.80$ standard errors away from 0. The first 1.960 reach the cutoff. The other 0.842 put 80% of the orange curve beyond it.
+- $n$ grows with the wanted power and with a stricter $\alpha$, and it grows fast when $d$ is small.
+
+**When the sample size is already fixed.** Then turn the question around: which effect can we find with 80% power? Start from step 3:
+
+$$d\sqrt{\frac{n}{2}} = z_{\alpha/2} + z_\beta.$$
+
+*Step 1. Solve for $d$.* Multiply by $\sqrt{2/n}$:
+
+$$d = (z_{\alpha/2} + z_\beta)\sqrt{\frac{2}{n}}.$$
+
+*Step 2. Put in the numbers.* Take $n = 20$ per group:
+
+$$d = 2.802\sqrt{\frac{2}{20}} = 2.802(0.3162) = 0.886.$$
+
+*Step 3. Go back to minutes.* With $\sigma = 4$, the difference is $\Delta = d\,\sigma$:
+
+$$\Delta = 0.886 \times 4 = 3.5 \text{ minutes}.$$
+
+So 20 per group is a fair plan only if a 3.5-minute saving is realistic.
+
 **2. Quick formula vs exact answer.**
 
 - The formula above uses the normal curve.
@@ -23,6 +68,16 @@ $$n \approx \frac{2\,(z_{\alpha/2} + z_{\beta})^2}{d^2} \quad \text{per group}$$
 - The exact answer comes from the **noncentral t distribution**, the shape of the t statistic when the effect is real.
 - Software (G\*Power, R, Python `statsmodels`) does this calculation.
 - For moderate effects the two answers differ by about one person per group.
+
+**What the software does.** For a trial value of $n$ it needs three numbers. Here they are for $n = 64$ and $d = 0.5$:
+
+- the degrees of freedom, $2n - 2 = 126$ (two groups, one mean estimated in each);
+- the t cutoff for $\alpha/2 = 0.025$, which is 1.979 instead of 1.960;
+- where the t statistics are centred when the effect is real: $d\sqrt{n/2} = 0.5\sqrt{32} = 2.828$. This is the **noncentrality**.
+
+The area of that shifted t curve beyond 1.979 is the power, 0.8015. The software tries other $n$ until the power is exactly 0.80. The shifted curve has no simple formula, so we do not do it by hand.
+
+A rule of thumb gets very close: add $z_{\alpha/2}^2/4$ to the quick formula. We do not prove it here, but it works: $62.79 + 1.96^2/4 = 62.79 + 0.96 = 63.75$, and the exact value is 63.77.
 
 **3. Always round UP.**
 
@@ -32,6 +87,10 @@ $$n \approx \frac{2\,(z_{\alpha/2} + z_{\beta})^2}{d^2} \quad \text{per group}$$
 **4. Plan for losses.** If you expect a fraction $L$ of units to drop out or be unusable, recruit
 
 $$n_\text{recruit} = \left\lceil \frac{n}{1 - L} \right\rceil$$
+
+- $\lceil\ \rceil$ means "round up to the next whole number".
+- **Why divide?** If you recruit $n_\text{recruit}$ units, a fraction $1 - L$ of them stays. We need $n_\text{recruit}(1 - L) \ge n$. Divide by $1 - L$.
+- **A common mistake** is to add 20% to 64. That gives $64 \times 1.2 = 76.8$, so 77. But only $77 \times 0.8 = 61.6$ of them stay, which is fewer than 64.
 
 - This only fixes the **number**.
 - If the people who drop out differ from those who stay, the results can still be biased.
@@ -70,6 +129,8 @@ $$n \approx \frac{2\,(z_{\alpha/2} + z_{\beta})^2}{d^2} \quad \text{per group}, 
 | 95% | 0.05 | 1.645 |
 
 Two-sided $\alpha = 0.05$: $z_{\alpha/2} = 1.960$.
+
+With $n$ fixed, the smallest effect with the chosen power is $d = (z_{\alpha/2} + z_\beta)\sqrt{2/n}$.
 
 ---
 
@@ -124,6 +185,8 @@ A calculator says 87.2 per group.
 
 - Round up to 88 per group, **176 in total**.
 - Recruit $\lceil 88/0.85 \rceil = \lceil 103.5\rceil = 104$ per group, **208 in total**.
+
+Why 0.85: the loss is $L = 0.15$, so $1 - L = 0.85$ of the units stay. Check: $104 \times 0.85 = 88.4 \ge 88$ ✓, but $103 \times 0.85 = 87.55$ is too few.
 
 ---
 

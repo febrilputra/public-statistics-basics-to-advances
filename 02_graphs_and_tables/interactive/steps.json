@@ -1,0 +1,46 @@
+{
+"2-1-how_to_make_a_simple_frequency_table": [
+{
+"name": "Median and mean of this first table",
+"q": "<p><strong>Median and mean of this first table.</strong> The table has <math><mrow><mi>n</mi><mo>=</mo><mo>∑</mo><mi>f</mi><mo>=</mo><mn>16</mn></mrow></math> values. We start with the position of the middle:</p>\n<p><math display=\"block\"><mrow><mtext>position</mtext><mo>=</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>16</mn><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>8.5</mn></mrow></math></p>",
+"s": [
+[
+"Read the position.",
+"<p>8.5 lies between 8 and 9. For an even <math><mrow><mi>n</mi></mrow></math> the median is the average of the two middle values, here the 8th and the 9th.</p>"
+],
+[
+"Count up with running totals.",
+"<p>Add the frequencies one by one:</p>\n<p><math display=\"block\"><mrow><mn>2</mn><mo separator=\"true\">,</mo><mspace width=\"1em\"></mspace><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn><mo separator=\"true\">,</mo><mspace width=\"1em\"></mspace><mn>5</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>10</mn><mo separator=\"true\">,</mo><mspace width=\"1em\"></mspace><mo>…</mo></mrow></math></p>\n<p>The 3s fill positions 1 to 2, the 4s fill 3 to 5, and the 5s fill 6 to 10. So the 8th and the 9th value are both 5.</p>"
+],
+[
+"Average the two values.",
+"<p><math display=\"block\"><mrow><mtext>median</mtext><mo>=</mo><mfrac><mrow><mn>5</mn><mo>+</mo><mn>5</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>5</mn></mrow></math></p>"
+],
+[
+"Find the mean.",
+"<p>Add the <math><mrow><mi>V</mi><mo>⋅</mo><mi>f</mi></mrow></math> column and divide by <math><mrow><mi>n</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>V</mi><mo>⋅</mo><mi>f</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mo>∑</mo><mi>f</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>25</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>40</mn></mrow><mn>16</mn></mfrac><mo>=</mo><mfrac><mn>90</mn><mn>16</mn></mfrac><mo>≈</mo><mn>5.63</mn></mrow></math></p>"
+]
+]
+}
+],
+"2-4-dot_plots_and_frequency_tables": [
+{
+"name": "Median of Example 2",
+"q": "<p><strong>Median of Example 2.</strong> With <math><mrow><mi>n</mi><mo>=</mo><mn>14</mn></mrow></math> the middle position is</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>14</mn><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>7.5.</mn></mrow></math></p>",
+"s": [
+[
+"Read the position.",
+"<p>7.5 means: average the 7th and the 8th value.</p>"
+],
+[
+"Count the dots from the left.",
+"<p>The 3s are dots 1 to 3, the 4 is dot 4, the 5s are dots 5 to 6, and the 7s are dots 7 to 8. So both middle values are 7.</p>"
+],
+[
+"Average them.",
+"<p><math display=\"block\"><mrow><mtext>median</mtext><mo>=</mo><mfrac><mrow><mn>7</mn><mo>+</mo><mn>7</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>7</mn></mrow></math></p>"
+]
+]
+}
+]
+}

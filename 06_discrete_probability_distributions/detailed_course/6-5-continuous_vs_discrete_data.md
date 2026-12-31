@@ -30,6 +30,16 @@
 
 Items 8 and 9 show that **rounding** a continuous quantity turns it into discrete data.
 
+**Discrete does not always mean whole numbers.** Shoe sizes are 7, 7.5, 8, 8.5, and nothing in between. Prices go in steps of 0.01. The test is whether there are **gaps** between the possible values.
+
+**Why the difference matters for probability:**
+
+| | Discrete | Continuous |
+|---|---|---|
+| One exact value | can have a probability above 0: $P(X = 3) = \tfrac16$ on a die | always probability 0 (Lesson 7.1) |
+| A range of values | **add** the probabilities of the values | find an **area** under a curve |
+| "Less than 3" and "at most 3" | different, because 3 itself counts | the same probability |
+
 ---
 
 ## Recognizing them on a graph

@@ -1,0 +1,264 @@
+{
+"12-1-the_chi_square_test": [
+{
+"name": "Why divide by <math><mrow><mi>E</mi></mrow></math>, and not by <math><mrow><msup><mi>E</mi><mn>2</mn></msup></mrow></math>?",
+"q": "<p><strong>Why divide by <math><mrow><mi>E</mi></mrow></math>, and not by <math><mrow><msup><mi>E</mi><mn>2</mn></msup></mrow></math>?</strong> With only two categories we can see it exactly. Category 1 has chance <math><mrow><mi>p</mi></mrow></math> and category 2 has chance <math><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>p</mi></mrow></math>, so <math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>=</mo><mi>n</mi><mi>p</mi></mrow></math> and <math><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mi>n</mi><mi>q</mi></mrow></math>. We start from the formula:</p>\n<p><math display=\"block\"><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><msub><mi>O</mi><mn>1</mn></msub><mo>−</mo><mi>n</mi><mi>p</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mi>p</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><msub><mi>O</mi><mn>2</mn></msub><mo>−</mo><mi>n</mi><mi>q</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mi>q</mi></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Compare the two gaps.",
+"<p>The counts add up to <math><mrow><mi>n</mi></mrow></math>, so what one category has too much, the other has too little:</p>\n<p><math display=\"block\"><mrow><msub><mi>O</mi><mn>2</mn></msub><mo>−</mo><mi>n</mi><mi>q</mi><mo>=</mo><mo form=\"prefix\">−</mo><mo stretchy=\"false\">(</mo><msub><mi>O</mi><mn>1</mn></msub><mo>−</mo><mi>n</mi><mi>p</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Square it.",
+"<p>The minus sign disappears, so both tops are the same:</p>\n<p><math display=\"block\"><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo stretchy=\"false\">(</mo><msub><mi>O</mi><mn>1</mn></msub><mo>−</mo><mi>n</mi><mi>p</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mrow><mo fence=\"true\">(</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mi>p</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mi>q</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Add the two fractions.",
+"<p>Use the common bottom <math><mrow><mi>n</mi><mi>p</mi><mi>q</mi></mrow></math>, and <math><mrow><mi>p</mi><mo>+</mo><mi>q</mi><mo>=</mo><mn>1</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mfrac><mn>1</mn><mrow><mi>n</mi><mi>p</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mi>q</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>q</mi><mo>+</mo><mi>p</mi></mrow><mrow><mi>n</mi><mi>p</mi><mi>q</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mi>p</mi><mi>q</mi></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Recognise a z-score.",
+"<p>A count has mean <math><mrow><mi>n</mi><mi>p</mi></mrow></math> and SD <math><mrow><msqrt><mrow><mi>n</mi><mi>p</mi><mi>q</mi></mrow></msqrt></mrow></math> (the binomial distribution, Lesson 6.2):</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo fence=\"true\">(</mo><mfrac><mrow><msub><mi>O</mi><mn>1</mn></msub><mo>−</mo><mi>n</mi><mi>p</mi></mrow><msqrt><mrow><mi>n</mi><mi>p</mi><mi>q</mi></mrow></msqrt></mfrac><mo fence=\"true\">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "Where the mean <math><mrow><mi>k</mi></mrow></math> and the variance <math><mrow><mn>2</mn><mi>k</mi></mrow></math> come from",
+"q": "<p><strong>Where the mean <math><mrow><mi>k</mi></mrow></math> and the variance <math><mrow><mn>2</mn><mi>k</mi></mrow></math> come from.</strong> We need two averages, <math><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>Z</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo></mrow></math> and <math><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>Z</mi><mn>4</mn></msup><mo stretchy=\"false\">]</mo></mrow></math>. The curve of <math><mrow><mi>Z</mi></mrow></math> is <math><mrow><mi>φ</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math>. We start from the sum:</p>\n<p><math display=\"block\"><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>Z</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Z</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mo>⋯</mo><mo>+</mo><msubsup><mi>Z</mi><mi>k</mi><mn>2</mn></msubsup><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Average of one square.",
+"<p><math><mrow><mi>Z</mi></mrow></math> has mean 0 and variance 1, and the variance is the average squared distance from the mean:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>Z</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mi>E</mi><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>−</mo><mn>0</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mi>Z</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1.</mn></mrow></math></p>"
+],
+[
+"Add <math><mrow><mi>k</mi></mrow></math> of them.",
+"<p>The average of a sum is the sum of the averages:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>χ</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mn>1</mn><mo>=</mo><mi>k</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+],
+[
+"Find the slope of <math><mrow><mi>φ</mi></mrow></math>.",
+"<p>The chain rule gives</p>\n<p><math display=\"block\"><mrow><mrow><mi>φ</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo form=\"prefix\">−</mo><mi>z</mi><mtext> </mtext><mi>φ</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"></mspace><mo>⇒</mo><mspace width=\"1em\"></mspace><mi>z</mi><mtext> </mtext><mi>φ</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo form=\"prefix\">−</mo><mrow><mi>φ</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Average of the fourth power.",
+"<p>Write <math><mrow><msup><mi>z</mi><mn>4</mn></msup><mo>=</mo><msup><mi>z</mi><mn>3</mn></msup><mo>⋅</mo><mi>z</mi></mrow></math> and use Step 3:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>Z</mi><mn>4</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>z</mi><mn>3</mn></msup><mo>⋅</mo><mi>z</mi><mtext> </mtext><mi>φ</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>d</mi><mi>z</mi><mo>=</mo><mo form=\"prefix\">−</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>z</mi><mn>3</mn></msup><mtext> </mtext><mrow><mi>φ</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>d</mi><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Integrate by parts.",
+"<p>The rule is <math><mrow><mo>∫</mo><mi>u</mi><mtext> </mtext><mrow><mi>v</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo>=</mo><mo stretchy=\"false\">[</mo><mi>u</mi><mtext> </mtext><mi>v</mi><mo stretchy=\"false\">]</mo><mo>−</mo><mo>∫</mo><mrow><mi>u</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mtext> </mtext><mi>v</mi></mrow></math>, here with <math><mrow><mi>u</mi><mo>=</mo><msup><mi>z</mi><mn>3</mn></msup></mrow></math> and <math><mrow><mi>v</mi><mo>=</mo><mi>φ</mi></mrow></math>. The bracket is 0, because <math><mrow><mi>φ</mi></mrow></math> falls to 0 much faster than <math><mrow><msup><mi>z</mi><mn>3</mn></msup></mrow></math> grows:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>Z</mi><mn>4</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mo form=\"prefix\">−</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msup><mi>z</mi><mn>3</mn></msup><mi>φ</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><msubsup><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><mo>+</mo><mn>3</mn><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>z</mi><mn>2</mn></msup><mtext> </mtext><mi>φ</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>d</mi><mi>z</mi><mo>=</mo><mn>0</mn><mo>+</mo><mn>3</mn><mtext> </mtext><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>Z</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mn>3.</mn></mrow></math></p>"
+],
+[
+"Variance of one square.",
+"<p>Use <math><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mi>E</mi><mo stretchy=\"false\">[</mo><mi>X</mi><mo stretchy=\"false\">]</mo><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math> with <math><mrow><mi>X</mi><mo>=</mo><msup><mi>Z</mi><mn>2</mn></msup></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><msup><mi>Z</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>Z</mi><mn>4</mn></msup><mo stretchy=\"false\">]</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>Z</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2.</mn></mrow></math></p>"
+],
+[
+"Add <math><mrow><mi>k</mi></mrow></math> of them.",
+"<p>The <math><mrow><mi>Z</mi></mrow></math>'s are independent, so the variances add (Lesson 11.1):</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><msup><mi>χ</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mn>2</mn><mo>=</mo><mn>2</mn><mi>k</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "The curve for df = 1",
+"q": "<p><strong>The curve for df = 1.</strong> We start from the area up to <math><mrow><mi>x</mi></mrow></math>, for one squared z-score:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>≤</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><msqrt><mi>x</mi></msqrt><mo>≤</mo><mi>Z</mi><mo>≤</mo><msqrt><mi>x</mi></msqrt><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><msqrt><mi>x</mi></msqrt></msubsup><mi>φ</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>d</mi><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Take the slope.",
+"<p>The area up to <math><mrow><mi>x</mi></mrow></math> is the integral of the density, so the density is the slope of that area. The upper limit is <math><mrow><msqrt><mi>x</mi></msqrt></mrow></math>, so the chain rule brings its slope <math><mrow><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mtext> </mtext><mi>φ</mi><mo stretchy=\"false\">(</mo><msqrt><mi>x</mi></msqrt><mo stretchy=\"false\">)</mo><mo>⋅</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>φ</mi><mo stretchy=\"false\">(</mo><msqrt><mi>x</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><msqrt><mi>x</mi></msqrt></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Put in <math><mrow><mi>φ</mi></mrow></math>.",
+"<p>Here <math><mrow><mo stretchy=\"false\">(</mo><msqrt><mi>x</mi></msqrt><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mi>x</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><mtext> </mtext><msup><mi>x</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+],
+[
+"Compare with the general formula.",
+"<p>With <math><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math> the power is <math><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mo form=\"prefix\">−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>, and the bottom is <math><mrow><msup><mn>2</mn><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi mathvariant=\"normal\">Γ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo fence=\"true\">)</mo></mrow><mo>=</mo><msqrt><mn>2</mn></msqrt><mtext> </mtext><msqrt><mi>π</mi></msqrt><mo>=</mo><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></math> ✓.</p>"
+]
+]
+},
+{
+"name": "The curve for df = 2",
+"q": "<p><strong>The curve for df = 2.</strong> Think of <math><mrow><mo stretchy=\"false\">(</mo><msub><mi>Z</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>Z</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo></mrow></math> as a random point in a plane. Then <math><mrow><msubsup><mi>Z</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>Z</mi><mn>2</mn><mn>2</mn></msubsup></mrow></math> is its squared distance <math><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></math> from the centre. The two are independent, so their curves multiply:</p>\n<p><math display=\"block\"><mrow><mi>φ</mi><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>φ</mi><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy=\"false\">(</mo><msubsup><mi>z</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>z</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Cut the plane into thin rings.",
+"<p>A ring at distance <math><mrow><mi>r</mi></mrow></math> with thickness <math><mrow><mi>d</mi><mi>r</mi></mrow></math> has the area <math><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mtext> </mtext><mi>d</mi><mi>r</mi></mrow></math>. The points with <math><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>&gt;</mo><mi>x</mi></mrow></math> lie outside the circle of radius <math><mrow><msqrt><mi>x</mi></msqrt></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><msup><mi>χ</mi><mn>2</mn></msup><mo>&gt;</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><msqrt><mi>x</mi></msqrt><mi mathvariant=\"normal\">∞</mi></msubsup><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>⋅</mo><mn>2</mn><mi>π</mi><mi>r</mi><mtext> </mtext><mi>d</mi><mi>r</mi><mo>=</mo><msubsup><mo>∫</mo><msqrt><mi>x</mi></msqrt><mi mathvariant=\"normal\">∞</mi></msubsup><mi>r</mi><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>r</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Integrate.",
+"<p>The slope of <math><mrow><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math> is <math><mrow><mi>r</mi><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math>, so</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><msup><mi>χ</mi><mn>2</mn></msup><mo>&gt;</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><mo form=\"prefix\">−</mo><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msubsup><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><msqrt><mi>x</mi></msqrt><mi mathvariant=\"normal\">∞</mi></msubsup><mo>=</mo><mn>0</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+],
+[
+"Get the curve.",
+"<p>The right-tail area falls as <math><mrow><mi>x</mi></mrow></math> grows, so the density is minus its slope:</p>\n<p><math display=\"block\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo form=\"prefix\">−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>=</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Compare with the general formula.",
+"<p>With <math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math> the power of <math><mrow><mi>x</mi></mrow></math> is 0, and the bottom is <math><mrow><msup><mn>2</mn><mn>1</mn></msup><mtext> </mtext><mi mathvariant=\"normal\">Γ</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn></mrow></math> ✓.</p>"
+]
+]
+},
+{
+"name": "The curve for df = 4",
+"q": "<p><strong>The curve for df = 4.</strong> Four squares are two pairs, and each pair has df = 2. We start from the curve of one pair:</p>\n<p><math display=\"block\"><mrow><mi>g</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"List the ways to reach the total <math><mrow><mi>x</mi></mrow></math>.",
+"<p>If the first pair gives <math><mrow><mi>s</mi></mrow></math>, the second must give <math><mrow><mi>x</mi><mo>−</mo><mi>s</mi></mrow></math>, with <math><mrow><mi>s</mi></mrow></math> anywhere from 0 to <math><mrow><mi>x</mi></mrow></math>. Multiply the two curves and add up over all <math><mrow><mi>s</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><mi>g</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>g</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>d</mi><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>⋅</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>s</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Join the powers of <math><mrow><mi>e</mi></mrow></math>.",
+"<p>The <math><mrow><mi>s</mi></mrow></math> cancels, because <math><mrow><mo>−</mo><mfrac><mi>s</mi><mn>2</mn></mfrac><mo>−</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>s</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mo form=\"prefix\">−</mo><mfrac><mi>x</mi><mn>2</mn></mfrac></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>s</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Integrate.",
+"<p>Nothing under the integral depends on <math><mrow><mi>s</mi></mrow></math>, so it is the height times the width <math><mrow><mi>x</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow><mn>4</mn></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "The right-tail area for df = 4",
+"q": "<p><strong>The right-tail area for df = 4.</strong> We start from the area under the curve beyond <math><mrow><mi>x</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><msup><mi>χ</mi><mn>2</mn></msup><mo>&gt;</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>x</mi><mi mathvariant=\"normal\">∞</mi></msubsup><mfrac><mrow><mi>t</mi><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow><mn>4</mn></mfrac><mtext> </mtext><mi>d</mi><mi>t</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Integrate by parts.",
+"<p>Take <math><mrow><mi>u</mi><mo>=</mo><mfrac><mi>t</mi><mn>4</mn></mfrac></mrow></math>, so <math><mrow><mrow><mi>u</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></math>, and <math><mrow><mrow><mi>v</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math>, so <math><mrow><mi>v</mi><mo>=</mo><mo form=\"prefix\">−</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><msup><mi>χ</mi><mn>2</mn></msup><mo>&gt;</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><mo form=\"prefix\">−</mo><mfrac><mi>t</mi><mn>2</mn></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msubsup><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mi>x</mi><mi mathvariant=\"normal\">∞</mi></msubsup><mo>+</mo><msubsup><mo>∫</mo><mi>x</mi><mi mathvariant=\"normal\">∞</mi></msubsup><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Work out the bracket.",
+"<p>At infinity it is 0, and we subtract the value at <math><mrow><mi>x</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><mo form=\"prefix\">−</mo><mfrac><mi>t</mi><mn>2</mn></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msubsup><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mi>x</mi><mi mathvariant=\"normal\">∞</mi></msubsup><mo>=</mo><mn>0</mn><mo>+</mo><mfrac><mi>x</mi><mn>2</mn></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Work out the last integral.",
+"<p><math display=\"block\"><mrow><msubsup><mo>∫</mo><mi>x</mi><mi mathvariant=\"normal\">∞</mi></msubsup><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi><mo>=</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><mo form=\"prefix\">−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msubsup><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mi>x</mi><mi mathvariant=\"normal\">∞</mi></msubsup><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Add the two.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><msup><mi>χ</mi><mn>2</mn></msup><mo>&gt;</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mrow><mo fence=\"true\">(</mo><mn>1</mn><mo>+</mo><mfrac><mi>x</mi><mn>2</mn></mfrac><mo fence=\"true\">)</mo></mrow></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "The average of χ² is <math><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>",
+"q": "<p><strong>The average of χ² is <math><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</strong> We can prove that the total mismatch averages exactly <math><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math> when <math><mrow><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle></mrow></math> is true. Here <math><mrow><mi>k</mi></mrow></math> is the number of categories. We start from the average of the sum:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>χ</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mo>∑</mo><mfrac><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">(</mo><mi>O</mi><mo>−</mo><mi>n</mi><mi>p</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">]</mo></mrow><mrow><mi>n</mi><mi>p</mi></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Name the top.",
+"<p>It is the variance of a count, <math><mrow><mi>n</mi><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mrow></math> (Lesson 6.2):</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">(</mo><mi>O</mi><mo>−</mo><mi>n</mi><mi>p</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">]</mo></mrow><mrow><mi>n</mi><mi>p</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>n</mi><mi>p</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mi>p</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Add over the <math><mrow><mi>k</mi></mrow></math> categories.",
+"<p>The shares <math><mrow><mi>p</mi></mrow></math> add up to 1:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>χ</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mo>∑</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>k</mi><mo>−</mo><mo>∑</mo><mi>p</mi><mo>=</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "Card, phone and cash",
+"q": "<p><strong>Card, phone and cash.</strong> We start from the formula:</p>\n<p><math display=\"block\"><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mi>O</mi><mo>−</mo><mi>E</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mi>E</mi></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>E</mi><mo>=</mo><mi>n</mi><mtext> </mtext><mi>p</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find the expected counts.",
+"<p>Now each category has its own <math><mrow><mi>p</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mn>200</mn><mo stretchy=\"false\">(</mo><mn>0.5</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>100</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mn>200</mn><mo stretchy=\"false\">(</mo><mn>0.3</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>60</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mn>200</mn><mo stretchy=\"false\">(</mo><mn>0.2</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>40.</mn></mrow></math></p>"
+],
+[
+"Find the gaps and check that they add up to 0.",
+"<p><math display=\"block\"><mrow><mn>90</mn><mo>−</mo><mn>100</mn><mo>=</mo><mo form=\"prefix\">−</mo><mn>10</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mn>70</mn><mo>−</mo><mn>60</mn><mo>=</mo><mn>10</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mn>40</mn><mo>−</mo><mn>40</mn><mo>=</mo><mn>0.</mn></mrow></math></p>"
+],
+[
+"Square and divide each by its own <math><mrow><mi>E</mi></mrow></math>.",
+"<p><math display=\"block\"><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>100</mn><mn>100</mn></mfrac><mo>+</mo><mfrac><mn>100</mn><mn>60</mn></mfrac><mo>+</mo><mfrac><mn>0</mn><mn>40</mn></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mn>1.667</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>2.667.</mn></mrow></math></p>"
+],
+[
+"Find the critical value.",
+"<p>There are 3 categories, so df = 2:</p>\n<p><math display=\"block\"><mrow><msubsup><mi>χ</mi><mrow><mn>0.05</mn><mo separator=\"true\">,</mo><mtext> </mtext><mn>2</mn></mrow><mn>2</mn></msubsup><mo>=</mo><mn>5.99.</mn></mrow></math></p>"
+],
+[
+"Decide.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mn>2.667</mn><mo>&lt;</mo><mn>5.99</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><mtext>fail&nbsp;to&nbsp;reject</mtext></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+}
+],
+"12-2-the_chi_square_distribution_test_of_a_single_standard_deviation": [
+{
+"name": "Where the lost degree of freedom goes",
+"q": "<p><strong>Where the lost degree of freedom goes.</strong> With the true mean <math><mrow><mi>μ</mi></mrow></math> we would have <math><mrow><mi>n</mi></mrow></math> squared z-scores. We start from their sum of squares and split each gap in two, through <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><msup><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mn>2</mn></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Expand the square.",
+"<p><math><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi></mrow></math> is the same number for every <math><mrow><mi>x</mi></mrow></math>, so it can go in front of the sums:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>+</mo><mi>n</mi><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Remove the middle term.",
+"<p>The deviations from the sample mean add up to 0:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow></math>.",
+"<p>In the last term, <math><mrow><mfrac><mrow><mi>n</mi><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac><mo>=</mo><msup><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mn>2</mn></msup></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><msup><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo fence=\"true\">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mo>∑</mo><msup><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow></mrow><mi>σ</mi></mfrac><mo fence=\"true\">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mn>2</mn></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Count the squared z-scores.",
+"<p>The left side has <math><mrow><mi>n</mi></mrow></math> of them. The last term is the z-score of the mean, squared, so it takes 1. What is left for our χ² is</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>df</mtext><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "What this says about <math><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></math>",
+"q": "<p><strong>What this says about <math><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></math>.</strong> A χ² with <math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math> df has mean <math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math> and variance <math><mrow><mn>2</mn><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></math> (Lesson 12.1). We start from the formula, solved for <math><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mtext> </mtext><msup><mi>χ</mi><mn>2</mn></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Take the average.",
+"<p><math display=\"block\"><mrow><mi>E</mi><mo stretchy=\"false\">[</mo><msup><mi>s</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mtext> </mtext><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Take the variance.",
+"<p>A constant in front comes out squared (Lesson 11.1):</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><msup><mi>s</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><msup><mi>σ</mi><mn>4</mn></msup><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></mfrac><mo>⋅</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>σ</mi><mn>4</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "A 95% interval for <math><mrow><mi>σ</mi></mrow></math>",
+"q": "<p><strong>A 95% interval for <math><mrow><mi>σ</mi></mrow></math>.</strong> The sample can also say which values of <math><mrow><mi>σ</mi></mrow></math> are possible. We start from the middle 95% of the χ² curve with df = 19:</p>\n<p><math display=\"block\"><mrow><mn>8.907</mn><mo>≤</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><msup><mi>s</mi><mn>2</mn></msup></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac><mo>≤</mo><mn>32.852.</mn></mrow></math></p>",
+"s": [
+[
+"Put in the sample.",
+"<p><math><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mn>19</mn><mo>×</mo><mn>47.61</mn><mo>=</mo><mn>904.59</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mn>8.907</mn><mo>≤</mo><mfrac><mn>904.59</mn><msup><mi>σ</mi><mn>2</mn></msup></mfrac><mo>≤</mo><mn>32.852.</mn></mrow></math></p>"
+],
+[
+"Turn all parts upside down.",
+"<p>For positive numbers this turns the inequality signs around:</p>\n<p><math display=\"block\"><mrow><mfrac><mn>1</mn><mn>32.852</mn></mfrac><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mn>904.59</mn></mfrac><mo>≤</mo><mfrac><mn>1</mn><mn>8.907</mn></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Multiply by 904.59.",
+"<p><math display=\"block\"><mrow><mn>27.5</mn><mo>≤</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>≤</mo><mn>101.6.</mn></mrow></math></p>"
+],
+[
+"Take the roots.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mn>5.2</mn><mo>≤</mo><mi>σ</mi><mo>≤</mo><mn>10.1</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+}
+],
+"12-3-tests_of_independence_using_chi_square_distribution": [
+{
+"name": "The same number by counting",
+"q": "<p><strong>The same number by counting.</strong> We start from all the cells and take away what is estimated from the table:</p>\n<p><math display=\"block\"><mrow><mtext>df</mtext><mo>=</mo><mi>r</mi><mi>c</mi><mo>−</mo><mn>1</mn><mo>−</mo><mo stretchy=\"false\">(</mo><mtext>number&nbsp;of&nbsp;estimated&nbsp;shares</mtext><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Why <math><mrow><mi>r</mi><mi>c</mi><mo>−</mo><mn>1</mn></mrow></math>.",
+"<p>There are <math><mrow><mi>r</mi><mi>c</mi></mrow></math> cells and one grand total, as in Lesson 12.1.</p>"
+],
+[
+"Count the estimated shares.",
+"<p>The <math><mrow><mi>r</mi></mrow></math> row shares add up to 1, so only <math><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></math> are free. In the same way <math><mrow><mi>c</mi><mo>−</mo><mn>1</mn></mrow></math> column shares are free:</p>\n<p><math display=\"block\"><mrow><mtext>df</mtext><mo>=</mo><mi>r</mi><mi>c</mi><mo>−</mo><mn>1</mn><mo>−</mo><mo stretchy=\"false\">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Remove the brackets.",
+"<p><math display=\"block\"><mrow><mtext>df</mtext><mo>=</mo><mi>r</mi><mi>c</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo>+</mo><mn>1</mn><mo>=</mo><mi>r</mi><mi>c</mi><mo>−</mo><mi>r</mi><mo>−</mo><mi>c</mi><mo>+</mo><mn>1.</mn></mrow></math></p>"
+],
+[
+"Factor.",
+"<p>Multiply out <math><mrow><mo stretchy=\"false\">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></math> to check:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>df</mtext><mo>=</mo><mo stretchy=\"false\">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+}
+]
+}

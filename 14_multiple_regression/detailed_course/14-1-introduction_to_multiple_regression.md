@@ -32,11 +32,27 @@ $b_0$ is the intercept and each $b_j$ is a slope.
 - This is the big difference from Chapter 13.
 - A slope in a multiple regression is a comparison *inside* the model, between cases that differ only in that one predictor.
 
+**Why the slope is that change.** We start from the model with two predictors:
+
+$$\hat y = b_0 + b_1x_1 + b_2x_2.$$
+
+*Step 1. Raise $x_1$ by 1 and leave $x_2$ alone.*
+
+$$\hat y_{\text{new}} = b_0 + b_1(x_1 + 1) + b_2x_2 = b_0 + b_1x_1 + b_1 + b_2x_2.$$
+
+*Step 2. Subtract the old prediction.* $b_0$, $b_1x_1$ and $b_2x_2$ are in both and cancel:
+
+$$\boxed{\hat y_{\text{new}} - \hat y = b_1}$$
+
+**If both change,** the changes add: raise $x_1$ by 1 and $x_2$ by 1, and $\hat y$ changes by $b_1 + b_2$.
+
 **3. Same fitting rule as Lesson 13.1.** The coefficients are again chosen by **least squares**: make the sum of squared residuals as small as possible.
 
 $$\text{SSE} = \sum (y - \hat y)^2$$
 
 This is the same SSE (sum of squared errors) as in Lesson 13.1.
+
+The method is the same too. SSE now depends on $K$ numbers, $b_0, b_1, \dots, b_p$. At the lowest point the slope is 0 in the direction of each of them. That gives $K$ equations for $K$ unknowns (the **normal equations**): the residuals add up to 0, and the residuals times each predictor column add up to 0. Lesson 14.2 solves them for a small data set.
 
 - With one predictor the best fit is a line.
 - With two numerical predictors it is a flat **plane**.
@@ -54,6 +70,8 @@ $K$ is the number of coefficients **including the intercept**, so $K = p + 1$. T
 
 - **No redundant columns.** No predictor may be an exact combination of the others. Mass in kilograms and mass in grams together carry the same information twice, and the software can't split the effect between them (Lesson 14.6).
 - **More rows than coefficients**, $n > K$. The leftover variation is measured with $n - K$ degrees of freedom, just like the $n - 1$ of the sample variance (Lesson 3.13). In practice you want many more rows than coefficients.
+- Why $n - K$: the $K$ normal equations are $K$ conditions on the $n$ residuals. Once $n - K$ residuals are known, the other $K$ are forced.
+- With $n = K$ nothing is left over. A line ($K = 2$) through two points hits both exactly, so SSE = 0, and the points say nothing about the noise.
 
 **5. Software does the arithmetic.**
 
@@ -99,6 +117,24 @@ $$\hat y = 10 + 2x + 3z$$
 
 **Why subtract 5?** This is called **centring**.
 
+**What centring does to the equation.** We start from the fitted model, with $x = \text{size} - 5$:
+
+$$\hat y = 10 + 2x + 3z.$$
+
+*Step 1. Put the real size back.*
+
+$$\hat y = 10 + 2(\text{size} - 5) + 3z.$$
+
+*Step 2. Multiply out.*
+
+$$\hat y = 10 + 2\,\text{size} - 10 + 3z.$$
+
+*Step 3. Add the numbers.*
+
+$$\boxed{\hat y = 0 + 2\,\text{size} + 3z}$$
+
+**Compare the two forms.** The slopes 2 and 3 are the same, and so is every prediction. For 6 items, uncoated: $10 + 2(1) = 12$ and $2(6) = 12$. Only the intercept changed, from 0 to 10.
+
 - Without it the intercept would describe a batch of 0 items, which doesn't exist.
 - After centring, $b_0$ describes a typical batch.
 - The slopes don't change.
@@ -143,6 +179,28 @@ Why can't the software find unique coefficients?
 - The Fahrenheit column is an exact combination of the intercept column (all 1s, times 32) and the Celsius column (times 1.8).
 - The columns are redundant, so infinitely many coefficient combinations give the same predictions.
 - Keep only one temperature column.
+
+**The same answer in equations.** We start from the model with both columns:
+
+$$\hat y = b_0 + b_1C + b_2F.$$
+
+*Step 1. Put in $F = 32 + 1.8C$.*
+
+$$\hat y = b_0 + b_1C + b_2(32 + 1.8C).$$
+
+*Step 2. Sort by $C$.*
+
+$$\hat y = (b_0 + 32b_2) + (b_1 + 1.8b_2)\,C.$$
+
+*Step 3. Count.* The data fix only the two brackets, but there are three unknowns. Suppose the best line is $\hat y = 50 + 2C$:
+
+$$b_0 + 32b_2 = 50, \qquad b_1 + 1.8b_2 = 2.$$
+
+*Step 4. Find two different solutions.* Choose any $b_2$ and solve for the others:
+
+$$b_2 = 0:\ (50,\ 2,\ 0), \qquad b_2 = 1:\ (18,\ 0.2,\ 1).$$
+
+**Both give the same predictions.** At $C = 10$, so $F = 50$: $50 + 2(10) = 70$ and $18 + 0.2(10) + 1(50) = 70$. No data can choose between them.
 
 ---
 

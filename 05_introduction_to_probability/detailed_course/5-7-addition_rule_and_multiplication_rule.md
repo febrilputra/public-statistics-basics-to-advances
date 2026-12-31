@@ -22,6 +22,20 @@ $$P(B \mid A) = \frac{P(A \text{ and } B)}{P(A)} \;\Rightarrow\; P(A \text{ and 
 
 $$P(A \text{ and } B) = P(A)\,P(B)$$
 
+**Why one test for independence is enough.** Suppose only $P(A \mid B) = P(A)$ is known. We show that $P(B \mid A) = P(B)$ follows:
+
+$$P(A \mid B) = P(A)$$
+
+*Step 1. Multiply both sides by $P(B)$.* The left side becomes the joint probability:
+
+$$P(A \text{ and } B) = P(A)\,P(B).$$
+
+*Step 2. Divide both sides by $P(A)$.* The left side becomes the other conditional probability:
+
+$$P(B \mid A) = \frac{P(A \text{ and } B)}{P(A)} = P(B).$$
+
+So if $B$ tells nothing about $A$, then $A$ tells nothing about $B$. You need to check only one of the three equations.
+
 > "$A$ and $B$" means both happen **together**, so $P(A \text{ and } B) = P(B \text{ and } A)$. This is not the same as "$A$ **then** $B$", where order can matter.
 
 ## Tests
@@ -30,6 +44,17 @@ $$P(A \text{ and } B) = P(A)\,P(B)$$
 |---|---|
 | **Independent** | $P(A \mid B) = P(A)$, or equivalently $P(A \text{ and } B) = P(A)P(B)$ |
 | **Mutually exclusive** | $P(A \text{ and } B) = 0$ |
+
+**All the combinations, with an example for each:**
+
+| | Example | Why |
+|---|---|---|
+| Independent, not mutually exclusive | A coin shows heads ($\tfrac12$), a die shows 6 ($\tfrac16$) | $P(\text{both}) = \tfrac{1}{12} = \tfrac12 \cdot \tfrac16$, and it is not 0 |
+| Mutually exclusive, not independent | One die shows 1; the same die shows 6 | $P(\text{both}) = 0$, but $\tfrac16 \cdot \tfrac16 = \tfrac{1}{36}$ |
+| Neither | Sarah's courses below | $P(\text{both}) = 0.28$: not 0, and not the product 0.21 |
+| Both at once | Not possible when $P(A)$ and $P(B)$ are above 0 | $P(\text{both})$ would have to be 0 and also $P(A)P(B) > 0$ |
+
+Mutually exclusive events are strongly **dependent**: when the die shows 1, you know for sure that it does not show 6.
 
 ---
 
@@ -50,10 +75,20 @@ $$P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) = 0.30 + 0.70 - 0.28 = 
 - $P(A \mid B) = 0.40$ but $P(A) = 0.30$.
 - They are not equal, so the events are **not independent**: taking biology makes algebra more likely.
 
+- The product test says the same: $P(A)\,P(B) = 0.30 \times 0.70 = 0.21$, but $P(A \text{ and } B) = 0.28$.
+- And from the other side: $P(B \mid A) = \dfrac{P(A \text{ and } B)}{P(A)} = \dfrac{0.28}{0.30} \approx 0.933$, which is more than $P(B) = 0.70$.
+
 **(d) Are the events mutually exclusive?**
 
 - $P(A \text{ and } B) = 0.28 \ne 0$, so they are **not mutually exclusive**.
 - She can take both.
+
+**The four regions of the Venn diagram.** Start with the overlap and subtract:
+
+- algebra and biology: $0.28$
+- only algebra: $P(A) - 0.28 = 0.30 - 0.28 = 0.02$
+- only biology: $P(B) - 0.28 = 0.70 - 0.28 = 0.42$
+- neither: $1 - P(A \text{ or } B) = 1 - 0.72 = 0.28$. It is a coincidence that this equals the overlap.
 
 ![Venn diagram with probabilities and an area diagram of Sarah's course choices](../figures/addition_multiplication_rules.png)
 

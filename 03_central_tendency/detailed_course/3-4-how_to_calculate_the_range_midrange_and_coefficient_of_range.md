@@ -13,6 +13,16 @@ Let $H$ = highest value and $L$ = lowest value.
 | **Midrange** | $\dfrac{H + L}{2}$ | Halfway point between the extremes |
 | **Coefficient of range** (CR) | $\dfrac{H - L}{H + L}$ | Range relative to the size of the values (no units) |
 
+**Why the midrange has this formula.** Start at $L$ and walk half of the range upwards:
+
+$$L + \frac{H - L}{2} = \frac{2L}{2} + \frac{H - L}{2} = \frac{2L + H - L}{2} = \frac{H + L}{2}$$
+
+**Where the coefficient of range comes from.** It compares half of the range with the midrange:
+
+$$\text{CR} = \frac{\text{half of the range}}{\text{midrange}} = \frac{\frac{H - L}{2}}{\frac{H + L}{2}} = \frac{H - L}{H + L}$$
+
+The two halves cancel. So CR says how far the extremes lie from the middle point, as a fraction of that middle point.
+
 ---
 
 ## Example
@@ -31,6 +41,13 @@ $$\text{CR} = \frac{H - L}{H + L} = \frac{45 - 5}{45 + 5} = \frac{40}{50} = \fra
 ![Number line showing the lowest and highest values, the range and the midrange](../figures/range_midrange.png)
 
 All three measures come from just the two extreme values: the range is the distance between them, the midrange is the point halfway between them, and the coefficient of range compares the range with their sum.
+
+**What $\text{CR} = 0.8$ tells you.** The extremes lie 80% of the midrange away from it: $0.8 \times 25 = 20$, and $25 - 20 = 5$ and $25 + 20 = 45$ ✓
+
+- For positive data, CR lies between 0 and 1. It is 0 when all values are equal ($H = L$). It comes close to 1 when $L$ is very small next to $H$.
+- **No units:** if you measure in other units, every value is multiplied by the same number $k$, and $k$ cancels: $\dfrac{kH - kL}{kH + kL} = \dfrac{k(H - L)}{k(H + L)} = \dfrac{H - L}{H + L}$.
+- **Comparing two data sets:** weights from 5 to 45 kg have $\text{CR} = 0.8$. Weights from 505 to 545 kg have the same range, 40, but $\text{CR} = \dfrac{40}{1050} \approx 0.04$. A spread of 40 kg is large for light things and small for heavy things.
+- Use CR only for data with a true zero (Lesson 1.5) and no negative values. With $L = -45$ and $H = 45$ you would divide by 0.
 
 ---
 

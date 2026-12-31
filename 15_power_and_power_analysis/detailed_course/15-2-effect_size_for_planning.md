@@ -20,6 +20,8 @@ $$d = \frac{|\Delta|}{\sigma} = \frac{\text{difference in means}}{\text{standard
 - $d = 0.5$ means the two group means are half a standard deviation apart.
 - Because it has no units, the same power tables work for minutes, kilograms or test scores.
 
+The units cancel in the division. A gap of 2 minutes with SD 4 minutes gives $d = 2/4 = 0.5$. In seconds it is $120/240 = 0.5$ again.
+
 **3. Picture the overlap.**
 
 The figure shows **individual** measurements in two groups.
@@ -33,6 +35,34 @@ The figure shows **individual** measurements in two groups.
 - As $d$ grows, the curves separate and the shaded overlap shrinks.
 - Our workshop example has $d = 2/4 = 0.5$.
 
+**Where the overlap formula comes from.** Measure everything in standard deviations. Then group A is $N(0, 1)$ and group B is $N(d, 1)$. The overlap is the area that lies under **both** curves, so it is the area under the lower one:
+
+$$\text{overlap} = \text{area under the lower of the two curves}.$$
+
+*Step 1. Find where the curves cross.* The two curves are $e^{-x^2/2}$ and $e^{-(x - d)^2/2}$ times the same constant. They are equal when the squares are equal:
+
+$$x^2 = (x - d)^2 = x^2 - 2dx + d^2 \quad\Rightarrow\quad 2dx = d^2 \quad\Rightarrow\quad x = \frac{d}{2}.$$
+
+*Step 2. Take the part left of the crossing.* There curve B is the lower one. Its centre is $d$, so subtract $d$ to get a z-score:
+
+$$P\!\left(B < \tfrac{d}{2}\right) = P\!\left(Z < \tfrac{d}{2} - d\right) = \Phi\!\left(-\tfrac{d}{2}\right).$$
+
+$\Phi(z)$ is the area under the standard normal curve to the left of $z$. It is the number in the z-table (Lesson 8.1).
+
+*Step 3. Take the part right of the crossing.* There curve A is the lower one. By symmetry, the area right of $+d/2$ equals the area left of $-d/2$:
+
+$$P\!\left(A > \tfrac{d}{2}\right) = \Phi\!\left(-\tfrac{d}{2}\right).$$
+
+*Step 4. Add the two parts.*
+
+$$\boxed{\text{overlap} = 2\,\Phi\!\left(-\tfrac{d}{2}\right)}$$
+
+Check with the three panels:
+
+- $d = 0.2$: $2\,\Phi(-0.1) = 2(0.4602) = 0.92$.
+- $d = 0.5$: $2\,\Phi(-0.25) = 2(0.4013) = 0.80$.
+- $d = 0.8$: $2\,\Phi(-0.4) = 2(0.3446) = 0.69$.
+
 **4. Where should $d$ come from?** Good choices, from best to worst:
 
 - **The smallest difference that would matter in practice**: "we would only switch processes if it saves at least 2 minutes".
@@ -43,6 +73,13 @@ Using an exciting result from a small pilot study is risky.
 
 - Small studies that "worked" tend to have overestimated effects.
 - So the main study ends up **underpowered**.
+
+**Why a small study that "worked" shows too much.** Take $n = 16$ per group, SD 4 and a true difference of 2 minutes.
+
+- $\text{SE} = 4\sqrt{2/16} = 1.414$, so the cutoff is $1.96 \times 1.414 = 2.77$ minutes (Lesson 15.1).
+- Only results above 2.77 are significant. So every significant result is larger than the true 2.
+- Plan with $d = 2.77/4 = 0.69$ and the formula of Lesson 15.4 asks for only 33 per group.
+- With the true $d = 0.5$, those 33 per group give a power of about 52%, not 80%.
 
 **5. Individuals vs means.**
 
@@ -110,6 +147,8 @@ A meaningful change in a blood test is 3 units, and the SD between people is 6 u
 - $d = 3/6 = 0.5$
 - The overlap is $2\Phi(-0.25) = 80\%$.
 - Report the 3-unit difference too, so readers know the practical size.
+
+The value for the overlap comes from the z-table: $\Phi(-d/2) = \Phi(-0.25) = 0.4013$, and $2 \times 0.4013 = 0.80$.
 
 ---
 

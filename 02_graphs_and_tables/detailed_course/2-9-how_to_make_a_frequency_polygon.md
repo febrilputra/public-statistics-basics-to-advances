@@ -17,6 +17,14 @@ A **frequency polygon** is a line graph of a frequency distribution.
 3. Add one **extra midpoint below** the first (first − class width) and one **above** the last (last + class width), each with frequency **0**.
 4. Plot (midpoint, frequency) and connect the dots with straight lines.
 
+**Why the midpoint?** The table only tells you that a value lies somewhere in the class. The middle is the fairest single number for the class, because no value can be further away from it than half a class width. It is the average of the two ends.
+
+**Why the next midpoint is one class width away.** Moving to the next class adds the width $h$ to both ends:
+
+$$\frac{(\text{lower} + h) + (\text{upper} + h)}{2} = \frac{\text{lower} + \text{upper}}{2} + \frac{2h}{2} = \text{midpoint} + h$$
+
+So you compute only the first midpoint, and then keep adding $h$. In the example: 30, 50, 70, 90, 110.
+
 ---
 
 ## Example - incomes in a town (class width \$20k)
@@ -54,6 +62,19 @@ For example, the 20k-40k class:
 
 - Each point sits at a class **midpoint**, at the height of that class's bar.
 - The two hollow points at 10k and 130k have frequency 0 and bring the polygon down to the axis at both ends.
+
+**Why add the two extra points?** With them, the area under the polygon is the same as the area of the histogram. Each line cuts a small triangle off one bar and adds an equal triangle next to it. We check it on the numbers.
+
+- Histogram: every bar is 20 wide, so the area is $20(5 + 4 + 4 + 5 + 2) = 20 \times 20 = 400$.
+- Polygon: between two neighbouring points the shape is a trapezium with area $20 \times \dfrac{\text{left height} + \text{right height}}{2}$. Adding all six:
+
+$$20 \times \left(\frac{0 + 5}{2} + \frac{5 + 4}{2} + \frac{4 + 4}{2} + \frac{4 + 5}{2} + \frac{5 + 2}{2} + \frac{2 + 0}{2}\right)$$
+
+$$= 20 \times (2.5 + 4.5 + 4 + 4.5 + 3.5 + 1) = 20 \times 20 = 400 \ ✓$$
+
+Without the two extra points, 2.5 and 1 would be missing, and the polygon would show too little.
+
+**When to use a polygon instead of a histogram:** when you compare two groups. Two lines on top of each other stay readable, two sets of bars do not. If the groups have different sizes, plot relative frequencies (Lesson 2.2) instead of frequencies.
 
 ---
 

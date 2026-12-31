@@ -21,6 +21,38 @@ $$\hat y = b_0 + b_1x + \tau z$$
 
 It is exactly the "parallel lines" model of Lesson 14.2, with a different story.
 
+Put in the two values of $z$ to see the two lines:
+
+- Method A, $z = 0$: $\hat y = b_0 + b_1x$.
+- Method B, $z = 1$: $\hat y = (b_0 + \tau) + b_1x$. The same slope, and $\tau$ higher (or lower, if $\tau$ is negative).
+
+**Where the slope and the gap come from.** Both lines share the slope $b_1$, and each has its own height. We want the smallest sum of squared errors over both groups:
+
+$$\text{SSE} = \sum_A (y - \hat y)^2 + \sum_B (y - \hat y)^2.$$
+
+*Step 1. Fix the heights.* For any slope, the best line of a group passes through that group's point of means (Lesson 18.6). For group $j$:
+
+$$\hat y = \bar y_j + b_1(x - \bar x_j).$$
+
+*Step 2. Put this into the SSE.* Now only $b_1$ is unknown:
+
+$$\text{SSE}(b_1) = \sum_{\text{both groups}} \big[(y - \bar y_j) - b_1(x - \bar x_j)\big]^2.$$
+
+*Step 3. Take the derivative and set it to 0.* Use the chain rule (Lesson 18.5), then divide by $-2$:
+
+$$\sum (x - \bar x_j)(y - \bar y_j) - b_1\sum (x - \bar x_j)^2 = 0.$$
+
+*Step 4. Solve for $b_1$.* The first sum is $S_{xy}$ of group A plus $S_{xy}$ of group B, and the second is the same with $S_{xx}$:
+
+$$\boxed{b_1 = \frac{S_{xy,A} + S_{xy,B}}{S_{xx,A} + S_{xx,B}}}$$
+
+*Step 5. Subtract the two lines.* At the same $x$, the terms with $b_1x$ cancel:
+
+$$\boxed{\tau = (\bar y_B - \bar y_A) - b_1(\bar x_B - \bar x_A)}$$
+
+- The first bracket is the raw difference of the means.
+- The second part takes out what the different starting moisture alone would do.
+
 **3. Two benefits.**
 
 - **Precision:** the covariate explains part of the noise, so the residual variance and the standard error of $\tau$ shrink. That gives a narrower interval and more power.
@@ -31,6 +63,24 @@ It is exactly the "parallel lines" model of Lesson 14.2, with a different story.
 - A: ignoring moisture, the scatter within each method hides the difference (p = 0.19).
 - B: plotted against moisture, the points sit close to two parallel lines 3 minutes apart (p = 0.003).
 - C: the leftover noise drops from 88 to 8 once moisture is in the model.
+
+**Fairness on numbers.** Suppose the true lines are A: $\hat y = 10 + 2x$ and B: $\hat y = 7 + 2x$. But now the A batches start wetter, $\bar x_A = 1$, and the B batches start drier, $\bar x_B = -1$. We use
+
+$$\tau = (\bar y_B - \bar y_A) - b_1(\bar x_B - \bar x_A).$$
+
+*Step 1. Find the raw means.*
+
+$$\bar y_A = 10 + 2(1) = 12, \qquad \bar y_B = 7 + 2(-1) = 5.$$
+
+*Step 2. Take the raw difference.* It makes B look much better than it is:
+
+$$\bar y_B - \bar y_A = 5 - 12 = -7.$$
+
+*Step 3. Take out the moisture part.*
+
+$$\boxed{\tau = -7 - 2(-1 - 1) = -7 + 4 = -3}$$
+
+Only 3 of the 7 minutes belong to the method. The other 4 come from the drier start.
 
 **4. Test the method with a partial F-test** (Lesson 14.4). Compare:
 
@@ -55,6 +105,8 @@ $$\hat y = b_0 + b_1x + \tau z$$
 
 $$F = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n_T - K_F)}, \qquad R^2_\text{partial} = \frac{\text{SSE}_R - \text{SSE}_F}{\text{SSE}_R}$$
 
+$$b_1 = \frac{S_{xy,A} + S_{xy,B}}{S_{xx,A} + S_{xx,B}}, \qquad \tau = (\bar y_B - \bar y_A) - b_1(\bar x_B - \bar x_A)$$
+
 ---
 
 ## Example
@@ -71,6 +123,8 @@ $$F = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n_T - K_F)}
 
 - A: $S_{xy} = (-2)(-3) + (-1)(-3) + 0 + (1)(1) + (2)(5) = 20$
 - B: $S_{xy} = (-2)(-5) + (-1)(-1) + 0 + (1)(3) + (2)(3) = 20$
+
+The second number in each bracket is the time minus the group mean. For A it is $7 - 10 = -3$, $7 - 10 = -3$, $0$, $11 - 10 = 1$, $15 - 10 = 5$. For B it is $2 - 7 = -5$, $6 - 7 = -1$, $0$, $10 - 7 = 3$, $10 - 7 = 3$.
 
 $$b_1 = \frac{20 + 20}{10 + 10} = 2 \text{ minutes per \% moisture}$$
 
@@ -91,6 +145,13 @@ $$\text{SSE}_F = 4 + 4 = 8$$
 
 $$\text{SSE}_R = 2(6.25 + 0.25 + 2.25 + 0.25 + 6.25) = 30.5$$
 
+In detail:
+
+- The slope is again 2. With all 10 batches together, $\bar x = 0$, $S_{xy} = 20 + 20 = 40$ and $S_{xx} = 10 + 10 = 20$.
+- The fitted values are $8.5 + 2x$: 4.5, 6.5, 8.5, 10.5, 12.5.
+- A's residuals are $+2.5, +0.5, +1.5, +0.5, +2.5$. B's are $-2.5, -0.5, -1.5, -0.5, -2.5$.
+- Their squares are the same in both groups, so there is a factor 2.
+
 **Step 5: partial F.**
 
 - $n_T = 10$
@@ -103,6 +164,9 @@ $$\text{df} = (1, 7)$$
 
 $$p = 0.0030$$
 
+- $K$ counts the coefficients. The full model has $b_0, b_1, \tau$, and the reduced model has $b_0, b_1$.
+- So the df are $K_F - K_R = 1$ and $n_T - K_F = 10 - 3 = 7$. The p-value is the right-tail area of that F distribution.
+
 **Step 6: partial $R^2$.**
 $$R^2_\text{partial} = \frac{22.5}{30.5} = 0.738$$
 
@@ -112,6 +176,33 @@ $$R^2_\text{partial} = \frac{22.5}{30.5} = 0.738$$
 |---|---:|---|---:|
 | two-sample t-test (ignore moisture) | −3 | [−7.84, 1.84] | 0.19 |
 | ANCOVA (adjust for moisture) | −3 | [−4.60, −1.40] | 0.003 |
+
+**Where the two intervals come from.** Both have the form estimate $\pm\ t$ cutoff $\times$ SE. The variance of $\tau$ has two parts: the two group means, and the slope with variance $\sigma^2/S_{xx}$, which is multiplied by the moisture gap:
+
+$$\text{SE}(\tau) = \sqrt{\text{MSE}\left(\frac{1}{n_A} + \frac{1}{n_B} + \frac{(\bar x_B - \bar x_A)^2}{S_{xx,A} + S_{xx,B}}\right)}, \qquad \text{MSE} = \frac{\text{SSE}_F}{n_T - K_F}.$$
+
+*Step 1. ANCOVA: the SE.* The moisture gap is 0, and $\text{MSE} = 8/7 = 1.143$:
+
+$$\text{SE} = \sqrt{1.143\left(\tfrac15 + \tfrac15\right)} = \sqrt{0.457} = 0.676.$$
+
+*Step 2. ANCOVA: the interval.* With 7 degrees of freedom the t cutoff is 2.365:
+
+$$-3 \pm 2.365(0.676) = -3 \pm 1.60 = [-4.60,\ -1.40].$$
+
+*Step 3. t-test: the SE.* Without moisture, the squared distances to the group means add to $44 + 44 = 88$, with $10 - 2 = 8$ degrees of freedom:
+
+$$\text{SE} = \sqrt{\tfrac{88}{8}\left(\tfrac15 + \tfrac15\right)} = \sqrt{4.4} = 2.098.$$
+
+*Step 4. t-test: the interval.* The t cutoff for 8 degrees of freedom is 2.306:
+
+$$-3 \pm 2.306(2.098) = -3 \pm 4.84 = [-7.84,\ 1.84].$$
+
+- The variance per batch fell from 11 to 1.143, so the SE is about three times smaller.
+- Check: $t = -3/0.676 = -4.44$, and $4.44^2 = 19.7$, the partial F of step 5 (one added coefficient, Lesson 14.4).
+
+**Why the slope has variance $\sigma^2/S_{xx}$.** The slope is $\sum (x - \bar x)y / S_{xx}$. Each $y$ has variance $\sigma^2$, and its factor comes out squared:
+
+$$\text{Var}(b_1) = \frac{\sum (x - \bar x)^2\,\sigma^2}{S_{xx}^2} = \frac{S_{xx}\,\sigma^2}{S_{xx}^2} = \frac{\sigma^2}{S_{xx}}.$$
 
 **Conclusion:**
 
@@ -136,6 +227,8 @@ Put time in A, moisture − 20 in B, and the method dummy in C. Use *Data Analys
 
 **Answer:**
 $$F = \frac{(50 - 30)/2}{30/(24 - 4)} = \frac{10}{1.5} = 6.667$$
+
+The 2 is the number of added dummies, $K_F - K_R = 4 - 2$. The 20 is $n_T - K_F = 24 - 4$.
 
 $$\text{df} = (2, 20)$$
 

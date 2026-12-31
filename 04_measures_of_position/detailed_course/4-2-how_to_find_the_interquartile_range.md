@@ -22,6 +22,19 @@ $$\text{lower fence} = Q_1 - 1.5\,\text{IQR}, \qquad \text{upper fence} = Q_3 + 
 
 Any data value **outside** $[\text{lower fence}, \text{upper fence}]$ is an **outlier**.
 
+**Why 1.5?** It is a choice, made by the statistician John Tukey, and not a result that can be proved. With a smaller number the test would mark many ordinary values. With a larger number it would miss strange ones.
+
+- Check it on the bell curve of Chapter 8, with mean $\mu$ and standard deviation $\sigma$. There $Q_1 = \mu - 0.674\sigma$ and $Q_3 = \mu + 0.674\sigma$, so $\text{IQR} = 2(0.674\sigma) \approx 1.35\sigma$.
+- The upper fence is $\mu + 0.674\sigma + 1.5(1.35\sigma) \approx \mu + 2.70\sigma$, and the lower fence is $\mu - 2.70\sigma$.
+- Only about 0.7% of the values of a bell curve lie outside these two fences, which is 7 in 1,000. So a value out there is rare enough to look at.
+
+**What to do with an outlier.** Look at it, do not delete it at once. It can be a typing mistake, but it can also be a true and rare value.
+
+**Why the IQR and not the range?** The range uses the two most extreme values, so one strange value changes it. In Example 2 below, replace 54 by 540:
+
+- the range jumps from $54 - 8 = 46$ to $540 - 8 = 532$;
+- $Q_1$ and $Q_3$ do not move, so the IQR stays 15. The test is not disturbed by the value it has to find.
+
 ---
 
 ## Example 1 - odd $n$, no outlier
@@ -66,10 +79,13 @@ Sorted: 8, 11, 13 | 17, 19, 21 ‖ 23, 26, 29 | 31, 35, 54 ($n = 12$)
 
 **Fences:**
 
+- One step to a fence is $1.5\,\text{IQR} = 1.5(15) = 22.5$.
 - Lower: $15 - 22.5 = -7.5$
 - Upper: $30 + 22.5 = 52.5$
 
 54 is above 52.5, so **54 is an outlier** ✓.
+
+The lower fence is negative, but no data value is. That is fine: it only says that no value in this list is unusually small.
 
 ---
 

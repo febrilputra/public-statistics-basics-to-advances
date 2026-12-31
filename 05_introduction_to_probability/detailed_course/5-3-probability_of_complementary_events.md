@@ -39,6 +39,22 @@ An event and its complement together cover the whole sample space, so their prob
 
 $$\boxed{P(A') = 1 - P(A)}$$
 
+**The same with counts, for any event.** Every outcome is either in $A$ or not in $A$, so the two counts add up to all outcomes:
+
+$$n(A) + n(A') = n(S)$$
+
+*Step 1. Divide every term by $n(S)$.*
+
+$$\frac{n(A)}{n(S)} + \frac{n(A')}{n(S)} = \frac{n(S)}{n(S)} = 1.$$
+
+*Step 2. Read the fractions as probabilities.*
+
+$$P(A) + P(A') = 1.$$
+
+*Step 3. Subtract $P(A)$ on both sides.*
+
+$$P(A') = 1 - P(A).$$
+
 ![Three Venn diagrams shading A and B, A or B, and the complement of A](../figures/intersection_union_complement.png)
 
 The same two events shaded three ways.
@@ -55,6 +71,21 @@ The probability of drawing a **red** marble from a bag is 35%.
 What is the probability of drawing a marble that is **not red**?
 
 $$P(\text{not red}) = 1 - P(\text{red}) = 1 - 0.35 = 0.65 = 65\%$$
+
+---
+
+## Example - "at least one"
+
+Three coins are flipped. What is the probability of **at least one** head?
+
+- The direct way must add the cases 1 head, 2 heads and 3 heads.
+- The opposite of "at least one head" is "no head at all". That is only one outcome of the 8, $TTT$, so $P(\text{no head}) = \tfrac18$.
+
+$$P(\text{at least one head}) = 1 - P(\text{no head}) = 1 - \frac18 = \frac78 = 87.5\%$$
+
+Check by listing: $HHH, HHT, HTH, HTT, THH, THT, TTH$ are 7 of the 8 outcomes ✓.
+
+> The opposite of "at least one" is "none", not "all". The opposite of "at least 3" is "at most 2".
 
 ---
 

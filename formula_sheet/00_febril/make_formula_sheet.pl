@@ -148,8 +148,8 @@ sub ill_noir {
   }
   push @b, L(8, 92, 292, 92, c => $C{muted});
   push @b, L(70, 114, 230, 114, c => $C{muted}, end => 'ahm');
-  push @b, T(150, 111, 'N → O → I → R: more information', size => 7.6, fill => $C{muted}, halo => 1);
-  svg(300, 118, @b);
+  push @b, T(150, 126, 'N → O → I → R: more information', size => 7.6, fill => $C{muted}, halo => 1);
+  svg(300, 130, @b);
 }
 
 # Chapter 2
@@ -213,7 +213,7 @@ sub ill_hist_poly {
   push @b, T($X->(34.5), $Y->(0) - 7, 'f = 0', size => 7.5, fill => $C{orange});
   push @b, T($X->(104.5), $Y->(0) - 7, 'f = 0', size => 7.5, fill => $C{orange});
   push @b, T(16, 18, 'bars touch · polygon joins class midpoints', size => 7.8, fill => $C{muted}, anchor => 'start');
-  push @b, T(16, 30, 'midpoint of 40–49 = (40 + 49)/2 = 44.5', size => 7.8, fill => $C{orange}, anchor => 'start');
+  push @b, T(16, 30, 'e.g. (40 + 49)/2 = 44.5', size => 7.8, fill => $C{orange}, anchor => 'start');
   svg(300, 104, @b);
 }
 
@@ -587,6 +587,20 @@ sub ill_zscore {
   push @b, T(4, 82, 'x', size => 7.6, italic => 1, anchor => 'start'), T(4, 96, 'z', size => 7.6, italic => 1, fill => $C{blue}, anchor => 'start');
   svg(300, 100, @b);
 }
+sub ill_contcorr {   # binomial n = 500, p = 0.02 as bars, the normal curve on top and the edge 7.5
+  my @b; my ($n, $p) = (500, 0.02); my ($mu, $s) = (10, sqrt 9.8);
+  my ($X, $Y) = mapper(1.5, 18.5, 0, 0.14, 10, 196, 10, 74);
+  for my $x (2 .. 18) {
+    my $q = choose($n, $x) * $p**$x * (1 - $p)**($n - $x);
+    push @b, R($X->($x - 0.5), $Y->($q), $X->(1) - $X->(0), $Y->(0) - $Y->($q), fill => $x <= 7 ? $C{lo} : $C{lb}, stroke => $x <= 7 ? $C{orange} : $C{mid2}, sw => 0.7);
+    push @b, T($X->($x), 84, $x, size => 7, fill => $C{muted}) if $x % 2 == 1;
+  }
+  push @b, curve(sub { npdf($_[0], $mu, $s) }, 1.5, 18.5, $X, $Y), L(10, 74, 196, 74, c => $C{muted});
+  push @b, L($X->(7.5), 16, $X->(7.5), 74, c => $C{ink}, w => 1.3), T($X->(7.5), 11, 'edge 7.5', size => 7.6, bold => 1);
+  my @t = (['n = 500, p = 0.02', 0, $C{muted}], ['μ = 10, σ = 3.13', 0, $C{muted}], ['fewer than 8 = 0 to 7', 1, $C{orange}], ['z = (7.5 − 10)/3.13 = −0.80', 0, $C{ink}], ['P ≈ 0.212 (exact 0.218)', 1, $C{ink}]);
+  push @b, T(202, 18 + 14 * $_, $t[$_][0], size => 7.3, bold => $t[$_][1], fill => $t[$_][2], anchor => 'start') for 0 .. $#t;
+  svg(300, 88, @b);
+}
 sub ill_empirical {
   my @b;
   my ($X, $Y) = mapper(-3.6, 3.6, 0, 0.42, 8, 292, 44, 98);
@@ -671,7 +685,7 @@ sub ill_prop_ci {
   push @b, L($X->($ph - $E), 58, $X->($ph - $E), 70, c => $C{orange}, w => 2), L($X->($ph + $E), 58, $X->($ph + $E), 70, c => $C{orange}, w => 2);
   push @b, Ci($X->($ph), 64, 3.3, fill => $C{orange});
   push @b, T($X->($ph - $E / 2), 60, 'E', size => 8.5, bold => 1, fill => $C{orange}), T($X->($ph + $E / 2), 60, 'E', size => 8.5, bold => 1, fill => $C{orange});
-  push @b, T($X->($ph) + 6, 14, 'p̂ = x/n = 0.55', size => 7.8, bold => 1, fill => $C{orange}, anchor => 'start');
+  push @b, T($X->($ph) + 6, 14, 'p̂ = x/n = 0.55', halo => 1, size => 7.8, bold => 1, fill => $C{orange}, anchor => 'start');
   push @b, T($X->($ph - $E) - 5, 67, 'p̂ − E = 0.49', size => 7.6, anchor => 'end'), T($X->($ph + $E) + 5, 67, 'p̂ + E = 0.61', size => 7.6, anchor => 'start');
   push @b, L(14, 80, 286, 80, c => $C{muted});
   push @b, tick($X->($_ / 100), 80, sprintf('%.2f', $_ / 100), size => 7) for (40, 45, 50, 55, 60, 65, 70);
@@ -882,6 +896,19 @@ sub ill_chidist {   # the df = 4 density with its mean, the p-value area beyond 
   push @b, T(290, 12, 'more df → curve moves right and spreads (σ = √2k)', size => 7.2, anchor => 'end', fill => $C{muted});
   svg(300, 108, @b);
 }
+sub ill_varci {   # df = 19: the middle 95% of the chi-square curve and the interval it gives
+  my @b; my $f = sub { chipdf($_[0], 19) };
+  my ($X, $Y) = mapper(0, 44, 0, 0.072, 12, 190, 10, 72);
+  push @b, area($f, 8.907, 32.852, $X, $Y, fill => $C{lb}), area($f, 0.01, 8.907, $X, $Y, fill => $C{tail}), area($f, 32.852, 44, $X, $Y, fill => $C{tail});
+  push @b, curve($f, 0.01, 44, $X, $Y, n => 160), L(12, 72, 190, 72, c => $C{muted});
+  push @b, L($X->($_), 60, $X->($_), 72, c => $C{tailtxt}, w => 1.2) for (8.907, 32.852);
+  push @b, tick($X->(8.907), 72, '8.91', fill => $C{tailtxt}), tick($X->(32.852), 72, '32.85', fill => $C{tailtxt});
+  push @b, T($X->(19), 54, 'middle 95%', size => 7.8, bold => 1, fill => $C{blue});
+  push @b, T(12, 52, '2.5%', size => 7.2, fill => $C{tailtxt}, anchor => 'start'), T($X->(39), 58, '2.5%', size => 7.2, fill => $C{tailtxt});
+  my @t = (['n = 20, s = 6.9', 0, $C{muted}], ['19 · 6.9² = 904.6', 0, $C{ink}], ['904.6 / 32.85 = 27.5', 0, $C{ink}], ['904.6 / 8.91 = 101.6', 0, $C{ink}], ['5.2 ≤ σ ≤ 10.1', 1, $C{orange}]);
+  push @b, T(200, 18 + 14 * $_, $t[$_][0], size => 7.6, bold => $t[$_][1], fill => $t[$_][2], anchor => 'start') for 0 .. $#t;
+  svg(300, 88, @b);
+}
 sub ill_indep {
   my @b;
   my @cx = (24, 66, 106, 146, 186); my @ry = (8, 26, 48, 70);
@@ -965,12 +992,12 @@ sub ill_mreg {
   push @b, R($X->(-0.95) - 3, $Y->($_) - 3, 6, 6, fill => $C{orange}) for (10, 12);
   push @b, R($X->(1.05) - 3, $Y->($_) - 3, 6, 6, fill => $C{orange}) for (14, 16);
   push @b, L($X->(0), $Y->(10), $X->(0), $Y->(13), c => $C{green}, w => 1.6, end => 'ahg', start => 'ahg');
-  push @b, T($X->(0) + 4, $Y->(11.5) + 3, 'b₂ = 3', size => 7.6, bold => 1, fill => $C{green}, anchor => 'start');
-  push @b, T(99, 100, 'batch size (centred x = size − 5)', size => 7, fill => $C{muted});
+  push @b, T($X->(0) + 8, $Y->(11.5) + 3, 'b₂ = 3', size => 7.6, bold => 1, fill => $C{green}, anchor => 'start');
+  push @b, T(99, 106, 'batch size (centred x = size − 5)', size => 7, fill => $C{muted});
   my @t = (['coated (z = 1): 13 + 2x', 1, $C{orange}], ['uncoated (z = 0): 10 + 2x', 1, $C{blue}], ['same slope 2 → parallel', 0, $C{muted}],
            ['SSE = 8 (all residuals ±1)', 0, $C{ink}], ['s² = SSE/(n − K) = 8/5 = 1.6', 0, $C{ink}]);
   push @b, T(184, 18 + 15 * $_, $t[$_][0], size => 7.2, bold => $t[$_][1], fill => $t[$_][2], anchor => 'start') for 0 .. $#t;
-  svg(300, 104, @b);
+  svg(300, 109, @b);
 }
 sub ill_interact {
   my @b;
@@ -984,11 +1011,11 @@ sub ill_interact {
     push @b, T($X->($x) + 4, $Y->(($lo + $hi) / 2) + 3, $hi - $lo, size => 8, bold => 1, fill => $C{green}, anchor => 'start');
     push @b, tick($X->($x), 82, $x);
   }
-  push @b, T(90, 100, 'x', size => 7, fill => $C{muted});
+  push @b, T(90, 106, 'x', size => 7, fill => $C{muted});
   my @t = (['ŷ = 10 + 2x + 3z + 1·xz', 1, $C{ink}], ['z = 0: slope 2', 0, $C{blue}], ['z = 1: slope 2 + 1 = 3', 0, $C{orange}],
            ['gap = b₂ + b₃x = 3 + x', 1, $C{green}], ['→ 2, 3, 4 at x = −1, 0, 1', 0, $C{muted}]);
   push @b, T(178, 18 + 15 * $_, $t[$_][0], size => 7.2, bold => $t[$_][1], fill => $t[$_][2], anchor => 'start') for 0 .. $#t;
-  svg(300, 104, @b);
+  svg(300, 109, @b);
 }
 sub ill_partialf {
   my @b; my @r = ([58, 'mean only', $C{muted}], [26, '+ size', $C{blue}], [8, '+ coating', $C{orange}]);
@@ -1012,11 +1039,11 @@ sub ill_vif {
   push @b, T(18, $Y->($_) + 3, $_, size => 7, fill => $C{muted}, anchor => 'end') for (1, 10, 20);
   push @b, curve(sub { 1 / (1 - $_[0]) }, 0, 0.952, $X, $Y, n => 120);
   for ([0.5, 2], [0.8, 5], [0.9, 10]) { my ($r, $v) = @$_; push @b, Ci($X->($r), $Y->($v), 2.8, fill => $C{orange}), T($X->($r) - 4, $Y->($v) - 4, "VIF $v", size => 7, fill => $C{orange}, anchor => 'end') }
-  push @b, T(91, 100, 'R²ⱼ (xⱼ predicted by the other predictors)', size => 7, fill => $C{muted});
+  push @b, T(91, 106, 'R²ⱼ (xⱼ predicted by the other predictors)', size => 7, fill => $C{muted});
   my @t = (['VIF = 1 / (1 − R²ⱼ)', 1, $C{ink}], ['SE(bⱼ) × √VIF', 0, $C{ink}], ['R²ⱼ = 0.99 → SE × 10', 0, $C{tailtxt}],
            ['exact duplicates →', 0, $C{muted}], ['   no unique answer', 0, $C{muted}]);
   push @b, T(170, 18 + 15 * $_, $t[$_][0], size => 7.2, bold => $t[$_][1], fill => $t[$_][2], anchor => 'start') for 0 .. $#t;
-  svg(300, 104, @b);
+  svg(300, 109, @b);
 }
 
 # Chapter 15
@@ -1084,8 +1111,8 @@ sub ill_holm {
   my @t = (['Bonferroni: p ≤ α/m = 0.01', 0, $C{orange}], ['   → rejects 1', 1, $C{orange}], ['Holm: p₍ₖ₎ ≤ α/(m − k + 1)', 0, $C{green}],
            ['   stop at first failure', 0, $C{green}], ['   → rejects 2', 1, $C{green}]);
   push @b, T(184, 16 + 15 * $_, $t[$_][0], size => 7.2, bold => $t[$_][1], fill => $t[$_][2], anchor => 'start') for 0 .. $#t;
-  push @b, T(101, 100, 'sorted p-values 0.001, 0.012, 0.021, 0.040, 0.200', size => 7, fill => $C{muted});
-  svg(300, 104, @b);
+  push @b, T(101, 106, 'sorted p-values 0.001, 0.012, 0.021, 0.040, 0.200', size => 7, fill => $C{muted});
+  svg(300, 109, @b);
 }
 sub ill_bh {
   my @b; my ($X, $Y) = mapper(0.5, 5.5, -3.2, -0.55, 26, 176, 8, 82);
@@ -1095,8 +1122,8 @@ sub ill_bh {
   my @t = (['line: (k / m)·q', 0, $C{blue}], ['largest k with p₍ₖ₎ under it', 0, $C{blue}], ['   k = 4 → reject 4', 1, $C{blue}],
            ['controls FDR, not FWER', 0, $C{muted}], ['(independent / positive dep.)', 0, $C{muted}]);
   push @b, T(184, 16 + 15 * $_, $t[$_][0], size => 7.2, bold => $t[$_][1], fill => $t[$_][2], anchor => 'start') for 0 .. $#t;
-  push @b, T(101, 100, 'q = 0.05, m = 5: thresholds 0.01 … 0.05', size => 7, fill => $C{muted});
-  svg(300, 104, @b);
+  push @b, T(101, 106, 'q = 0.05, m = 5: thresholds 0.01 … 0.05', size => 7, fill => $C{muted});
+  svg(300, 109, @b);
 }
 
 # Chapter 17
@@ -1134,12 +1161,12 @@ sub ill_ancova {
   push @b, tick($X->($_), 82, $_ + 20) for (-2 .. 2);
   push @b, L($X->(-2.4), $Y->(10 - 4.8), $X->(2.4), $Y->(10 + 4.8), c => $C{blue}, w => 1.8), L($X->(-2.4), $Y->(7 - 4.8), $X->(2.4), $Y->(7 + 4.8), c => $C{orange}, w => 1.8);
   for my $i (0 .. 4) { my $x = $i - 2; push @b, Ci($X->($x), $Y->($A[$i]), 2.8, fill => $C{blue}), R($X->($x) - 2.6, $Y->($B[$i]) - 2.6, 5.2, 5.2, fill => $C{orange}) }
-  push @b, L($X->(0.15), $Y->(10), $X->(0.15), $Y->(7), c => $C{green}, w => 1.4, end => 'ahg', start => 'ahg'), T($X->(0.15) + 4, $Y->(8.5) + 3, 'τ = −3', size => 7.6, bold => 1, fill => $C{green}, anchor => 'start');
-  push @b, T(92, 100, 'initial moisture (%)', size => 7, fill => $C{muted});
+  push @b, L($X->(0.15), $Y->(10), $X->(0.15), $Y->(7), c => $C{green}, w => 1.4, end => 'ahg', start => 'ahg'), T($X->(0.15) + 8, $Y->(8.5) + 3, 'τ = −3', halo => 1, size => 7.6, bold => 1, fill => $C{green}, anchor => 'start');
+  push @b, T(92, 106, 'initial moisture (%)', size => 7, fill => $C{muted});
   my @t = (['ŷ = 10 + 2x − 3z', 1, $C{ink}], ['ignore moisture: p = 0.19', 0, $C{tailtxt}], ['adjust: F = 19.7, p = 0.003', 1, $C{green}],
            ['CI [−4.60, −1.40]', 0, $C{green}], ['interaction: gap = τ + γx', 0, $C{muted}]);
   push @b, T(178, 16 + 15 * $_, $t[$_][0], size => 7.2, bold => $t[$_][1], fill => $t[$_][2], anchor => 'start') for 0 .. $#t;
-  svg(300, 104, @b);
+  svg(300, 109, @b);
 }
 
 # Chapter 18
@@ -1149,7 +1176,7 @@ sub ill_deriv {
   push @b, curve(sub { (5 - 2 * $_[0])**2 }, 0, 5, $X, $Y, n => 100);
   for ([1, $C{tailtxt}], [2.5, $C{green}], [4, $C{orange}]) { my ($b0, $c) = @$_; my ($l0, $s) = ((5 - 2 * $b0)**2, 8 * $b0 - 20);
     push @b, L($X->($b0 - 0.7), $Y->($l0 - 0.7 * $s), $X->($b0 + 0.7), $Y->($l0 + 0.7 * $s), c => $c, w => 1.4), Ci($X->($b0), $Y->($l0), 2.8, fill => $c),
-             T($X->($b0) + ($b0 == 2.5 ? 0 : 5), $Y->($l0) - 6, "slope " . ($s > 0 ? '+' : '') . $s, size => 7, bold => 1, fill => $c, anchor => $b0 == 2.5 ? 'middle' : 'start') }
+             T($X->($b0) + ($b0 == 2.5 ? 0 : 6), $Y->($l0) + ($b0 == 4 ? 9 : -6), "slope " . ($s > 0 ? '+' : '') . $s, size => 7, bold => 1, fill => $c, anchor => $b0 == 2.5 ? 'middle' : 'start') }
   my @t = (['L(m) = (5 − 2m)²', 1, $C{ink}], ["L′(m) = 2(5 − 2m)(−2)", 0, $C{ink}], ['      = 8m − 20 = 0', 0, $C{ink}], ['→ m = 2.5,  L″ = 8 > 0', 1, $C{green}],
            ['   minimum', 0, $C{green}]);
   push @b, T(180, 16 + 15 * $_, $t[$_][0], size => 7.2, bold => $t[$_][1], fill => $t[$_][2], anchor => 'start') for 0 .. $#t;
@@ -1185,6 +1212,8 @@ table.ft.c td, table.ft.c th { text-align: center; }
 .f { text-align: center; margin: 3px 0; }
 .nb { font-size: 7.4pt; color: #3b4a5a; background: #f7f9fb; border-left: 3px solid #c8d1dc; padding: 2px 6px; margin: 3px 0 1px; }
 .nb b { color: #1f3a5f; }
+.f + .f, .f + table.ft { margin-top: 6px; }
+@media print, (min-width: 641px) { .nb .katex, table.ft .katex { white-space: nowrap; } }
 ul.tight { margin: 2px 0; padding-left: 14px; } ul.tight li { margin: 1px 0; }
 svg.ill { width: 100%; height: auto; display: block; margin: 4px 0 2px; overflow: visible; }
 svg.ill text { font-family: "Segoe UI", Arial, sans-serif; }
@@ -1227,6 +1256,8 @@ my $BODY = <<'BODY';
 <li><b>Qualitative</b> (categories, words): colors, tastes, opinions.</li></ul>
 @@noir@@
 <p class="nb">Ratios like "twice as much" only make sense on a <b>ratio</b> scale (true zero): 20 kg is twice 10 kg, but 20 °C is not twice as hot as 10 °C.</p>
+<p class="nb">Centre you may use: nominal → <b>mode</b>; ordinal → also the <b>median</b>; interval and ratio → also the <b>mean</b>.<br>
+Change of unit $y = kx$ keeps ratios (kg → g). $\;y = kx + c$ does not (°C&nbsp;→&nbsp;°F).</p>
 </div>
 </div>
 
@@ -1237,8 +1268,10 @@ my $BODY = <<'BODY';
 <table class="ft">
 <tr><td class="k">total</td><td>$n = \sum f$</td><td class="k">relative freq.</td><td>$\text{RF} = \dfrac{f}{n}$ (sums to 1)</td></tr>
 <tr><td class="k">cumulative RF</td><td colspan="3">CRF = running sum of RF; never decreases, ends at <b>1.00</b> → "share at or below"</td></tr>
-<tr><td class="k">mean from table</td><td>$\bar x = \dfrac{\sum V f}{n}$</td><td class="k">median</td><td>position $\frac{n+1}{2}$ via running $f$</td></tr></table>
+<tr><td class="k">mean from table</td><td>$\bar x = \dfrac{\sum V f}{n}$</td><td class="k">median</td><td>position $\frac{n+1}{2}$ via running $f$</td></tr>
+<tr><td class="k">with RF</td><td colspan="3">$\bar x = \sum V \cdot \text{RF}$, &nbsp; back to counts: $f = \text{RF}\times n$</td></tr></table>
 @@freq@@
+<p class="nb">From the CRF column: share <b>above</b> $v$ is $1 - \text{CRF}(v)$. Share above $u$ and up to $v$ is $\text{CRF}(v) - \text{CRF}(u)$.</p>
 </div>
 <div class="card"><h3>Dot plots, line plots, stem-and-leaf <span class="ls">2.4 – 2.7</span></h3>
 @@dot_stem@@
@@ -1248,8 +1281,9 @@ my $BODY = <<'BODY';
 </div>
 <div class="card"><h3>Histogram &amp; frequency polygon <span class="ls">2.8 · 2.9</span></h3>
 <p class="f">$\text{class midpoint} = \dfrac{\text{lower bound} + \text{upper bound}}{2}$</p>
+<p class="f">$\text{class width} \approx \dfrac{\text{highest} - \text{lowest}}{\text{number of classes}}$ &nbsp; (round <b>up</b>)</p>
 @@hist_poly@@
-<p class="nb">Equal-width classes. Histogram bars <b>touch</b> (bar-graph bars don't). For the polygon, add a point with $f = 0$ one class width beyond each end. Long right tail → <b>skewed right</b>.</p>
+<p class="nb">Equal-width classes. Histogram bars <b>touch</b> (bar-graph bars don't). For the polygon, add a point with $f = 0$ one class width beyond each end. Long right tail → <b>skewed right</b>. A value on a class edge goes into the upper class: [lower, upper).</p>
 </div>
 </div>
 
@@ -1261,7 +1295,8 @@ my $BODY = <<'BODY';
 <tr><td class="k">mean</td><td>$\bar x = \dfrac{\sum x}{n}$ (sample) &nbsp; $\mu = \dfrac{\sum x}{N}$ (population)</td></tr>
 <tr><td class="k">median (sorted!)</td><td>$n$ odd: $a_{\frac{n+1}{2}}$ &nbsp;&nbsp; $n$ even: $\dfrac{a_{n/2} + a_{n/2+1}}{2}$</td></tr>
 <tr><td class="k">mode</td><td>most frequent value (can be none, or several)</td></tr>
-<tr><td class="k">range · midrange</td><td>$H - L$ &nbsp;·&nbsp; $\dfrac{H + L}{2}$ &nbsp;·&nbsp; coeff. of range $\dfrac{H - L}{H + L}$</td></tr>
+<tr><td class="k">range · midrange</td><td>$H - L$ &nbsp;·&nbsp; $\dfrac{H + L}{2}$</td></tr>
+<tr><td class="k">coeff. of range</td><td>$\dfrac{H - L}{H + L}$ = half of the range ÷ midrange</td></tr>
 <tr><td class="k">missing value</td><td>$n \times \text{target mean} - \sum(\text{known values})$</td></tr></table>
 @@center@@
 </div>
@@ -1273,7 +1308,9 @@ my $BODY = <<'BODY';
 <tr><td class="k">root mean square R</td><td>$\sqrt{\dfrac{\sum x^2}{n}}$</td><td>$\sqrt{\dfrac{a^2+b^2}{2}}$</td></tr>
 <tr><td class="k">weighted</td><td colspan="2">$\bar x_w = \dfrac{\sum w x}{\sum w}$ &nbsp; ($x$ = what you average, $w$ = how much each counts)</td></tr></table>
 @@means@@
-<p class="nb"><b>Harmonic</b> = average speed over equal distances. <b>Weighted</b> = grades, GPA, mixtures; pulled toward the heaviest weights.</p>
+<p class="nb"><b>Harmonic</b>, average speed over equal distances: $\dfrac{2}{1/v_1 + 1/v_2}$. Over equal times it is the plain mean $(v_1 + v_2)/2$.</p>
+<p class="nb"><b>Geometric</b>, average growth factor: $g = (g_1g_2\cdots g_n)^{1/n}$ (+60% is 1.6, −10% is 0.9). $G^2 = AH$ holds for two values only.</p>
+<p class="nb"><b>Weighted</b>: grades, GPA, mixtures. It is the balance point: $\sum w\,(x - \bar x_w) = 0$.</p>
 </div>
 <div class="card"><h3>Variance, standard deviation, MAD <span class="ls">3.11 · 3.13 · 3.18 · 3.19</span></h3>
 <table class="ft"><tr><th></th><th>sample (÷ $n-1$)</th><th>population (÷ $N$)</th></tr>
@@ -1282,6 +1319,11 @@ my $BODY = <<'BODY';
 <tr><td class="k">mean abs. deviation</td><td colspan="2">$\text{MAD} = \dfrac{\sum |x - \bar x|}{n}$ &nbsp;&nbsp; signed: $\dfrac{\sum (x - \bar x)}{n} = 0$ always</td></tr></table>
 @@sd@@
 <p class="nb">SD = typical distance from the mean; variance is in <b>squared</b> units. Excel: <code>STDEV.S</code>/<code>VAR.S</code> (sample), <code>STDEV.P</code>/<code>VAR.P</code> (population).</p>
+<p class="nb"><b>Why $n - 1$:</b> $\sum(x - \bar x)^2 = \sum(x - \mu)^2 - n(\bar x - \mu)^2$.<br>
+This is on average $(n - 1)\sigma^2$, so $s^2$ is on average exactly $\sigma^2$.</p>
+<p class="nb">All values × $k$: $\;\bar x \to k\bar x$, $\;s \to |k|\,s$, $\;s^2 \to k^2s^2$.<br>
+Always $\text{MAD} \le \sqrt{\sum(x - \bar x)^2/n}$.<br>
+Deviations from another number $c$: $\sum(x - c) = n(\bar x - c)$.</p>
 </div>
 <div class="card"><h3>Coefficient of variation &amp; quick uncertainty <span class="ls">3.10 · 3.12</span></h3>
 <table class="ft">
@@ -1297,7 +1339,8 @@ my $BODY = <<'BODY';
 <tr><td class="k">median</td><td>$L + \left(\dfrac{\frac n2 - C}{f}\right) h$ &nbsp; ($C$ = cum. freq. <b>before</b> median class)</td></tr>
 <tr><td class="k">mode</td><td>$L + h\left(\dfrac{f_m - f_1}{2f_m - f_1 - f_2}\right)$ &nbsp; ($f_1$ before, $f_2$ after)</td></tr></table>
 @@grouped@@
-<p class="nb">$L$ = lower <b>boundary</b> (69.5, not 70) and $h$ = boundary width (10, not 9). Results are estimates.</p>
+<p class="nb">$L$ = lower <b>boundary</b> (69.5, not 70) and $h$ = boundary width (10, not 9). Results are estimates.<br>
+Median class: cumulative $f$ first reaches $n/2$. Modal class: highest $f$; a missing neighbour has frequency 0.</p>
 </div>
 <div class="card"><h3>Statistics in Excel <span class="ls">3.8</span></h3>
 <table class="ft">
@@ -1305,7 +1348,8 @@ my $BODY = <<'BODY';
 <tr><td class="k">spread</td><td><code>STDEV.S</code> <code>VAR.S</code> (sample) · <code>STDEV.P</code> <code>VAR.P</code> (population)</td></tr>
 <tr><td class="k">position</td><td><code>QUARTILE(range, 0…4)</code> · <code>PERCENTILE(range, k/100)</code> · decile $D_k$ = <code>PERCENTILE(range, k/10)</code></td></tr>
 <tr><td class="k">regression</td><td><code>SLOPE</code> <code>INTERCEPT</code> <code>CORREL</code> · tables: <code>NORM.S.DIST</code>, <code>T.INV</code>, <code>CHISQ.INV.RT</code></td></tr></table>
-<p class="nb">Excel's quartile rule can differ slightly from the hand method — several conventions exist.</p>
+<p class="nb">Position used for the share $p$ (0.25 for $Q_1$), then interpolate:<br>
+<code>PERCENTILE</code>, <code>QUARTILE</code>, <code>.INC</code> → $1 + (n - 1)p$ &nbsp;·&nbsp; <code>.EXC</code> → $(n + 1)p$, the hand rule of 4.1.</p>
 </div>
 </div>
 
@@ -1318,12 +1362,14 @@ my $BODY = <<'BODY';
 <tr><td class="k">percentile of value $v$</td><td>$\dfrac{x + 0.5\,y}{n}\times 100$ &nbsp; ($x$ below $v$, $y$ equal to $v$)</td></tr>
 <tr><td class="k">same thing</td><td>$Q_1 = P_{25}, \;\; Q_2 = D_5 = P_{50}, \;\; Q_3 = P_{75}$</td></tr></table>
 @@quartiles@@
-<p class="nb">Position not a whole number → average the two neighbours (or interpolate: 10.2 → $a_{10} + 0.2(a_{11} - a_{10})$).</p>
+<p class="nb">Position not whole → average the two neighbours, or interpolate. Position $m + d$ (whole part $m$, decimal part $d$): value $= a_m + d\,(a_{m+1} - a_m)$. Example 10.2: $a_{10} + 0.2(a_{11} - a_{10})$.</p>
+<p class="nb">By halves: $Q_1$ and $Q_3$ are the medians of the lower and the upper half.<br>
+From a CRF table: between two rows → the higher value; exactly on a row → average with the next value.</p>
 </div>
 <div class="card"><h3>IQR, box plots &amp; outliers <span class="ls">4.2 · 4.3 · 4.4</span></h3>
 <table class="ft">
 <tr><td class="k">IQR · quartile deviation</td><td>$\text{IQR} = Q_3 - Q_1, \qquad \text{QD} = \dfrac{Q_3 - Q_1}{2}$</td></tr>
-<tr><td class="k">coeff. of QD (no units)</td><td>$\text{CQD} = \dfrac{Q_3 - Q_1}{Q_3 + Q_1}$</td></tr>
+<tr><td class="k">coeff. of QD (no units)</td><td>$\text{CQD} = \dfrac{\text{QD}}{(Q_1 + Q_3)/2} = \dfrac{Q_3 - Q_1}{Q_3 + Q_1}$</td></tr>
 <tr><td class="k">outlier fences</td><td>$Q_1 - 1.5\,\text{IQR}$ &nbsp;and&nbsp; $Q_3 + 1.5\,\text{IQR}$</td></tr></table>
 @@boxplot@@
 <p class="nb">Box = $Q_1$ to $Q_3$, line = median; whiskers reach the most extreme <b>non-outliers</b>; values beyond the fences are dots.</p>
@@ -1340,52 +1386,72 @@ my $BODY = <<'BODY';
 <div class="card"><h3>Basic probability &amp; complements <span class="ls">5.1 · 5.3 · 5.8</span></h3>
 <p class="f">$P(A) = \dfrac{n(A)}{n(S)} = \dfrac{\text{favorable}}{\text{total}}, \qquad 0 \le P(A) \le 1$<br>$P(A') = 1 - P(A)$</p>
 @@complement@@
-<p class="nb">$n$ fair coin flips in one given order: $(1/2)^n$. "In any order" → count every arrangement that works.</p>
+<p class="nb">$n$ fair coin flips in one given order: $(1/2)^n$. "In any order" → count every arrangement that works.<br>
+At least one success in $n$ independent trials: $1 - (1 - p)^n$.</p>
 </div>
 <div class="card"><h3>Addition rule — "or" <span class="ls">5.2 · 5.6 · 5.7</span></h3>
 <p class="f">$P(A \cup B) = P(A) + P(B) - P(A \cap B)$<br>mutually exclusive: $P(A \cup B) = P(A) + P(B)$</p>
 @@addition@@
+<p class="nb">Three or more mutually exclusive events: add them all.<br>
+$P(A \cup B \cup C) = P(A) + P(B) + P(C)$.</p>
 <p class="nb"><b>or</b> → $\cup$ → add (minus the overlap). A probability above 1 means an overlap was counted twice.</p>
-</div>
-<div class="card"><h3>Conditional probability &amp; multiplication — "and" <span class="ls">5.4 · 5.5 · 5.7 · 5.8</span></h3>
-<table class="ft">
-<tr><td class="k">conditional</td><td>$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)} = \dfrac{n(A \cap B)}{n(B)}$</td></tr>
-<tr><td class="k">multiplication</td><td>$P(A \cap B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A)$</td></tr>
-<tr><td class="k">independent</td><td>$P(A \cap B) = P(A)\,P(B)$ &nbsp; (with replacement)</td></tr>
-<tr><td class="k">chain (dependent)</td><td>$P(A_1 \cap B_2 \cap C_3) = P(A_1)\,P(B_2 \mid A_1)\,P(C_3 \mid A_1 \cap B_2)$</td></tr></table>
-@@conditional@@
-<p class="nb"><b>Independent ≠ mutually exclusive.</b> Independent: one doesn't affect the other. Mutually exclusive: can't both happen, $P(A\cap B) = 0$. Without replacement → update counts <b>and</b> total.</p>
-</div>
-<div class="card"><h3>Tree diagrams &amp; Bayes' theorem <span class="ls">5.10 · 5.11</span></h3>
-<p class="f">$P(A \mid B) = \dfrac{P(B \mid A)\,P(A)}{P(B)}$<br>$P(B) = P(B \mid A)\,P(A) + P(B \mid A')\,P(A')$ &nbsp; (add the branches that end in $B$)</p>
-@@tree@@
-<p class="nb">Rare condition (1%) + 10% false positives → only ~9% of positive tests are real. Check with counts (e.g. 10,000 people).</p>
 </div>
 <div class="card"><h3>Expected value <span class="ls">5.9</span></h3>
 <p class="f">$E(X) = \sum x\,P(x) = x_1p_1 + x_2p_2 + \dots + x_np_n$</p>
 @@expected@@
 <p class="nb">Total expected over $n$ trials $= n\,E(X)$. Losses go in as <b>negative</b> values; the $p$'s add to 1. $E(X)$ is a long-run average — no single game pays exactly 1.25.</p>
 </div>
+<div class="card"><h3>Conditional probability &amp; multiplication — "and" <span class="ls">5.4 · 5.5 · 5.7 · 5.8</span></h3>
+<table class="ft">
+<tr><td class="k">conditional</td><td>$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)} = \dfrac{n(A \cap B)}{n(B)}$</td></tr>
+<tr><td class="k">multiplication</td><td>$P(A \cap B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A)$</td></tr>
+<tr><td class="k">independent</td><td>$P(A \cap B) = P(A)\,P(B)$ &nbsp; (with replacement)</td></tr>
+<tr><td class="k">chain (dependent)</td><td>$P(A \cap B \cap C) = P(A)\,P(B \mid A)\,P(C \mid A \cap B)$</td></tr></table>
+@@conditional@@
+<p class="nb"><b>Independent ≠ mutually exclusive.</b> Independent: one doesn't affect the other. Mutually exclusive: can't both happen, $P(A\cap B) = 0$. Without replacement → update counts <b>and</b> total.</p>
+<p class="nb">In a two-way table: a <b>conditional</b> probability is divided by its row or column total, a <b>joint</b> one by the grand total. $P(A \mid B)$ and $P(B \mid A)$ are usually different.</p>
+</div>
+<div class="card"><h3>Tree diagrams &amp; Bayes' theorem <span class="ls">5.10 · 5.11</span></h3>
+<p class="f">$P(A \mid B) = \dfrac{P(B \mid A)\,P(A)}{P(B)}$<br>$P(B) = P(B \mid A)\,P(A) + P(B \mid A')\,P(A')$ &nbsp; (add the branches that end in $B$: total probability)</p>
+@@tree@@
+<p class="nb">Rare condition (1%) + 10% false positives → only ~9% of positive tests are real. Check with counts (e.g. 10,000 people).</p>
+</div>
 </div>
 
 <!-- ======================================================= 6 -->
 <h2 class="ch"><span class="num">6</span>Discrete probability distributions</h2>
 <div class="cols">
+<div class="card"><h3>Which distribution? <span class="ls">6.1 · 7.3 · 7.4 · 8.1</span></h3>
+<table class="ft"><tr><th>the question says</th><th>use · find first</th><th>formula</th></tr>
+<tr><td class="k">$x$ successes in $n$ trials</td><td><b>binomial</b> · $n, p$</td><td>${}_nC_x\,p^xq^{\,n-x}$</td></tr>
+<tr><td class="k">first success on trial $x$</td><td><b>geometric</b> · $p$</td><td>$q^{x-1}p$</td></tr>
+<tr><td class="k">$x$ events in an interval</td><td><b>Poisson</b> · $\mu$</td><td>$\mu^xe^{-\mu}/x!$</td></tr>
+<tr><td class="k">equally likely from $a$ to $b$</td><td><b>uniform</b> · $a, b$</td><td>width$\,/(b - a)$</td></tr>
+<tr><td class="k">time until the next event</td><td><b>exponential</b> · $\lambda = 1/\mu$</td><td>$P(X \gt x) = e^{-\lambda x}$</td></tr>
+<tr><td class="k">bell-shaped, measured</td><td><b>normal</b> · $\mu, \sigma$</td><td>$z = (x - \mu)/\sigma$</td></tr></table>
+</div>
+<div class="card"><h3>Mean and variance of any distribution <span class="ls">6.1</span></h3>
+<p class="f">$\mu = \sum x\,P(x), \qquad \sigma^2 = \sum (x - \mu)^2P(x)$</p>
+<p class="f">$\sigma^2 = E(X^2) - \mu^2, \qquad E(X^2) = \sum x^2P(x)$</p>
+<p class="nb">Continuous: $\mu = \int x f(x)\,dx$ and $\sigma^2 = \int x^2f(x)\,dx - \mu^2$. Two coin flips, $X$ = heads: $\sigma^2 = 1.5 - 1^2 = 0.5$.</p>
+</div>
 <div class="card"><h3>Binomial — $x$ successes in $n$ trials <span class="ls">6.1 · 6.2</span></h3>
 <p class="f">$P(X = x) = {}_nC_x\, p^x q^{\,n-x}, \qquad {}_nC_x = \dfrac{n!}{(n-x)!\,x!}, \qquad q = 1 - p$<br>$\mu = np, \qquad \sigma = \sqrt{npq}$</p>
 @@binom@@
-<p class="nb">Fixed $n$, success/failure, independent trials, same $p$. "Exactly" → one term; "at most / at least / fewer than" → add terms (remember $x = 0$).</p>
+<p class="nb">Fixed $n$, success/failure, independent trials, same $p$. "Exactly" → one term; "at most / at least / fewer than" → add terms (remember $x = 0$). At least one: $P(X \ge 1) = 1 - q^n$.</p>
 </div>
 <div class="card"><h3>Geometric — waiting for the first success <span class="ls">6.1 · 6.3</span></h3>
 <table class="ft c"><tr><th>on trial $x$</th><th>by trial $x$</th><th>before $x$</th><th>after $x$</th><th>$x$ or later</th></tr>
 <tr><td>$q^{x-1}p$</td><td>$1 - q^x$</td><td>$1 - q^{x-1}$</td><td>$q^x$</td><td>$q^{x-1}$</td></tr></table>
 <p class="f">$\mu = \dfrac1p, \qquad \sigma^2 = \dfrac{1-p}{p^2}, \qquad \sigma = \dfrac{\sqrt{1-p}}{p}$</p>
 @@geom@@
+<p class="nb">From trial $a$ to trial $b$: $P(a \le X \le b) = q^{a-1} - q^b$.</p>
 </div>
 <div class="card"><h3>Poisson — events in an interval <span class="ls">6.1 · 6.4</span></h3>
 <p class="f">$P(X = x) = \dfrac{\mu^x e^{-\mu}}{x!}, \qquad \dfrac{\mu_2}{\mu_1} = \dfrac{t_2}{t_1}, \qquad \text{mean} = \sigma^2 = \mu,\;\; \sigma = \sqrt\mu$</p>
 @@poisson@@
 <p class="nb">Adjust $\mu$ first whenever the question's interval differs from the given rate. "More than $k$" → $1 - P(X \le k)$.</p>
+<p class="nb">Start with $P(X = 0) = e^{-\mu}$; each next term is $P(x) = P(x - 1)\cdot\mu/x$. For large $n$ and small $p$: binomial ≈ Poisson with $\mu = np$.</p>
 </div>
 <div class="card"><h3>Discrete vs continuous <span class="ls">6.5</span></h3>
 @@disc_cont@@
@@ -1401,7 +1467,9 @@ my $BODY = <<'BODY';
 <tr><td class="k">PDF $f(x)$</td><td>$f(x) \ge 0$, total area $= 1$, probability $=$ area</td></tr>
 <tr><td class="k">one value</td><td>$P(X = a) = 0 \;\Rightarrow\; P(X \lt a) = P(X \le a)$</td></tr>
 <tr><td class="k">CDF $F(x)$</td><td>$F(x) = P(X \le x)$ = area to the left</td></tr>
-<tr><td class="k">right · between</td><td>$P(X \gt x) = 1 - F(x), \qquad P(a \lt X \lt b) = F(b) - F(a)$</td></tr></table>
+<tr><td class="k">with calculus</td><td>$F(x) = \int_{-\infty}^{x} f(t)\,dt, \qquad f(x) = F'(x)$</td></tr>
+<tr><td class="k">right</td><td>$P(X \gt x) = 1 - F(x)$</td></tr>
+<tr><td class="k">between</td><td>$P(a \lt X \lt b) = \int_a^b f(x)\,dx = F(b) - F(a)$</td></tr></table>
 @@pdf_cdf@@
 </div>
 <div class="card"><h3>Uniform $U(a, b)$ <span class="ls">7.3</span></h3>
@@ -1410,15 +1478,17 @@ my $BODY = <<'BODY';
 <tr><td class="k">probability</td><td>$P = \text{base} \times \text{height} = \dfrac{\text{interval width}}{b - a}$</td></tr>
 <tr><td class="k">mean = median</td><td>$\mu = \dfrac{a + b}{2}$</td></tr>
 <tr><td class="k">spread</td><td>$\sigma^2 = \dfrac{(b-a)^2}{12}, \qquad \sigma = \dfrac{b-a}{\sqrt{12}}$</td></tr>
-<tr><td class="k">$k$-th percentile</td><td>$K = a + \dfrac{k}{100}(b - a)$ &nbsp; (outside $[a, b]$ the probability is 0)</td></tr></table>
+<tr><td class="k">$k$-th percentile</td><td>$K = a + \dfrac{k}{100}(b - a)$; &nbsp;outside $[a, b]$: $P = 0$</td></tr></table>
 @@uniform@@
 </div>
 <div class="card"><h3>Exponential — waiting times &amp; lifetimes <span class="ls">7.4</span></h3>
 <table class="ft">
 <tr><td class="k">rate · PDF</td><td>$\lambda = \dfrac1\mu, \qquad f(x) = \lambda e^{-\lambda x}\;\;(x \ge 0), \qquad \sigma = \mu$</td></tr>
 <tr><td class="k">left · right</td><td>$P(X \lt x) = 1 - e^{-\lambda x}, \qquad P(X \gt x) = e^{-\lambda x}$</td></tr>
-<tr><td class="k">between</td><td>$P(a \lt X \lt b) = e^{-\lambda a} - e^{-\lambda b}$</td></tr></table>
+<tr><td class="k">between</td><td>$P(a \lt X \lt b) = e^{-\lambda a} - e^{-\lambda b}$</td></tr>
+<tr><td class="k">$k$-th percentile</td><td>$K = -\dfrac1\lambda\ln\!\left(1 - \dfrac{k}{100}\right), \qquad \text{median} = \dfrac{\ln 2}{\lambda}$</td></tr></table>
 @@expon@@
+<p class="nb"><b>No memory:</b> $P(X \gt s + t \mid X \gt s) = P(X \gt t) = e^{-\lambda t}$. The time already waited does not count. The median is 69% of the mean.</p>
 </div>
 </div>
 
@@ -1428,21 +1498,38 @@ my $BODY = <<'BODY';
 <div class="card"><h3>z-scores &amp; normal probabilities <span class="ls">8.1 · 8.2</span></h3>
 <p class="f">$z = \dfrac{x - \mu}{\sigma}, \qquad x = \mu + z\sigma, \qquad f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}$</p>
 @@zscore@@
-<p class="nb">z-table = <b>left</b> area. Right = 1 − left; between = difference of two lefts. Percentile: area → $z$ → $x$. Count = probability × group size.</p>
+<p class="nb">z-table = <b>left</b> area. Right = 1 − left; between = difference of two lefts. Percentile: area → $z$ → $x$. Count = probability × group size.<br>
+Symmetry: $P(Z \lt -z) = 1 - P(Z \lt z)$.</p>
+<p class="nb">$P(a \lt X \lt b) = \displaystyle\int_{z_a}^{z_b}\frac{1}{\sqrt{2\pi}}e^{-z^2/2}\,dz$ with $z_a = \dfrac{a - \mu}{\sigma}$, $z_b = \dfrac{b - \mu}{\sigma}$. Peak height $\approx 0.399/\sigma$; the curve is steepest (inflection points) at $\mu \pm \sigma$.</p>
 </div>
 <div class="card"><h3>Empirical rule (68 – 95 – 99.7) <span class="ls">8.1 · 8.2</span></h3>
 @@empirical@@
 <p class="nb">Normal data only. Precise values: 68.27 / 95.45 / 99.73 %, per region 34.13 / 13.59 / 2.14 / 0.135 %. For any shape use Chebyshev (9.6).</p>
 </div>
-<div class="card"><h3>Sampling distributions: LLN, CLT, standard error <span class="ls">8.3 · 8.4 · 8.5</span></h3>
+<div class="card"><h3>Law of large numbers <span class="ls">8.3</span></h3>
+@@lln@@
+<p class="nb">$\bar x \to \mu$ as $n$ grows. How fast: $P(|\bar X - \mu| \ge d) \le \dfrac{\sigma^2}{n\,d^2} \to 0$.<br>
+It says nothing about a single trial: the next flip is still 50/50.</p>
+</div>
+<div class="card"><h3>Sampling distributions: CLT, standard error <span class="ls">8.4 · 8.5</span></h3>
 <table class="ft"><tr><th>question about…</th><th>distribution</th><th>z</th></tr>
 <tr><td class="k">one value $x$</td><td>$X \sim N(\mu, \sigma)$</td><td>$\dfrac{x - \mu}{\sigma}$</td></tr>
 <tr><td class="k">mean of $n$ values</td><td>$\bar X \sim N\!\left(\mu, \frac{\sigma}{\sqrt n}\right)$</td><td>$\dfrac{\bar x - \mu}{\sigma/\sqrt n}$</td></tr>
 <tr><td class="k">sum of $n$ values</td><td>$\sum X \sim N(n\mu, \sqrt n\,\sigma)$</td><td>$\dfrac{\sum x - n\mu}{\sqrt n\,\sigma}$</td></tr>
 <tr><td class="k">standard error</td><td>$\sigma_{\bar x} = \dfrac{\sigma}{\sqrt n}$ (population $\sigma$)</td><td>$\text{SE} = \dfrac{s}{\sqrt n}$ (sample $s$)</td></tr></table>
 @@clt@@
-@@lln@@
-<p class="nb">SD = spread of <b>individual values</b>; SE = spread of <b>sample means</b>. SE ∝ $1/\sqrt n$. The LLN says nothing about a single trial — the next flip is still 50/50.</p>
+<p class="nb">SD = spread of <b>individual values</b>; SE = spread of <b>sample means</b>. SE ∝ $1/\sqrt n$.</p>
+<p class="nb">Independent values: $\text{Var}(\bar X) = \dfrac{\sigma^2}{n}$, $\;\text{Var}(\text{sum}) = n\sigma^2$. Normal population → $\bar X$ is exactly normal for every $n$.</p>
+</div>
+<div class="card"><h3>Binomial by the normal curve <span class="ls">8.1 · 9.4</span></h3>
+<p class="f">$\mu = np, \qquad \sigma = \sqrt{npq}, \qquad z = \dfrac{\text{edge} - \mu}{\sigma}$</p>
+<table class="ft"><tr><th>the question says</th><th>area under the curve</th></tr>
+<tr><td class="k">exactly $k$</td><td>from $k - 0.5$ to $k + 0.5$</td></tr>
+<tr><td class="k">at most $k$ · fewer than $k$</td><td>left of $k + 0.5$ · left of $k - 0.5$</td></tr>
+<tr><td class="k">at least $k$ · more than $k$</td><td>right of $k - 0.5$ · right of $k + 0.5$</td></tr>
+<tr><td class="k">from $a$ to $b$ (both count)</td><td>from $a - 0.5$ to $b + 0.5$</td></tr></table>
+@@contcorr@@
+<p class="nb"><b>Continuity correction:</b> a count is a bar of width 1, so the area ends at the edge of the last bar that counts.</p>
 </div>
 </div>
 
@@ -1455,7 +1542,8 @@ my $BODY = <<'BODY';
 <table class="ft c"><tr><th>CL</th><th>90%</th><th>95%</th><th>98%</th><th>99%</th></tr>
 <tr><td class="k">left area</td><td>0.95</td><td>0.975</td><td>0.99</td><td>0.995</td></tr>
 <tr><td class="k">$z$</td><td><b>1.645</b></td><td><b>1.96</b></td><td><b>2.33</b></td><td><b>2.575</b></td></tr></table>
-<p class="nb">Higher confidence → bigger $z$ → <b>wider</b>. Bigger $n$ → <b>narrower</b>. $\alpha = 1 - \text{CL}$, split $\alpha/2$ per tail.</p>
+<p class="nb">Higher confidence → bigger $z$ → <b>wider</b>. Bigger $n$ → <b>narrower</b>. $\alpha = 1 - \text{CL}$, split $\alpha/2$ per tail, so the left area is also $1 - \alpha/2$.<br>
+Back from $z$: $\text{CL} = 2 \times (\text{left area}) - 1$.</p>
 </div>
 <div class="card"><h3>CI for a mean, $\sigma$ unknown (t) <span class="ls">9.3</span></h3>
 <p class="f">$\bar x \pm t_{\nu,\,\alpha/2}\,\dfrac{s}{\sqrt n}, \qquad \nu = n - 1, \qquad \dfrac{\alpha}{2} = \dfrac{1 - \text{CL}}{2}$</p>
@@ -1467,7 +1555,8 @@ my $BODY = <<'BODY';
 <tr><td class="k">estimate</td><td>$\hat p = \dfrac{x}{n}, \;\; \hat q = 1 - \hat p$</td><td class="k">check</td><td>$n\hat p\hat q \ge 10$</td></tr>
 <tr><td class="k">margin of error</td><td>$E = z\sqrt{\dfrac{\hat p\,\hat q}{n}}$</td><td class="k">interval</td><td>$\hat p - E \lt p \lt \hat p + E$</td></tr></table>
 @@prop_ci@@
-<p class="nb">Given an interval: $\hat p$ = its <b>midpoint</b>, $E$ = <b>half its width</b>. The square-root part is the standard error of $\hat p$.</p>
+<p class="nb">Given an interval: $\hat p$ = its <b>midpoint</b>, $E$ = <b>half its width</b>. The square-root part is the standard error of $\hat p$.<br>
+Other common check: $n\hat p \ge 10$ and $n\hat q \ge 10$. One yes/no answer (1 or 0) has $\mu = p$ and $\sigma^2 = pq$, so $\text{SE} = \sqrt{pq/n}$.</p>
 </div>
 <div class="card"><h3>Sample size <span class="ls">9.4 · 9.5</span></h3>
 <p class="f">mean: $n = \dfrac{z^2\sigma^2}{E^2}$ &emsp;&emsp; proportion: $n = \dfrac{z^2\,\hat p\,(1 - \hat p)}{E^2}$</p>
@@ -1478,7 +1567,8 @@ my $BODY = <<'BODY';
 <p class="f">at least $\;1 - \dfrac{1}{k^2}\;$ of <b>any</b> data set lies within $k$ SDs of the mean</p>
 <p class="f">$k = \dfrac{x - \mu}{\sigma}, \qquad k \gt 1$</p>
 @@cheb@@
-<p class="nb">Answers are <b>lower bounds</b> — say "at least". $k = 2$ → 75%, $k = 3$ → 88.9%. Use the empirical rule only when the data are normal.</p>
+<p class="nb">Answers are <b>lower bounds</b> — say "at least". $k = 2$ → 75%, $k = 3$ → 88.9%. Use the empirical rule only when the data are normal.<br>
+Wanted share $c$ → $k = 1/\sqrt{1 - c}$, e.g. 90% → $k = 3.16$.</p>
 </div>
 </div>
 
@@ -1499,17 +1589,31 @@ my $BODY = <<'BODY';
 <tr><td class="k">fail to reject H₀</td><td class="g">correct · $1 - \alpha$</td><td class="o"><b>Type II</b> (missed) · $\beta$</td></tr></table>
 @@errors@@
 <p class="nb">Type I = false positive, Type II = false negative. Which one is worse depends on the real-world consequences.</p>
+<p class="nb">From counts: $\alpha = \dfrac{FP}{FP + TN}$, $\;\beta = \dfrac{FN}{FN + TP}$. Power $1 - \beta$ = sensitivity (recall), $1 - \alpha$ = specificity.</p>
+</div>
+<div class="card"><h3>Finding $\beta$ and the power by hand <span class="ls">10.2</span></h3>
+<p class="f">① cutoff (right-tailed): $\;\bar x_\text{cut} = \mu_0 + z_\alpha\dfrac{\sigma}{\sqrt n}$</p>
+<p class="f">② $\;\beta = P\!\left(Z \lt \dfrac{\bar x_\text{cut} - \mu_\text{true}}{\sigma/\sqrt n}\right), \qquad$ ③ $\;\text{power} = 1 - \beta$</p>
+<p class="nb">$\mu_0 = 100$, true mean 105, $\sigma = 10$, $n = 25$, $\alpha = 0.05$: cutoff 103.29, $\beta = P(Z \lt -0.855) = 0.196$, power 0.804.</p>
 </div>
 <div class="card"><h3>One-sample test statistics <span class="ls">10.4 · 10.5 · 10.7</span></h3>
 <p class="f">$\text{test statistic} = \dfrac{\text{sample value} - \text{value claimed by H}_0}{\text{standard error}}$</p>
 <table class="ft">
 <tr><td class="k">mean, $\sigma$ known or $n \ge 30$</td><td>$z = \dfrac{\bar x - \mu_0}{\sigma/\sqrt n}$ &nbsp; (use $s$ if $\sigma$ unknown)</td></tr>
 <tr><td class="k">mean, $\sigma$ unknown, $n \lt 30$</td><td>$t = \dfrac{\bar x - \mu_0}{s/\sqrt n}$, &nbsp; df $= n - 1$</td></tr>
-<tr><td class="k">proportion</td><td>$z = \dfrac{\hat p - p_0}{\sqrt{p_0 q_0 / n}}$ &nbsp; ($p_0$ from H₀ in the SE)</td></tr></table>
+<tr><td class="k">proportion</td><td>$z = \dfrac{\hat p - p_0}{\sqrt{p_0 q_0 / n}}$ &nbsp; ($p_0$ from H₀ in the SE; check $np_0q_0 \ge 10$)</td></tr></table>
 @@decision@@
 <table class="ft c"><tr><th>$\alpha$</th><th>0.10</th><th>0.05</th><th>0.01</th></tr>
 <tr><td class="k">two-tailed $z$</td><td>±1.645</td><td>±1.96</td><td>±2.576</td></tr>
 <tr><td class="k">one-tailed $z$</td><td>1.28</td><td>1.645</td><td>2.33</td></tr></table>
+</div>
+<div class="card"><h3>Hₐ → critical value → p-value <span class="ls">10.3 · 10.4 · 10.6</span></h3>
+<table class="ft c"><tr><th>sign in Hₐ</th><th>critical value</th><th>reject H₀ if</th><th>p-value</th></tr>
+<tr><td>$\lt$ (left)</td><td>$-z_\alpha$</td><td>$z \lt -z_\alpha$</td><td>$P(Z \lt z)$</td></tr>
+<tr><td>$\gt$ (right)</td><td>$z_\alpha$</td><td>$z \gt z_\alpha$</td><td>$P(Z \gt z)$</td></tr>
+<tr><td>$\ne$ (two)</td><td>$\pm z_{\alpha/2}$</td><td>$|z| \gt z_{\alpha/2}$</td><td>$2P(Z \gt |z|)$</td></tr></table>
+<p class="nb">In the z-table $z_\alpha$ has the left area $1 - \alpha$, and $z_{\alpha/2}$ has $1 - \alpha/2$. A t-test uses the same rows with $t$ and its df.</p>
+<p class="nb"><b>Test ⇔ interval:</b> a two-tailed test at $\alpha$ rejects $\mu_0$ exactly when $\mu_0$ lies outside the $(1 - \alpha)$ confidence interval.</p>
 </div>
 <div class="card"><h3>p-value method <span class="ls">10.6</span></h3>
 @@pvalue@@
@@ -1525,21 +1629,25 @@ my $BODY = <<'BODY';
 <p class="f">$t\ (\text{or } z) = \dfrac{(\bar x_1 - \bar x_2) - (\mu_1 - \mu_2)}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}$ &emsp; Welch: $\text{df} = \dfrac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{(s_1^2/n_1)^2}{n_1 - 1} + \frac{(s_2^2/n_2)^2}{n_2 - 1}}$</p>
 @@se_triangle@@
 <p class="nb">H₀: $\mu_1 = \mu_2$ (difference 0). Small samples → $t$ with Welch df; large → $z$. $SE_{\text{diff}} = \sqrt{SE_1^2 + SE_2^2}$: two sources of chance, so bigger than either.</p>
+<p class="nb">CI for $\mu_1 - \mu_2$: $\;(\bar x_1 - \bar x_2) \pm t_{\alpha/2}\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}$. If 0 is outside, the difference is significant.</p>
 </div>
 <div class="card"><h3>Cohen's d — effect size <span class="ls">11.2</span></h3>
 <p class="f">$d = \dfrac{|\bar x_1 - \bar x_2|}{s_p}, \qquad s_p = \sqrt{\dfrac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}$</p>
 @@cohen@@
-<p class="nb">Equal sample sizes: $s_p = \sqrt{(s_1^2 + s_2^2)/2}$. The test asks <b>whether</b> there is a difference (÷ SE, shrinks with $n$); $d$ asks <b>how big</b> (÷ SD, doesn't). Significant ≠ big.</p>
+<p class="nb">Equal sample sizes: $s_p = \sqrt{(s_1^2 + s_2^2)/2}$. The test asks <b>whether</b> there is a difference (÷ SE, shrinks with $n$); $d$ asks <b>how big</b> (÷ SD, doesn't). Significant ≠ big.<br>
+Equal groups of size $n$: $\;t = d\sqrt{n/2}$.</p>
 </div>
 <div class="card"><h3>Two proportions <span class="ls">11.3</span></h3>
 <p class="f">$\hat p_1 = \dfrac{x_1}{n_1},\;\; \hat p_2 = \dfrac{x_2}{n_2},\;\; \bar p = \dfrac{x_1 + x_2}{n_1 + n_2}, \qquad z = \dfrac{(\hat p_1 - \hat p_2) - 0}{\sqrt{\bar p(1 - \bar p)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$</p>
 @@two_prop@@
 <p class="nb">Pool because H₀ says the rates are equal without saying what they equal. "Fail to reject" = no significant difference found, not "proven equal".</p>
+<p class="nb">CI for $p_1 - p_2$, <b>not</b> pooled: $\;(\hat p_1 - \hat p_2) \pm z\sqrt{\dfrac{\hat p_1(1 - \hat p_1)}{n_1} + \dfrac{\hat p_2(1 - \hat p_2)}{n_2}}$</p>
 </div>
 <div class="card"><h3>Matched / paired samples <span class="ls">11.4</span></h3>
 <p class="f">$\bar x_d = \dfrac{\sum x_d}{n}, \;\; s_d = \sqrt{\dfrac{\sum (x_d - \bar x_d)^2}{n - 1}}, \;\; t = \dfrac{\bar x_d - \mu_d}{s_d/\sqrt n}, \;\; \text{CI: } \bar x_d \pm t\dfrac{s_d}{\sqrt n}$</p>
 @@paired@@
-<p class="nb">Pairing removes person-to-person variation → smaller SE → real effects easier to detect. Match Hₐ to the claim ("reduces" → $\mu_d \lt 0$ when $d$ = after − before).</p>
+<p class="nb">Pairing removes person-to-person variation → smaller SE → real effects easier to detect. Match Hₐ to the claim ("reduces" → $\mu_d \lt 0$ when $d$ = after − before).<br>
+Why it helps: $s_d^2 = s_1^2 + s_2^2 - 2\,\text{cov}(x_1, x_2)$, so a positive covariance makes $s_d$ small.</p>
 </div>
 </div>
 
@@ -1550,18 +1658,25 @@ my $BODY = <<'BODY';
 <p class="f">$\chi^2_k = Z_1^2 + Z_2^2 + \dots + Z_k^2 \quad (Z_i \text{ independent standard normal})$</p>
 <p class="f">$f(x) = \dfrac{x^{k/2 - 1}\,e^{-x/2}}{2^{k/2}\,\Gamma\!\left(\frac{k}{2}\right)}, \quad x > 0 \qquad \mu = k, \quad \sigma^2 = 2k, \quad \sigma = \sqrt{2k}$</p>
 <p class="f">df $= 4$: $\;f(x) = \dfrac{x\,e^{-x/2}}{4}, \qquad P(\chi^2 > x) = e^{-x/2}\left(1 + \dfrac{x}{2}\right)$</p>
+<p class="f">df $= 2$: $\;P(\chi^2 > x) = e^{-x/2}$, so the 5% cutoff is $-2\ln 0.05 = 5.99$</p>
 @@chidist@@
 <p class="nb">$k$ = df. $\Gamma(n) = (n - 1)!$ for whole numbers, $\Gamma\!\left(\tfrac12\right) = \sqrt\pi$. Only $x > 0$ because it is a sum of squares, and it averages $k$ when H₀ is true. In practice read areas from the χ² table.</p>
 </div>
 <div class="card"><h3>Goodness of fit <span class="ls">12.1</span></h3>
 <p class="f">$E = n\,p, \qquad \chi^2 = \sum \dfrac{(O - E)^2}{E}, \qquad \text{df} = k - 1 \;\;(k = \text{categories})$</p>
 @@gof@@
-<p class="nb">Always <b>right-tailed</b>: large $\chi^2$ → the data don't fit the claimed distribution → reject H₀.</p>
+<p class="nb">Always <b>right-tailed</b>: large $\chi^2$ → the data don't fit the claimed distribution → reject H₀.<br>
+Check that every $E \ge 5$. With two categories $\chi^2 = z^2$ (critical values $3.84 = 1.96^2$).</p>
 </div>
 <div class="card"><h3>Test of one variance / SD <span class="ls">12.2</span></h3>
 <p class="f">$\chi^2 = \dfrac{(n - 1)\,s^2}{\sigma_0^2}, \qquad \text{df} = n - 1$</p>
 @@chisq@@
 <p class="nb">If H₀ is true, $s^2/\sigma_0^2 \approx 1$ so $\chi^2 \approx$ df. Tables list <b>right-tail</b> areas: for a left-tailed test look up $1 - \alpha$ and reject only if $\chi^2$ is <b>below</b> it.</p>
+</div>
+<div class="card"><h3>Confidence interval for a variance / SD <span class="ls">12.2</span></h3>
+<p class="f">$\dfrac{(n - 1)s^2}{\chi^2_{\alpha/2}} \le \sigma^2 \le \dfrac{(n - 1)s^2}{\chi^2_{1 - \alpha/2}}, \qquad \text{df} = n - 1$</p>
+@@varci@@
+<p class="nb">The small letters are <b>right-tail</b> areas: the bigger $\chi^2$ value gives the <b>lower</b> end. For $\sigma$ take the roots of both ends. Normal data: $\text{Var}(s^2) = \dfrac{2\sigma^4}{n - 1}$.</p>
 </div>
 <div class="card"><h3>Test of independence (contingency table) <span class="ls">12.3</span></h3>
 <p class="f">$E = \dfrac{\text{row total} \times \text{column total}}{\text{grand total}}, \qquad \chi^2 = \displaystyle\sum_{\text{all cells}} \dfrac{(O - E)^2}{E}$</p>
@@ -1577,17 +1692,30 @@ my $BODY = <<'BODY';
 <div class="card"><h3>Least-squares line <span class="ls">13.1</span></h3>
 <p class="f">$\hat y = mx + b, \qquad m = \dfrac{n\sum xy - \sum x \sum y}{n\sum x^2 - \left(\sum x\right)^2}, \qquad b = \dfrac{\sum y - m\sum x}{n}$</p>
 @@lsq@@
-<p class="nb">Table columns $x, y, xy, x^2$ (and $y^2$ for $r$). Don't round $m$ before computing $b$. Excel: <code>SLOPE</code>, <code>INTERCEPT</code>.</p>
+<p class="nb">Table columns $x, y, xy, x^2$ (and $y^2$ for $r$). Don't round $m$ before computing $b$. Excel: <code>SLOPE</code>, <code>INTERCEPT</code>.<br>
+Normal equations, with residuals $e = y - \hat y$: $\sum e = 0$ and $\sum xe = 0$. The line passes through $(\bar x, \bar y)$.</p>
+</div>
+<div class="card"><h3>Everything from three sums <span class="ls">13.1 – 13.4 · 18.1 · 18.6</span></h3>
+<table class="ft">
+<tr><td class="k">$S_{xx}$</td><td>$\sum(x - \bar x)^2 = \sum x^2 - n\bar x^2 = \sum x^2 - \frac{(\sum x)^2}{n}$</td></tr>
+<tr><td class="k">$S_{xy}$</td><td>$\sum(x - \bar x)(y - \bar y) = \sum xy - n\bar x\bar y = \sum xy - \frac{\sum x\sum y}{n}$</td></tr>
+<tr><td class="k">$S_{yy}$</td><td>as $S_{xx}$, with $y$</td></tr>
+<tr><td class="k">line</td><td>$m = \dfrac{S_{xy}}{S_{xx}} = r\,\dfrac{s_y}{s_x} = \dfrac{\text{cov}(x, y)}{s_x^2}, \qquad b = \bar y - m\bar x$</td></tr>
+<tr><td class="k">covariance</td><td>$\text{cov}(x, y) = \dfrac{S_{xy}}{n - 1}$</td></tr>
+<tr><td class="k">correlation</td><td>$r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}, \qquad r^2 = 1 - \dfrac{\text{SSE}}{S_{yy}}$</td></tr></table>
+<p class="nb">Example data: $S_{xy} = 34$, $S_{xx} = 26$, $S_{yy} = 46$ → $m = 1.308$, $r = 0.983$, $r^2 = 0.967$ (share of the variation in $y$ that the line explains).</p>
 </div>
 <div class="card"><h3>Covariance <span class="ls">13.2</span></h3>
 <p class="f">$\text{cov}(x, y) = \dfrac{\sum (x - \bar x)(y - \bar y)}{n - 1}$ &emsp; (population: ÷ $N$)</p>
 @@cov@@
-<p class="nb">The <b>sign</b> gives the direction; the size depends on the units. Each deviation column sums to 0 — a handy check.</p>
+<p class="nb">The <b>sign</b> gives the direction; the size depends on the units. Each deviation column sums to 0 — a handy check.<br>
+$\text{cov}(x, x) = s_x^2, \quad \text{cov}(ax, by) = ab\,\text{cov}(x, y)$.</p>
 </div>
 <div class="card"><h3>Correlation coefficient $r$ <span class="ls">13.3 · 13.4</span></h3>
 <p class="f">$r = \dfrac{\text{cov}(x, y)}{s_x\,s_y} = \dfrac{n\sum xy - \sum x\sum y}{\sqrt{\left[n\sum x^2 - (\sum x)^2\right]\left[n\sum y^2 - (\sum y)^2\right]}}$</p>
 @@corr@@
-<p class="nb">$-1 \le r \le 1$. Sign = direction, size = strength of the <b>linear</b> link. $r \approx 0$ can still hide a curved relation. Example data: $r = 8.5 / (2.55 \times 3.39) \approx 0.983$. Correlation is not causation.</p>
+<p class="nb">$-1 \le r \le 1$. Sign = direction, size = strength of the <b>linear</b> link. $r \approx 0$ can still hide a curved relation. Example data: $r = 8.5 / (2.55 \times 3.39) \approx 0.983$. Correlation is not causation.<br>
+Also $r = \sum z_xz_y/(n - 1)$: a change of units leaves $r$ alone. $r = \pm1$ only if all points lie on a sloping line.</p>
 </div>
 </div>
 
@@ -1598,21 +1726,26 @@ my $BODY = <<'BODY';
 <p class="f">$\hat y = b_0 + b_1x_1 + b_2x_2 + \dots + b_px_p, \qquad K = p + 1 \text{ coefficients}$</p>
 <p class="f">$\text{SSE} = \sum (y - \hat y)^2 \;(\text{minimised}), \qquad s^2 = \dfrac{\text{SSE}}{n - K}$</p>
 @@mreg@@
-<p class="nb">$b_j$ = change in $\hat y$ when $x_j$ rises by 1 <b>with the other predictors fixed</b>. A category with $g$ levels → $g - 1$ dummies (0/1); the 0 group is the reference. $g$ dummies + intercept = dummy variable trap. Excel: <code>LINEST</code>.</p>
+<p class="nb">$b_j$ = change in $\hat y$ when $x_j$ rises by 1 <b>with the other predictors fixed</b>. A category with $g$ levels → $g - 1$ dummies (0/1); the 0 group is the reference. $g$ dummies + intercept = dummy variable trap. Needs $n \gt K$. Excel: <code>LINEST</code>.</p>
 </div>
 <div class="card"><h3>Interaction &amp; adjustment <span class="ls">14.3</span></h3>
 <p class="f">$\hat y = b_0 + b_1x + b_2z + b_3\,xz \quad\Rightarrow\quad \text{gap}(z{=}1 \text{ vs } 0) = b_2 + b_3x$</p>
 @@interact@@
-<p class="nb">Without $xz$ the lines are parallel (one gap). Leaving out a related predictor can bend a slope (2 → 2.9 in the notes). Adjusting is not proof of cause. Keep $x$ and $z$ when $xz$ is in.</p>
+<p class="nb">Without $xz$ the lines are parallel (one gap). Adjusting is not proof of cause. Keep $x$ and $z$ when $xz$ is in.</p>
+<p class="nb"><b>Predictor $z$ left out:</b> the slope of $x$ becomes $b_1 + b_2\dfrac{S_{xz}}{S_{xx}}$. In the notes $2 + 3(0.3) = 2.9$. No bend if $b_2 = 0$ or $S_{xz} = 0$.</p>
 </div>
 <div class="card"><h3>Partial F-test for nested models <span class="ls">14.4</span></h3>
 <p class="f">$F = \dfrac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}, \qquad \text{df} = (K_F - K_R,\; n - K_F)$</p>
 @@partialf@@
-<p class="nb">Fit both models on the <b>same rows</b>. Right-tailed. One added coefficient: $F = t^2$. Overall F: compare with the mean-only model (SSE = TSS). Excel: <code>F.DIST.RT</code>, <code>F.INV.RT</code>.</p>
+<p class="nb">Fit both models on the <b>same rows</b>. Right-tailed. One added coefficient: $F = t^2$. Excel: <code>F.DIST.RT</code>, <code>F.INV.RT</code>.</p>
+<p class="nb"><b>Overall F</b> (against the mean only): $F = \dfrac{R^2/(K - 1)}{(1 - R^2)/(n - K)}$</p>
 </div>
 <div class="card"><h3>$R^2$, adjusted $R^2$, multicollinearity <span class="ls">14.5 · 14.6</span></h3>
 <p class="f">$R^2 = 1 - \dfrac{\text{SSE}}{\text{TSS}}, \qquad \bar R^2 = 1 - \dfrac{\text{SSE}/(n - K)}{\text{TSS}/(n - 1)}, \qquad \text{VIF}_j = \dfrac{1}{1 - R^2_j}$</p>
 @@vif@@
+<p class="nb">Same thing: $\bar R^2 = 1 - (1 - R^2)\dfrac{n - 1}{n - K}$. It goes up exactly when the partial $F$ of the added terms is above 1.<br>
+$\text{TSS} = \sum(\hat y - \bar y)^2 + \text{SSE}$.</p>
+<p class="nb">$\text{Var}(b_j) = \dfrac{\sigma^2}{S_{jj}}\,\text{VIF}_j$, with $S_{jj} = \sum(x_j - \bar x_j)^2$.</p>
 <p class="nb">$R^2$ never falls when predictors are added (even noise) → use $\bar R^2$ and, above all, test on new data. Example: $R^2 = 1 - 8/58 = 0.862$, $\bar R^2 = 0.807$.</p>
 </div>
 </div>
@@ -1624,16 +1757,25 @@ my $BODY = <<'BODY';
 <p class="f">$\text{Power} = P(\text{reject } {\color{#0072B2}H_0} \mid \text{effect } \Delta \text{ is real}) = 1 - \beta$</p>
 <p class="f">$\text{SE} = \sigma\sqrt{2/n}, \qquad \text{Power} \approx P\!\left(Z > z_{\alpha/2} - d\sqrt{n/2}\right)$</p>
 @@power@@
-<p class="nb">Power ↑ with $n$, $d$, $\alpha$; ↓ with $\sigma$. Example: $\Delta = 2$, $\sigma = 4$, $n = 64$/group → power ≈ 0.81. Power is not the chance the effect is real.</p>
+<p class="nb">Cutoff for the difference: $z_{\alpha/2}\,\text{SE}$. Power ↑ with $n$, $d$, $\alpha$; ↓ with $\sigma$. Example: $\Delta = 2$, $\sigma = 4$, $n = 64$/group → power ≈ 0.81. Power is not the chance the effect is real.</p>
 </div>
 <div class="card"><h3>Effect size &amp; sample size <span class="ls">15.2 · 15.4</span></h3>
 <p class="f">$d = \dfrac{|\Delta|}{\sigma}, \qquad n \approx \dfrac{2\,(z_{\alpha/2} + z_\beta)^2}{d^2} \text{ per group}, \qquad n_\text{recruit} = \left\lceil \dfrac{n}{1 - L} \right\rceil$</p>
 @@ssize@@
-<p class="nb">$z_{0.025} = 1.960$; $z_\beta = 0.842$ (80%), $1.282$ (90%). Formula gives 62.79; exact t-test gives 63.77 → <b>64 per group</b>. Halving $d$ ≈ 4× the sample. Base $d$ on the smallest difference that matters.</p>
+<p class="nb">$z_{0.025} = 1.960$; $z_\beta = 0.842$ (80%), $1.282$ (90%), $1.645$ (95%). Formula gives 62.79; exact t-test gives 63.77 → <b>64 per group</b>. Halving $d$ ≈ 4× the sample. Base $d$ on the smallest difference that matters.<br>
+Overlap of the two normal curves: $2\,\Phi(-d/2)$, still 69% at $d = 0.8$.</p>
+</div>
+<div class="card"><h3>Sample size: which design? <span class="ls">15.3 · 15.4 · 15.5</span></h3>
+<table class="ft">
+<tr><td class="k">two groups</td><td>$n = \dfrac{2(z_{\alpha/2} + z_\beta)^2}{d^2}$ per group, $\;d = \dfrac{|\Delta|}{\sigma}$</td></tr>
+<tr><td class="k">pairs (before / after)</td><td>$n_\text{pairs} = \dfrac{(z_{\alpha/2} + z_\beta)^2}{d^2}$, $\;d = \dfrac{|\Delta|}{\sigma_d}$, $\;\sigma_d^2 = 2\sigma^2(1 - \rho)$</td></tr>
+<tr><td class="k">$n$ is fixed</td><td>smallest effect: $d_\text{min} = (z_{\alpha/2} + z_\beta)\sqrt{\dfrac2n}$, $\;\Delta = d_\text{min}\,\sigma$</td></tr>
+<tr><td class="k">clusters of $m$ units</td><td>$n_\text{eff} = \dfrac{n}{1 + (m - 1)\rho}$ independent units</td></tr></table>
+<p class="nb">$\rho$ = correlation inside a pair or a cluster. Pairs with $\Delta = 2$, $\sigma = 4$, $\rho = 0.75$: formula 16, exact t 18. 50 batches from 5 machines, $\rho = 0.5$: worth only 9.1.</p>
 </div>
 <div class="card"><h3>Power by simulation <span class="ls">15.5</span></h3>
 <p class="f">$\widehat{\text{Power}} = \dfrac{\#\{p &lt; \alpha\}}{B}, \qquad \text{MC SE} = \sqrt{\dfrac{\hat p(1 - \hat p)}{B}}$</p>
-<p class="nb">Generate data under the planned effect, run the <b>whole</b> analysis, count rejections. $B = 10{,}000$, $\hat p = 0.80$ → MC SE ≈ 0.004. "Observed power" after a study adds nothing; report the estimate and its CI.</p>
+<p class="nb">Generate data under the planned effect, run the <b>whole</b> analysis, count rejections. $B = 10{,}000$, $\hat p = 0.80$ → MC SE ≈ 0.004. Runs needed for a chosen MC SE: $B = \dfrac{\hat p(1 - \hat p)}{\text{MC SE}^2}$. "Observed power" after a study adds nothing; report the estimate and its CI.</p>
 </div>
 </div>
 
@@ -1641,9 +1783,11 @@ my $BODY = <<'BODY';
 <h2 class="ch"><span class="num">16</span>P-value pitfalls and multiple testing</h2>
 <div class="cols">
 <div class="card"><h3>Many tests: FWER &amp; FDR <span class="ls">16.1 · 16.2</span></h3>
-<p class="f">$P(\text{at least one false positive}) = 1 - (1 - \alpha)^m, \qquad E(\text{false positives}) = m\alpha$</p>
+<p class="f">$P(\text{at least one false positive}) = 1 - (1 - \alpha)^m$</p>
+<p class="f">$E(\text{number of false positives}) = m\alpha$</p>
 @@famerr@@
-<p class="nb">$1 - 0.95^{20} = 0.642$. FWER: control for confirmatory claims (one false claim is costly). FDR: control for screening many leads.</p>
+<p class="nb">$1 - 0.95^{20} = 0.642$. FWER: control for confirmatory claims (one false claim is costly). FDR: control for screening many leads. Always $\text{FDR} \le \text{FWER}$, equal when all nulls are true.<br>
+The first formula needs independent tests, $m\alpha$ does not.</p>
 </div>
 <div class="card"><h3>Bonferroni &amp; Holm (control FWER) <span class="ls">16.3</span></h3>
 <p class="f">$\text{Bonferroni: } p_i \le \dfrac{\alpha}{m} \;\Leftrightarrow\; \min(1, m p_i) \le \alpha$</p>
@@ -1657,6 +1801,7 @@ my $BODY = <<'BODY';
 <p class="f">$p^\text{BH}_{(k)} = \min\!\big(1, \min_{j \ge k} \tfrac{m}{j}p_{(j)}\big)$</p>
 @@bh@@
 <p class="nb">Step-<b>up</b> (look for the largest $k$). Simulation, 80 nulls + 20 effects: Bonferroni FWER 0.04 / FDR 0.006; BH FWER 0.41 / FDR 0.04 with twice the discoveries.</p>
+<p class="nb"><b>Any dependence</b> (Benjamini–Yekutieli): $\;p_{(k)} \le \dfrac{k}{m}\cdot\dfrac{q}{c}$ with $c = 1 + \tfrac12 + \dots + \tfrac1m$ &nbsp;($m = 5$: $c = 2.283$).</p>
 </div>
 <div class="card"><h3>Hidden multiplicity <span class="ls">16.5</span></h3>
 <ul class="tight">
@@ -1672,23 +1817,33 @@ my $BODY = <<'BODY';
 <h2 class="ch"><span class="num">17</span>ANOVA and ANCOVA</h2>
 <div class="cols">
 <div class="card"><h3>One-way ANOVA <span class="ls">17.1 · 17.2</span></h3>
-<p class="f">$SS_B = \sum n_j(\bar y_j - \bar y)^2, \quad SS_W = \sum\sum (y_{ij} - \bar y_j)^2, \quad SS_T = SS_B + SS_W$</p>
+<p class="f">$SS_B = \sum n_j(\bar y_j - \bar y)^2, \quad SS_W = \sum\sum (y_{ij} - \bar y_j)^2$</p>
+<p class="f">$SS_T = SS_B + SS_W, \qquad MS = \dfrac{SS}{\text{df}}$</p>
 <p class="f">$F = \dfrac{SS_B/(g - 1)}{SS_W/(n_T - g)}, \qquad \text{df} = (g - 1,\; n_T - g)$</p>
 <p class="f">$\eta^2 = \dfrac{SS_B}{SS_T}, \qquad \omega^2 = \dfrac{SS_B - (g - 1)MS_W}{SS_T + MS_W}$</p>
 @@anova@@
-<p class="nb"><span class="b">H₀</span>: all means equal ($n_T$ = total observations); right-tailed. A significant F says <b>some</b> mean differs, not which. Assumes equal variances (else Welch ANOVA). Example: $\eta^2 = 0.842$, $\omega^2 = 0.793$.</p>
+<p class="nb"><span class="b">H₀</span>: all means equal ($n_T$ = total observations); right-tailed. A significant F says <b>some</b> mean differs, not which. Assumes equal variances (else Welch ANOVA). Example: $\eta^2 = 0.842$, $\omega^2 = 0.793$.<br>
+Only $F$ is reported? $\;\eta^2 = \dfrac{(g - 1)F}{(g - 1)F + (n_T - g)}$. Two groups: $F = t^2$.</p>
 </div>
 <div class="card"><h3>Post-hoc comparisons <span class="ls">17.3</span></h3>
 <p class="f">$\text{SE}(\bar y_j - \bar y_k) = \sqrt{MS_W\left(\tfrac{1}{n_j} + \tfrac{1}{n_k}\right)}, \qquad \text{df} = n_T - g$</p>
 <p class="f">$\text{Tukey: } (\bar y_j - \bar y_k) \pm q_{\alpha}(g, n_T - g)\sqrt{\tfrac{MS_W}{n}}$</p>
 @@tukey@@
 <p class="nb">$g(g-1)/2$ pairs → control the family (Tukey for all pairs, or Holm). One pre-planned contrast needs no adjustment.</p>
+<p class="nb"><b>Unequal group sizes</b> (Tukey-Kramer): $\;(\bar y_j - \bar y_k) \pm \dfrac{q}{\sqrt2}\,\text{SE}(\bar y_j - \bar y_k)$.</p>
+<p class="nb"><b>Contrast</b> $L = \sum c_j\bar y_j$ with $\sum c_j = 0$: $\;\text{SE}(L) = \sqrt{MS_W\sum\dfrac{c_j^2}{n_j}}, \;\; t = \dfrac{L}{\text{SE}(L)}$, same df.</p>
 </div>
 <div class="card"><h3>ANCOVA <span class="ls">17.4 · 17.5</span></h3>
 <p class="f">$\hat y = b_0 + b_1x + \tau z \quad (\tau = \text{group gap at the same } x)$</p>
 <p class="f">$R^2_\text{partial} = \dfrac{\text{SSE}_R - \text{SSE}_F}{\text{SSE}_R}$</p>
 @@ancova@@
-<p class="nb">Test $\tau$ with the partial F (covariate-only vs covariate + group). Checks: parallel slopes (else gap $= \tau + \gamma x$), overlap on $x$, covariate measured <b>before</b> treatment.</p>
+<p class="nb">Test $\tau$ with the partial F (covariate-only vs covariate + group). Checks: parallel slopes (else gap $= \tau + \gamma x$), overlap on $x$, covariate measured <b>before</b> treatment. With $\gamma$ the gap is 0 at $x = -\tau/\gamma$.</p>
+</div>
+<div class="card"><h3>ANCOVA by hand (groups A and B) <span class="ls">17.4</span></h3>
+<p class="f">$b_1 = \dfrac{S_{xy,A} + S_{xy,B}}{S_{xx,A} + S_{xx,B}}, \qquad \tau = (\bar y_B - \bar y_A) - b_1(\bar x_B - \bar x_A)$</p>
+<p class="f">$\text{SE}(\tau) = \sqrt{\text{MSE}\left(\dfrac{1}{n_A} + \dfrac{1}{n_B} + \dfrac{(\bar x_B - \bar x_A)^2}{S_{xx,A} + S_{xx,B}}\right)}$</p>
+<p class="f">$\text{MSE} = \dfrac{\text{SSE}_F}{n_T - K_F}, \qquad t = \dfrac{\tau}{\text{SE}(\tau)}, \qquad t^2 = \text{partial } F$</p>
+<p class="nb">The sums $S$ are taken inside each group. Example: $b_1 = 40/20 = 2$, $\tau = -3$, $\text{MSE} = 8/7$, $\text{SE} = 0.676$, $t = -4.44$, and $t^2 = 19.7$.</p>
 </div>
 </div>
 
@@ -1697,18 +1852,22 @@ my $BODY = <<'BODY';
 <div class="cols">
 <div class="card"><h3>Notation &amp; logarithms <span class="ls">18.1</span></h3>
 <p class="f">$\sum x^2 \ne \left(\sum x\right)^2, \qquad \sum (x - \bar x) = 0, \qquad \binom nk = \dfrac{n!}{k!(n - k)!}$</p>
-<p class="f">$\log(ab) = \log a + \log b, \quad \log(a^k) = k\log a, \quad \log\prod p_i = \sum \log p_i$</p>
-<p class="nb">$x = (1, 2, 4)$: $\sum x^2 = 21$, $(\sum x)^2 = 49$. $\log(a + b) \ne \log a + \log b$. Python: <code>x**2</code> squares, <code>x^2</code> does not.</p>
+<p class="f">$\sum c\,x = c\sum x, \qquad \sum c = nc, \qquad \sum(x + y) = \sum x + \sum y$</p>
+<p class="f">$\log(ab) = \log a + \log b, \qquad \log(a/b) = \log a - \log b$</p>
+<p class="f">$\log(a^k) = k\log a, \qquad \log\prod p_i = \sum \log p_i$</p>
+<p class="nb">$x = (1, 2, 4)$: $\sum x^2 = 21$, $(\sum x)^2 = 49$. $\sum xy \ne \sum x\sum y$, $\;\log(a + b) \ne \log a + \log b$. Python: <code>x**2</code> squares, <code>x^2</code> does not.</p>
 </div>
 <div class="card"><h3>Bayes &amp; total probability <span class="ls">18.2</span></h3>
 <p class="f">$P(D \mid F) = \dfrac{P(F \mid D)P(D)}{P(F \mid D)P(D) + P(F \mid D^c)P(D^c)}$</p>
 <p class="nb">Sensor: 10% flawed, flags 90% of flaws and 20% of good parts → $P(\text{flawed} \mid \text{flag}) = 0.09/0.27 = 1/3$ (only 0.043 if 1% flawed). $P(\text{data} \mid H_0) \ne P(H_0 \mid \text{data})$.</p>
 </div>
 <div class="card"><h3>Expectation, variance, CLT <span class="ls">18.3 · 18.4</span></h3>
-<p class="f">$E(aX + bY) = aE(X) + bE(Y)$</p>
+<p class="f">$E(aX + bY + c) = aE(X) + bE(Y) + c$</p>
 <p class="f">$\text{Var}(aX + bY) = a^2\text{Var}X + b^2\text{Var}Y + 2ab\,\text{Cov}(X, Y)$</p>
 <p class="f">$\text{Var}(\bar X) = \dfrac{\sigma^2}{n}, \qquad \bar X \approx N\!\left(\mu, \dfrac{\sigma}{\sqrt n}\right) \text{ for large } n$</p>
-<p class="nb">Var 4, Var 9, Cov 3 → Var$(X - Y) = 7$ (not 13). Zero covariance ≠ independence. LLN: $\bar x \to \mu$. CLT: the <b>mean</b> becomes normal, not the data; no magic $n = 30$.</p>
+<p class="nb">Var 4, Var 9, Cov 3 → Var$(X - Y) = 7$ (not 13). Zero covariance ≠ independence. CLT: the <b>mean</b> becomes normal, not the data; no magic $n = 30$.</p>
+<p class="nb">Correlated values (each pair $\rho$): $\text{Var}(\bar X) = \dfrac{\sigma^2}{n}\,[1 + (n - 1)\rho]$.</p>
+<p class="nb">Skewness fades slowly: $\text{skew}(\bar X) = \text{skew}(X)/\sqrt n$.</p>
 </div>
 <div class="card"><h3>Derivatives &amp; minimising <span class="ls">18.5</span></h3>
 <p class="f">$\dfrac{d}{dx}x^r = r x^{r - 1}, \qquad \dfrac{d}{dx}f(g(x)) = f'(g(x))\,g'(x)$</p>
@@ -1718,11 +1877,14 @@ my $BODY = <<'BODY';
 <div class="card"><h3>Least squares derivation &amp; matrix form <span class="ls">18.6 · 18.7</span></h3>
 <p class="f">$\hat m = \dfrac{S_{xy}}{S_{xx}} = \dfrac{\sum(x - \bar x)(y - \bar y)}{\sum (x - \bar x)^2}, \qquad \hat b = \bar y - \hat m\bar x$</p>
 <p class="f">$\mathbf y = X\boldsymbol\beta + \boldsymbol\varepsilon, \qquad X^\top X\hat{\boldsymbol\beta} = X^\top\mathbf y \;\Rightarrow\; \hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf y$</p>
-<p class="nb">From $\partial\text{SSE}/\partial m = \partial\text{SSE}/\partial b = 0$. Residuals sum to 0 and are uncorrelated with $x$. Example $x = (0,1,2,3)$, $y = (1,2,2,4)$ → $\hat y = 0.9 + 0.9x$, SSE 0.7, $R^2 = 0.853$, $\bar R^2 = 0.779$. Needs full column rank.</p>
+<p class="nb">From $\partial\text{SSE}/\partial m = \partial\text{SSE}/\partial b = 0$. Residuals sum to 0 and are uncorrelated with $x$. Example $x = (0,1,2,3)$, $y = (1,2,2,4)$ → $\hat y = 0.9 + 0.9x$, SSE 0.7, $R^2 = 0.853$, $\bar R^2 = 0.779$.</p>
+<p class="nb">Needs full column rank (no column built from the others). $\text{Var}(\hat m) = \sigma^2/S_{xx}$.<br>
+Inverse for 2 × 2: $\begin{bmatrix}p & q\\ r & s\end{bmatrix}^{-1} = \dfrac{1}{ps - qr}\begin{bmatrix}s & -q\\ -r & p\end{bmatrix}$</p>
 </div>
 <div class="card"><h3>Arrays &amp; reproducibility <span class="ls">18.8</span></h3>
 <p class="f">$\texttt{np.var(x)} = \tfrac{1}{n}\sum(x - \bar x)^2$</p>
 <p class="f">$\texttt{np.var(x, ddof=1)} = \tfrac{1}{n - 1}\sum(x - \bar x)^2 = s^2$</p>
+<p class="nb">The first is too small on average: $E = \dfrac{n - 1}{n}\,\sigma^2$.</p>
 <p class="nb">Shape <code>(experiments, observations)</code>: <code>mean(axis=1)</code> = one mean per experiment. <code>NaN</code> ≠ 0. Seed with <code>np.random.default_rng(123)</code>; rerun from a fresh start.</p>
 </div>
 </div>
@@ -1736,16 +1898,18 @@ my $BODY = <<'BODY';
 <tr><td class="k">one mean, $\sigma$ unknown, $n \lt 30$</td><td>$\bar x \pm t\dfrac{s}{\sqrt n}$</td><td>$t = \dfrac{\bar x - \mu_0}{s/\sqrt n}$</td><td>$t$, df $= n - 1$</td><td>9.3 · 10.5</td></tr>
 <tr><td class="k">one proportion</td><td>$\hat p \pm z\sqrt{\dfrac{\hat p\hat q}{n}}$</td><td>$z = \dfrac{\hat p - p_0}{\sqrt{p_0q_0/n}}$</td><td>normal ($n\hat p\hat q \ge 10$)</td><td>9.4 · 10.7</td></tr>
 <tr><td class="k">two independent means</td><td>$(\bar x_1 - \bar x_2) \pm t\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}$</td><td>$\dfrac{\bar x_1 - \bar x_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}$</td><td>$t$ (Welch df) or $z$</td><td>11.1</td></tr>
-<tr><td class="k">two proportions</td><td>—</td><td>$\dfrac{\hat p_1 - \hat p_2}{\sqrt{\bar p(1-\bar p)(\frac1{n_1} + \frac1{n_2})}}$</td><td>normal, pooled $\bar p$</td><td>11.3</td></tr>
+<tr><td class="k">two proportions</td><td>$(\hat p_1 - \hat p_2) \pm z\sqrt{\frac{\hat p_1\hat q_1}{n_1} + \frac{\hat p_2\hat q_2}{n_2}}$</td><td>$\dfrac{\hat p_1 - \hat p_2}{\sqrt{\bar p(1-\bar p)(\frac1{n_1} + \frac1{n_2})}}$</td><td>normal; $\bar p$ pooled in the test only</td><td>11.3</td></tr>
 <tr><td class="k">paired (before / after)</td><td>$\bar x_d \pm t\dfrac{s_d}{\sqrt n}$</td><td>$t = \dfrac{\bar x_d - \mu_d}{s_d/\sqrt n}$</td><td>$t$, df $= n_{\text{pairs}} - 1$</td><td>11.4</td></tr>
-<tr><td class="k">one variance or SD</td><td>—</td><td>$\chi^2 = \dfrac{(n-1)s^2}{\sigma_0^2}$</td><td>$\chi^2$, df $= n - 1$</td><td>12.2</td></tr>
+<tr><td class="k">one variance or SD</td><td>$\frac{(n-1)s^2}{\chi^2_{\alpha/2}} \le \sigma^2 \le \frac{(n-1)s^2}{\chi^2_{1-\alpha/2}}$</td><td>$\chi^2 = \dfrac{(n-1)s^2}{\sigma_0^2}$</td><td>$\chi^2$, df $= n - 1$</td><td>12.2</td></tr>
 <tr><td class="k">counts vs a claimed split</td><td>—</td><td>$\chi^2 = \sum\dfrac{(O-E)^2}{E}$, $E = np$</td><td>$\chi^2$, df $= k - 1$, right tail</td><td>12.1</td></tr>
 <tr><td class="k">two categorical variables</td><td>—</td><td>$\chi^2$ with $E = \dfrac{\text{row}\times\text{col}}{\text{grand}}$</td><td>$\chi^2$, df $= (r-1)(c-1)$</td><td>12.3</td></tr>
 <tr><td class="k">how big is a difference?</td><td colspan="3">Cohen's $d = |\bar x_1 - \bar x_2| / s_p$ &nbsp;— 0.2 small · 0.5 medium · 0.8 large</td><td>11.2</td></tr>
 <tr><td class="k">three or more means</td><td>Tukey: $(\bar y_j - \bar y_k) \pm q\sqrt{MS_W/n}$</td><td>$F = \dfrac{MS_B}{MS_W}$</td><td>$F$, df $= (g-1, n_T-g)$, right tail</td><td>17.1 – 17.3</td></tr>
+<tr><td class="k">one planned contrast $L = \sum c_j\bar y_j$</td><td>$L \pm t\,\text{SE}(L)$</td><td>$t = \dfrac{L}{\sqrt{MS_W\sum c_j^2/n_j}}$</td><td>$t$, df $= n_T - g$</td><td>17.3</td></tr>
 <tr><td class="k">does a predictor / group help a regression?</td><td>—</td><td>$F = \dfrac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}$</td><td>$F$, df $= (K_F - K_R, n - K_F)$</td><td>14.4 · 17.4</td></tr>
 <tr><td class="k">many tests at once</td><td colspan="3">FWER: Bonferroni $p \le \alpha/m$, Holm $p_{(k)} \le \alpha/(m-k+1)$ &nbsp;·&nbsp; FDR: Benjamini–Hochberg $p_{(k)} \le (k/m)q$</td><td>16.3 · 16.4</td></tr>
 <tr><td class="k">sample size for a two-group test</td><td colspan="3">$n \approx 2(z_{\alpha/2} + z_\beta)^2/d^2$ per group, $d = |\Delta|/\sigma$ (80% power: $z_\beta = 0.842$) — round up, inflate for dropout</td><td>15.4</td></tr>
+<tr><td class="k">sample size for a paired test</td><td colspan="3">$n_\text{pairs} \approx (z_{\alpha/2} + z_\beta)^2/d^2$, $d = |\Delta|/\sigma_d$, $\sigma_d^2 = 2\sigma^2(1 - \rho)$</td><td>15.5</td></tr>
 <tr><td class="k">planning a study</td><td colspan="3">$n = z^2\sigma^2/E^2$ (mean) &nbsp;·&nbsp; $n = z^2\hat p(1-\hat p)/E^2$ (proportion, $\hat p = 0.5$ if unknown) — round up</td><td>9.5</td></tr></table>
 </div>
 BODY

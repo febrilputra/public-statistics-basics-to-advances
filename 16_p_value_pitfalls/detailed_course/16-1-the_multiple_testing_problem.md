@@ -22,6 +22,8 @@
 - One test → 5% risk.
 - Twenty tests → twenty tickets.
 
+**Why exactly 5%?** The p-value is the tail area beyond the test statistic. It is 0.05 or less exactly when the statistic lies beyond the critical value. Under ${\color{#0072B2}H_0}$ the area beyond the critical value is $\alpha = 0.05$, because that is how the critical value was chosen (Lesson 10.6). So $P(p \le 0.05) = 0.05$, and in the same way $P(p \le 0.01) = 0.01$.
+
 **2. The chance of at least one false positive.**
 
 - If $m$ tests are **independent** and all their nulls are true, each one is "not rejected" with probability $0.95$.
@@ -34,10 +36,29 @@ $$P(\text{at least one false positive}) = 1 - (1 - \alpha)^m$$
 - For $m = 20$: $1 - 0.95^{20} = 0.642$.
 - That is nearly a two-in-three chance that something looks "significant" when nothing is going on.
 
+The "1 minus" is the complement rule (Lesson 5.3): either no test gives a false positive, or at least one does. These two chances add to 1.
+
 **3. The expected number of false positives**
 
 - The expected number is simply $m \times \alpha$, here $20 \times 0.05 = 1$.
 - This works even if the tests are dependent, because averages add up regardless (Lesson 18.3).
+
+**Where the expected number comes from.** Give each test a number: $X_i = 1$ if test $i$ is a false positive, and 0 if it is not. The number of false positives is their sum, so we want
+
+$$E(X_1 + X_2 + \dots + X_m).$$
+
+*Step 1. Find the average of one $X_i$.* It is 1 with chance $\alpha$ and 0 with chance $1 - \alpha$:
+
+$$E(X_i) = 1 \times \alpha + 0 \times (1 - \alpha) = \alpha.$$
+
+*Step 2. Add the averages.* The average of a sum is the sum of the averages, related or not (Lesson 18.3):
+
+$$\boxed{E(X_1 + \dots + X_m) = \alpha + \alpha + \dots + \alpha = m\,\alpha}$$
+
+**Why dependence changes one formula and not the other.** Take the extreme case: 20 copies of the same test.
+
+- They are all right or all wrong together. So $P(\text{at least one})$ is only 0.05, not 0.642.
+- The count is 20 with chance 0.05 and 0 with chance 0.95. Its average is $20 \times 0.05 = 1$, the same as before.
 
 ![Left: twenty circles, one per null test, each with its p-value; one circle, test 10 with p = 0.028, is red, the others are light blue. Right: the curve 1 − 0.95^m rising with the number of tests, with points m = 1: 0.050, m = 5: 0.226, m = 10: 0.401, m = 20: 0.642 and m = 50: 0.923](../figures/multiple_testing_problem.png)
 
@@ -85,6 +106,8 @@ A sensor team tests 20 independent settings.
 
 **Step 1: no false positives at all.**
 $$P(\text{none}) = 0.95^{20} = 0.3585$$
+
+Without a power key you can square again and again: $0.95^2 = 0.9025$, $0.95^4 = 0.8145$, $0.95^8 = 0.6634$, $0.95^{16} = 0.4401$. Then $0.95^{20} = 0.95^{16} \times 0.95^4 = 0.4401 \times 0.8145 = 0.3585$.
 
 **Step 2: at least one.**
 $$P(\text{at least one}) = 1 - 0.3585 = 0.6415$$

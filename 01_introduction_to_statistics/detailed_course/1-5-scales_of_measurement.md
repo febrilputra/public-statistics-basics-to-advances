@@ -82,6 +82,38 @@ Excellent (1), Good (2), Satisfactory (3), Bad (4).
 
 > Temperature in **kelvin** is different. It has a true zero (absolute zero), so kelvin is a **ratio** scale.
 
+**Why 60 °F is not twice as hot as 30 °F.** If "twice as hot" were true, it would stay true in another unit. We test this with the formula that turns °F into °C:
+
+$$C = \frac{5}{9}\,(F - 32).$$
+
+*Step 1. Convert 60 °F.*
+
+$$C = \frac{5}{9}\,(60 - 32) = \frac{5}{9} \times 28 \approx 15.6\ °\text{C}$$
+
+*Step 2. Convert 30 °F.*
+
+$$C = \frac{5}{9}\,(30 - 32) = \frac{5}{9} \times (-2) \approx -1.1\ °\text{C}$$
+
+*Step 3. Take the ratio again.*
+
+$$\frac{15.56}{-1.11} \approx -14$$
+
+The ratio was 2 and now it is $-14$. The ratio belongs to the unit and not to the heat, so it has no meaning.
+
+*Step 4. Use the scale with a true zero.* Kelvin is °C plus 273.15:
+
+$$\frac{15.56 + 273.15}{-1.11 + 273.15} = \frac{288.71}{272.04} \approx 1.06$$
+
+So 60 °F is only about 6% hotter than 30 °F.
+
+**Differences do survive.** Subtract two temperatures and the 32 cancels:
+
+$$\frac{5}{9}(60 - 32) - \frac{5}{9}(30 - 32) = \frac{5}{9}(60 - 30) = \frac{5}{9} \times 30 \approx 16.7\ °\text{C}$$
+
+From 60 °F to 90 °F is also a step of 30 °F, so it is also 16.7 °C. Equal differences stay equal.
+
+**Another interval example:** calendar years. 2020 is 20 years after 2000, a real difference. But the year 2000 is not "twice" the year 1000, because year 0 is only a chosen starting point.
+
 ---
 
 ## 4. Ratio scale - everything, including a true zero
@@ -99,6 +131,13 @@ Excellent (1), Good (2), Satisfactory (3), Bad (4).
 
 Other ratio examples: height, weight, distance, time, money, counts.
 
+**Why ratios work here.** Changing the unit of a ratio scale only **multiplies** by a number $k$, and that number cancels:
+
+$$\frac{k\,x_1}{k\,x_2} = \frac{x_1}{x_2}$$
+
+- Example: 90 kg is 3 times 30 kg. In pounds (1 kg ≈ 2.205 lb) it is $198.45 / 66.15 = 3$ again ✓
+- Going from °F to °C also **subtracts** 32. A number that is added or subtracted does not cancel, and that is why the ratio broke.
+
 ---
 
 ## Summary table
@@ -112,3 +151,20 @@ Other ratio examples: height, weight, distance, time, money, counts.
 | True zero starting point | ❌ | ❌ | ❌ | ✅ |
 
 > **Memory aid - "NOIR":** **N**ominal, **O**rdinal, **I**nterval, **R**atio, from the least information to the most.
+
+**How to find the scale of your data.** Ask these questions and stop at the first "no":
+
+1. Do the values have a natural order? No → **nominal** (colour of a car).
+2. Is one step always the same size? No → **ordinal** (1st, 2nd, 3rd place).
+3. Does 0 mean "nothing there"? No → **interval** (temperature in °C). Yes → **ratio** (weight).
+
+**What you may calculate on each scale:**
+
+| Scale | Centre you may use | Why |
+|---|---|---|
+| Nominal | mode | You can only count. "Most people said red" is fine, a middle colour does not exist |
+| Ordinal | mode, median | There is an order, so there is a middle value |
+| Interval | mode, median, mean | A mean needs equal steps, and here the steps are equal |
+| Ratio | mode, median, mean, and also "3 times as much" | There is a true zero |
+
+The mean of ordinal data, such as an average rating of 2.3, is often reported. It silently treats all the steps as equal, so read it with care.

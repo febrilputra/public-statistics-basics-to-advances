@@ -15,6 +15,62 @@ What each distribution looks like:
 - The two continuous ones (bottom) give probability as the area under the curve, and the total area is always 1.
 - The dashed lines mark each mean.
 
+**Words used on this page:**
+
+| Word | Meaning |
+|---|---|
+| **random variable** $X$ | a number that a random experiment gives, e.g. the number of heads. Capital $X$ is the quantity, small $x$ is one value it can take |
+| **trial** | one try, e.g. one coin flip |
+| **success** | the result that we count. It does not have to be good: a defective tire can be the "success" |
+| **discrete** / **continuous** | only separate values (counted) / any value in a range (measured), see Lesson 6.5 |
+| **PDF** $f(x)$ | the height of the curve of a continuous distribution, see Lesson 7.1 |
+
+**Where are the formulas derived?** Binomial: Lesson 6.2. Geometric: Lesson 6.3. Poisson: Lesson 6.4. Uniform: Lesson 7.3. Exponential: Lesson 7.4.
+
+---
+
+## Mean and variance of a distribution
+
+The mean $\mu$ is the expected value (Lesson 5.9). The variance $\sigma^2$ is the average squared distance from the mean. It is the same idea as in Lesson 3.13, but each value is weighted with its probability:
+
+$$\mu = \sum x\,P(x), \qquad \sigma^2 = \sum (x - \mu)^2\,P(x)$$
+
+The standard deviation is $\sigma = \sqrt{\sigma^2}$. It has the same unit as $X$ and says how far a typical result lies from the mean.
+
+**A shorter formula for the variance.** We start from the definition:
+
+$$\sigma^2 = \sum (x - \mu)^2\,P(x)$$
+
+*Step 1. Multiply out the square.* Use $(a - b)^2 = a^2 - 2ab + b^2$:
+
+$$\sigma^2 = \sum (x^2 - 2\mu x + \mu^2)\,P(x).$$
+
+*Step 2. Split into three sums.* $\mu$ is a fixed number, so it can stand in front of a sum:
+
+$$\sigma^2 = \sum x^2\,P(x) - 2\mu\sum x\,P(x) + \mu^2\sum P(x).$$
+
+*Step 3. Use what we know.* The second sum is $\mu$, and all probabilities add up to 1:
+
+$$\sigma^2 = \sum x^2\,P(x) - 2\mu \cdot \mu + \mu^2 \cdot 1.$$
+
+*Step 4. Collect the terms with $\mu^2$.* Write $E(X^2)$ for $\sum x^2\,P(x)$, the mean of the squares:
+
+$$\boxed{\sigma^2 = E(X^2) - \mu^2}$$
+
+**Example - number of heads in two flips.** The table of the distribution:
+
+| $x$ | 0 | 1 | 2 | Sum |
+|---|---|---|---|---|
+| $P(x)$ | $\tfrac14$ | $\tfrac24$ | $\tfrac14$ | 1 |
+| $x\,P(x)$ | 0 | $\tfrac24$ | $\tfrac24$ | $\mu = 1$ |
+| $x^2\,P(x)$ | 0 | $\tfrac24$ | $\tfrac44$ | $E(X^2) = 1.5$ |
+
+$$\sigma^2 = E(X^2) - \mu^2 = 1.5 - 1^2 = 0.5, \qquad \sigma = \sqrt{0.5} \approx 0.71$$
+
+The binomial formulas below give the same with $n = 2$ and $p = q = \tfrac12$: $np = 1$ and $npq = 0.5$ ✓.
+
+For a continuous distribution the sum becomes an integral: $\mu = \int x f(x)\,dx$ and $\sigma^2 = \int x^2 f(x)\,dx - \mu^2$.
+
 ---
 
 ## 1. Binomial distribution

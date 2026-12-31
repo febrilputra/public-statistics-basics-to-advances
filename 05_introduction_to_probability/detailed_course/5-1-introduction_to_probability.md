@@ -13,6 +13,8 @@ This counting formula works when all outcomes are **equally likely**.
 
 $$0 \le P(A) \le 1$$
 
+**Why?** With $N$ possible outcomes, the number of favourable ones is at least 0 and at most $N$. Divide by $N$: the smallest value is $\dfrac{0}{N} = 0$ and the largest is $\dfrac{N}{N} = 1$.
+
 | $P(A)$ | Meaning |
 |---|---|
 | 0 | Impossible, it never happens |
@@ -51,6 +53,13 @@ $S = \{HH, HT, TH, TT\}$, so 4 outcomes.
 $S = \{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}$, so $2^3 = 8$ outcomes.
 
 > In general, flipping $n$ coins gives $2^n$ equally likely outcomes.
+
+**Why $2^n$?** Each new coin splits every path of the tree in two, so the number of outcomes doubles each time: 2, then $2 \cdot 2 = 4$, then $2 \cdot 2 \cdot 2 = 8$. After $n$ coins there are $n$ factors of 2.
+
+**Why must the outcomes be equally likely?** Flip two coins and count the heads. The result is 0, 1 or 2, so you may think that each has probability $\tfrac13$. That is wrong:
+
+- "1 head" happens in two ways, $HT$ and $TH$. "0 heads" and "2 heads" happen in one way each.
+- The four outcomes $HH, HT, TH, TT$ are equally likely, so count those: $P(0) = \tfrac14$, $P(1) = \tfrac24$, $P(2) = \tfrac14$.
 
 ---
 
@@ -99,6 +108,18 @@ Note how:
 
 - "at most 4" includes 4;
 - "greater than 3" leaves 3 out.
+
+**The five phrases, all with the number 4 on one die:**
+
+| Phrase | Symbol | Is 4 included? | Outcomes | Probability |
+|---|---|---|---|---|
+| exactly 4 | $x = 4$ | yes | {4} | $\tfrac16$ |
+| at least 4 (4 or more) | $x \ge 4$ | yes | {4, 5, 6} | $\tfrac36$ |
+| more than 4 | $x > 4$ | no | {5, 6} | $\tfrac26$ |
+| at most 4 (4 or fewer) | $x \le 4$ | yes | {1, 2, 3, 4} | $\tfrac46$ |
+| fewer than 4 | $x < 4$ | no | {1, 2, 3} | $\tfrac36$ |
+
+"At least 4" and "fewer than 4" together are all six faces: $\tfrac36 + \tfrac36 = 1$. So are "more than 4" and "at most 4": $\tfrac26 + \tfrac46 = 1$.
 
 ---
 

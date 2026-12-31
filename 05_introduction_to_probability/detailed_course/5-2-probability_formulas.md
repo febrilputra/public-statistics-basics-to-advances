@@ -18,6 +18,7 @@ The probability of **one** event, regardless of any others:
 
 $$P(A) = \frac{\text{favorable outcomes}}{\text{total outcomes}}$$
 
+- $n(A)$ is the number of elements in $A$. Here $n(A) = 4$ and $n(S) = 9$, and all 9 numbers are equally likely.
 - $P(A) = \tfrac{n(A)}{n(S)} = \tfrac49 \approx 0.444$ (44.4%)
 - $P(B) = \tfrac{n(B)}{n(S)} = \tfrac39 = \tfrac13 \approx 0.333$ (33.3%)
 - $P(C) = \tfrac{n(C)}{n(S)} = \tfrac49 \approx 0.444$ (44.4%)
@@ -33,6 +34,8 @@ $$P(A) = \frac{\text{favorable outcomes}}{\text{total outcomes}}$$
 
 $A \cap B = \varnothing$ (no shared elements), so $A$ and $B$ are **mutually exclusive**.
 
+The symbol $\varnothing$ is the **empty set**, a set with nothing in it.
+
 ---
 
 ## 3. Union probability - $P(A \cup B)$ (addition rule)
@@ -45,6 +48,26 @@ $$\begin{aligned}
 \end{aligned}$$
 
 The subtraction stops the overlap $A \cap B$ from being counted **twice**.
+
+**Where the addition rule comes from.** Start from the counting formula for the union:
+
+$$P(A \cup B) = \frac{n(A \cup B)}{n(S)}$$
+
+*Step 1. Split the union into three separate pieces.* Let $a$ elements be only in $A$, $b$ only in $B$, and $c$ in both. So $c = n(A \cap B)$:
+
+$$n(A \cup B) = a + b + c.$$
+
+*Step 2. Add the two events.* $A$ has $a + c$ elements and $B$ has $b + c$ elements:
+
+$$n(A) + n(B) = (a + c) + (b + c) = a + b + 2c.$$
+
+*Step 3. Take one copy of the overlap away.* The overlap was counted twice, and we need it once:
+
+$$n(A) + n(B) - n(A \cap B) = a + b + c = n(A \cup B).$$
+
+*Step 4. Divide every term by $n(S)$.* Each count becomes a probability:
+
+$$\boxed{P(A \cup B) = P(A) + P(B) - P(A \cap B)}$$
 
 **Mutually exclusive events** can't happen together, so $A \cap B = \varnothing$ and $P(A \cap B) = 0$:
 
@@ -93,12 +116,28 @@ $$\begin{aligned}
 \text{Symbols:}\quad & P(A \cap B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A)
 \end{aligned}$$
 
+The bar $\mid$ is read "given". $P(A \mid B)$ is the probability of $A$ when we already know that $B$ happened (section 5 below).
+
+**Example - $B$ and $C$.** The set $C = \{1, 7, 8, 9\}$ has 4 elements, and 2 of them (7 and 8) are in $B$. So $P(B \mid C) = \tfrac24$:
+
+$$P(B \cap C) = P(B \mid C)\,P(C) = \frac24 \cdot \frac49 = \frac29$$
+
+- The same from the other side: $B$ has 3 elements, and 2 of them are in $C$. So $P(C \mid B)\,P(B) = \tfrac23 \cdot \tfrac39 = \tfrac29$ ✓.
+- **Why multiply?** Of all draws, the part $\tfrac49$ lands in $C$. Of that part, $\tfrac24$ is also in $B$. A part of a part is a product.
+
 **Independent events** (one does not affect the other): $P(A \mid B) = P(A)$ and $P(B \mid A) = P(B)$, so
 
 $$\begin{aligned}
 \text{Words:}\quad & P(A \text{ and } B) = P(A)\,P(B) \\
 \text{Symbols:}\quad & P(A \cap B) = P(A)\,P(B)
 \end{aligned}$$
+
+This is the multiplication rule with $P(A)$ written in the place of $P(A \mid B)$.
+
+**Example - test two pairs with the product.** The events are independent when the product equals $P(\text{both})$.
+
+- $E = \{1, 2, 3\}$ and $F = \{1, 4, 7\}$ share only the 1. The product is $P(E)P(F) = \tfrac39 \cdot \tfrac39 = \tfrac19$, and $P(E \cap F) = \tfrac19$ too. They are **independent**. In $F$, one of 3 numbers is in $E$; in all of $S$, 3 of 9 are. Both are $\tfrac13$, so knowing $F$ tells nothing about $E$.
+- For $B$ and $C$ the product is $\tfrac39 \cdot \tfrac49 = \tfrac{12}{81}$, but $P(B \cap C) = \tfrac29 = \tfrac{18}{81}$. They are **dependent**.
 
 ### Independent or dependent?
 
@@ -114,6 +153,11 @@ $$\begin{aligned}
 - Some books write $P(AB)$ for "**$A$ first, then $B$**" and $P(BA)$ for "**$B$ first, then $A$**". These are **not always equal**.
 - Read the context: are the events **simultaneous**, or does one come **before** the other?
 
+**Example where the order matters.** A bag holds 1 red and 1 blue marble. A red marble is kept when it is drawn. A blue one is put back.
+
+- Red, then blue: $\tfrac12$ for red. Now only the blue one is left, so blue is certain: $\tfrac12 \cdot 1 = \tfrac12$.
+- Blue, then red: $\tfrac12$ for blue. It goes back, so red has $\tfrac12$ again: $\tfrac12 \cdot \tfrac12 = \tfrac14$.
+
 ---
 
 ## 5. Conditional probability - "A given B"
@@ -127,6 +171,14 @@ $$\begin{aligned}
 
 Conditional = joint ÷ marginal.
 
+Lesson 5.4 shows where this formula comes from.
+
+**Example - $B$ given $C$.** We know $P(B \cap C) = \tfrac29$ and $P(C) = \tfrac49$:
+
+$$P(B \mid C) = \frac{P(B \cap C)}{P(C)} = \frac{2/9}{4/9} = \frac24 = \frac12$$
+
+The ninths cancel, because 2 ninths divided by 4 ninths is $2 \div 4$. It is the same $\tfrac24$ that we counted in section 4 ✓.
+
 ---
 
 ## 6. Bayes' theorem
@@ -136,6 +188,12 @@ Replacing $P(A \cap B)$ with $P(B \mid A)\,P(A)$ from the multiplication rule gi
 $$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
 
 It is the conditional probability formula with the joint probability rewritten.
+
+**Example - turn $P(B \mid C)$ around.** We know $P(B \mid C) = \tfrac12$, $P(C) = \tfrac49$ and $P(B) = \tfrac39$. We want $P(C \mid B)$:
+
+$$P(C \mid B) = \frac{P(B \mid C)\,P(C)}{P(B)} = \frac{\frac12 \cdot \frac49}{\frac39} = \frac{2/9}{3/9} = \frac23$$
+
+Check by counting: 2 of the 3 elements of $B$ (7 and 8) are in $C$, so $\tfrac23$ ✓.
 
 ---
 
@@ -154,6 +212,8 @@ The complement is also written $A^c$ (the most common form in textbooks), $\bar 
 - If $P(B) = 0.35$, then $P(B') = 1 - P(B) = 1 - 0.35 = 0.65$, a 65% chance that $B$ does not occur.
 
 This works because the total probability of all outcomes is 1.
+
+In symbols: $A$ and $A'$ have nothing in common, and together they are all of $S$. So the addition rule gives $P(A) + P(A') = P(S) = 1$. Subtract $P(A)$ on both sides.
 
 ---
 

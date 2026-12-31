@@ -33,7 +33,7 @@ The letters are the most confusing part of this lesson, so here they all are in 
 | $\hat p$ ("p-hat"), also written $p'$ ("p-prime") | sample proportion | the fraction of **your sample** that said yes: $\hat p = x/n$ | $584/800 = 0.73$ |
 | $\hat q$ ("q-hat") | proportion of failures | the fraction of your sample that said **no**: $\hat q = 1 - \hat p$ | $0.27$ |
 | CL | confidence level | how sure you want to be, as a decimal | 95% → 0.95 |
-| $z$ | critical value | how many standard errors wide the interval is; depends only on CL | 1.96 |
+| $z$ | critical value | how many standard errors the interval reaches on each side; depends only on CL | 1.96 |
 | $E$ or EBP | margin of error, or "error bound for a proportion" | how far the interval reaches on each side of $\hat p$ | 0.0308 |
 
 > **$p$ vs $\hat p$:** $p$ (no hat) is the true answer for the whole population, which you never actually know. $\hat p$ (with hat) is what your sample gave you. The confidence interval is a range of believable values for $p$, built around $\hat p$.
@@ -88,6 +88,29 @@ That's only allowed when the binomial distribution looks enough like a bell curv
 
 - That happens when the sample is big enough and $\hat p$ isn't too close to 0 or 1.
 - The rule of thumb $n\hat p\hat q \ge 10$ tests this.
+
+**Where does the 10 come from?** The number of yeses has mean $np$ and standard deviation $\sqrt{npq}$ (Lesson 6.2). Almost all of a bell curve lies within 3 standard deviations of its mean. A count cannot be below 0, so the bell curve only fits if
+
+$$np - 3\sqrt{npq} \ge 0.$$
+
+*Step 1. Move the root to the right.*
+
+$$np \ge 3\sqrt{npq}.$$
+
+*Step 2. Square both sides.* Both are positive, so the sign stays:
+
+$$n^2p^2 \ge 9\,npq.$$
+
+*Step 3. Divide by $np$.*
+
+$$np \ge 9q.$$
+
+*Step 4. Make it simple.* $q$ is at most 1, so $np \ge 9$ is always enough. Rounded up to be safe:
+
+$$\boxed{np \ge 10}$$
+
+- A count cannot be above $n$ either. The same steps with $p$ and $q$ swapped give $nq \ge 10$.
+- The rule $npq \ge 10$ is a little stricter. $q$ is below 1, so $np$ is larger than $npq$, and so is $nq$. If $npq \ge 10$, both are above 10.
 
 > Many textbooks use a slightly different check: $n\hat p \ge 10$ **and** $n\hat q \ge 10$, meaning at least 10 yeses and at least 10 noes. Use whichever your course uses.
 
@@ -144,6 +167,28 @@ $$E = z \times \underbrace{\sqrt{\frac{\hat p\,\hat q}{n}}}_{\text{standard erro
 - The square-root part is the **standard error**: roughly how much $\hat p$ would vary if you repeated the survey with different random people.
 - $z$ sets how many standard errors you allow on each side. More confidence means a bigger $z$ and a wider interval.
 - A bigger $n$ makes the standard error smaller, because larger samples are more reliable. That gives a narrower interval.
+
+**The standard error of a proportion.** Write 1 for each yes and 0 for each no. Then $\hat p$ is the average of $n$ numbers:
+
+$$\hat p = \frac{x}{n} = \frac{\text{sum of the 1s and 0s}}{n}.$$
+
+*Step 1. Find the mean of one answer.* It is 1 with probability $p$ and 0 with probability $q = 1 - p$:
+
+$$\mu = 1 \cdot p + 0 \cdot q = p.$$
+
+*Step 2. Find the variance of one answer.* Average the squared distances from $p$. A yes lies $1 - p = q$ away, a no lies $p$ away:
+
+$$\sigma^2 = q^2 \cdot p + p^2 \cdot q = pq\,(q + p) = pq.$$
+
+*Step 3. Go to the average of $n$ answers.* The standard error of a mean is $\sigma/\sqrt n$ (Lesson 8.4):
+
+$$\text{SE} = \frac{\sigma}{\sqrt n} = \frac{\sqrt{pq}}{\sqrt n} = \sqrt{\frac{pq}{n}}.$$
+
+*Step 4. Replace the unknown $p$ by $\hat p$.*
+
+$$\boxed{\text{SE} \approx \sqrt{\frac{\hat p\,\hat q}{n}}}$$
+
+- So a proportion is a mean, and the interval $\hat p \pm z \times \text{SE}$ follows from the same steps as in Lesson 9.1.
 
 For why $\hat p\hat q$ appears here, see "The logic behind the formulas" in Lesson 9.5.
 

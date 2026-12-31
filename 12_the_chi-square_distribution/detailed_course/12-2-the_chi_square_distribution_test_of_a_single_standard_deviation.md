@@ -34,12 +34,52 @@ $$\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2} = \sum \left(\frac{x - \bar x}{\sigma_0
 
 - That is a **sum of squared z-scores**, just like in Lesson 12.1.
 - It follows the χ² distribution, provided the population is roughly normal.
+- "Roughly normal" matters more here than in a test of a mean. The central limit theorem does not repair it, so look at a histogram first.
 
 **3. Why df $= n - 1$?**
 
 - The deviations $x - \bar x$ always add up to 0.
 - Once you know $n - 1$ of them, the last one is forced.
 - This is the same reason that df $= k - 1$ in Lesson 12.1.
+
+**Where the lost degree of freedom goes.** With the true mean $\mu$ we would have $n$ squared z-scores. We start from their sum of squares and split each gap in two, through $\bar x$:
+
+$$\sum (x - \mu)^2 = \sum \big[(x - \bar x) + (\bar x - \mu)\big]^2.$$
+
+*Step 1. Expand the square.* $\bar x - \mu$ is the same number for every $x$, so it can go in front of the sums:
+
+$$\sum (x - \mu)^2 = \sum (x - \bar x)^2 + 2(\bar x - \mu)\sum (x - \bar x) + n(\bar x - \mu)^2.$$
+
+*Step 2. Remove the middle term.* The deviations from the sample mean add up to 0:
+
+$$\sum (x - \mu)^2 = \sum (x - \bar x)^2 + n(\bar x - \mu)^2.$$
+
+*Step 3. Divide by $\sigma^2$.* In the last term, $\frac{n(\bar x - \mu)^2}{\sigma^2} = \left(\frac{\bar x - \mu}{\sigma/\sqrt n}\right)^2$:
+
+$$\sum \left(\frac{x - \mu}{\sigma}\right)^2 = \sum \left(\frac{x - \bar x}{\sigma}\right)^2 + \left(\frac{\bar x - \mu}{\sigma/\sqrt n}\right)^2.$$
+
+*Step 4. Count the squared z-scores.* The left side has $n$ of them. The last term is the z-score of the mean, squared, so it takes 1. What is left for our χ² is
+
+$$\boxed{\text{df} = n - 1}$$
+
+**One thing we do not prove.** For normal data the two terms on the right are independent. That makes the count in Step 4 exact, but the proof is beyond this course.
+
+**What this says about $s^2$.** A χ² with $n - 1$ df has mean $n - 1$ and variance $2(n - 1)$ (Lesson 12.1). We start from the formula, solved for $s^2$:
+
+$$s^2 = \frac{\sigma^2}{n - 1}\,\chi^2.$$
+
+*Step 1. Take the average.*
+
+$$E[s^2] = \frac{\sigma^2}{n - 1}\,(n - 1) = \sigma^2.$$
+
+*Step 2. Take the variance.* A constant in front comes out squared (Lesson 11.1):
+
+$$\boxed{\text{Var}(s^2) = \frac{\sigma^4}{(n - 1)^2}\cdot 2(n - 1) = \frac{2\sigma^4}{n - 1}}$$
+
+**In words.** Step 1 is the reason for dividing by $n - 1$ in the sample variance: on average it hits $\sigma^2$ exactly. Step 2 says that $s^2$ becomes steadier when $n$ grows.
+
+**Back to the example.**
+
 - When ${\color{#0072B2}H_0}$ is true, χ² averages about df.
 - Here that's 19, and we got 12.23: lower than usual, but is it low enough?
 
@@ -47,6 +87,7 @@ $$\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2} = \sum \left(\frac{x - \bar x}{\sigma_0
 
 - Even when $\sigma$ really is 8.6, samples of 20 give a range of $s$ values: about 90% fall between 6.3 and 10.8.
 - To land in the lowest 5%, $s$ would have to be below 6.28 (that is, χ² below 10.117).
+- How to get 6.28: solve $\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2}$ for $s$. That gives $s = \sigma_0\sqrt{\dfrac{\chi^2}{n - 1}} = 8.6\sqrt{\dfrac{10.117}{19}} = 6.28$. The upper end is $8.6\sqrt{\dfrac{30.14}{19}} = 10.8$.
 - Our $s = 6.9$ isn't low enough.
 
 **4. The curve is not symmetric.**
@@ -104,6 +145,17 @@ That's why it follows the χ² distribution, with df $= n - 1$.
 | $\sigma^2 > \sigma_0^2$ | Right-tailed | $\chi^2 >$ critical value, with right-tail area $\alpha$ |
 | $\sigma^2 \ne \sigma_0^2$ | Two-tailed | both tails, $\alpha/2$ each |
 
+**All three cases with df = 19 and $\alpha = 0.05$.** Suppose the same sample ($\chi^2 = 12.23$, worked out below) were used for each question:
+
+| Question | Look up right-tail area | Critical value(s) | Decision for $\chi^2 = 12.23$ |
+|---|---|---|---|
+| Is $\sigma$ smaller? | 0.95 | 10.117 | not below 10.117: fail to reject |
+| Is $\sigma$ bigger? | 0.05 | 30.144 | not above 30.144: fail to reject |
+| Is $\sigma$ different? | 0.975 and 0.025 | 8.907 and 32.852 | between the two: fail to reject |
+
+- The distances from 19 are not equal: $19 - 8.907 = 10.1$, but $32.852 - 19 = 13.9$. That is the skew.
+- In Excel: `=CHISQ.INV.RT(0.95, 19)` gives 10.117.
+
 ---
 
 ## Example - is the spread of exam scores smaller?
@@ -136,6 +188,30 @@ $$\chi^2 = \frac{(n - 1)\,s^2}{\sigma_0^2} = \frac{19 \times 6.9^2}{8.6^2} = \fr
 - **Fail to reject ${\color{#0072B2}H_0}$.**
 
 At the 5% level the sample does not provide enough evidence that the standard deviation is less than 8.6.
+
+**With a p-value.** Left-tailed, so it is the area to the left of 12.23: `=CHISQ.DIST(12.23, 19, TRUE)` gives $0.124$. If $\sigma$ really is 8.6, about 1 sample in 8 has a spread this small or smaller. That is not rare enough.
+
+**A 95% interval for $\sigma$.** The sample can also say which values of $\sigma$ are possible. We start from the middle 95% of the χ² curve with df = 19:
+
+$$8.907 \le \frac{(n - 1)s^2}{\sigma^2} \le 32.852.$$
+
+*Step 1. Put in the sample.* $(n - 1)s^2 = 19 \times 47.61 = 904.59$:
+
+$$8.907 \le \frac{904.59}{\sigma^2} \le 32.852.$$
+
+*Step 2. Turn all parts upside down.* For positive numbers this turns the inequality signs around:
+
+$$\frac{1}{32.852} \le \frac{\sigma^2}{904.59} \le \frac{1}{8.907}.$$
+
+*Step 3. Multiply by 904.59.*
+
+$$27.5 \le \sigma^2 \le 101.6.$$
+
+*Step 4. Take the roots.*
+
+$$\boxed{5.2 \le \sigma \le 10.1}$$
+
+**What it says.** The claimed 8.6 is inside, so it stays possible. Note that the **bigger** χ² value gives the **lower** end, because $\sigma^2$ is at the bottom of the fraction. The interval is not centred on $s = 6.9$, because the χ² curve is skewed.
 
 ![Chi-square curves for several degrees of freedom, and a left-tailed test with df 19](../figures/chi_square_shapes_and_variance_test.png)
 

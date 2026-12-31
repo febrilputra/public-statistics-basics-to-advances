@@ -23,6 +23,9 @@ Every function has the same pattern: type `=`, the function name, then select th
 | Range | `=MAX(A2:A20)-MIN(A2:A20)` | 47 |
 
 `MIN` and `MAX` are especially useful with large data sets (thousands of rows) where you can't spot the extremes by eye.
+- `A2:A20` means "all cells from A2 down to A20". That is $20 - 2 + 1 = 19$ cells.
+- If two values are tied for the mode, `MODE` shows only one of them. `MODE.MULT` lists all of them.
+- What each number means is explained in Lesson 3.2.
 
 ---
 
@@ -34,6 +37,9 @@ Every function has the same pattern: type `=`, the function name, then select th
 | Variance | `=VAR.S(A2:A20)` | `=VAR.P(A2:A20)` |
 
 Variance = SD², so if the SD is in cell `E10`, then `=E10^2` gives the same value as `VAR.S`.
+
+- With the result above: $12.46^2 \approx 155.3$, so the sample variance is about 155.
+- `.S` divides by $n - 1 = 18$ and `.P` divides by $n = 19$. So `.P` is always a little smaller: $12.46 \times \sqrt{\dfrac{18}{19}} \approx 12.13$. Lesson 3.11 explains the difference.
 
 ---
 
@@ -50,6 +56,30 @@ Newer versions also have `QUARTILE.INC` (same as `QUARTILE`) and `QUARTILE.EXC`,
 | 2 | $Q_2$, 50th percentile | median | 84 |
 | 3 | $Q_3$, 75th percentile | | 88.5 |
 | 4 | 100th percentile | maximum | 99 |
+
+**How Excel finds a quartile.** `QUARTILE` and `PERCENTILE` sort the data, go to one position in the list, and read the value there. For the decimal $p$ (0.25 for $Q_1$) the position is
+
+$$\text{position} = 1 + (n - 1)\,p.$$
+
+Why: $p = 0$ must give position 1 (the minimum) and $p = 1$ must give position $n$ (the maximum). There are $n - 1$ steps between them, and you walk the part $p$ of these steps.
+
+*Step 1. Use it on a small list.* Take 2, 3, 5, 5, 7, 8, 9, 10, 12 from Lesson 3.1, with $n = 9$, and look for $Q_1$:
+
+$$\text{position} = 1 + (9 - 1)(0.25) = 1 + 2 = 3$$
+
+The 3rd value is 5, so $Q_1 = 5$.
+
+*Step 2. A position between two values.* Now look for the 90th percentile:
+
+$$\text{position} = 1 + (9 - 1)(0.9) = 1 + 7.2 = 8.2$$
+
+*Step 3. Go 0.2 of the way.* The 8th value is 10 and the 9th value is 12:
+
+$$\boxed{10 + 0.2 \times (12 - 10) = 10.4}$$
+
+- `QUARTILE.EXC` uses the position $(n + 1)\,p$ instead. For $Q_1$ this is $10 \times 0.25 = 2.5$, halfway between 3 and 5, so $Q_1 = 4$.
+- For this list, the two answers 5 and 4 are the two conventions of Lesson 3.1: the median 7 counted in both halves, or left out of both.
+- In the video, $n = 19$. $Q_3$ is at position $1 + 18(0.75) = 14.5$, halfway between the 14th and the 15th score. That is why it can be 88.5 although all the scores are whole numbers.
 
 ---
 

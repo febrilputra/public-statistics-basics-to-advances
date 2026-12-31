@@ -78,6 +78,31 @@ Here $f_k$ is the number of X's above $k$ cars.
 
 There are **107 cars** in the community.
 
+**(g) How many cars does a person own on average?** Divide all the cars by all the people:
+
+$$\bar x = \frac{\sum x f}{\sum f} = \frac{107}{39} \approx 2.74$$
+
+Nobody owns 2.74 cars. It is the equal share: if all the cars were divided evenly, each person would have 2.74.
+
+**(h) What is the median?** With $n = 39$ the middle position is $\dfrac{n + 1}{2} = \dfrac{40}{2} = 20$. Add the X's from the left: $7$, then $7 + 8 = 15$, then $15 + 6 = 21$. The 20th X is above 2, so the median is **2 cars**.
+
+**A faster way for (b).** "At least two" is everybody except those with 0 or 1 car:
+
+$$\#(x \ge 2) = n - f_0 - f_1 = 39 - 7 - 8 = 24$$
+
+This is the same answer as before ✓
+
+**The four phrases side by side,** with the number 3:
+
+| Words | Symbol | Is 3 counted? | People |
+|---|---|:---:|---:|
+| at most 3 | $x \le 3$ | yes | $7 + 8 + 6 + 5 = 26$ |
+| fewer than 3 | $x < 3$ | no | $7 + 8 + 6 = 21$ |
+| at least 3 | $x \ge 3$ | yes | $5 + 3 + 4 + 3 + 2 + 1 = 18$ |
+| more than 3 | $x > 3$ | no | $3 + 4 + 3 + 2 + 1 = 13$ |
+
+Check: "at most 3" and "more than 3" together are everybody, $26 + 13 = 39$ ✓
+
 ---
 
 ## Key takeaways

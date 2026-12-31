@@ -1,0 +1,184 @@
+{
+"9-1-z_scores_confidence_intervals_and_margin_of_error": [
+{
+"name": "Where the interval comes from",
+"q": "<p><strong>Where the interval comes from.</strong> The sample mean follows a normal curve with mean <math><mrow><mi>μ</mi></mrow></math> and standard deviation <math><mrow><mi>σ</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></math> (Lesson 8.4). So its z-score is a standard normal value:</p>\n<p><math display=\"block\"><mrow><mi>Z</mi><mo>=</mo><mfrac><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Mark the middle area.",
+"<p>Choose <math><mrow><mi>z</mi></mrow></math> so that the area between <math><mrow><mo>−</mo><mi>z</mi></mrow></math> and <math><mrow><mo>+</mo><mi>z</mi></mrow></math> is the confidence level CL, for example 0.95. Then with probability CL</p>\n<p><math display=\"block\"><mrow><mo>−</mo><mi>z</mi><mo>&lt;</mo><mfrac><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo>&lt;</mo><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Multiply all three parts by <math><mrow><mi>σ</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></math>.",
+"<p>It is positive, so the signs <math><mrow><mo>&lt;</mo></mrow></math> stay:</p>\n<p><math display=\"block\"><mrow><mo>−</mo><mi>z</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>&lt;</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><mo>&lt;</mo><mi>z</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Take <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math> away from all three parts.",
+"<p>This leaves <math><mrow><mo>−</mo><mi>μ</mi></mrow></math> alone in the middle:</p>\n<p><math display=\"block\"><mrow><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>z</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>&lt;</mo><mo form=\"prefix\">−</mo><mi>μ</mi><mo>&lt;</mo><mo form=\"prefix\">−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>+</mo><mi>z</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Multiply by <math><mrow><mo>−</mo><mn>1</mn></mrow></math>.",
+"<p>This turns every <math><mrow><mo>&lt;</mo></mrow></math> into <math><mrow><mo>&gt;</mo></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>+</mo><mi>z</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>&gt;</mo><mi>μ</mi><mo>&gt;</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>z</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Write it from small to large.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>z</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>&lt;</mo><mi>μ</mi><mo>&lt;</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>+</mo><mi>z</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>In words: if <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math> is less than one EBM away from <math><mrow><mi>μ</mi></mrow></math>, then <math><mrow><mi>μ</mi></mrow></math> is less than one EBM away from <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math>. We know <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math>, so we draw the interval around it.</li>\n<li>The random part is <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math>, not <math><mrow><mi>μ</mi></mrow></math>. The true mean stays where it is, and the interval moves from sample to sample.</li>\n</ul>"
+]
+]
+}
+],
+"9-2-how_to_find_the_z_score_given_the_confidence_intervals": [
+{
+"name": "From z back to the confidence level",
+"q": "<p><strong>From z back to the confidence level.</strong> Sometimes <math><mrow><mi>z</mi></mrow></math> is given, for example <math><mrow><mi>z</mi><mo>=</mo><mn>1.5</mn></mrow></math>, and we want CL. Start from the same equation:</p>\n<p><math display=\"block\"><mrow><mtext>left&nbsp;area</mtext><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mtext>CL</mtext></mrow><mn>2</mn></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Multiply by 2.",
+"<p><math display=\"block\"><mrow><mn>2</mn><mo>×</mo><mtext>left&nbsp;area</mtext><mo>=</mo><mn>1</mn><mo>+</mo><mtext>CL</mtext><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Take 1 away.",
+"<p><math display=\"block\"><mrow><mtext>CL</mtext><mo>=</mo><mn>2</mn><mo>×</mo><mtext>left&nbsp;area</mtext><mo>−</mo><mn>1.</mn></mrow></math></p>"
+],
+[
+"Put in the table value.",
+"<p>For <math><mrow><mi>z</mi><mo>=</mo><mn>1.5</mn></mrow></math> the left area is 0.93319:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>CL</mtext><mo>=</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>0.93319</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>1</mn><mo>=</mo><mn>0.86638</mn><mo>≈</mo><mn>86.6</mn><mi mathvariant=\"normal\">%</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>Quick check with a known value: <math><mrow><mi>z</mi><mo>=</mo><mn>1.96</mn></mrow></math> gives <math><mrow><mn>2</mn><mo stretchy=\"false\">(</mo><mn>0.975</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>1</mn><mo>=</mo><mn>0.95</mn></mrow></math> ✓.</p>"
+]
+]
+}
+],
+"9-4-finding_a_confidence_interval_of_a_population_proportion": [
+{
+"name": "Where does the 10 come from?",
+"q": "<p><strong>Where does the 10 come from?</strong> The number of yeses has mean <math><mrow><mi>n</mi><mi>p</mi></mrow></math> and standard deviation <math><mrow><msqrt><mrow><mi>n</mi><mi>p</mi><mi>q</mi></mrow></msqrt></mrow></math> (Lesson 6.2). Almost all of a bell curve lies within 3 standard deviations of its mean. A count cannot be below 0, so the bell curve only fits if</p>\n<p><math display=\"block\"><mrow><mi>n</mi><mi>p</mi><mo>−</mo><mn>3</mn><msqrt><mrow><mi>n</mi><mi>p</mi><mi>q</mi></mrow></msqrt><mo>≥</mo><mn>0.</mn></mrow></math></p>",
+"s": [
+[
+"Move the root to the right.",
+"<p><math display=\"block\"><mrow><mi>n</mi><mi>p</mi><mo>≥</mo><mn>3</mn><msqrt><mrow><mi>n</mi><mi>p</mi><mi>q</mi></mrow></msqrt><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Square both sides.",
+"<p>Both are positive, so the sign stays:</p>\n<p><math display=\"block\"><mrow><msup><mi>n</mi><mn>2</mn></msup><msup><mi>p</mi><mn>2</mn></msup><mo>≥</mo><mn>9</mn><mtext> </mtext><mi>n</mi><mi>p</mi><mi>q</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><mi>n</mi><mi>p</mi></mrow></math>.",
+"<p><math display=\"block\"><mrow><mi>n</mi><mi>p</mi><mo>≥</mo><mn>9</mn><mi>q</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Make it simple.",
+"<p><math><mrow><mi>q</mi></mrow></math> is at most 1, so <math><mrow><mi>n</mi><mi>p</mi><mo>≥</mo><mn>9</mn></mrow></math> is always enough. Rounded up to be safe:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>n</mi><mi>p</mi><mo>≥</mo><mn>10</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>A count cannot be above <math><mrow><mi>n</mi></mrow></math> either. The same steps with <math><mrow><mi>p</mi></mrow></math> and <math><mrow><mi>q</mi></mrow></math> swapped give <math><mrow><mi>n</mi><mi>q</mi><mo>≥</mo><mn>10</mn></mrow></math>.</li>\n<li>The rule <math><mrow><mi>n</mi><mi>p</mi><mi>q</mi><mo>≥</mo><mn>10</mn></mrow></math> is a little stricter. <math><mrow><mi>q</mi></mrow></math> is below 1, so <math><mrow><mi>n</mi><mi>p</mi></mrow></math> is larger than <math><mrow><mi>n</mi><mi>p</mi><mi>q</mi></mrow></math>, and so is <math><mrow><mi>n</mi><mi>q</mi></mrow></math>. If <math><mrow><mi>n</mi><mi>p</mi><mi>q</mi><mo>≥</mo><mn>10</mn></mrow></math>, both are above 10.</li>\n</ul>\n<blockquote>\n<p>Many textbooks use a slightly different check: <math><mrow><mi>n</mi><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>≥</mo><mn>10</mn></mrow></math> <strong>and</strong> <math><mrow><mi>n</mi><mover accent=\"true\"><mi>q</mi><mo>^</mo></mover><mo>≥</mo><mn>10</mn></mrow></math>, meaning at least 10 yeses and at least 10 noes. Use whichever your course uses.</p>\n</blockquote>"
+]
+]
+},
+{
+"name": "The standard error of a proportion",
+"q": "<p><strong>The standard error of a proportion.</strong> Write 1 for each yes and 0 for each no. Then <math><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover></mrow></math> is the average of <math><mrow><mi>n</mi></mrow></math> numbers:</p>\n<p><math display=\"block\"><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mi>x</mi><mi>n</mi></mfrac><mo>=</mo><mfrac><mtext>sum&nbsp;of&nbsp;the&nbsp;1s&nbsp;and&nbsp;0s</mtext><mi>n</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find the mean of one answer.",
+"<p>It is 1 with probability <math><mrow><mi>p</mi></mrow></math> and 0 with probability <math><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>p</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>μ</mi><mo>=</mo><mn>1</mn><mo>⋅</mo><mi>p</mi><mo>+</mo><mn>0</mn><mo>⋅</mo><mi>q</mi><mo>=</mo><mi>p</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Find the variance of one answer.",
+"<p>Average the squared distances from <math><mrow><mi>p</mi></mrow></math>. A yes lies <math><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mo>=</mo><mi>q</mi></mrow></math> away, a no lies <math><mrow><mi>p</mi></mrow></math> away:</p>\n<p><math display=\"block\"><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><msup><mi>q</mi><mn>2</mn></msup><mo>⋅</mo><mi>p</mi><mo>+</mo><msup><mi>p</mi><mn>2</mn></msup><mo>⋅</mo><mi>q</mi><mo>=</mo><mi>p</mi><mi>q</mi><mtext> </mtext><mo stretchy=\"false\">(</mo><mi>q</mi><mo>+</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>p</mi><mi>q</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Go to the average of <math><mrow><mi>n</mi></mrow></math> answers.",
+"<p>The standard error of a mean is <math><mrow><mi>σ</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></math> (Lesson 8.4):</p>\n<p><math display=\"block\"><mrow><mtext>SE</mtext><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>=</mo><mfrac><msqrt><mrow><mi>p</mi><mi>q</mi></mrow></msqrt><msqrt><mi>n</mi></msqrt></mfrac><mo>=</mo><msqrt><mfrac><mrow><mi>p</mi><mi>q</mi></mrow><mi>n</mi></mfrac></msqrt><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Replace the unknown <math><mrow><mi>p</mi></mrow></math> by <math><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover></mrow></math>.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>SE</mtext><mo>≈</mo><msqrt><mfrac><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mtext> </mtext><mover accent=\"true\"><mi>q</mi><mo>^</mo></mover></mrow><mi>n</mi></mfrac></msqrt></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>So a proportion is a mean, and the interval <math><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>±</mo><mi>z</mi><mo>×</mo><mtext>SE</mtext></mrow></math> follows from the same steps as in Lesson 9.1.</li>\n</ul>\n<p>For why <math><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mover accent=\"true\"><mi>q</mi><mo>^</mo></mover></mrow></math> appears here, see \"The logic behind the formulas\" in Lesson 9.5.</p>"
+]
+]
+}
+],
+"9-5-how_to_calculate_the_sample_size": [
+{
+"name": "Solving for n, step by step",
+"q": "<p><strong>Solving for n, step by step.</strong> The boxed formula for a mean again, with one move per line:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>z</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Multiply by <math><mrow><msqrt><mi>n</mi></msqrt></mrow></math>.",
+"<p>This brings <math><mrow><mi>n</mi></mrow></math> out of the denominator:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><msqrt><mi>n</mi></msqrt><mo>=</mo><mi>z</mi><mtext> </mtext><mi>σ</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><mi>E</mi></mrow></math>.",
+"<p><math display=\"block\"><mrow><msqrt><mi>n</mi></msqrt><mo>=</mo><mfrac><mrow><mi>z</mi><mtext> </mtext><mi>σ</mi></mrow><mi>E</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Square both sides.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>n</mi><mo>=</mo><msup><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>z</mi><mtext> </mtext><mi>σ</mi></mrow><mi>E</mi></mfrac><mo fence=\"true\">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup></mrow><msup><mi>E</mi><mn>2</mn></msup></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>For a proportion, put <math><mrow><mi>σ</mi><mo>=</mo><msqrt><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo></mrow></msqrt></mrow></math> into the last line.</p>\n<p>If <math><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover></mrow></math> is unknown, use <strong><math><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mn>0.5</mn></mrow></math></strong>.</p>\n<ul>\n<li>That makes <math><mrow><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo></mrow></math> as large as possible.</li>\n<li>So the resulting <math><mrow><mi>n</mi></mrow></math> is big enough whatever the true proportion is.</li>\n</ul>\n<p>Always <strong>round <math><mrow><mi>n</mi></mrow></math> up</strong> to the next whole number.</p>"
+]
+]
+},
+{
+"name": "Planning a survey on a mean",
+"q": "<p><strong>Planning a survey on a mean.</strong> Now forwards. Scores have <math><mrow><mi>σ</mi><mo>=</mo><mn>15</mn></mrow></math>. How many students do we need for a margin of error of 2 points at 95% confidence?</p>\n<p><math display=\"block\"><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup></mrow><msup><mi>E</mi><mn>2</mn></msup></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Collect the numbers.",
+"<p>95% gives <math><mrow><mi>z</mi><mo>=</mo><mn>1.96</mn></mrow></math>. Also <math><mrow><mi>σ</mi><mo>=</mo><mn>15</mn></mrow></math> and <math><mrow><mi>E</mi><mo>=</mo><mn>2</mn></mrow></math>.</p>"
+],
+[
+"Put them in.",
+"<p><math display=\"block\"><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mn>1.9</mn><msup><mn>6</mn><mn>2</mn></msup><mo>×</mo><mn>1</mn><msup><mn>5</mn><mn>2</mn></msup></mrow><msup><mn>2</mn><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>3.8416</mn><mo>×</mo><mn>225</mn></mrow><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>864.36</mn><mn>4</mn></mfrac><mo>=</mo><mn>216.09.</mn></mrow></math></p>"
+],
+[
+"Round up.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>n</mi><mo>=</mo><mn>217</mn><mtext>&nbsp;students</mtext></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+],
+[
+"Check the margin.",
+"<p>With 217 students it is just below 2. With 216 it is just above:</p>\n<p><math display=\"block\"><mrow><mn>1.96</mn><mo>×</mo><mfrac><mn>15</mn><msqrt><mn>217</mn></msqrt></mfrac><mo>≈</mo><mn>1.9958</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mn>1.96</mn><mo>×</mo><mfrac><mn>15</mn><msqrt><mn>216</mn></msqrt></mfrac><mo>≈</mo><mn>2.0004.</mn></mrow></math></p>\n<ul>\n<li>Where does <math><mrow><mi>σ</mi></mrow></math> come from before there are data? From an earlier study, or from a small trial sample. If you are not sure, take the larger value: that gives a larger, safer <math><mrow><mi>n</mi></mrow></math>.</li>\n</ul>"
+]
+]
+}
+],
+"9-6-chebyshevs_theorem": [
+{
+"name": "The proof",
+"q": "<p><strong>The proof.</strong> Take <math><mrow><mi>N</mi></mrow></math> values <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><msub><mi>x</mi><mi>N</mi></msub></mrow></math> with mean <math><mrow><mi>μ</mi></mrow></math> and standard deviation <math><mrow><mi>σ</mi></mrow></math>. Start from the definition of the variance, the average squared distance from the mean:</p>\n<p><math display=\"block\"><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><mo>⋯</mo><mo>+</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>N</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mi>N</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Keep only the far values.",
+"<p>Call a value far if its distance from <math><mrow><mi>μ</mi></mrow></math> is <math><mrow><mi>k</mi><mi>σ</mi></mrow></math> or more. No square is negative, so leaving out the near values can only make the sum smaller:</p>\n<p><math display=\"block\"><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>≥</mo><mfrac><mrow><mtext>sum&nbsp;of&nbsp;</mtext><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mtext>&nbsp;over&nbsp;the&nbsp;far&nbsp;values</mtext></mrow><mi>N</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Make every far square as small as possible.",
+"<p>Each one is at least <math><mrow><mo stretchy=\"false\">(</mo><mi>k</mi><mi>σ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math>. If there are <math><mrow><mi>M</mi></mrow></math> far values, then</p>\n<p><math display=\"block\"><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>≥</mo><mfrac><mrow><mi>M</mi><mtext> </mtext><msup><mi>k</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup></mrow><mi>N</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><msup><mi>k</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup></mrow></math>.",
+"<p>This gives the share of far values:</p>\n<p><math display=\"block\"><mrow><mfrac><mi>M</mi><mi>N</mi></mfrac><mo>≤</mo><mfrac><mn>1</mn><msup><mi>k</mi><mn>2</mn></msup></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Look at the rest.",
+"<p>All other values lie within <math><mrow><mi>k</mi></mrow></math> standard deviations:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>share&nbsp;within&nbsp;</mtext><mi>k</mi><mi>σ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mi>M</mi><mi>N</mi></mfrac><mo>≥</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><msup><mi>k</mi><mn>2</mn></msup></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>In words: a far value adds a lot to the variance. The variance is fixed, so there can be only a few far values.</li>\n<li>The proof never uses the shape of the data. That is why it works for all distributions. For a continuous distribution the sum becomes an integral, and the steps are the same.</li>\n</ul>"
+]
+]
+},
+{
+"name": "From a percentage back to k",
+"q": "<p><strong>From a percentage back to k.</strong> Which interval surely holds at least 90% of the people? Start from</p>\n<p><math display=\"block\"><mrow><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><msup><mi>k</mi><mn>2</mn></msup></mfrac><mo>=</mo><mn>0.90.</mn></mrow></math></p>",
+"s": [
+[
+"Leave the fraction alone.",
+"<p>Take 0.90 away and add <math><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><msup><mi>k</mi><mn>2</mn></msup></mrow></math> on both sides:</p>\n<p><math display=\"block\"><mrow><mfrac><mn>1</mn><msup><mi>k</mi><mn>2</mn></msup></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.90</mn><mo>=</mo><mn>0.10.</mn></mrow></math></p>"
+],
+[
+"Turn both sides over.",
+"<p><math display=\"block\"><mrow><msup><mi>k</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>0.10</mn></mfrac><mo>=</mo><mn>10.</mn></mrow></math></p>"
+],
+[
+"Take the square root.",
+"<p><math display=\"block\"><mrow><mi>k</mi><mo>=</mo><msqrt><mn>10</mn></msqrt><mo>≈</mo><mn>3.16.</mn></mrow></math></p>"
+],
+[
+"Build the interval.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>μ</mi><mo>±</mo><mi>k</mi><mi>σ</mi><mo>=</mo><mn>170</mn><mo>±</mo><mn>3.16</mn><mo stretchy=\"false\">(</mo><mn>10</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>170</mn><mo>±</mo><mn>31.6</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>So at least 90% of the residents weigh between 138.4 and 201.6 lb. If the weights were normal, <math><mrow><mn>170</mn><mo>±</mo><mn>16.45</mn></mrow></math> would already be enough. That is the price for not knowing the shape.</p>"
+]
+]
+}
+]
+}

@@ -25,11 +25,22 @@ Using the chain rule on each squared term:
 
 $$\frac{\partial\,\text{SSE}}{\partial b} = -2\sum (y_i - mx_i - b), \qquad \frac{\partial\,\text{SSE}}{\partial m} = -2\sum x_i(y_i - mx_i - b)$$
 
+**One term in detail.** The derivative of a sum is the sum of the derivatives, so look at one term, $(y_i - mx_i - b)^2$. Here $x_i$ and $y_i$ are fixed data. Only $m$ and $b$ can change.
+
+| Derivative with respect to | Outside | Inside $y_i - mx_i - b$ gives | Together |
+|---|---|---|---|
+| $b$ ($m$ fixed) | $2(y_i - mx_i - b)$ | $-1$ | $-2(y_i - mx_i - b)$ |
+| $m$ ($b$ fixed) | $2(y_i - mx_i - b)$ | $-x_i$ | $-2x_i(y_i - mx_i - b)$ |
+
+Add over all points and take the $-2$ out of the sum.
+
 **3. Set both to 0** (the bottom of the bowl is flat in every direction).
 
 These are the **normal equations**:
 
 $$\sum (y_i - mx_i - b) = 0, \qquad \sum x_i(y_i - mx_i - b) = 0$$
+
+The factor $-2$ is gone, because $-2$ times something is 0 only if the something is 0.
 
 **4. Solve.** The first equation gives $\sum y_i = m\sum x_i + nb$, so
 
@@ -44,6 +55,36 @@ $$\hat m = \frac{S_{xy}}{S_{xx}} = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum
 - This is the same as Lesson 13.1's $m = \dfrac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}$.
 - Multiply the top and bottom of $S_{xy}/S_{xx}$ by $n$ and you get exactly that.
 
+**The slope and intercept, step by step.** We start from the two normal equations:
+
+$$\sum (y_i - mx_i - b) = 0, \qquad \sum x_i(y_i - mx_i - b) = 0.$$
+
+*Step 1. Split the first sum.* $b$ is the same number $n$ times:
+
+$$\sum y_i - m\sum x_i - nb = 0.$$
+
+*Step 2. Divide by $n$ and solve for $b$.* The sums divided by $n$ are the means:
+
+$$\boxed{b = \bar y - m\bar x}$$
+
+*Step 3. Put this $b$ into the second equation.* Sort the terms with $y$ and the terms with $x$:
+
+$$\sum x_i\big[(y_i - \bar y) - m(x_i - \bar x)\big] = 0.$$
+
+*Step 4. Split and solve for $m$.*
+
+$$m = \frac{\sum x_i(y_i - \bar y)}{\sum x_i(x_i - \bar x)}.$$
+
+*Step 5. Replace $x_i$ by $x_i - \bar x$.* This changes nothing, because deviations add to 0 (Lesson 18.1), so $\bar x\sum (y_i - \bar y) = 0$ and $\bar x\sum (x_i - \bar x) = 0$:
+
+$$\boxed{m = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2} = \frac{S_{xy}}{S_{xx}}}$$
+
+**The form with plain sums.** Multiply out $S_{xy} = \sum (x_i - \bar x)(y_i - \bar y)$. By step 5 it equals $\sum x_i(y_i - \bar y)$, so
+
+$$S_{xy} = \sum x_iy_i - \bar y\sum x_i = \sum x_iy_i - \frac{\sum x_i\sum y_i}{n}.$$
+
+In the same way $S_{xx} = \sum x_i^2 - \frac{(\sum x_i)^2}{n}$. Times $n$, these are the top and the bottom of Lesson 13.1's formula. Check with the example below: $S_{xy} = 18 - \frac{6 \times 9}{4} = 4.5$ and $S_{xx} = 14 - \frac{36}{4} = 5$.
+
 ![Left: four points (0, 1), (1, 2), (2, 2), (3, 4) with the line ŷ = 0.9 + 0.9x, residuals +0.1, +0.2, −0.7, +0.4, and the point of means (1.5, 2.25) on the line. Right: contour lines of SSE over slope m and intercept b, forming nested ellipses around a star at m = 0.9, b = 0.9 where the minimum SSE is 0.7](../figures/least_squares_derivation.png)
 
 - Left: the fitted line and its residuals. They add to 0, and their squares add to 0.7.
@@ -55,6 +96,26 @@ $$\sum e_i = 0 \quad \text{and} \quad \sum x_i e_i = 0$$
 
 - The residuals add to 0, and they are unrelated to $x$ in the training data.
 - These are **algebraic facts** of least squares, not evidence that the model's assumptions are right.
+
+**Where they come from.** They are the two normal equations, with $e_i$ written for $y_i - \hat mx_i - \hat b$.
+
+**Why this point is really the lowest.** A zero slope could also be a hill. So compare the fitted line with any other line. Let the other line have slope $\hat m + p$ and intercept $\hat b + q$. Its misses are
+
+$$y_i - (\hat m + p)x_i - (\hat b + q) = e_i - (px_i + q).$$
+
+*Step 1. Square and add.*
+
+$$\text{SSE}_\text{other} = \sum e_i^2 - 2\sum e_i(px_i + q) + \sum (px_i + q)^2.$$
+
+*Step 2. Look at the middle sum.* Both parts are 0 by the two facts above:
+
+$$\sum e_i(px_i + q) = p\sum x_ie_i + q\sum e_i = 0.$$
+
+*Step 3. See what is left.* The last sum is made of squares, so it cannot be negative:
+
+$$\boxed{\text{SSE}_\text{other} = \text{SSE}_\text{min} + \sum (px_i + q)^2 \ge \text{SSE}_\text{min}}$$
+
+It is equal only if $px_i + q = 0$ for every point. If the $x_i$ are not all the same, that needs $p = q = 0$. So there is exactly one best line.
 
 **6. When it fails.** If every $x_i$ is the same, $S_{xx} = 0$ and the slope can't be estimated, because you can't learn how $y$ changes with $x$ if $x$ never changes.
 
@@ -132,6 +193,15 @@ For $x = (0, 1, 2)$ and $y = (2, 3, 5)$, find the least squares intercept, slope
 - So $\text{SSE} = 1/36 + 1/9 + 1/36 = 1/6$.
 - $\text{TSS} = 14/3$
 - So $R^2 = 1 - (1/6)/(14/3) = 27/28 \approx 0.964$.
+
+The pieces, one by one:
+
+- $\sum y = 2 + 3 + 5 = 10$, so $\bar y = 10/3$. The deviations of $y$ are $2 - \frac{10}{3} = -\frac43$, $3 - \frac{10}{3} = -\frac13$ and $5 - \frac{10}{3} = \frac53$.
+- The deviations of $x$ are $-1, 0, 1$, so $S_{xx} = 1 + 0 + 1 = 2$ and $S_{xy} = \frac43 + 0 + \frac53 = 3$.
+- The intercept is $\hat b = \bar y - \hat m\bar x = \frac{10}{3} - 1.5 \times 1 = \frac{20}{6} - \frac{9}{6} = \frac{11}{6}$.
+- The fitted values are $\frac{11}{6}, \frac{20}{6}, \frac{29}{6}$. The data are $\frac{12}{6}, \frac{18}{6}, \frac{30}{6}$. The differences are $\frac16, -\frac26, \frac16$.
+- $\text{TSS} = \sum (y - \bar y)^2 = \frac{16}{9} + \frac19 + \frac{25}{9} = \frac{42}{9} = \frac{14}{3}$ (Lesson 14.5).
+- $\frac16 \div \frac{14}{3} = \frac16 \times \frac{3}{14} = \frac{1}{28}$, so $R^2 = 1 - \frac{1}{28} = \frac{27}{28}$.
 
 ---
 

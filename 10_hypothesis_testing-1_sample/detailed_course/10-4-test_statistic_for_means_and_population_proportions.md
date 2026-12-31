@@ -62,6 +62,23 @@ Bigger samples wobble less ($\sqrt n$ is in the denominator), so the same gap be
 
 > **Same building blocks as confidence intervals (Chapter 9).** A confidence interval is *estimate ± critical value × SE*. A test statistic is *(estimate − claim) ÷ SE*. Same three pieces, rearranged.
 
+**A test and an interval agree.** Take a two-tailed test at $\alpha = 0.05$. We write $\lvert\bar x - \mu_0\rvert$ for the size of the gap without its sign. We reject ${\color{#0072B2}H_0}: \mu = \mu_0$ when
+
+$$\frac{\lvert\bar x - \mu_0\rvert}{SE} > 1.96.$$
+
+*Step 1. Multiply by the standard error.*
+
+$$\lvert\bar x - \mu_0\rvert > 1.96\,SE.$$
+
+*Step 2. Read the right side.* $1.96\,SE$ is the margin of error of the 95% confidence interval. So $\mu_0$ lies further from $\bar x$ than the interval reaches:
+
+$$\boxed{\text{reject } {\color{#0072B2}H_0} \iff \mu_0 \text{ is outside the 95\% interval } \bar x \pm 1.96\,SE}$$
+
+(The sign $\iff$ means "exactly when".) Check it with the chip bags, $\bar x = 98$ and $\mu_0 = 100$:
+
+- $n = 25$: $98 \pm 1.96(2)$ runs from 94.08 to 101.92. It contains 100 → fail to reject ✓.
+- $n = 400$: $98 \pm 1.96(0.5)$ runs from 97.02 to 98.98. It does not contain 100 → reject ✓.
+
 ---
 
 ## The decision rule
@@ -97,6 +114,18 @@ Here $\mu$ is the value claimed in ${\color{#0072B2}H_0}$.
 
 > Many textbooks use the t-distribution **whenever $\sigma$ is unknown**, whatever the sample size. For $n \ge 30$, $t$ and $z$ give nearly the same answer, so the video's rule is a common shortcut.
 
+**All four rows with numbers.** Test ${\color{#0072B2}H_0}: \mu = 50$ against ${\color{#D55E00}H_a}: \mu \ne 50$ at $\alpha = 0.05$. The sample mean is $\bar x = 54$, and the standard deviation is 6 each time:
+
+| Row | What we know | Test statistic | Critical values | Decision |
+|---|---|---|---|---|
+| 1 | $n = 9$, $s = 6$ | $t = \dfrac{54 - 50}{6/\sqrt9} = \dfrac42 = 2.0$ | $t$ with df 8: $\pm 2.306$ | fail to reject |
+| 2 | $n = 9$, $\sigma = 6$ | $z = \dfrac{54 - 50}{6/\sqrt9} = \dfrac42 = 2.0$ | $z$: $\pm 1.96$ | reject |
+| 3 | $n = 36$, $s = 6$ | $z = \dfrac{54 - 50}{6/\sqrt{36}} = \dfrac41 = 4.0$ | $z$: $\pm 1.96$ | reject |
+| 4 | $n = 36$, $\sigma = 6$ | $z = \dfrac{54 - 50}{6/\sqrt{36}} = \dfrac41 = 4.0$ | $z$: $\pm 1.96$ | reject |
+
+- Rows 1 and 2 have the same statistic but different decisions. In row 1 the spread is only estimated from 9 values, so the test asks for a larger gap.
+- With $n < 30$, both rows also need data that are roughly normal. With $n \ge 30$ the central limit theorem takes care of that (Lesson 8.4).
+
 ---
 
 ## Test statistic for a proportion
@@ -105,6 +134,28 @@ $$z = \frac{\hat p - p}{\sqrt{\dfrac{pq}{n}}}, \qquad q = 1 - p$$
 
 - $\hat p$ = sample proportion ($x/n$)
 - $p$ = the proportion claimed in ${\color{#0072B2}H_0}$ (sometimes written $p_0$). Use this hypothesized value under the square root, not $\hat p$.
+
+**Where does this formula come from?** It is the same rule, (estimate − claim) ÷ standard error. A proportion is the mean of 1s (yes) and 0s (no). One such answer has variance $pq$, so the mean of $n$ answers has standard error $\sqrt{pq/n}$ (Lesson 9.4 derives this).
+
+**Why $p$ and not $\hat p$ under the root?** The test pretends that ${\color{#0072B2}H_0}$ is true. Then $p$ is known, and the spread follows from it. A confidence interval has no claimed value, so there we must use $\hat p$.
+
+**A coin test.** Is a coin fair? It shows 60 heads in $n = 100$ flips. ${\color{#0072B2}H_0}: p = 0.5$ and ${\color{#D55E00}H_a}: p \ne 0.5$, with $\alpha = 0.05$:
+
+$$z = \frac{\hat p - p}{\sqrt{pq/n}}.$$
+
+*Step 1. Find the sample proportion.*
+
+$$\hat p = \frac{60}{100} = 0.60.$$
+
+*Step 2. Find the standard error from the claim.* With $p = 0.5$ and $q = 0.5$:
+
+$$\sqrt{\frac{pq}{n}} = \sqrt{\frac{0.5 \times 0.5}{100}} = \sqrt{0.0025} = 0.05.$$
+
+*Step 3. Divide the gap by it.*
+
+$$\boxed{z = \frac{0.60 - 0.50}{0.05} = 2.0}$$
+
+*Step 4. Compare.* $2.0 > 1.96$, so we reject ${\color{#0072B2}H_0}$. 60 heads lie 2 standard errors from what a fair coin gives on average.
 
 ---
 

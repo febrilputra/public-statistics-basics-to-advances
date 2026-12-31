@@ -41,6 +41,9 @@ $$\bar x = \frac{\sum x}{n} = \frac{x_1 + x_2 + \dots + x_n}{n}$$
 
 Example: $\bar x = \dfrac{\sum x}{n} = \dfrac{2+3+5+5+7+8+9+10+12}{9} = \dfrac{61}{9} \approx 6.78$
 
+- $\sum$ (capital sigma) means "add up", so $\sum x$ is the sum of all the values.
+- $x_1, x_2, \dots, x_n$ are the first, second, ..., last value. The small number is only a label for the position.
+
 ---
 
 ## 3. Four kinds of mean
@@ -62,6 +65,17 @@ $$\text{HM} \le \text{GM} \le \text{AM} \le \text{RMS}, \qquad \text{GM} = \sqrt
 
 - AM = 6.5, GM = 6, HM = $72/13 \approx 5.54$, RMS = $\sqrt{48.5} \approx 6.96$.
 - The order is 5.54 ≤ 6 ≤ 6.5 ≤ 6.96 ✓, and $\sqrt{6.5 \times 5.54} = 6$ ✓.
+
+The four calculations written out:
+
+| Mean | Calculation |
+|---|---|
+| AM | $\dfrac{a+b}{2} = \dfrac{4 + 9}{2} = \dfrac{13}{2} = 6.5$ |
+| GM | $\sqrt{ab} = \sqrt{4 \times 9} = \sqrt{36} = 6$ |
+| HM | $\dfrac{2ab}{a+b} = \dfrac{2 \times 4 \times 9}{4 + 9} = \dfrac{72}{13} \approx 5.54$ |
+| RMS | $\sqrt{\dfrac{a^2+b^2}{2}} = \sqrt{\dfrac{16 + 81}{2}} = \sqrt{48.5} \approx 6.96$ |
+
+Lesson 3.7 shows why the order is always the same, where $\dfrac{2ab}{a+b}$ comes from, and when to use which mean.
 
 ### For $n$ numbers
 
@@ -101,6 +115,28 @@ With $n = 2$ the geometric-mean formula becomes $(ab)^{1/2} = \sqrt{ab}$.
 - The **sample** formulas divide by $n - 1$. The **population** formulas divide by $N$.
 - Variance = (standard deviation)², the same formula without the square root.
 
+**On the example data of Section 1** ($n = 9$, $\bar x = 61/9 \approx 6.78$). We treat the nine numbers as a sample:
+
+$$s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}}$$
+
+*Step 1. Find the deviations.* These are the distances with sign, $x - 6.78$:
+
+$$-4.78,\ -3.78,\ -1.78,\ -1.78,\ 0.22,\ 1.22,\ 2.22,\ 3.22,\ 5.22$$
+
+*Step 2. Square them and add.* With the unrounded mean:
+
+$$\sum (x - \bar x)^2 = 22.83 + 14.27 + 3.16 + 3.16 + 0.05 + 1.49 + 4.94 + 10.38 + 27.27 \approx 87.56$$
+
+*Step 3. Divide by $n - 1$.* This is the variance:
+
+$$s^2 = \frac{87.56}{9 - 1} \approx 10.94$$
+
+*Step 4. Take the square root.*
+
+$$\boxed{s = \sqrt{10.94} \approx 3.31}$$
+
+Lesson 3.11 explains why we square and why a sample divides by $n - 1$.
+
 ---
 
 ## 6. Coefficient of variation (CV)
@@ -110,6 +146,8 @@ $$\text{CV}_{\text{sample}} = \frac{s}{\bar x} \times 100\%, \qquad \text{CV}_{\
 - The CV expresses the standard deviation as a **percentage of the mean**.
 - A CV of 0.25 (25%) means the standard deviation is 25% of the mean.
 
+- For the example data: $\text{CV} = \dfrac{s}{\bar x} \times 100\% = \dfrac{3.31}{6.78} \times 100\% \approx 48.8\%$.
+
 ---
 
 ## 7. Mean absolute deviation (MAD)
@@ -117,6 +155,13 @@ $$\text{CV}_{\text{sample}} = \frac{s}{\bar x} \times 100\%, \qquad \text{CV}_{\
 $$\text{MAD} = \frac{\sum |x - \bar x|}{n}$$
 
 It looks like the standard deviation, but it uses **absolute values instead of squares** and has **no square root**.
+
+- The bars $|\ |$ mean "drop the minus sign": $|-4.78| = 4.78$ and $|5.22| = 5.22$.
+- For the example data, add the nine distances from Section 5 without their signs:
+
+$$\text{MAD} = \frac{4.78 + 3.78 + 1.78 + 1.78 + 0.22 + 1.22 + 2.22 + 3.22 + 5.22}{9} = \frac{24.22}{9} \approx 2.69$$
+
+- In words: on average, a value lies 2.69 away from the mean.
 
 ---
 

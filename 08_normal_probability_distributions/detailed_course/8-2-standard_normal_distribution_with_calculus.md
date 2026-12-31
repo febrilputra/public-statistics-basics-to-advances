@@ -35,6 +35,8 @@ $$P(a < X < b) = \int_a^b \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2
 
 There is no simple antiderivative, so evaluate it with a **graphing calculator** or an online tool such as a definite-integral calculator (e.g. Wolfram|Alpha).
 
+(The antiderivative is the function whose slope is the PDF. For $e^{-x^2/2}$ it exists, but it cannot be written with ordinary functions such as powers, $e^x$ or $\sin x$. So the area is always found with numbers. A calculation by hand is shown below.)
+
 **Typing tips:**
 
 - Put the whole exponent in parentheses.
@@ -54,9 +56,124 @@ e^(-((x-75)^2)/(2*7^2)) / (7*sqrt(2*pi))
 
 ---
 
+## Where the formula comes from
+
+**From any normal curve to the standard one.** We start from the integral above:
+
+$$P(a < X < b) = \int_a^b \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}\, dx.$$
+
+*Step 1. Substitute the z-score.* Give the bracket a new name:
+
+$$z = \frac{x - \mu}{\sigma} \quad\Rightarrow\quad \frac{(x - \mu)^2}{2\sigma^2} = \frac{z^2}{2}.$$
+
+*Step 2. Change $dx$.* The slope of $z$ with respect to $x$ is $1/\sigma$:
+
+$$\frac{dz}{dx} = \frac{1}{\sigma} \quad\Rightarrow\quad dx = \sigma\,dz.$$
+
+*Step 3. Change the limits.* When $x = a$, $z$ has the value $z_a$, and the same for $b$:
+
+$$z_a = \frac{a - \mu}{\sigma}, \qquad z_b = \frac{b - \mu}{\sigma}.$$
+
+*Step 4. Put everything in.* The $\sigma$ from $dx$ cancels the $\sigma$ in front:
+
+$$\boxed{P(a < X < b) = \int_{z_a}^{z_b} \frac{1}{\sqrt{2\pi}}\, e^{-z^2/2}\, dz}$$
+
+- There is no $\mu$ and no $\sigma$ left. The area depends only on the two z-scores.
+- That is why the z-table of Lesson 8.1 works for every normal distribution.
+
+**Why the total area is 1.** Call the area without the number in front $I$. We want its value:
+
+$$I = \int_{-\infty}^{\infty} e^{-z^2/2}\, dz.$$
+
+*Step 1. Multiply $I$ by itself.* Use the letter $y$ in the second copy. Exponents add:
+
+$$I^2 = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{-(z^2 + y^2)/2}\, dz\, dy.$$
+
+*Step 2. Use polar coordinates.* A point in the plane has a distance $r$ from the centre and an angle $\theta$, with $z^2 + y^2 = r^2$. A small patch is $dr$ long and $r\,d\theta$ wide, so $dz\,dy$ becomes $r\,dr\,d\theta$:
+
+$$I^2 = \int_0^{2\pi}\int_0^{\infty} e^{-r^2/2}\, r\, dr\, d\theta.$$
+
+*Step 3. Do the inner integral.* Put $u = r^2/2$, so $du = r\,dr$. The extra $r$ is just what we need:
+
+$$\int_0^{\infty} e^{-u}\, du = \big[-e^{-u}\big]_0^{\infty} = 0 - (-1) = 1.$$
+
+*Step 4. Do the outer integral.*
+
+$$I^2 = \int_0^{2\pi} 1\, d\theta = 2\pi.$$
+
+*Step 5. Take the square root.*
+
+$$\boxed{I = \sqrt{2\pi} \approx 2.5066}$$
+
+So $\dfrac{1}{\sqrt{2\pi}}$ in front makes the total area 1. The extra $\dfrac1\sigma$ makes up for $dx = \sigma\,dz$.
+
+**Why the standard deviation is 1.** The variance is the average squared distance from the mean. The mean of $Z$ is 0, because the curve is the same on both sides of 0. So we need
+
+$$\text{Var}(Z) = \int_{-\infty}^{\infty} z^2\, \frac{1}{\sqrt{2\pi}}\, e^{-z^2/2}\, dz.$$
+
+*Step 1. Choose the parts.* Integration by parts says $\int u\,dv = uv - \int v\,du$. Split $z^2$ into $z \cdot z$ and take
+
+$$u = z, \qquad dv = z\,e^{-z^2/2}\,dz.$$
+
+*Step 2. Find $du$ and $v$.* The slope of $-e^{-z^2/2}$ is $z\,e^{-z^2/2}$ (chain rule), so
+
+$$du = dz, \qquad v = -e^{-z^2/2}.$$
+
+*Step 3. Put them in.*
+
+$$\int_{-\infty}^{\infty} z^2 e^{-z^2/2}\,dz = \big[-z\,e^{-z^2/2}\big]_{-\infty}^{\infty} + \int_{-\infty}^{\infty} e^{-z^2/2}\,dz.$$
+
+*Step 4. Work out both parts.* Far out, $e^{-z^2/2}$ goes to 0 much faster than $z$ grows, so the bracket is 0. The last integral is $\sqrt{2\pi}$ from above:
+
+$$\int_{-\infty}^{\infty} z^2 e^{-z^2/2}\,dz = 0 + \sqrt{2\pi}.$$
+
+*Step 5. Divide by $\sqrt{2\pi}$.*
+
+$$\boxed{\text{Var}(Z) = 1}$$
+
+Then $X = \mu + \sigma Z$ has mean $\mu$ and standard deviation $\sigma$. So the two letters in the PDF really are the mean and the standard deviation.
+
+**Where you can see $\sigma$ on the curve.** Write $\varphi(z)$ for the standard curve $\frac{1}{\sqrt{2\pi}}e^{-z^2/2}$ and take slopes with the chain rule and the product rule:
+
+$$\varphi'(z) = -z\,\varphi(z), \qquad \varphi''(z) = (z^2 - 1)\,\varphi(z).$$
+
+- The slope is 0 only at $z = 0$. That is the top, at the mean.
+- The second slope is 0 at $z = \pm1$. There the curve changes from bending down to bending up (an **inflection point**).
+- So $\mu - \sigma$ and $\mu + \sigma$ are the places where the bell is steepest.
+
+**The 34.13% by hand.** We want the area from the mean to one standard deviation:
+
+$$P(0 < Z < 1) = \frac{1}{\sqrt{2\pi}}\int_0^1 e^{-z^2/2}\,dz.$$
+
+*Step 1. Replace the exponential by a series.* Use $e^u = 1 + u + \frac{u^2}{2} + \frac{u^3}{6} + \frac{u^4}{24} + \dots$ with $u = -z^2/2$:
+
+$$e^{-z^2/2} \approx 1 - \frac{z^2}{2} + \frac{z^4}{8} - \frac{z^6}{48} + \frac{z^8}{384}.$$
+
+*Step 2. Integrate each term from 0 to 1.* The integral of $z^n$ is $\frac{1}{n+1}$ here:
+
+$$\int_0^1 e^{-z^2/2}\,dz \approx 1 - \frac16 + \frac1{40} - \frac1{336} + \frac1{3456} \approx 0.85565.$$
+
+*Step 3. Multiply by $1/\sqrt{2\pi}$.*
+
+$$P(0 < Z < 1) \approx 0.39894 \times 0.85565 \approx 0.3413.$$
+
+*Step 4. Double it.* The left side is equal:
+
+$$\boxed{P(-1 < Z < 1) \approx 0.6827}$$
+
+This is the 68.27% of the table. A calculator does the same kind of work with more terms.
+
+---
+
 ## Example - physics test scores
 
 800 students; scores are normal with $\mu = 75$, $\sigma = 7$.
+
+Before each integral, turn the limits into z-scores. For 68 and 82:
+
+$$z = \frac{68 - 75}{7} = -1, \qquad z = \frac{82 - 75}{7} = 1.$$
+
+In the same way 61 and 89 are $z = \pm2$, and 54 and 96 are $z = \pm3$. Whole z-scores mean that the percentages above can be used as a check.
 
 Axis marks: 54, 61, 68, **75**, 82, 89, 96 (from $-3\sigma$ to $+3\sigma$).
 

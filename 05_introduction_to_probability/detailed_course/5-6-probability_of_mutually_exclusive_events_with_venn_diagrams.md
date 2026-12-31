@@ -9,6 +9,10 @@ Events $A$ and $B$ are **mutually exclusive** if they **cannot happen at the sam
 
 $$A \cap B = \varnothing \quad\Longleftrightarrow\quad P(A \text{ and } B) = 0$$
 
+- $\varnothing$ is the empty set: no outcome is in both.
+- The arrow $\Longleftrightarrow$ means "says the same as": if one side is true, the other is true too.
+- Here it holds because every single outcome has a probability above 0. So a shared outcome would make $P(A \text{ and } B)$ larger than 0.
+
 **Venn diagram:**
 
 - Mutually exclusive events are drawn as **separate, non-overlapping** circles.
@@ -40,6 +44,14 @@ $$P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)$$
 **Mutually exclusive (the last term is 0):**
 $$P(A \text{ or } B) = P(A) + P(B)$$
 
+The general rule is derived step by step in Lesson 5.2.
+
+**Three or more mutually exclusive events:** if no two of them can happen together, nothing is counted twice, so add them all:
+
+$$P(A \text{ or } B \text{ or } C) = P(A) + P(B) + P(C)$$
+
+*Example:* on one die, $P(1 \text{ or } 3 \text{ or } 6) = \tfrac16 + \tfrac16 + \tfrac16 = \tfrac36 = \tfrac12$. Check: $\{1, 3, 6\}$ is 3 of the 6 outcomes ✓. Tree diagrams (Lesson 5.10) use this rule: different paths can never happen together.
+
 ---
 
 ## Example 1 - overlapping events
@@ -61,6 +73,16 @@ $$P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) = \frac46 + \frac36 - \
 - The subtraction removes the double-counted 3 and 4.
 
 **Check:** $A \cup B = \{1, 2, 3, 4, 5\}$, which is 5 of 6 outcomes ✓
+
+**Which outcome is counted how often?**
+
+| Outcome | in $P(A)$ | in $P(B)$ | in $P(A \text{ and } B)$, taken away | Total |
+|---|:---:|:---:|:---:|:---:|
+| 1, 2 | 1 | 0 | 0 | 1 |
+| 3, 4 | 1 | 1 | −1 | 1 |
+| 5 | 0 | 1 | 0 | 1 |
+
+Every outcome of the union ends up counted exactly once.
 
 ![Venn diagrams of overlapping events and of mutually exclusive events](../figures/mutually_exclusive.png)
 

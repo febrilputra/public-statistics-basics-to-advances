@@ -1,0 +1,368 @@
+{
+"3-1-statistics_formulas_and_equations": [
+{
+"name": "On the example data of Section 1",
+"q": "<p><strong>On the example data of Section 1</strong> (<math><mrow><mi>n</mi><mo>=</mo><mn>9</mn></mrow></math>, <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mn>61</mn><mi mathvariant=\"normal\">/</mi><mn>9</mn><mo>≈</mo><mn>6.78</mn></mrow></math>). We treat the nine numbers as a sample:</p>\n<p><math display=\"block\"><mrow><mi>s</mi><mo>=</mo><msqrt><mfrac><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt></mrow></math></p>",
+"s": [
+[
+"Find the deviations.",
+"<p>These are the distances with sign, <math><mrow><mi>x</mi><mo>−</mo><mn>6.78</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mo>−</mo><mn>4.78</mn><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><mo>−</mo><mn>3.78</mn><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><mo>−</mo><mn>1.78</mn><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><mo>−</mo><mn>1.78</mn><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><mn>0.22</mn><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><mn>1.22</mn><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><mn>2.22</mn><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><mn>3.22</mn><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><mn>5.22</mn></mrow></math></p>"
+],
+[
+"Square them and add.",
+"<p>With the unrounded mean:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mn>22.83</mn><mo>+</mo><mn>14.27</mn><mo>+</mo><mn>3.16</mn><mo>+</mo><mn>3.16</mn><mo>+</mo><mn>0.05</mn><mo>+</mo><mn>1.49</mn><mo>+</mo><mn>4.94</mn><mo>+</mo><mn>10.38</mn><mo>+</mo><mn>27.27</mn><mo>≈</mo><mn>87.56</mn></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.",
+"<p>This is the variance:</p>\n<p><math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>87.56</mn><mrow><mn>9</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>≈</mo><mn>10.94</mn></mrow></math></p>"
+],
+[
+"Take the square root.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>s</mi><mo>=</mo><msqrt><mn>10.94</mn></msqrt><mo>≈</mo><mn>3.31</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>Lesson 3.11 explains why we square and why a sample divides by <math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</p>"
+]
+]
+}
+],
+"3-11-how_to_calculate_the_standard_deviation": [
+{
+"name": "The same steps, line by line",
+"q": "<p><strong>The same steps, line by line.</strong> We start from the formula:</p>\n<p><math display=\"block\"><mrow><mi>s</mi><mo>=</mo><msqrt><mfrac><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt></mrow></math></p>",
+"s": [
+[
+"Put in the deviations.",
+"<p><math display=\"block\"><mrow><mi>s</mi><mo>=</mo><msqrt><mfrac><mrow><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>8</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>2</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt></mrow></math></p>"
+],
+[
+"Square them.",
+"<p>A negative number squared is positive, <math><mrow><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>8</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>s</mi><mo>=</mo><msqrt><mfrac><mrow><mn>64</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>64</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn></mrow><mn>4</mn></mfrac></msqrt></mrow></math></p>"
+],
+[
+"Add and divide.",
+"<p>This number is the variance (Lesson 3.13):</p>\n<p><math display=\"block\"><mrow><mi>s</mi><mo>=</mo><msqrt><mfrac><mn>142</mn><mn>4</mn></mfrac></msqrt><mo>=</mo><msqrt><mn>35.5</mn></msqrt></mrow></math></p>"
+],
+[
+"Take the root.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>s</mi><mo>≈</mo><mn>5.96</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+}
+],
+"3-12-standard_deviation_and_coefficient_of_variation": [
+{
+"name": "Why the CV does not depend on the unit",
+"q": "<p><strong>Why the CV does not depend on the unit.</strong> Change the unit, for example from feet to inches. Every value is multiplied by the same number <math><mrow><mi>k</mi></mrow></math> (here <math><mrow><mi>k</mi><mo>=</mo><mn>12</mn></mrow></math>). We start from the definition:</p>\n<p><math display=\"block\"><mrow><mtext>CV</mtext><mo>=</mo><mfrac><mi>s</mi><mrow class=\"ov\"><mi>x</mi></mrow></mfrac><mo>×</mo><mn>100</mn><mi mathvariant=\"normal\">%</mi></mrow></math></p>",
+"s": [
+[
+"The mean gets the factor <math><mrow><mi>k</mi></mrow></math>.",
+"<p>Take <math><mrow><mi>k</mi></mrow></math> out of the sum:</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mo>∑</mo><mi>k</mi><mi>x</mi></mrow><mi>n</mi></mfrac><mo>=</mo><mi>k</mi><mtext> </mtext><mfrac><mrow><mo>∑</mo><mi>x</mi></mrow><mi>n</mi></mfrac><mo>=</mo><mi>k</mi><mtext> </mtext><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math></p>"
+],
+[
+"The standard deviation gets the factor <math><mrow><mi>k</mi></mrow></math> too.",
+"<p>Every deviation is multiplied by <math><mrow><mi>k</mi></mrow></math>, so every square is multiplied by <math><mrow><msup><mi>k</mi><mn>2</mn></msup></mrow></math>, and the root turns <math><mrow><msup><mi>k</mi><mn>2</mn></msup></mrow></math> into <math><mrow><mi>k</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msqrt><mfrac><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>k</mi><mi>x</mi><mo>−</mo><mi>k</mi><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt><mo>=</mo><msqrt><mfrac><mrow><msup><mi>k</mi><mn>2</mn></msup><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt><mo>=</mo><mi>k</mi><mtext> </mtext><mi>s</mi></mrow></math></p>"
+],
+[
+"Cancel <math><mrow><mi>k</mi></mrow></math>.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mfrac><mrow><mi>k</mi><mtext> </mtext><mi>s</mi></mrow><mrow><mi>k</mi><mtext> </mtext><mrow class=\"ov\"><mi>x</mi></mrow></mrow></mfrac><mo>×</mo><mn>100</mn><mi mathvariant=\"normal\">%</mi><mo>=</mo><mfrac><mi>s</mi><mrow class=\"ov\"><mi>x</mi></mrow></mfrac><mo>×</mo><mn>100</mn><mi mathvariant=\"normal\">%</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "The two CVs, step by step",
+"q": "<p><strong>The two CVs, step by step.</strong> For both data sets we use</p>\n<p><math display=\"block\"><mrow><mtext>CV</mtext><mo>=</mo><mfrac><mi>s</mi><mrow class=\"ov\"><mi>x</mi></mrow></mfrac><mo>×</mo><mn>100</mn><mi mathvariant=\"normal\">%</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>s</mi><mo>=</mo><msqrt><mfrac><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find the means.",
+"<p><math display=\"block\"><mrow><msub><mrow class=\"ov\"><mi>x</mi></mrow><mi>H</mi></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><mi>x</mi></mrow><mi>n</mi></mfrac><mo>=</mo><mfrac><mn>340</mn><mn>5</mn></mfrac><mo>=</mo><mn>68</mn><mtext>&nbsp;in</mtext><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><msub><mrow class=\"ov\"><mi>x</mi></mrow><mi>W</mi></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><mi>x</mi></mrow><mi>n</mi></mfrac><mo>=</mo><mfrac><mn>800</mn><mn>5</mn></mfrac><mo>=</mo><mn>160</mn><mtext>&nbsp;lb</mtext></mrow></math></p>"
+],
+[
+"Find the standard deviation of the heights.",
+"<p>The deviations are <math><mrow><mo>−</mo><mn>4</mn><mo separator=\"true\">,</mo><mo form=\"prefix\">−</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>4</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msub><mi>s</mi><mi>H</mi></msub><mo>=</mo><msqrt><mfrac><mrow><mn>16</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>16</mn></mrow><mn>4</mn></mfrac></msqrt><mo>=</mo><msqrt><mn>10</mn></msqrt><mo>≈</mo><mn>3.16</mn><mtext>&nbsp;in</mtext></mrow></math></p>"
+],
+[
+"Find the standard deviation of the weights.",
+"<p>The deviations are <math><mrow><mo>−</mo><mn>30</mn><mo separator=\"true\">,</mo><mo form=\"prefix\">−</mo><mn>10</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>10</mn><mo separator=\"true\">,</mo><mn>30</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msub><mi>s</mi><mi>W</mi></msub><mo>=</mo><msqrt><mfrac><mrow><mn>900</mn><mo>+</mo><mn>100</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>100</mn><mo>+</mo><mn>900</mn></mrow><mn>4</mn></mfrac></msqrt><mo>=</mo><msqrt><mn>500</mn></msqrt><mo>≈</mo><mn>22.36</mn><mtext>&nbsp;lb</mtext></mrow></math></p>"
+],
+[
+"Divide each by its own mean.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><msub><mtext>CV</mtext><mi>H</mi></msub><mo>=</mo><mfrac><mn>3.16</mn><mn>68</mn></mfrac><mo>×</mo><mn>100</mn><mi mathvariant=\"normal\">%</mi><mo>≈</mo><mn>4.7</mn><mi mathvariant=\"normal\">%</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><msub><mtext>CV</mtext><mi>W</mi></msub><mo>=</mo><mfrac><mn>22.36</mn><mn>160</mn></mfrac><mo>×</mo><mn>100</mn><mi mathvariant=\"normal\">%</mi><mo>≈</mo><mn>14.0</mn><mi mathvariant=\"normal\">%</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>These people differ about three times as much in weight as in height, relative to the mean.</p>"
+]
+]
+}
+],
+"3-13-how_to_calculate_variance": [
+{
+"name": "Why divide by n - 1",
+"q": "<p><strong>Why divide by n - 1.</strong> Compare each value with <math><mrow><mi>μ</mi></mrow></math> by going through <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>x</mi><mo>−</mo><mi>μ</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mrow></math></p>",
+"s": [
+[
+"Square both sides.",
+"<p>Use <math><mrow><mo stretchy=\"false\">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>p</mi><mi>q</mi><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math></p>"
+],
+[
+"Add over all <math><mrow><mi>n</mi></mrow></math> values.",
+"<p>The factor <math><mrow><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mrow></math> is the same for every value, so it comes out of the sum:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>+</mo><mi>n</mi><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math></p>"
+],
+[
+"Drop the middle term.",
+"<p>The deviations add up to 0, <math><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math></p>"
+],
+[
+"Leave the sum around <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math> alone.",
+"<p>You see that it is always smaller than the sum around <math><mrow><mi>μ</mi></mrow></math>, or equal to it:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>−</mo><mi>n</mi><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math></p>"
+],
+[
+"Take the average over many samples.",
+"<p>The first sum has <math><mrow><mi>n</mi></mrow></math> terms that are <math><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow></math> on average. The last term is <math><mrow><mi>n</mi><mo>×</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></mstyle><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow></math> on average:</p>\n<p><math display=\"block\"><mrow><mtext>average&nbsp;of&nbsp;</mtext><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mi>n</mi><msup><mi>σ</mi><mn>2</mn></msup><mo>−</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mtext> </mtext><msup><mi>σ</mi><mn>2</mn></msup></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>average&nbsp;of&nbsp;</mtext><mfrac><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>So with <math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math> the sample variance is right on average. With <math><mrow><mi>n</mi></mrow></math> it would be too small by the factor <math><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac></mstyle></mrow></math>, which is 0.8 for <math><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow></math>.</p>\n<p>Check Step 3 with Example 2, Set 1 (6, 7, 8, 9, 10), and suppose <math><mrow><mi>μ</mi><mo>=</mo><mn>9</mn></mrow></math>. Left side: <math><mrow><mn>9</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>15</mn></mrow></math>. Right side: <math><mrow><mn>10</mn><mo>+</mo><mn>5</mn><mo stretchy=\"false\">(</mo><mn>8</mn><mo>−</mo><mn>9</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mn>15</mn></mrow></math> ✓</p>"
+]
+]
+}
+],
+"3-16-how_to_calculate_the_median_of_grouped_data": [
+{
+"name": "Deriving the grouped median",
+"q": "<p><strong>Deriving the grouped median.</strong> Call the median <math><mrow><mi>M</mi></mrow></math>. Going from <math><mrow><mi>L</mi></mrow></math> to <math><mrow><mi>M</mi></mrow></math> covers the same part of the width as it covers of the scores:</p>\n<p><math display=\"block\"><mrow><mfrac><mtext>distance&nbsp;walked</mtext><mtext>class&nbsp;width</mtext></mfrac><mo>=</mo><mfrac><mtext>values&nbsp;passed</mtext><mtext>values&nbsp;in&nbsp;the&nbsp;class</mtext></mfrac></mrow></math></p>",
+"s": [
+[
+"Write the left side.",
+"<p>We walk from <math><mrow><mi>L</mi></mrow></math> to <math><mrow><mi>M</mi></mrow></math>, and the class is <math><mrow><mi>h</mi></mrow></math> wide:</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mi>M</mi><mo>−</mo><mi>L</mi></mrow><mi>h</mi></mfrac><mo>=</mo><mfrac><mtext>values&nbsp;passed</mtext><mtext>values&nbsp;in&nbsp;the&nbsp;class</mtext></mfrac></mrow></math></p>"
+],
+[
+"Write the right side.",
+"<p>The median has <math><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mi>n</mi><mn>2</mn></mfrac></mstyle></mrow></math> values below it. Before the class there are already <math><mrow><mi>C</mi></mrow></math> values. So in the class we still pass <math><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mi>n</mi><mn>2</mn></mfrac></mstyle><mo>−</mo><mi>C</mi></mrow></math> of its <math><mrow><mi>f</mi></mrow></math> values:</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mi>M</mi><mo>−</mo><mi>L</mi></mrow><mi>h</mi></mfrac><mo>=</mo><mfrac><mrow><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>−</mo><mi>C</mi></mrow><mi>f</mi></mfrac></mrow></math></p>"
+],
+[
+"Multiply both sides by <math><mrow><mi>h</mi></mrow></math>.",
+"<p><math display=\"block\"><mrow><mi>M</mi><mo>−</mo><mi>L</mi><mo>=</mo><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>−</mo><mi>C</mi></mrow><mi>f</mi></mfrac><mo fence=\"true\">)</mo></mrow><mi>h</mi></mrow></math></p>"
+],
+[
+"Add <math><mrow><mi>L</mi></mrow></math> on both sides.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>M</mi><mo>=</mo><mi>L</mi><mo>+</mo><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>−</mo><mi>C</mi></mrow><mi>f</mi></mfrac><mo fence=\"true\">)</mo></mrow><mi>h</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>In words: start at the lower boundary and walk the missing part of the way through the class.</li>\n<li>This method, a straight line between two known points, is called <strong>linear interpolation</strong>.</li>\n<li>The answer is an estimate, because the scores are not really spread evenly.</li>\n</ul>"
+]
+]
+},
+{
+"name": "Median weight",
+"q": "<p><strong>Median weight.</strong> We start from the formula:</p>\n<p><math display=\"block\"><mrow><mtext>median</mtext><mo>=</mo><mi>L</mi><mo>+</mo><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>−</mo><mi>C</mi></mrow><mi>f</mi></mfrac><mo fence=\"true\">)</mo></mrow><mi>h</mi></mrow></math></p>",
+"s": [
+[
+"Find the median class.",
+"<p><math><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mi>n</mi><mn>2</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>36</mn><mn>2</mn></mfrac></mstyle><mo>=</mo><mn>18</mn></mrow></math>. The class 160-179 holds positions 15 to 26, so it is this one.</p>"
+],
+[
+"Find the boundaries and the width.",
+"<p><math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mn>159</mn><mo>+</mo><mn>160</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>159.5</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mtext>upper</mtext><mo>=</mo><mfrac><mrow><mn>179</mn><mo>+</mo><mn>180</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>179.5</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>h</mi><mo>=</mo><mn>179.5</mn><mo>−</mo><mn>159.5</mn><mo>=</mo><mn>20</mn></mrow></math></p>"
+],
+[
+"Put in the numbers.",
+"<p><math><mrow><mi>C</mi><mo>=</mo><mn>14</mn></mrow></math> and <math><mrow><mi>f</mi><mo>=</mo><mn>12</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mtext>median</mtext><mo>=</mo><mn>159.5</mn><mo>+</mo><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mn>18</mn><mo>−</mo><mn>14</mn></mrow><mn>12</mn></mfrac><mo fence=\"true\">)</mo></mrow><mo stretchy=\"false\">(</mo><mn>20</mn><mo stretchy=\"false\">)</mo></mrow></math></p>"
+],
+[
+"Calculate.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>median</mtext><mo>=</mo><mn>159.5</mn><mo>+</mo><mfrac><mn>80</mn><mn>12</mn></mfrac><mo>≈</mo><mn>159.5</mn><mo>+</mo><mn>6.67</mn><mo>=</mo><mn>166.2</mn><mtext>&nbsp;lb</mtext></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>Check: we need 4 of the 12 values, one third of the class. One third of 20 lb is 6.67 lb ✓</p>"
+]
+]
+}
+],
+"3-17-how_to_calculate_the_mode_of_grouped_data": [
+{
+"name": "Deriving the grouped mode",
+"q": "<p><strong>Deriving the grouped mode.</strong> Let <math><mrow><mi>t</mi></mrow></math> be the distance from the left edge <math><mrow><mi>L</mi></mrow></math>, so <math><mrow><mi>t</mi></mrow></math> runs from 0 to <math><mrow><mi>h</mi></mrow></math>. The two lines have the heights</p>\n<p><math display=\"block\"><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><mo stretchy=\"false\">(</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mfrac><mi>t</mi><mi>h</mi></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><mo stretchy=\"false\">(</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mfrac><mi>t</mi><mi>h</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Check the two lines at the edges.",
+"<p>Line 1 starts at the height of the left neighbour and ends at the top of the bar. Line 2 starts at the top and ends at the height of the right neighbour:</p>\n<p><math display=\"block\"><mrow><mi>t</mi><mo>=</mo><mn>0</mn><mo>:</mo><mtext>&nbsp;</mtext><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msub><mi>f</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><msub><mi>f</mi><mi>m</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>t</mi><mo>=</mo><mi>h</mi><mo>:</mo><mtext>&nbsp;</mtext><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msub><mi>f</mi><mi>m</mi></msub><mo separator=\"true\">,</mo><mtext>&nbsp;</mtext><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><msub><mi>f</mi><mn>2</mn></msub></mrow></math></p>"
+],
+[
+"Set the heights equal.",
+"<p>That is where the lines cross:</p>\n<p><math display=\"block\"><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><mo stretchy=\"false\">(</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mfrac><mi>t</mi><mi>h</mi></mfrac><mo>=</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><mo stretchy=\"false\">(</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mfrac><mi>t</mi><mi>h</mi></mfrac></mrow></math></p>"
+],
+[
+"Bring the terms with <math><mrow><mi>t</mi></mrow></math> to the left and the rest to the right.",
+"<p><math display=\"block\"><mrow><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mo stretchy=\"false\">(</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mfrac><mi>t</mi><mi>h</mi></mfrac><mo>=</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub></mrow></math></p>"
+],
+[
+"Add up the bracket.",
+"<p><math display=\"block\"><mrow><mo stretchy=\"false\">(</mo><mn>2</mn><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><mfrac><mi>t</mi><mi>h</mi></mfrac><mo>=</mo><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub></mrow></math></p>"
+],
+[
+"Solve for <math><mrow><mi>t</mi></mrow></math>.",
+"<p>Multiply by <math><mrow><mi>h</mi></mrow></math> and divide by the bracket:</p>\n<p><math display=\"block\"><mrow><mi>t</mi><mo>=</mo><mi>h</mi><mrow><mo fence=\"true\">(</mo><mfrac><mrow><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow></math></p>"
+],
+[
+"Add the starting point.",
+"<p>The mode is at <math><mrow><mi>L</mi><mo>+</mo><mi>t</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>mode</mtext><mo>=</mo><mi>L</mi><mo>+</mo><mi>h</mi><mrow><mo fence=\"true\">(</mo><mfrac><mrow><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "Mode of the weights",
+"q": "<p><strong>Mode of the weights.</strong> We start from the formula:</p>\n<p><math display=\"block\"><mrow><mtext>mode</mtext><mo>=</mo><mi>L</mi><mo>+</mo><mi>h</mi><mrow><mo fence=\"true\">(</mo><mfrac><mrow><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow></math></p>",
+"s": [
+[
+"Find the modal class.",
+"<p>The highest frequency is 12, in the class 160-179. So <math><mrow><msub><mi>f</mi><mi>m</mi></msub><mo>=</mo><mn>12</mn></mrow></math>, and the neighbours are <math><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><mn>8</mn></mrow></math> and <math><mrow><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><mn>7</mn></mrow></math>.</p>"
+],
+[
+"Find the lower boundary and the width.",
+"<p><math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mn>159</mn><mo>+</mo><mn>160</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>159.5</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>h</mi><mo>=</mo><mn>179.5</mn><mo>−</mo><mn>159.5</mn><mo>=</mo><mn>20</mn></mrow></math></p>"
+],
+[
+"Put in the numbers.",
+"<p><math display=\"block\"><mrow><mtext>mode</mtext><mo>=</mo><mn>159.5</mn><mo>+</mo><mn>20</mn><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mn>12</mn><mo>−</mo><mn>8</mn></mrow><mrow><mn>2</mn><mo stretchy=\"false\">(</mo><mn>12</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>8</mn><mo>−</mo><mn>7</mn></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow></math></p>"
+],
+[
+"Calculate.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>mode</mtext><mo>=</mo><mn>159.5</mn><mo>+</mo><mn>20</mn><mo>×</mo><mfrac><mn>4</mn><mn>9</mn></mfrac><mo>≈</mo><mn>159.5</mn><mo>+</mo><mn>8.89</mn><mo>=</mo><mn>168.4</mn><mtext>&nbsp;lb</mtext></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>The left neighbour (8) is a little taller than the right one (7), so the mode lies a little left of the middle, 169.5 ✓</p>"
+]
+]
+}
+],
+"3-19-how_to_calculate_the_average_deviation": [
+{
+"name": "The same line, slowly",
+"q": "<p><strong>The same line, slowly.</strong> We start from the sum of all the deviations:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>+</mo><mo>⋯</mo><mo>+</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo></mrow></math></p>",
+"s": [
+[
+"Sort the terms.",
+"<p>Put all the <math><mrow><mi>x</mi></mrow></math> values together and all the <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math> together:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>+</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo></mrow></math></p>"
+],
+[
+"Count the <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math>.",
+"<p>There are <math><mrow><mi>n</mi></mrow></math> of them, one for each value:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mo>∑</mo><mi>x</mi><mo>−</mo><mi>n</mi><mtext> </mtext><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math></p>"
+],
+[
+"Use the definition of the mean.",
+"<p>From <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mo>∑</mo><mi>x</mi></mrow><mi>n</mi></mfrac></mstyle></mrow></math> we get <math><mrow><mi>n</mi><mtext> </mtext><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mo>∑</mo><mi>x</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mo>∑</mo><mi>x</mi><mo>−</mo><mo>∑</mo><mi>x</mi><mo>=</mo><mn>0</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+}
+],
+"3-3-how_to_calculate_the_median_using_a_formula": [
+{
+"name": "Where the odd formula comes from",
+"q": "<p><strong>Where the odd formula comes from.</strong> The median must have the same number of values on each side. Call its position <math><mrow><mi>p</mi></mrow></math> and write down that both sides are equal:</p>\n<p><math display=\"block\"><mrow><mtext>values&nbsp;before</mtext><mo>=</mo><mtext>values&nbsp;after</mtext></mrow></math></p>",
+"s": [
+[
+"Count both sides.",
+"<p>Before position <math><mrow><mi>p</mi></mrow></math> there are <math><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></math> values. After it there are <math><mrow><mi>n</mi><mo>−</mo><mi>p</mi></mrow></math> values:</p>\n<p><math display=\"block\"><mrow><mi>p</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>n</mi><mo>−</mo><mi>p</mi></mrow></math></p>"
+],
+[
+"Collect <math><mrow><mi>p</mi></mrow></math> on the left.",
+"<p>Add <math><mrow><mi>p</mi></mrow></math> and add 1 on both sides:</p>\n<p><math display=\"block\"><mrow><mn>2</mn><mi>p</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math></p>"
+],
+[
+"Divide by 2.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>p</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>Check with <math><mrow><mi>n</mi><mo>=</mo><mn>7</mn></mrow></math>: <math><mrow><mi>p</mi><mo>=</mo><mn>4</mn></mrow></math>. There are 3 values before it and <math><mrow><mn>7</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>3</mn></mrow></math> after it ✓</p>"
+]
+]
+}
+],
+"3-5-how_to_find_the_missing_value_given_the_mean": [
+{
+"name": "How to get the second formula from the first",
+"q": "<p><strong>How to get the second formula from the first.</strong> We start from the definition of the mean:</p>\n<p><math display=\"block\"><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><mi>n</mi></mfrac></mrow></math></p>",
+"s": [
+[
+"Multiply both sides by <math><mrow><mi>n</mi></mrow></math>.",
+"<p>This removes the fraction:</p>\n<p><math display=\"block\"><mrow><mi>n</mi><mtext> </mtext><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>x</mi><mi>n</mi></msub></mrow></math></p>"
+],
+[
+"Separate the missing value.",
+"<p>Put it alone at the end:</p>\n<p><math display=\"block\"><mrow><mi>n</mi><mtext> </mtext><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">)</mo><mo>+</mo><msub><mi>x</mi><mi>n</mi></msub></mrow></math></p>"
+],
+[
+"Subtract the known values on both sides.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mtext> </mtext><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">)</mo></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>The missing value does not have to be the last one. The order of adding does not matter, so you can call any missing value <math><mrow><msub><mi>x</mi><mi>n</mi></msub></mrow></math>.</p>"
+]
+]
+}
+],
+"3-7-the_mean_formulas": [
+{
+"name": "Average growth factor",
+"q": "<p><strong>Average growth factor.</strong> A growth of 60% means \"times 1.6\". A loss of 10% means \"times 0.9\". We look for one factor <math><mrow><mi>g</mi></mrow></math> that gives the same end result when it is used twice:</p>\n<p><math display=\"block\"><mrow><mn>1000</mn><mo>⋅</mo><mi>g</mi><mo>⋅</mo><mi>g</mi><mo>=</mo><mn>1000</mn><mo>⋅</mo><mn>1.6</mn><mo>⋅</mo><mn>0.9</mn></mrow></math></p>",
+"s": [
+[
+"Divide both sides by 1000.",
+"<p><math display=\"block\"><mrow><msup><mi>g</mi><mn>2</mn></msup><mo>=</mo><mn>1.6</mn><mo>×</mo><mn>0.9</mn><mo>=</mo><mn>1.44</mn></mrow></math></p>"
+],
+[
+"Take the square root.",
+"<p>This is exactly the geometric mean of 1.6 and 0.9:</p>\n<p><math display=\"block\"><mrow><mi>g</mi><mo>=</mo><msqrt><mrow><mn>1.6</mn><mo>×</mo><mn>0.9</mn></mrow></msqrt><mo>=</mo><msqrt><mn>1.44</mn></msqrt><mo>=</mo><mn>1.2</mn></mrow></math></p>"
+],
+[
+"Turn the factor back into a percentage.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>g</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0.2</mn><mo>=</mo><mn>20</mn><mi mathvariant=\"normal\">%</mi><mtext>&nbsp;per&nbsp;year</mtext></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>Check: the real path is <math><mrow><mn>1000</mn><mo>→</mo><mn>1600</mn><mo>→</mo><mn>1440</mn></mrow></math>. With 20% each year it is <math><mrow><mn>1000</mn><mo>→</mo><mn>1200</mn><mo>→</mo><mn>1440</mn></mrow></math> ✓</li>\n<li>The arithmetic mean of <math><mrow><mo>+</mo><mn>60</mn><mi mathvariant=\"normal\">%</mi></mrow></math> and <math><mrow><mo>−</mo><mn>10</mn><mi mathvariant=\"normal\">%</mi></mrow></math> is <math><mrow><mn>25</mn><mi mathvariant=\"normal\">%</mi></mrow></math>. That would give <math><mrow><mn>1000</mn><mo>×</mo><mn>1.2</mn><msup><mn>5</mn><mn>2</mn></msup><mo>=</mo><mn>1562.5</mn></mrow></math> people, which is too many.</li>\n</ul>"
+]
+]
+},
+{
+"name": "Why the distance does not matter",
+"q": "<p><strong>Why the distance does not matter.</strong> Take any one-way distance <math><mrow><mi>D</mi></mrow></math> and two speeds <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> and <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math>. The average speed is</p>\n<p><math display=\"block\"><mrow><mrow class=\"ov\"><mi>v</mi></mrow><mo>=</mo><mfrac><mtext>total&nbsp;distance</mtext><mtext>total&nbsp;time</mtext></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Write both parts.",
+"<p>The distance is <math><mrow><mi>D</mi></mrow></math> out and <math><mrow><mi>D</mi></mrow></math> back. Each time is distance ÷ speed:</p>\n<p><math display=\"block\"><mrow><mrow class=\"ov\"><mi>v</mi></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>D</mi></mrow><mrow><mfrac><mi>D</mi><msub><mi>v</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mi>D</mi><msub><mi>v</mi><mn>2</mn></msub></mfrac></mrow></mfrac></mrow></math></p>"
+],
+[
+"Take <math><mrow><mi>D</mi></mrow></math> out of the bottom.",
+"<p><math display=\"block\"><mrow><mrow class=\"ov\"><mi>v</mi></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>D</mi></mrow><mrow><mi>D</mi><mrow><mo fence=\"true\">(</mo><mfrac><mn>1</mn><msub><mi>v</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>v</mi><mn>2</mn></msub></mfrac><mo fence=\"true\">)</mo></mrow></mrow></mfrac></mrow></math></p>"
+],
+[
+"Cancel <math><mrow><mi>D</mi></mrow></math>.",
+"<p>What is left is the harmonic mean:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow class=\"ov\"><mi>v</mi></mrow><mo>=</mo><mfrac><mn>2</mn><mrow><mfrac><mn>1</mn><msub><mi>v</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>v</mi><mn>2</mn></msub></mfrac></mrow></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>So the 400 mi was never needed. Any distance gives 61.54 mph.</p>"
+]
+]
+},
+{
+"name": "Why the order is always the same",
+"q": "<p><strong>Why the order is always the same.</strong> Take two positive numbers <math><mrow><mi>a</mi></mrow></math> and <math><mrow><mi>b</mi></mrow></math>. A square is never negative, so we start from</p>\n<p><math display=\"block\"><mrow><msup><mrow><mo fence=\"true\">(</mo><msqrt><mi>a</mi></msqrt><mo>−</mo><msqrt><mi>b</mi></msqrt><mo fence=\"true\">)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0.</mn></mrow></math></p>",
+"s": [
+[
+"Multiply out.",
+"<p>Use <math><mrow><mo stretchy=\"false\">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>p</mi><mi>q</mi><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>a</mi><mo>−</mo><mn>2</mn><msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt><mo>+</mo><mi>b</mi><mo>≥</mo><mn>0</mn></mrow></math></p>"
+],
+[
+"Move the root to the other side and divide by 2.",
+"<p>This is <math><mrow><mi>A</mi><mo>≥</mo><mi>G</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mn>2</mn></mfrac><mo>≥</mo><msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt></mrow></math></p>"
+],
+[
+"Multiply <math><mrow><mi>A</mi></mrow></math> and <math><mrow><mi>H</mi></mrow></math>.",
+"<p>The factors <math><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> and 2 cancel:</p>\n<p><math display=\"block\"><mrow><mi>A</mi><mo>⋅</mo><mi>H</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mrow><mn>2</mn><mi>a</mi><mi>b</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac><mo>=</mo><mi>a</mi><mi>b</mi><mo>=</mo><msup><mi>G</mi><mn>2</mn></msup></mrow></math></p>"
+],
+[
+"Use this to compare <math><mrow><mi>H</mi></mrow></math> and <math><mrow><mi>G</mi></mrow></math>.",
+"<p>Since <math><mrow><mi>G</mi><mo>≤</mo><mi>A</mi></mrow></math>, the fraction <math><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mi>G</mi><mi>A</mi></mfrac></mstyle></mrow></math> is at most 1:</p>\n<p><math display=\"block\"><mrow><mi>H</mi><mo>=</mo><mfrac><msup><mi>G</mi><mn>2</mn></msup><mi>A</mi></mfrac><mo>=</mo><mi>G</mi><mo>⋅</mo><mfrac><mi>G</mi><mi>A</mi></mfrac><mo>≤</mo><mi>G</mi></mrow></math></p>"
+],
+[
+"Compare <math><mrow><mi>R</mi></mrow></math> and <math><mrow><mi>A</mi></mrow></math>.",
+"<p>Subtract the squares, with the common denominator 4:</p>\n<p><math display=\"block\"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>−</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mo>≥</mo><mn>0</mn></mrow></math></p>\n<p>So <math><mrow><mi>R</mi><mo>≥</mo><mi>A</mi></mrow></math>, and all four are in order:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>H</mi><mo>≤</mo><mi>G</mi><mo>≤</mo><mi>A</mi><mo>≤</mo><mi>R</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>The four means are equal only when <math><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow></math>. The further apart <math><mrow><mi>a</mi></mrow></math> and <math><mrow><mi>b</mi></mrow></math> are, the further apart the means are.</li>\n<li>The same order holds for any number of positive values. The full proof is beyond this lesson, but you can check it on the list of Section 5 (5, 8, 12, 16, 21): <math><mrow><mi>H</mi><mo>≈</mo><mn>9.64</mn></mrow></math>, <math><mrow><mi>G</mi><mo>≈</mo><mn>11.00</mn></mrow></math>, <math><mrow><mi>A</mi><mo>=</mo><mn>12.4</mn></mrow></math>, <math><mrow><mi>R</mi><mo>≈</mo><mn>13.64</mn></mrow></math> ✓</li>\n</ul>"
+]
+]
+}
+],
+"3-8-formulas_of_statistics_in_excel": [
+{
+"name": "How Excel finds a quartile",
+"q": "<p><strong>How Excel finds a quartile.</strong> <code>QUARTILE</code> and <code>PERCENTILE</code> sort the data, go to one position in the list, and read the value there. For the decimal <math><mrow><mi>p</mi></mrow></math> (0.25 for <math><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow></math>) the position is</p>\n<p><math display=\"block\"><mrow><mtext>position</mtext><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>p</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>\n<p>Why: <math><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow></math> must give position 1 (the minimum) and <math><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow></math> must give position <math><mrow><mi>n</mi></mrow></math> (the maximum). There are <math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math> steps between them, and you walk the part <math><mrow><mi>p</mi></mrow></math> of these steps.</p>",
+"s": [
+[
+"Use it on a small list.",
+"<p>Take 2, 3, 5, 5, 7, 8, 9, 10, 12 from Lesson 3.1, with <math><mrow><mi>n</mi><mo>=</mo><mn>9</mn></mrow></math>, and look for <math><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mtext>position</mtext><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mn>9</mn><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>0.25</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn></mrow></math></p>\n<p>The 3rd value is 5, so <math><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mn>5</mn></mrow></math>.</p>"
+],
+[
+"A position between two values.",
+"<p>Now look for the 90th percentile:</p>\n<p><math display=\"block\"><mrow><mtext>position</mtext><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mn>9</mn><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>0.9</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>7.2</mn><mo>=</mo><mn>8.2</mn></mrow></math></p>"
+],
+[
+"Go 0.2 of the way.",
+"<p>The 8th value is 10 and the 9th value is 12:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mn>10</mn><mo>+</mo><mn>0.2</mn><mo>×</mo><mo stretchy=\"false\">(</mo><mn>12</mn><mo>−</mo><mn>10</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>10.4</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li><code>QUARTILE.EXC</code> uses the position <math><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>p</mi></mrow></math> instead. For <math><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow></math> this is <math><mrow><mn>10</mn><mo>×</mo><mn>0.25</mn><mo>=</mo><mn>2.5</mn></mrow></math>, halfway between 3 and 5, so <math><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn></mrow></math>.</li>\n<li>For this list, the two answers 5 and 4 are the two conventions of Lesson 3.1: the median 7 counted in both halves, or left out of both.</li>\n<li>In the video, <math><mrow><mi>n</mi><mo>=</mo><mn>19</mn></mrow></math>. <math><mrow><msub><mi>Q</mi><mn>3</mn></msub></mrow></math> is at position <math><mrow><mn>1</mn><mo>+</mo><mn>18</mn><mo stretchy=\"false\">(</mo><mn>0.75</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>14.5</mn></mrow></math>, halfway between the 14th and the 15th score. That is why it can be 88.5 although all the scores are whole numbers.</li>\n</ul>"
+]
+]
+}
+]
+}

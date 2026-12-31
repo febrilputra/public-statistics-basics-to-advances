@@ -10,6 +10,16 @@
 - $R$ = number of rejections (all **discoveries**)
 - $V$ = number of **false** discoveries (rejections where ${\color{#0072B2}H_0}$ was actually true)
 
+Every test ends in one of four boxes. Here is study 9 of the example below, if we say it had 100 tests of which 80 have a true null:
+
+| | ${\color{#0072B2}H_0}$ true | ${\color{#0072B2}H_0}$ false | Total |
+|---|---:|---:|---:|
+| Rejected | $V = 2$ | 7 | $R = 9$ |
+| Not rejected | 78 | 13 | 91 |
+| Total | 80 | 20 | 100 |
+
+In real data we see only the last column.
+
 We never see $V$ in real data, because we don't know which nulls are true.
 
 But we can choose a procedure that keeps it under control **on average over repeated studies**.
@@ -28,6 +38,8 @@ the chance of making **one or more** false discoveries.
 $$\text{FDR} = E\!\left(\frac{V}{\max(R, 1)}\right)$$
 
 the **average fraction** of discoveries that are false.
+
+$E(\ )$ means the average over many repeated studies (Lesson 5.9). $V/R$ is the false share of one study: 2 false out of 9 discoveries gives $2/9 = 0.222$.
 
 - ($\max(R, 1)$ just avoids dividing by 0. A study with no discoveries counts as fraction 0.)
 - Controlling FDR at 0.05 means that, on average, about 5% of the discoveries are false leads.
@@ -51,10 +63,32 @@ The same 10 studies scored two ways:
 - $V/R$ is 1 whenever there is a discovery and 0 otherwise, so $\text{FDR} = P(V \ge 1) = \text{FWER}$.
 - The difference appears only when some effects are real.
 
+For example, 20 independent tests at 0.05 with all nulls true give $\text{FWER} = \text{FDR} = 1 - 0.95^{20} = 0.642$ (Lesson 16.1).
+
+**The FDR is never larger than the FWER.** Write $Q = V/\max(R, 1)$ for the false share of one study. Give each study a mark: $I = 1$ if $V \ge 1$, and $I = 0$ if $V = 0$. We compare
+
+$$\text{FDR} = E(Q) \qquad \text{with} \qquad \text{FWER} = P(V \ge 1) = E(I).$$
+
+*Step 1. Look at a study without a false discovery.* Then $V = 0$, so
+
+$$Q = 0 = I.$$
+
+*Step 2. Look at a study with a false discovery.* The false ones are part of all discoveries, so $V \le R$ and
+
+$$Q = \frac{V}{R} \le 1 = I.$$
+
+*Step 3. Take the average over all studies.* In every study $Q \le I$, so the same holds for the averages:
+
+$$\boxed{\text{FDR} = E(Q) \le E(I) = \text{FWER}}$$
+
+So a method that keeps the FWER under 0.05 also keeps the FDR under 0.05. The reverse is not true.
+
 **6. FDR is about the long run, not one list.**
 
 - "FDR = 0.05" does **not** guarantee that at most 5% of **this** list is false.
 - It doesn't give each discovery a 95% chance of being real.
+
+The table in the example shows it: the average false share is 0.046, but in study 9 it is 0.222.
 
 ---
 

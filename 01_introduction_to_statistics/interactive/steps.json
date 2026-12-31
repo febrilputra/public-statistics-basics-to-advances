@@ -1,0 +1,50 @@
+{
+"1-2-descriptive_statistics_vs_inferential_statistics": [
+{
+"name": "The real margin of error for 100 people",
+"q": "<p><strong>The real margin of error for 100 people.</strong> This is a preview. Lesson 9.4 explains the formula, so here you only need to see where the ±8% comes from. The formula is</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mn>1.96</mn><msqrt><mfrac><mrow><mi>p</mi><mtext> </mtext><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mrow><mi>n</mi></mfrac></msqrt><mi mathvariant=\"normal\">.</mi></mrow></math></p>\n<p>Here <math><mrow><mi>p</mi></mrow></math> is the share who said yes, written as a decimal, and <math><mrow><mi>n</mi></mrow></math> is the sample size. The 1.96 belongs to 95% confidence.</p>",
+"s": [
+[
+"Put in the numbers.",
+"<p>20 of 100 said yes, so <math><mrow><mi>p</mi><mo>=</mo><mn>0.20</mn></mrow></math> and <math><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mo>=</mo><mn>0.80</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mn>1.96</mn><msqrt><mfrac><mrow><mn>0.20</mn><mo>×</mo><mn>0.80</mn></mrow><mn>100</mn></mfrac></msqrt></mrow></math></p>"
+],
+[
+"Work out the part under the root.",
+"<p><math display=\"block\"><mrow><mfrac><mrow><mn>0.20</mn><mo>×</mo><mn>0.80</mn></mrow><mn>100</mn></mfrac><mo>=</mo><mfrac><mn>0.16</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.0016</mn></mrow></math></p>"
+],
+[
+"Take the root.",
+"<p><math display=\"block\"><mrow><msqrt><mn>0.0016</mn></msqrt><mo>=</mo><mn>0.04</mn></mrow></math></p>"
+],
+[
+"Multiply by 1.96.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>E</mi><mo>=</mo><mn>1.96</mn><mo>×</mo><mn>0.04</mn><mo>=</mo><mn>0.0784</mn><mo>≈</mo><mn>8</mn><mi mathvariant=\"normal\">%</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>For the 1,000 people with <math><mrow><mi>p</mi><mo>=</mo><mn>0.21</mn></mrow></math>, the same steps give <math><mrow><mi>E</mi><mo>=</mo><mn>1.96</mn><msqrt><mrow><mn>0.21</mn><mo>×</mo><mn>0.79</mn><mi mathvariant=\"normal\">/</mi><mn>1000</mn></mrow></msqrt><mo>≈</mo><mn>0.025</mn><mo>=</mo><mn>2.5</mn><mi mathvariant=\"normal\">%</mi></mrow></math>.</p>\n<ul>\n<li>Ten times more people did <strong>not</strong> make the margin ten times smaller. The <math><mrow><mi>n</mi></mrow></math> is under a square root, so the margin shrinks by <math><mrow><msqrt><mn>10</mn></msqrt><mo>≈</mo><mn>3.2</mn></mrow></math>.</li>\n<li>To halve the margin you need <strong>four</strong> times as many people, because <math><mrow><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>2</mn></mrow></math>.</li>\n</ul>"
+]
+]
+}
+],
+"1-5-scales_of_measurement": [
+{
+"name": "Why 60 °F is not twice as hot as 30 °F",
+"q": "<p><strong>Why 60 °F is not twice as hot as 30 °F.</strong> If \"twice as hot\" were true, it would stay true in another unit. We test this with the formula that turns °F into °C:</p>\n<p><math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mfrac><mn>5</mn><mn>9</mn></mfrac><mtext> </mtext><mo stretchy=\"false\">(</mo><mi>F</mi><mo>−</mo><mn>32</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Convert 60 °F.",
+"<p><math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mfrac><mn>5</mn><mn>9</mn></mfrac><mtext> </mtext><mo stretchy=\"false\">(</mo><mn>60</mn><mo>−</mo><mn>32</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>5</mn><mn>9</mn></mfrac><mo>×</mo><mn>28</mn><mo>≈</mo><mn>15.6</mn><mtext>&nbsp;</mtext><mi mathvariant=\"normal\">°</mi><mtext>C</mtext></mrow></math></p>"
+],
+[
+"Convert 30 °F.",
+"<p><math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mfrac><mn>5</mn><mn>9</mn></mfrac><mtext> </mtext><mo stretchy=\"false\">(</mo><mn>30</mn><mo>−</mo><mn>32</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>5</mn><mn>9</mn></mfrac><mo>×</mo><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mo form=\"prefix\">−</mo><mn>1.1</mn><mtext>&nbsp;</mtext><mi mathvariant=\"normal\">°</mi><mtext>C</mtext></mrow></math></p>"
+],
+[
+"Take the ratio again.",
+"<p><math display=\"block\"><mrow><mfrac><mn>15.56</mn><mrow><mo>−</mo><mn>1.11</mn></mrow></mfrac><mo>≈</mo><mo form=\"prefix\">−</mo><mn>14</mn></mrow></math></p>\n<p>The ratio was 2 and now it is <math><mrow><mo>−</mo><mn>14</mn></mrow></math>. The ratio belongs to the unit and not to the heat, so it has no meaning.</p>"
+],
+[
+"Use the scale with a true zero.",
+"<p>Kelvin is °C plus 273.15:</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mn>15.56</mn><mo>+</mo><mn>273.15</mn></mrow><mrow><mo>−</mo><mn>1.11</mn><mo>+</mo><mn>273.15</mn></mrow></mfrac><mo>=</mo><mfrac><mn>288.71</mn><mn>272.04</mn></mfrac><mo>≈</mo><mn>1.06</mn></mrow></math></p>\n<p>So 60 °F is only about 6% hotter than 30 °F.</p>"
+]
+]
+}
+]
+}

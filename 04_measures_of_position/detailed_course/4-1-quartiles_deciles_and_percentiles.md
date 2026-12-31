@@ -65,6 +65,28 @@ $$L_k = \frac{k}{100}(n + 1)$$
 
 Both methods agree.
 
+**Where the location formula comes from.** We want the position $L_k$ that has $k$ percent of the sorted data to its left:
+
+$$L_k = \frac{k}{100}(n + 1)$$
+
+*Step 1. Count the gaps.* Put the $n$ sorted values on a line. They cut the line into $n + 1$ gaps: one before the first value, one between each two neighbours, and one after the last value. For $n = 11$:
+
+$$n + 1 = 11 + 1 = 12 \text{ gaps}.$$
+
+*Step 2. Give every gap the same share.* The value at position 1 has 1 gap to its left, and the value at position $L$ has $L$ gaps to its left. Out of $n + 1$ gaps, that share must be $k$ percent:
+
+$$\frac{L_k}{n + 1} = \frac{k}{100}.$$
+
+*Step 3. Solve for the position.* Multiply both sides by $n + 1$:
+
+$$\boxed{L_k = \frac{k}{100}(n + 1)}$$
+
+*Step 4. Check it on the median.* The median is the 50th percentile, so put in $k = 50$:
+
+$$L_{50} = \frac{50}{100}(n + 1) = \frac{n + 1}{2}.$$
+
+This is the median position of Lesson 3.3 ✓. For $n = 11$ it is position 6, with 5 values on each side.
+
 ### Example with even $n = 16$
 
 The video uses a list of 16 numbers shown on screen.
@@ -82,6 +104,28 @@ The positions that matter are:
 
 > **About $D_6$:** the location 10.2 is much closer to position 10 than to 11, so the video suggests the true answer should be closer to 16. **Linear interpolation** makes this precise: $16 + 0.2(17 - 16) = 16.2$. With small $n$ these estimates are rough, and they become more accurate as $n$ grows.
 
+**Linear interpolation, step by step.** Interpolation means: go part of the way from one value to the next. The location $10.2$ has the whole part 10 and the decimal part 0.2. Call the values at positions 10 and 11 $v_{10}$ and $v_{11}$:
+
+$$D_6 = v_{10} + 0.2\,(v_{11} - v_{10})$$
+
+*Step 1. Find the distance between the two neighbours.*
+
+$$v_{11} - v_{10} = 17 - 16 = 1.$$
+
+*Step 2. Take the decimal part of that distance.* The location is 0.2 of the way from position 10 to position 11:
+
+$$0.2 \times 1 = 0.2.$$
+
+*Step 3. Add it to the lower value.*
+
+$$D_6 = 16 + 0.2 = \boxed{16.2}$$
+
+**The same for $Q_1$.** Its location is 4.25, so go 0.25 of the way from the 4th value (9) to the 5th value (11):
+
+$$Q_1 = 9 + 0.25\,(11 - 9) = 9 + 0.5 = 9.5.$$
+
+Averaging gave 10. Neither answer is wrong. They are two rules for the same gap in the data, so say which rule you use.
+
 ---
 
 ## Going backwards - which percentile is a given value?
@@ -91,6 +135,14 @@ $$\text{percentile of value } v = \frac{x + 0.5\,y}{n} \times 100$$
 - $x$ = number of values **less than** $v$
 - $y$ = number of times $v$ appears
 - $n$ = total number of values
+
+**Why half of $y$?** The value $v$ is not below itself and not above itself. So split its $y$ copies: half of them count as below, half as above.
+
+- Check on 1, 2, 3, 4, 5. The middle value 3 has $x = 2$ values below it and appears $y = 1$ time:
+
+$$\frac{2 + 0.5(1)}{5} \times 100 = \frac{2.5}{5} \times 100 = 50.$$
+
+- The median comes out as the 50th percentile, as it must. Without the half you would get 40.
 
 **Using the same 16-number list:**
 
@@ -118,6 +170,13 @@ $$\text{percentile of value } v = \frac{x + 0.5\,y}{n} \times 100$$
 | 12 | 1 | 0.05 | 1.00 |
 | **Total** | **20** | **1.00** | |
 
+**How the columns are made** (Lesson 2.3):
+
+- $f$ is the **frequency**: how often the value appears.
+- RF is the **relative frequency**, $f$ divided by the total: $\tfrac{2}{20} = 0.10$ in the first row.
+- CRF is the **cumulative relative frequency**, the running total of RF: $0.10$, then $0.10 + 0.20 = 0.30$, then $0.30 + 0.15 = 0.45$.
+- So CRF $= 0.45$ in the row of 4 means: 45% of the values are 4 or less.
+
 **Rules:**
 
 - If the percentile falls **strictly between** two CRF values, take the value of the **higher** row.
@@ -129,6 +188,11 @@ $$\text{percentile of value } v = \frac{x + 0.5\,y}{n} \times 100$$
 | $D_7$ | 70th | between 0.60 and 0.85 | **9** |
 | $D_3$ | 30th | exactly 0.30 → average 3 and 4 | **3.5** |
 | $D_6$ | 60th | exactly 0.60 → average 7 and 9 | **8** |
+
+**Why the two rules work.** Turn the percentage into a number of values.
+
+- **Strictly between, $D_4$:** 40% of 20 values is $0.40 \times 20 = 8$ values. The row of 3 ends at the 6th value ($0.30 \times 20$). The row of 4 ends at the 9th value ($0.45 \times 20$). So the 8th value and the 9th value are both 4, and the cut between them is at 4. That is the higher row.
+- **Exactly on a row, $D_3$:** 30% of 20 values is $0.30 \times 20 = 6$ values. The 6th value is the last 3, and the 7th value is the first 4. The cut lies between 3 and 4, so take the middle, $\dfrac{3 + 4}{2} = 3.5$.
 
 **Check by listing the data in pairs** (20 values ÷ 10 deciles = 2 values per decile):
 
@@ -146,8 +210,8 @@ $$\text{percentile of value } v = \frac{x + 0.5\,y}{n} \times 100$$
 
 Reading deciles from the cumulative relative frequency:
 
-- Where a decile level crosses a flat step, it lands strictly between two values, so take the higher one (D4 = 4, D7 = 9).
-- Where it lands exactly on a step, average the two values on either side (D3 = 3.5, D6 = 8).
+- Where a decile level meets a vertical jump, it lies strictly between two CRF values, so take the value at the jump (D4 = 4, D7 = 9).
+- Where it lands exactly on a flat step, average the two values at the ends of that step (D3 = 3.5, D6 = 8).
 - The row of boxes below shows the same thing with the 20 sorted values.
 
 ---

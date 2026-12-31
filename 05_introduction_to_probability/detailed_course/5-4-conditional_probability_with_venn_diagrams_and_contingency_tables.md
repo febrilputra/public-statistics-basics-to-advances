@@ -16,6 +16,20 @@ $$P(A \mid B) = \frac{\text{count in both } A \text{ and } B}{\text{count in } B
 
 Once $B$ is known to have happened, $B$ becomes the new sample space.
 
+**Where the formula comes from.** Start from the shortcut, with $n(\cdot)$ for the number of outcomes in a set:
+
+$$P(A \mid B) = \frac{n(A \cap B)}{n(B)}$$
+
+*Step 1. Divide the top and the bottom by $n(S)$.* This does not change the fraction:
+
+$$P(A \mid B) = \frac{n(A \cap B)/n(S)}{n(B)/n(S)}.$$
+
+*Step 2. Read the two small fractions as probabilities.* Each is a count divided by the total:
+
+$$\boxed{P(A \mid B) = \frac{P(A \cap B)}{P(B)}}$$
+
+**What the division does.** Inside $B$ the probabilities add up to $P(B)$ only, not to 1. Dividing by $P(B)$ stretches them, so that they add up to 1 again. The formula needs $P(B) > 0$: you cannot be told that something impossible has happened.
+
 ---
 
 ## Example 1 - a die
@@ -29,6 +43,8 @@ $$P(A \mid B) = \frac{n(A \cap B)}{n(B)} = \frac23$$
 
 **Formula:**
 $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{2/6}{3/6} = \frac23 \;✓$$
+
+Multiply the top and the bottom by 6 to remove the small fractions: 2 sixths divided by 3 sixths is $\tfrac23$.
 
 ---
 
@@ -49,6 +65,9 @@ The four regions of the Venn diagram (two overlapping circles inside a box of 50
 | Chemistry only ($C$ but not $A$) | 80 − 30 = **50** |
 | Neither (outside both circles) | 500 − 200 = **300** |
 | **Total** | **500** |
+
+- The 30 students in both groups are part of the 150 and also part of the 80. So "only" means: subtract the 30.
+- At least one of the two courses: $120 + 30 + 50 = 200$ students. The rest, $500 - 200 = 300$, take neither.
 
 **(a) P(taking algebra)**
 $$P(A) = \frac{n(A)}{n(S)} = \frac{150}{500} = \frac{3}{10} = 0.30$$
@@ -99,6 +118,8 @@ $$P(M \text{ and } Br) = \frac{\text{brown-eyed males}}{\text{total}} = \frac{70
 $$P(F \mid Br) = \frac{n(F \text{ and } Br)}{n(Br)} = \frac{100}{170} = \frac{10}{17} \approx 0.588$$
 So 58.8% of the brown-eyed birds are female.
 
+Check with the formula: $\dfrac{P(F \text{ and } Br)}{P(Br)} = \dfrac{100/200}{170/200} = \dfrac{100}{170}$ ✓. The 200 cancels, so with counts you can go straight to $\tfrac{100}{170}$.
+
 **(d) P(male | blue eyes)**: restrict to the 30 blue-eyed birds
 $$P(M \mid Bl) = \frac{n(M \text{ and } Bl)}{n(Bl)} = \frac{20}{30} = \frac23 \approx 0.667$$
 
@@ -115,6 +136,14 @@ What changes is the denominator:
 
 - the grand total for a joint probability;
 - or one row or column total for a conditional probability.
+
+**How to hear the difference in a question:**
+
+| Words | Type | Denominator |
+|---|---|---|
+| "What is the probability that a bird is male **and** has brown eyes?" | joint | all 200 birds |
+| "**Given** that a bird has brown eyes, ..." or "**If** it has brown eyes, ..." | conditional | the 170 brown-eyed birds |
+| "What part **of the** brown-eyed birds is male?" | conditional | the 170 brown-eyed birds |
 
 ---
 

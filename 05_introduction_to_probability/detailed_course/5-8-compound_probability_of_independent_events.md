@@ -9,6 +9,14 @@ For **independent** events, multiply:
 
 $$P(A \text{ and } B) = P(A) \cdot P(B)$$
 
+**Why multiply?** Think of 100 people who each flip a coin twice.
+
+- About half of them, 50, get heads first.
+- The second flip knows nothing about the first. So half of these 50, which is 25, get heads again.
+- Half of a half is $\tfrac12 \cdot \tfrac12 = \tfrac14$, and $\tfrac{25}{100} = \tfrac14$ ✓.
+
+For more independent events, continue in the same way: $P(A \text{ and } B \text{ and } C) = P(A) \cdot P(B) \cdot P(C)$.
+
 ---
 
 ## Example 1 - coins
@@ -24,6 +32,8 @@ Only 1 of the 8 outcomes ($HHH, HHT, HTH, HTT, THH, THT, TTH, TTT$) matches.
 **(c) Two tails and one head, in any order**
 The matching outcomes are $HTT$, $THT$, $TTH$:
 $$P = \frac{\text{favorable outcomes}}{\text{total outcomes}} = \frac38$$
+
+The same with products: each of the three orders has probability $\left(\tfrac12\right)^3 = \tfrac18$. Two different orders cannot happen together, so add them: $\tfrac18 + \tfrac18 + \tfrac18 = \tfrac38$ ✓.
 
 > **Does order matter?** In (b) a specific sequence is required, so only one outcome counts. In (c) any arrangement counts, so add up all the matching outcomes.
 
@@ -66,6 +76,9 @@ Split it into two cases and add them (the cases are mutually exclusive):
 $$P = P(\text{case 1}) + P(\text{case 2}) = \frac{1}{204} + \frac{1}{221} = \frac{13}{2652} + \frac{12}{2652} = \frac{25}{2652} \approx 0.0094$$
 
 (Common denominator: $2652 = 4 \cdot 3 \cdot 13 \cdot 17$.)
+
+- To get the common denominator, multiply the top and the bottom of $\tfrac{1}{204}$ by 13 and of $\tfrac{1}{221}$ by 12. Both give $2652$, which is also $52 \cdot 51$.
+- **Check by counting:** there are $52 \cdot 51 = 2652$ ordered pairs of cards. The king of ♥ can be followed by 13 diamonds and the king of ♦ by 12, so $13 + 12 = 25$ pairs fit ✓.
 
 > Writing $P(\text{red king}) \times P(\text{diamond}) = \tfrac{2}{52} \times \tfrac{13}{51}$ would be **wrong**, because the second probability depends on which king was taken.
 

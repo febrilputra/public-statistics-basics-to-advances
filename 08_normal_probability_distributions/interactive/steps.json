@@ -1,0 +1,230 @@
+{
+"8-1-standard_normal_distributions": [
+{
+"name": "Where the z formula comes from",
+"q": "<p><strong>Where the z formula comes from.</strong> The z-score counts how many standard deviations <math><mrow><mi>x</mi></mrow></math> lies from the mean. Written as an equation:</p>\n<p><math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>z</mi><mtext> </mtext><mi>σ</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Take the mean away.",
+"<p>What is left is the distance from the mean:</p>\n<p><math display=\"block\"><mrow><mi>x</mi><mo>−</mo><mi>μ</mi><mo>=</mo><mi>z</mi><mtext> </mtext><mi>σ</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide by the standard deviation.",
+"<p>This counts how many times <math><mrow><mi>σ</mi></mrow></math> fits into the distance:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>The units cancel. A z-score of 2 means \"2 standard deviations above the mean\" for grams, for years and for test points.</li>\n</ul>"
+]
+]
+},
+{
+"name": "Part (b) with the correction",
+"q": "<p><strong>Part (b) with the correction.</strong> We start from the z-score:</p>\n<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find the edge.",
+"<p>The bars 0 to 7 count, so <math><mrow><mi>x</mi><mo>=</mo><mn>7.5</mn></mrow></math>.</p>"
+],
+[
+"Put in the numbers.",
+"<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>7.5</mn><mo>−</mo><mn>10</mn></mrow><mn>3.13</mn></mfrac><mo>≈</mo><mo form=\"prefix\">−</mo><mn>0.80.</mn></mrow></math></p>"
+],
+[
+"Look up the left area.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo>&lt;</mo><mn>8</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mn>0.2119</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>The exact binomial answer is 0.2175. So 0.2119 is much closer than the 0.2611 without the correction. The same for all three parts:</p>\n<table>\n<thead>\n<tr>\n<th>Question</th>\n<th>Counts</th>\n<th>Edges</th>\n<th><math><mrow><mi>z</mi></mrow></math></th>\n<th align=\"right\">With correction</th>\n<th align=\"right\">Exact</th>\n<th align=\"right\">Without</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>(b) fewer than 8</td>\n<td>0 to 7</td>\n<td>below 7.5</td>\n<td><math><mrow><mo>−</mo><mn>0.80</mn></mrow></math></td>\n<td align=\"right\">0.2119</td>\n<td align=\"right\">0.2175</td>\n<td align=\"right\">0.2611</td>\n</tr>\n<tr>\n<td>(c) more than 15</td>\n<td>16 and up</td>\n<td>above 15.5</td>\n<td>1.76</td>\n<td align=\"right\">0.0392</td>\n<td align=\"right\">0.0470</td>\n<td align=\"right\">0.0548</td>\n</tr>\n<tr>\n<td>(d) between 7 and 14</td>\n<td>8 to 13</td>\n<td>7.5 to 13.5</td>\n<td><math><mrow><mo>−</mo><mn>0.80</mn></mrow></math> and 1.12</td>\n<td align=\"right\">0.6567</td>\n<td align=\"right\">0.6492</td>\n<td align=\"right\">0.7312</td>\n</tr>\n</tbody></table>"
+]
+]
+}
+],
+"8-2-standard_normal_distribution_with_calculus": [
+{
+"name": "From any normal curve to the standard one",
+"q": "<p><strong>From any normal curve to the standard one.</strong> We start from the integral above:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo>&lt;</mo><mi>X</mi><mo>&lt;</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup><mtext> </mtext><mi>d</mi><mi>x</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Substitute the z-score.",
+"<p>Give the bracket a new name:</p>\n<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mspace width=\"1em\"></mspace><mo>⇒</mo><mspace width=\"1em\"></mspace><mfrac><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><msup><mi>z</mi><mn>2</mn></msup><mn>2</mn></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Change <math><mrow><mi>d</mi><mi>x</mi></mrow></math>.",
+"<p>The slope of <math><mrow><mi>z</mi></mrow></math> with respect to <math><mrow><mi>x</mi></mrow></math> is <math><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>σ</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>z</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>σ</mi></mfrac><mspace width=\"1em\"></mspace><mo>⇒</mo><mspace width=\"1em\"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>σ</mi><mtext> </mtext><mi>d</mi><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Change the limits.",
+"<p>When <math><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow></math>, <math><mrow><mi>z</mi></mrow></math> has the value <math><mrow><msub><mi>z</mi><mi>a</mi></msub></mrow></math>, and the same for <math><mrow><mi>b</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msub><mi>z</mi><mi>a</mi></msub><mo>=</mo><mfrac><mrow><mi>a</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><msub><mi>z</mi><mi>b</mi></msub><mo>=</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Put everything in.",
+"<p>The <math><mrow><mi>σ</mi></mrow></math> from <math><mrow><mi>d</mi><mi>x</mi></mrow></math> cancels the <math><mrow><mi>σ</mi></mrow></math> in front:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo>&lt;</mo><mi>X</mi><mo>&lt;</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><msub><mi>z</mi><mi>a</mi></msub><msub><mi>z</mi><mi>b</mi></msub></msubsup><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>There is no <math><mrow><mi>μ</mi></mrow></math> and no <math><mrow><mi>σ</mi></mrow></math> left. The area depends only on the two z-scores.</li>\n<li>That is why the z-table of Lesson 8.1 works for every normal distribution.</li>\n</ul>"
+]
+]
+},
+{
+"name": "Why the total area is 1",
+"q": "<p><strong>Why the total area is 1.</strong> Call the area without the number in front <math><mrow><mi>I</mi></mrow></math>. We want its value:</p>\n<p><math display=\"block\"><mrow><mi>I</mi><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Multiply <math><mrow><mi>I</mi></mrow></math> by itself.",
+"<p>Use the letter <math><mrow><mi>y</mi></mrow></math> in the second copy. Exponents add:</p>\n<p><math display=\"block\"><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy=\"false\">(</mo><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi><mtext> </mtext><mi>d</mi><mi>y</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Use polar coordinates.",
+"<p>A point in the plane has a distance <math><mrow><mi>r</mi></mrow></math> from the centre and an angle <math><mrow><mi>θ</mi></mrow></math>, with <math><mrow><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></math>. A small patch is <math><mrow><mi>d</mi><mi>r</mi></mrow></math> long and <math><mrow><mi>r</mi><mtext> </mtext><mi>d</mi><mi>θ</mi></mrow></math> wide, so <math><mrow><mi>d</mi><mi>z</mi><mtext> </mtext><mi>d</mi><mi>y</mi></mrow></math> becomes <math><mrow><mi>r</mi><mtext> </mtext><mi>d</mi><mi>r</mi><mtext> </mtext><mi>d</mi><mi>θ</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>r</mi><mtext> </mtext><mi>d</mi><mi>r</mi><mtext> </mtext><mi>d</mi><mi>θ</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Do the inner integral.",
+"<p>Put <math><mrow><mi>u</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></math>, so <math><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>r</mi><mtext> </mtext><mi>d</mi><mi>r</mi></mrow></math>. The extra <math><mrow><mi>r</mi></mrow></math> is just what we need:</p>\n<p><math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>u</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>u</mi><mo>=</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mo form=\"prefix\">−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>u</mi></mrow></msup><msubsup><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mn>0</mn><mi mathvariant=\"normal\">∞</mi></msubsup><mo>=</mo><mn>0</mn><mo>−</mo><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1.</mn></mrow></math></p>"
+],
+[
+"Do the outer integral.",
+"<p><math display=\"block\"><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mn>1</mn><mtext> </mtext><mi>d</mi><mi>θ</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Take the square root.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>I</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mo>≈</mo><mn>2.5066</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>So <math><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac></mstyle></mrow></math> in front makes the total area 1. The extra <math><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>1</mn><mi>σ</mi></mfrac></mstyle></mrow></math> makes up for <math><mrow><mi>d</mi><mi>x</mi><mo>=</mo><mi>σ</mi><mtext> </mtext><mi>d</mi><mi>z</mi></mrow></math>.</p>"
+]
+]
+},
+{
+"name": "Why the standard deviation is 1",
+"q": "<p><strong>Why the standard deviation is 1.</strong> The variance is the average squared distance from the mean. The mean of <math><mrow><mi>Z</mi></mrow></math> is 0, because the curve is the same on both sides of 0. So we need</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mi>Z</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>z</mi><mn>2</mn></msup><mtext> </mtext><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Choose the parts.",
+"<p>Integration by parts says <math><mrow><mo>∫</mo><mi>u</mi><mtext> </mtext><mi>d</mi><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>−</mo><mo>∫</mo><mi>v</mi><mtext> </mtext><mi>d</mi><mi>u</mi></mrow></math>. Split <math><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></math> into <math><mrow><mi>z</mi><mo>⋅</mo><mi>z</mi></mrow></math> and take</p>\n<p><math display=\"block\"><mrow><mi>u</mi><mo>=</mo><mi>z</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>d</mi><mi>v</mi><mo>=</mo><mi>z</mi><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Find <math><mrow><mi>d</mi><mi>u</mi></mrow></math> and <math><mrow><mi>v</mi></mrow></math>.",
+"<p>The slope of <math><mrow><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math> is <math><mrow><mi>z</mi><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math> (chain rule), so</p>\n<p><math display=\"block\"><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>d</mi><mi>z</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>v</mi><mo>=</mo><mo form=\"prefix\">−</mo><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Put them in.",
+"<p><math display=\"block\"><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>z</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi><mo>=</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mo form=\"prefix\">−</mo><mi>z</mi><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msubsup><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><mo>+</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Work out both parts.",
+"<p>Far out, <math><mrow><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></math> goes to 0 much faster than <math><mrow><mi>z</mi></mrow></math> grows, so the bracket is 0. The last integral is <math><mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></math> from above:</p>\n<p><math display=\"block\"><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">∞</mi></mrow><mi mathvariant=\"normal\">∞</mi></msubsup><msup><mi>z</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi><mo>=</mo><mn>0</mn><mo>+</mo><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide by <math><mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></math>.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mi>Z</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>Then <math><mrow><mi>X</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>σ</mi><mi>Z</mi></mrow></math> has mean <math><mrow><mi>μ</mi></mrow></math> and standard deviation <math><mrow><mi>σ</mi></mrow></math>. So the two letters in the PDF really are the mean and the standard deviation.</p>"
+]
+]
+},
+{
+"name": "The 34.13% by hand",
+"q": "<p><strong>The 34.13% by hand.</strong> We want the area from the mean to one standard deviation:</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo>&lt;</mo><mi>Z</mi><mo>&lt;</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Replace the exponential by a series.",
+"<p>Use <math><mrow><msup><mi>e</mi><mi>u</mi></msup><mo>=</mo><mn>1</mn><mo>+</mo><mi>u</mi><mo>+</mo><mfrac><msup><mi>u</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mfrac><msup><mi>u</mi><mn>3</mn></msup><mn>6</mn></mfrac><mo>+</mo><mfrac><msup><mi>u</mi><mn>4</mn></msup><mn>24</mn></mfrac><mo>+</mo><mo>…</mo></mrow></math> with <math><mrow><mi>u</mi><mo>=</mo><mo form=\"prefix\">−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>≈</mo><mn>1</mn><mo>−</mo><mfrac><msup><mi>z</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mfrac><msup><mi>z</mi><mn>4</mn></msup><mn>8</mn></mfrac><mo>−</mo><mfrac><msup><mi>z</mi><mn>6</mn></msup><mn>48</mn></mfrac><mo>+</mo><mfrac><msup><mi>z</mi><mn>8</mn></msup><mn>384</mn></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Integrate each term from 0 to 1.",
+"<p>The integral of <math><mrow><msup><mi>z</mi><mi>n</mi></msup></mrow></math> is <math><mrow><mfrac><mn>1</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math> here:</p>\n<p><math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mtext> </mtext><mi>d</mi><mi>z</mi><mo>≈</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>40</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>336</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>3456</mn></mfrac><mo>≈</mo><mn>0.85565.</mn></mrow></math></p>"
+],
+[
+"Multiply by <math><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></math>.",
+"<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo>&lt;</mo><mi>Z</mi><mo>&lt;</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mn>0.39894</mn><mo>×</mo><mn>0.85565</mn><mo>≈</mo><mn>0.3413.</mn></mrow></math></p>"
+],
+[
+"Double it.",
+"<p>The left side is equal:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>1</mn><mo>&lt;</mo><mi>Z</mi><mo>&lt;</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mn>0.6827</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>This is the 68.27% of the table. A calculator does the same kind of work with more terms.</p>"
+]
+]
+}
+],
+"8-3-law_of_large_numbers": [
+{
+"name": "A short proof",
+"q": "<p><strong>A short proof.</strong> Chebyshev's theorem (Lesson 9.6) holds for every distribution. It says that at most <math><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><msup><mi>k</mi><mn>2</mn></msup></mrow></math> of the values lie <math><mrow><mi>k</mi></mrow></math> or more standard deviations from the mean. For the average <math><mrow><mrow class=\"ov\"><mi>X</mi></mrow></mrow></math> of <math><mrow><mi>n</mi></mrow></math> trials the standard deviation is the SE, so</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mrow class=\"ov\"><mi>X</mi></mrow><mo>−</mo><mi>μ</mi><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mo>≥</mo><mi>k</mi><mtext> </mtext><mtext>SE</mtext><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mfrac><mn>1</mn><msup><mi>k</mi><mn>2</mn></msup></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mtext>SE</mtext><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Choose a small distance.",
+"<p>Call it <math><mrow><mi>d</mi></mrow></math>, for example 0.05, and write it as <math><mrow><mi>k</mi></mrow></math> standard errors:</p>\n<p><math display=\"block\"><mrow><mi>d</mi><mo>=</mo><mi>k</mi><mtext> </mtext><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mspace width=\"1em\"></mspace><mo>⇒</mo><mspace width=\"1em\"></mspace><mi>k</mi><mo>=</mo><mfrac><mrow><mi>d</mi><msqrt><mi>n</mi></msqrt></mrow><mi>σ</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Put this <math><mrow><mi>k</mi></mrow></math> in.",
+"<p>Squaring and turning the fraction over gives</p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mrow class=\"ov\"><mi>X</mi></mrow><mo>−</mo><mi>μ</mi><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mo>≥</mo><mi>d</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>n</mi><mtext> </mtext><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Let <math><mrow><mi>n</mi></mrow></math> grow.",
+"<p><math><mrow><mi>σ</mi></mrow></math> and <math><mrow><mi>d</mi></mrow></math> are fixed, and <math><mrow><mi>n</mi></mrow></math> is in the denominator:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>P</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mrow class=\"ov\"><mi>X</mi></mrow><mo>−</mo><mi>μ</mi><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mo>≥</mo><mi>d</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>→</mo><mn>0</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>In words: name any small distance you like. With enough trials, the chance that the average is further away than that goes to 0.</li>\n<li>Fair coin, <math><mrow><mi>d</mi><mo>=</mo><mn>0.05</mn></mrow></math>: the limit is <math><mrow><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>0.25</mn><mrow><mi>n</mi><mo>×</mo><mn>0.0025</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>100</mn><mi>n</mi></mfrac></mstyle></mrow></math>. So for <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo separator=\"true\" lspace=\"0em\" rspace=\"0em\">,</mo><mn>000</mn></mrow></math> the chance is at most 0.1, and for <math><mrow><mi>n</mi><mo>=</mo><mn>10</mn><mo separator=\"true\" lspace=\"0em\" rspace=\"0em\">,</mo><mn>000</mn></mrow></math> at most 0.01. The true chances are even smaller.</li>\n</ul>"
+]
+]
+}
+],
+"8-4-the_central_limit_theorem": [
+{
+"name": "The sum of many values",
+"q": "<p><strong>The sum of many values.</strong> Each value has mean <math><mrow><mi>μ</mi></mrow></math> and variance <math><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow></math>. We start from the sum:</p>\n<p><math display=\"block\"><mrow><mo>∑</mo><mi>X</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Add the means.",
+"<p>There are <math><mrow><mi>n</mi></mrow></math> of them, all equal to <math><mrow><mi>μ</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mi>E</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mo>∑</mo><mi>X</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>=</mo><mi>μ</mi><mo>+</mo><mi>μ</mi><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>μ</mi><mo>=</mo><mi>n</mi><mi>μ</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Add the variances.",
+"<p>There are <math><mrow><mi>n</mi></mrow></math> of them, all equal to <math><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mo>∑</mo><mi>X</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><mo>⋯</mo><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mi>n</mi><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Take the square root.",
+"<p>This gives the standard deviation of the sum:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><msub><mi>σ</mi><mtext>sum</mtext></msub><mo>=</mo><msqrt><mrow><mi>n</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mi>n</mi></msqrt><mtext> </mtext><mi>σ</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+]
+]
+},
+{
+"name": "The mean of many values",
+"q": "<p><strong>The mean of many values.</strong> The mean is the sum divided by <math><mrow><mi>n</mi></mrow></math>, so the constant factor is <math><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mrow class=\"ov\"><mi>X</mi></mrow><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mi>X</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Find its mean.",
+"<p><math display=\"block\"><mrow><msub><mi>μ</mi><mrow class=\"ov\"><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>⋅</mo><mi>n</mi><mi>μ</mi><mo>=</mo><mi>μ</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Find its variance.",
+"<p>The factor is squared:</p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>X</mi></mrow><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>⋅</mo><mi>n</mi><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Take the square root.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><msub><mi>σ</mi><mrow class=\"ov\"><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<ul>\n<li>With <math><mrow><mi>σ</mi><mo>=</mo><mn>6</mn></mrow></math> and <math><mrow><mi>n</mi><mo>=</mo><mn>9</mn></mrow></math>: the sum has SD <math><mrow><msqrt><mn>9</mn></msqrt><mo>×</mo><mn>6</mn><mo>=</mo><mn>18</mn></mrow></math>, not <math><mrow><mn>9</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>54</mn></mrow></math>, because high and low values partly cancel. The mean has SD <math><mrow><mn>6</mn><mi mathvariant=\"normal\">/</mi><msqrt><mn>9</mn></msqrt><mo>=</mo><mn>2</mn></mrow></math>.</li>\n<li>These two results are true for <strong>every</strong> population shape. Only the <strong>bell shape</strong> needs the central limit theorem.</li>\n</ul>"
+]
+]
+},
+{
+"name": "The mean and the sum give the same z",
+"q": "<p><strong>The mean and the sum give the same z.</strong> Start from the z-score of the sum:</p>\n<p><math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><mi>x</mi><mo>−</mo><mi>n</mi><mi>μ</mi></mrow><mrow><msqrt><mi>n</mi></msqrt><mtext> </mtext><mi>σ</mi></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>",
+"s": [
+[
+"Divide the top by <math><mrow><mi>n</mi></mrow></math>.",
+"<p>Use <math><mrow><mo>∑</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo>=</mo><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><mo>∑</mo><mi>x</mi><mo>−</mo><mi>n</mi><mi>μ</mi></mrow><mi>n</mi></mfrac><mo>=</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Divide the bottom by <math><mrow><mi>n</mi></mrow></math> too.",
+"<p>Use <math><mrow><msqrt><mi>n</mi></msqrt><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo>=</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></math>:</p>\n<p><math display=\"block\"><mrow><mfrac><mrow><msqrt><mi>n</mi></msqrt><mtext> </mtext><mi>σ</mi></mrow><mi>n</mi></mfrac><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mi mathvariant=\"normal\">.</mi></mrow></math></p>"
+],
+[
+"Put them together.",
+"<p>This is the z-score of the mean:</p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>So a question about a total can always be turned into a question about a mean.</p>"
+]
+]
+}
+],
+"8-5-the_standard_error_of_the_mean": [
+{
+"name": "Nine samples from 2, 4, 6",
+"q": "<p><strong>Nine samples from 2, 4, 6.</strong> The formula predicts the spread of these nine means:</p>\n<p><math display=\"block\"><mrow><msub><mi>σ</mi><mrow class=\"ov\"><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>=</mo><mfrac><mn>1.633</mn><msqrt><mn>2</mn></msqrt></mfrac><mo>≈</mo><mn>1.155.</mn></mrow></math></p>",
+"s": [
+[
+"Find the mean of the nine means.",
+"<p>It equals <math><mrow><mi>μ</mi></mrow></math>:</p>\n<p><math display=\"block\"><mrow><msub><mi>μ</mi><mrow class=\"ov\"><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn></mrow><mn>9</mn></mfrac><mo>=</mo><mfrac><mn>36</mn><mn>9</mn></mfrac><mo>=</mo><mn>4.</mn></mrow></math></p>"
+],
+[
+"Add the squared distances from 4.",
+"<p>The mean 2 and the mean 6 give 4 each, the two 3s and the two 5s give 1 each, the three 4s give 0:</p>\n<p><math display=\"block\"><mrow><mn>4</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>12.</mn></mrow></math></p>"
+],
+[
+"Divide by 9 and take the square root.",
+"<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><msub><mi>σ</mi><mrow class=\"ov\"><mi>x</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mn>12</mn><mn>9</mn></mfrac></msqrt><mo>≈</mo><mn>1.155</mn></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>\n<p>This is exactly what the formula predicts.</p>"
+]
+]
+}
+]
+}
