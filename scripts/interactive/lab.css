@@ -83,6 +83,24 @@ canvas.drag{cursor:ew-resize}
 .part small{display:block;font-size:13px}
 .part.keep{border:1.5px solid var(--orange);background:#FDF1E9;color:var(--ink)}
 .part.keep small{color:#8a2f00;font-weight:600}
+.sbs .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.sbs .tabs button{padding:5px 12px;text-align:left}
+.sbs .tabs button.on{border-color:var(--blue);background:#e8f2f9;font-weight:600}
+.sbs .q{margin-top:12px;padding:6px 16px;background:var(--bg);border-radius:10px;overflow-x:auto}
+.sbs .nm{font-weight:600}
+.sbs .st{list-style:none;margin:14px 0 0;padding:0;counter-reset:n}
+.sbs .st>li{counter-increment:n;position:relative;padding:4px 0 10px 46px;overflow-x:auto}
+.sbs .st>li::before{content:counter(n);position:absolute;left:2px;top:3px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;font-size:14.5px;line-height:28px;text-align:center}
+.sbs p{margin:6px 0}
+.sbs math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.12em}
+.sbs [mathvariant=bold]{font-weight:700;text-transform:none}
+.sbs [mathvariant=bold-italic]{font-weight:700}
+.sbs math[display=block]{margin:10px 0;font-size:1.2em}
+.sbs .ov{border-top:1.4px solid;padding-top:.08em}
+.sbs .bx{border:1.5px solid var(--ink);padding:.35em .5em}
+.sbs table{border-collapse:collapse;margin:8px 0;font-size:14.5px}
+.sbs th,.sbs td{border:1px solid var(--line);padding:4px 11px;background:#fff}
+.sbs button:disabled{opacity:.5;cursor:default;background:#fff;color:var(--ink);border-color:#b9c0c8}
 .steps{display:grid;grid-template-columns:max-content 1fr;gap:6px 28px;align-items:center;margin-top:4px}
 .steps small{font-size:14px;color:var(--muted)}
 .pill{display:inline-block;background:#e3e8ee;border-radius:20px;padding:1px 12px;font-weight:600;font-size:14.5px;margin-right:6px}

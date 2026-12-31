@@ -64,6 +64,8 @@ ul, ol { padding-left: 1.6em; }
 li { margin: 0.2em 0; }
 .katex { font-size: 1.08em; }
 .katex-display { margin: 0.7em 0; break-inside: avoid; }
+p:has(+ p > .katex-display), ul:has(+ p > .katex-display), ol:has(+ p > .katex-display) { break-after: avoid; }   /* a line and the equation below it stay on one page */
+.lead { break-after: avoid; }                          /* the same for text and equation in one paragraph, see the script */
 section.lesson + section.lesson { break-before: page; }
 CSS
 
@@ -95,6 +97,14 @@ for (const [i, d] of DOCS.entries()) {
   s.innerHTML = render(decode(d));
   for (const [q, a] of [['img[src]', 'src'], ['a[href]', 'href']])       // links are relative to the lesson's folder
     for (const e of s.querySelectorAll(q)) if (!e.getAttribute(a).startsWith('#')) e.setAttribute(a, new URL(e.getAttribute(a), BASES[i]).href);
+  for (const e of s.querySelectorAll('p, li')) {                         // text before an equation gets its own block
+    let run = [];
+    for (const c of [...e.childNodes]) {
+      if (!(c.classList && c.classList.contains('katex-display'))) { run.push(c); continue; }
+      if (run.some(r => r.textContent.trim())) { const d = document.createElement('div'); d.className = 'lead'; c.before(d); d.append(...run); }
+      run = [];
+    }
+  }
   out.appendChild(s);
 }
 document.fonts.ready.then(() => { document.body.dataset.done = '1'; });

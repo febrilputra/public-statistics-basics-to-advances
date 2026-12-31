@@ -1,0 +1,62 @@
+{
+"14-2-dummy_variables_for_categories": [
+{
+"name": "Example",
+"q": "<p>A workshop times 8 batches.</p>\n<ul>\n<li><math><mrow><mi>x</mi></mrow></math> = batch size − 5.</li>\n<li><math><mrow><mi>z</mi></mrow></math> = 1 for coated.</li>\n</ul>\n<table>\n<thead>\n<tr>\n<th align=\"right\">Batch size</th>\n<th align=\"right\"><math><mrow><mi>x</mi></mrow></math></th>\n<th align=\"right\">Coated <math><mrow><mi>z</mi></mrow></math></th>\n<th>Times (minutes)</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">4</td>\n<td align=\"right\">−1</td>\n<td align=\"right\">0</td>\n<td>7, 9</td>\n</tr>\n<tr>\n<td align=\"right\">4</td>\n<td align=\"right\">−1</td>\n<td align=\"right\">1</td>\n<td>10, 12</td>\n</tr>\n<tr>\n<td align=\"right\">6</td>\n<td align=\"right\">+1</td>\n<td align=\"right\">0</td>\n<td>11, 13</td>\n</tr>\n<tr>\n<td align=\"right\">6</td>\n<td align=\"right\">+1</td>\n<td align=\"right\">1</td>\n<td>14, 16</td>\n</tr>\n</tbody></table>",
+"s": [
+[
+"The size slope <math><mrow><msub><mi>b</mi><mn>1</mn></msub></mrow></math>.",
+"<ul>\n<li>Average time at 6 items: <math><mrow><mo stretchy=\"false\">(</mo><mn>11</mn><mo>+</mo><mn>13</mn><mo>+</mo><mn>14</mn><mo>+</mo><mn>16</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo>=</mo><mn>13.5</mn></mrow></math>.</li>\n<li>At 4 items: <math><mrow><mo stretchy=\"false\">(</mo><mn>7</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>10</mn><mo>+</mo><mn>12</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo>=</mo><mn>9.5</mn></mrow></math>.</li>\n<li>Two extra items add <math><mrow><mn>13.5</mn><mo>−</mo><mn>9.5</mn><mo>=</mo><mn>4</mn></mrow></math> minutes, so</li>\n</ul>\n<p><math display=\"block\"><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>4</mn><mn>2</mn></mfrac><mo>=</mo><mn>2</mn><mtext>&nbsp;minutes&nbsp;per&nbsp;item</mtext></mrow></math></p>"
+],
+[
+"The coating gap <math><mrow><msub><mi>b</mi><mn>2</mn></msub></mrow></math>.",
+"<ul>\n<li>Average coated time: <math><mrow><mo stretchy=\"false\">(</mo><mn>10</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>14</mn><mo>+</mo><mn>16</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo>=</mo><mn>13</mn></mrow></math>.</li>\n<li>Average uncoated time: <math><mrow><mo stretchy=\"false\">(</mo><mn>7</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>11</mn><mo>+</mo><mn>13</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo>=</mo><mn>10</mn></mrow></math>.</li>\n<li>Both groups have the same mix of sizes, so</li>\n</ul>\n<p><math display=\"block\"><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>13</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>3</mn><mtext>&nbsp;minutes</mtext></mrow></math></p>"
+],
+[
+"The intercept <math><mrow><msub><mi>b</mi><mn>0</mn></msub></mrow></math>.",
+"<ul>\n<li>The overall mean is <math><mrow><mrow class=\"ov\"><mi>y</mi></mrow><mo>=</mo><mn>92</mn><mi mathvariant=\"normal\">/</mi><mn>8</mn><mo>=</mo><mn>11.5</mn></mrow></math>, at <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mn>0</mn></mrow></math> and <math><mrow><mrow class=\"ov\"><mi>z</mi></mrow><mo>=</mo><mn>0.5</mn></mrow></math>.</li>\n<li>The fitted plane passes through the point of means (like Lesson 13.1's line), so</li>\n</ul>\n<p><math display=\"block\"><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>=</mo><mrow class=\"ov\"><mi>y</mi></mrow><mo>−</mo><msub><mi>b</mi><mn>1</mn></msub><mrow class=\"ov\"><mi>x</mi></mrow><mo>−</mo><msub><mi>b</mi><mn>2</mn></msub><mrow class=\"ov\"><mi>z</mi></mrow><mo>=</mo><mn>11.5</mn><mo>−</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>3</mn><mo stretchy=\"false\">(</mo><mn>0.5</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>10</mn></mrow></math></p>"
+]
+]
+}
+],
+"14-4-comparing_nested_models_with_the_f_test": [
+{
+"name": "Example",
+"q": "<p>Same 8 batches as Lesson 14.2.</p>\n<ul>\n<li>Does coating add anything beyond batch size?</li>\n<li>Use <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>.</li>\n</ul>",
+"s": [
+[
+"Fit both models.",
+"<table>\n<thead>\n<tr>\n<th>Model</th>\n<th>Fitted equation</th>\n<th align=\"right\">SSE</th>\n<th align=\"right\"><math><mrow><mi>K</mi></mrow></math></th>\n</tr>\n</thead>\n<tbody><tr>\n<td>mean only</td>\n<td><math><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>11.5</mn></mrow></math></td>\n<td align=\"right\">58</td>\n<td align=\"right\">1</td>\n</tr>\n<tr>\n<td>reduced (size)</td>\n<td><math><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>11.5</mn><mo>+</mo><mn>2</mn><mi>x</mi></mrow></math></td>\n<td align=\"right\">26</td>\n<td align=\"right\">2</td>\n</tr>\n<tr>\n<td>full (size + coating)</td>\n<td><math><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>10</mn><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>z</mi></mrow></math></td>\n<td align=\"right\">8</td>\n<td align=\"right\">3</td>\n</tr>\n</tbody></table>\n<p>The reduced model's SSE, row by row:</p>\n<ul>\n<li>At <math><mrow><mi>x</mi><mo>=</mo><mo form=\"prefix\">−</mo><mn>1</mn></mrow></math> it predicts 9.5, and the times 7, 9, 10, 12 give residuals −2.5, −0.5, 0.5, 2.5.</li>\n<li>Their squares add to 13.</li>\n<li>The same happens at <math><mrow><mi>x</mi><mo>=</mo><mo>+</mo><mn>1</mn></mrow></math>, so <math><mrow><msub><mtext>SSE</mtext><mi>R</mi></msub><mo>=</mo><mn>26</mn></mrow></math>.</li>\n</ul>"
+],
+[
+"F statistic.",
+"<ul>\n<li><math><mrow><mi>n</mi><mo>=</mo><mn>8</mn></mrow></math></li>\n<li><math><mrow><msub><mi>K</mi><mi>F</mi></msub><mo>−</mo><msub><mi>K</mi><mi>R</mi></msub><mo>=</mo><mn>1</mn></mrow></math></li>\n<li><math><mrow><mi>n</mi><mo>−</mo><msub><mi>K</mi><mi>F</mi></msub><mo>=</mo><mn>5</mn></mrow></math></li>\n</ul>\n<p><math display=\"block\"><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mn>26</mn><mo>−</mo><mn>8</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mn>1</mn></mrow><mrow><mn>8</mn><mi mathvariant=\"normal\">/</mi><mn>5</mn></mrow></mfrac><mo>=</mo><mfrac><mn>18</mn><mn>1.6</mn></mfrac><mo>=</mo><mn>11.25</mn></mrow></math></p>"
+],
+[
+"Decision.",
+"<ul>\n<li>Critical value <math><mrow><msub><mi>F</mi><mn>0.05</mn></msub><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>5</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>6.61</mn></mrow></math>.</li>\n<li>Since <math><mrow><mn>11.25</mn><mo>&gt;</mo><mn>6.61</mn></mrow></math>, reject <math><mrow><mstyle mathcolor=\"#0072B2\"><msub><mi>H</mi><mn>0</mn></msub></mstyle></mrow></math>.</li>\n<li>The p-value is <math><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><msub><mi>F</mi><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>5</mn></mrow></msub><mo>&gt;</mo><mn>11.25</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mn>0.020</mn><mo>&lt;</mo><mn>0.05</mn></mrow></math>.</li>\n</ul>"
+]
+]
+}
+],
+"14-5-r_squared_adjusted_r_squared_and_overfitting": [
+{
+"name": "Example",
+"q": "<p>The batch model <math><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>10</mn><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>z</mi></mrow></math> from Lesson 14.2: <math><mrow><mi>n</mi><mo>=</mo><mn>8</mn></mrow></math>, <math><mrow><mi>K</mi><mo>=</mo><mn>3</mn></mrow></math>, SSE = 8.</p>",
+"s": [
+[
+"TSS.",
+"<ul>\n<li><math><mrow><mrow class=\"ov\"><mi>y</mi></mrow><mo>=</mo><mn>11.5</mn></mrow></math></li>\n<li>The deviations of 7, 9, 10, 12, 11, 13, 14, 16 from 11.5 are −4.5, −2.5, −1.5, 0.5, −0.5, 1.5, 2.5, 4.5.</li>\n</ul>\n<p><math display=\"block\"><mrow><mtext>TSS</mtext><mo>=</mo><mn>20.25</mn><mo>+</mo><mn>6.25</mn><mo>+</mo><mn>2.25</mn><mo>+</mo><mn>0.25</mn><mo>+</mo><mn>0.25</mn><mo>+</mo><mn>2.25</mn><mo>+</mo><mn>6.25</mn><mo>+</mo><mn>20.25</mn><mo>=</mo><mn>58</mn></mrow></math></p>"
+],
+[
+"<math><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></math>.",
+"<p><math display=\"block\"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>8</mn><mn>58</mn></mfrac><mo>=</mo><mn>0.862</mn></mrow></math></p>"
+],
+[
+"Adjusted <math><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></math>.",
+"<p><math display=\"block\"><mrow><msup><mrow class=\"ov\"><mi>R</mi></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>8</mn><mi mathvariant=\"normal\">/</mi><mn>5</mn></mrow><mrow><mn>58</mn><mi mathvariant=\"normal\">/</mi><mn>7</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1.6</mn><mn>8.286</mn></mfrac><mo>=</mo><mn>0.807</mn></mrow></math></p>\n<ul>\n<li>The model explains about 86% of the variation in preparation time.</li>\n<li>After allowing for its 3 coefficients, adjusted <math><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></math> is 0.81.</li>\n</ul>"
+]
+]
+}
+]
+}

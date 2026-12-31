@@ -169,6 +169,15 @@ class Axis {
 }
 
 const Lab = {cards: [],
+  steps(parent, file, id) {                                            // the worked solutions of a lesson, one step at a time; STEPS is written by build.py from steps.json
+    const list = STEPS[file]; if (!list) return; const el = document.createElement('div'); el.className = 'card sbs'; el.id = 's' + id; let k = 0, cur = 0;
+    el.innerHTML = `<h3>Step by step</h3><p class="hint">Try each step yourself first, then press the button.</p>${list.length > 1 ? `<div class="tabs">${list.map((x, i) => `<button type="button" data-i="${i}">${x.name}</button>`).join('')}</div>` : ''}<div class="q"></div><ol class="st" aria-live="polite"></ol><div class="buttons"><button type="button" class="play"></button><button type="button">Show all steps</button><button type="button">Start again</button></div>`;
+    const [next, all, again] = el.querySelectorAll('.buttons button'), ol = el.querySelector('.st'), tabs = [...el.querySelectorAll('.tabs button')];
+    const show = n => { const s = list[cur].s; for (; k < n; k++) { const li = document.createElement('li'); li.innerHTML = `<b>${s[k][0]}</b>${s[k][1]}`; ol.append(li); } next.textContent = k < s.length ? `Show step ${k + 1} of ${s.length}` : 'All steps shown'; next.disabled = all.disabled = k >= s.length; again.disabled = !k; };
+    const pick = i => { cur = i; k = 0; ol.innerHTML = ''; el.querySelector('.q').innerHTML = (list.length > 1 ? '' : `<p class="nm">${list[i].name}</p>`) + list[i].q; tabs.forEach((t, j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-pressed', j === i); }); show(0); };
+    next.onclick = () => { show(k + 1); if (next.disabled) again.focus({preventScroll: true}); }; all.onclick = () => { show(list[cur].s.length); again.focus({preventScroll: true}); }; again.onclick = () => { pick(cur); next.focus({preventScroll: true}); };
+    tabs.forEach((t, i) => t.onclick = () => pick(i)); pick(0); parent.append(el);
+  },
   page(ch) {
     const names = COURSE.chapters.map(c => c.name), slug = i => COURSE.chapters[i].dir;          // COURSE is written by build.py from course.json
     const pdf = (dir, file, name) => `<button type="button" class="btn pdf" data-pdf="../${dir}/${file}.pdf" data-name="${name}">View PDF here</button> <a class="btn pdf app" href="${COURSE.scheme}:${slug(ch.n - 1)}/${dir}/${file}.pdf">Open in PDF app</a> <a class="btn app notes" title="My own notes for ${name}. Blank lined paper until I write in it." href="${COURSE.scheme}:${slug(ch.n - 1)}/${dir}/${file.replace(/^(\d+-\d+)-/, '$1b-notes_')}.pdf">Open notes</a>`;
@@ -177,14 +186,16 @@ const Lab = {cards: [],
     document.title = `Chapter ${ch.n}: ${names[ch.n - 1]} (interactive)`;
     const nav = document.createElement('nav'); nav.innerHTML = '<div>' + ch.lessons.map(l => `<a href="#l${l.id}">${l.id} ${l.short}</a>`).join('') + '</div>'; document.body.append(nav);
     const head = document.createElement('header');
-    head.innerHTML = `<h1>Chapter ${ch.n}: ${names[ch.n - 1]}</h1><ul><li>Move a slider and the graph, the formula and the numbers all change together.</li><li>Press <b>Play</b> to animate. Move the pointer over a graph to read its values.</li></ul>
+    head.innerHTML = `<h1>Chapter ${ch.n}: ${names[ch.n - 1]}</h1><ul><li>Move a slider and the graph, the formula and the numbers all change together.</li><li>Press <b>Play</b> to animate. Move the pointer over a graph to read its values.</li>${Object.keys(STEPS).length ? '<li>Press <b>Step by step</b> in a lesson to solve its equations one step at a time.</li>' : ''}</ul>
       <div class="chapters">${names.map((s, i) => i + 1 === ch.n ? `<b>${i + 1}. ${s}</b>` : `<a href="../../${slug(i)}/interactive/${slug(i)}.html" title="${s}">${i + 1}</a>`).join('')}</div>${pager('top')}`; document.body.append(head);
     const main = document.createElement('main'); document.body.append(main);
     for (const l of ch.lessons) { const s = document.createElement('section'); s.id = 'l' + l.id;
-      s.innerHTML = `<h2>${l.id} ${l.title}</h2><p class="lesson">${pdf('detailed_course', l.file, `Lesson ${l.id}`)} <span>Full lesson ${l.id}</span></p>`; main.append(s); l.cards.forEach(c => Lab.card(s, c, l.id)); }
+      s.innerHTML = `<h2>${l.id} ${l.title}</h2><p class="lesson">${pdf('detailed_course', l.file, `Lesson ${l.id}`)} <span>Full lesson ${l.id}</span>${STEPS[l.file] ? ` <a class="btn" href="#s${l.id}">Step by step</a>` : ''}</p>`; main.append(s); l.cards.forEach(c => Lab.card(s, c, l.id)); Lab.steps(s, l.file, l.id); }
+    const quick = Object.keys(STEPS).find(f => f.startsWith('0-'));
+    if (quick) { const s = document.createElement('section'); s.id = 'quick'; s.innerHTML = '<h2>Quick check of the short course</h2>'; main.append(s); Lab.steps(s, quick, 'quick'); }
     const f = document.createElement('footer'); f.innerHTML = pager('bottom') + `<p>Part of my ${COURSE.name} notes. This page works offline.</p>`; document.body.append(f);
     Lab.pdf();
-    const links = [...nav.querySelectorAll('a')], secs = [...main.children];
+    const links = [...nav.querySelectorAll('a')], secs = [...main.children].slice(0, links.length);
     const spy = () => { let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 160) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); }; addEventListener('scroll', spy, {passive: true}); spy();
   },
   pdf() {                                                             // the PDF panel beside the page, and the link to the PDF app

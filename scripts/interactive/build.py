@@ -4,7 +4,7 @@
     python scripts/interactive/build.py 04         # only the chapters whose folder starts with 04
 
 Each page is lab.css + lab.js + the extra script (shared) + NN_chapter/interactive/chapter.js (that chapter's graphs and
-sliders) in a single file, so it opens offline with a double-click.
+sliders) and steps.json (its worked solutions, collected from the lessons by build_steps.py) in a single file, so it opens offline with a double-click.
 
 course.json holds the course name, the link type of the "Open in PDF app" buttons and the extra script.
 Chapter names come from the README, folder names from the folders.
@@ -36,9 +36,11 @@ def main():
         folder = src.parents[1].name
         if not folder.startswith(only):
             continue
+        found = src.with_name("steps.json")
+        steps = json.dumps(json.loads(found.read_text(encoding="utf-8")), ensure_ascii=False).replace("</", "<\\/") if found.exists() else "{}"
         page = (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
                 f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{folder}</title>\n'
-                f"<style>\n{css}</style>\n</head>\n<body>\n<script>\n{lab}\n{src.read_text(encoding='utf-8')}</script>\n</body>\n</html>\n")
+                f"<style>\n{css}</style>\n</head>\n<body>\n<script>\nconst STEPS = {steps};\n{lab}\n{src.read_text(encoding='utf-8')}</script>\n</body>\n</html>\n")
         out = src.with_name(f"{folder}.html")
         out.write_text(page, encoding="utf-8", newline="\n")
         print("wrote", out.relative_to(ROOT))

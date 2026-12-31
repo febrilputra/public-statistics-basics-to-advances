@@ -251,6 +251,7 @@ Each chapter has one HTML page with a small set of cards. Every card shows one i
 
 - Move a slider: the graph, the formula and the numbers change together.
 - Press **Play** to animate, and drag the graph where a hint says so.
+- Press **Step by step** under a lesson title to go to its worked solutions. The equation comes first, then every button press shows one more step. Not every lesson has them.
 - Where a card has a data box, type your own numbers to see the result for your data.
 - The start-up values usually match the worked example of the lesson.
 - **Previous** and **Next** go to the neighbouring chapter.
@@ -281,6 +282,7 @@ Other tools (they need Perl and Google Chrome, and an internet connection for th
 - `perl scripts/export_markdown.pl` exports every lesson to a PDF beside it. Add a folder name, e.g. `perl scripts/export_markdown.pl 14_multiple_regression`, for one chapter.
 - **Your PDF annotations survive updates.** If you draw on a lesson PDF (pen, highlights, text boxes, in Drawboard PDF, Acrobat or Edge) and that lesson is exported again, `scripts/carry_annotations.py` moves each note onto the same words or figure in the new PDF, even if they moved down or to another page. Notes whose text or figure changed are not guessed into place: they go, as a picture with the old text around them, on a page headed "Notes kept from an earlier version" at the end of that PDF. Needs Python with PyMuPDF (`pip install pymupdf`); set `PYTHON` to its `python.exe` if it is not found. Save in your PDF app without flattening the annotations.
 - `python scripts/interactive/build.py` rebuilds the interactive pages from each chapter's `interactive/chapter.js` and the shared `scripts/interactive/lab.js`, `stats.js` and `lab.css`. Add a chapter number, e.g. `09`, for one chapter. It needs neither Chrome nor a connection.
+- `python scripts/interactive/build_steps.py` collects the step-by-step solutions from the lessons into each chapter's `interactive/steps.json`. Run it after changing a solution, then run `build.py`. It needs Chrome and an internet connection.
 - `python scripts/check_links.py` checks that every local link and image in the notes exists. GitHub Actions runs it, together with the figure scripts, on every push.
 
 ## Archived chapters

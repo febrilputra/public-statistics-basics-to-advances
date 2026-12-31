@@ -1,0 +1,182 @@
+{
+"18-1-sums_products_and_logarithms": [
+{
+"name": "Example",
+"q": "<p>Let <math><mrow><mi>x</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>4</mn><mo stretchy=\"false\">)</mo></mrow></math>.</p>",
+"s": [
+[
+"<math><mrow><mo>∑</mo><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math>.",
+"<p><math><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>21</mn></mrow></math></p>"
+],
+[
+"<math><mrow><mo stretchy=\"false\">(</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math>.",
+"<p><math><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>4</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><msup><mn>7</mn><mn>2</mn></msup><mo>=</mo><mn>49</mn></mrow></math></p>"
+],
+[
+"Deviations.",
+"<ul>\n<li><math><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mn>7</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn><mo>=</mo><mn>2.333</mn></mrow></math></li>\n<li>Deviations: <math><mrow><mo>−</mo><mn>1.333</mn></mrow></math>, <math><mrow><mo>−</mo><mn>0.333</mn></mrow></math>, <math><mrow><mo>+</mo><mn>1.667</mn></mrow></math></li>\n<li>Sum: <math><mrow><mn>0</mn></mrow></math></li>\n<li>Sum of squares:</li>\n</ul>\n<p><math display=\"block\"><mrow><mn>1.778</mn><mo>+</mo><mn>0.111</mn><mo>+</mo><mn>2.778</mn><mo>=</mo><mn>4.667</mn></mrow></math></p>"
+],
+[
+"A combination.",
+"<p>Choosing 2 of 5 objects: <math><mrow><mrow><mo fence=\"true\">(</mo><mfrac linethickness=\"0px\"><mn>5</mn><mn>2</mn></mfrac><mo fence=\"true\">)</mo></mrow><mo>=</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mrow><mn>5</mn><mo stretchy=\"false\">!</mo></mrow><mrow><mn>2</mn><mo stretchy=\"false\">!</mo><mtext> </mtext><mn>3</mn><mo stretchy=\"false\">!</mo></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mfrac><mn>120</mn><mrow><mn>2</mn><mo>×</mo><mn>6</mn></mrow></mfrac></mstyle><mo>=</mo><mn>10</mn></mrow></math>.</p>"
+],
+[
+"A log-likelihood.",
+"<p>Three independent events with probabilities 0.5, 0.2, 0.1:</p>\n<p><math display=\"block\"><mrow><mtext>likelihood</mtext><mo>=</mo><mn>0.5</mn><mo>×</mo><mn>0.2</mn><mo>×</mo><mn>0.1</mn><mo>=</mo><mn>0.01</mn></mrow></math>\n<math display=\"block\"><mrow><mtext>log-likelihood</mtext><mo>=</mo><mi>log</mi><mo>⁡</mo><mspace width=\"0.17em\"></mspace><mn>0.5</mn><mo>+</mo><mi>log</mi><mo>⁡</mo><mspace width=\"0.17em\"></mspace><mn>0.2</mn><mo>+</mo><mi>log</mi><mo>⁡</mo><mspace width=\"0.17em\"></mspace><mn>0.1</mn><mo>=</mo><mo form=\"prefix\">−</mo><mn>0.693</mn><mo>−</mo><mn>1.609</mn><mo>−</mo><mn>2.303</mn><mo>=</mo><mo form=\"prefix\">−</mo><mn>4.605</mn><mo>=</mo><mi>log</mi><mo>⁡</mo><mspace width=\"0.17em\"></mspace><mn>0.01</mn><mi mathvariant=\"normal\">✓</mi></mrow></math></p>"
+]
+]
+}
+],
+"18-2-probability_rules_and_bayes_theorem": [
+{
+"name": "Example",
+"q": "<ul>\n<li>10% of manufactured parts have a surface flaw.</li>\n<li>A sensor flags 90% of flawed parts and also (wrongly) flags 20% of good parts.</li>\n<li>A part is flagged.</li>\n</ul>\n<p>What is the chance it is really flawed?</p>",
+"s": [
+[
+"Count (1,000 parts).",
+"<table>\n<thead>\n<tr>\n<th></th>\n<th align=\"right\">Flagged</th>\n<th align=\"right\">Not flagged</th>\n<th align=\"right\">Total</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Flawed</td>\n<td align=\"right\"><math><mrow><mn>100</mn><mo>×</mo><mn>0.9</mn><mo>=</mo><mn>90</mn></mrow></math></td>\n<td align=\"right\">10</td>\n<td align=\"right\">100</td>\n</tr>\n<tr>\n<td>Good</td>\n<td align=\"right\"><math><mrow><mn>900</mn><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>180</mn></mrow></math></td>\n<td align=\"right\">720</td>\n<td align=\"right\">900</td>\n</tr>\n<tr>\n<td><strong>Total</strong></td>\n<td align=\"right\"><strong>270</strong></td>\n<td align=\"right\">730</td>\n<td align=\"right\">1,000</td>\n</tr>\n</tbody></table>"
+],
+[
+"Answer from the table.",
+"<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mtext>flawed</mtext><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mtext>flagged</mtext><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>90</mn><mn>270</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>=</mo><mn>0.333</mn></mrow></math></p>"
+],
+[
+"The same with Bayes' formula.",
+"<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>F</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.9</mn><mo stretchy=\"false\">(</mo><mn>0.1</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mn>0.2</mn><mo stretchy=\"false\">(</mo><mn>0.9</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.09</mn><mo>+</mo><mn>0.18</mn><mo>=</mo><mn>0.27</mn></mrow></math>\n<math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\" lspace=\"0\" rspace=\"0\">|</mo><mi>F</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mn>0.9</mn><mo>×</mo><mn>0.1</mn></mrow><mn>0.27</mn></mfrac><mo>=</mo><mfrac><mn>0.09</mn><mn>0.27</mn></mfrac><mo>=</mo><mn>0.333</mn></mrow></math></p>"
+]
+]
+}
+],
+"18-3-expectation_variance_and_covariance": [
+{
+"name": "Example",
+"q": "<ul>\n<li><math><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>4</mn></mrow></math></li>\n<li><math><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mi>Y</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>9</mn></mrow></math></li>\n<li><math><mrow><mtext>Cov</mtext><mo stretchy=\"false\">(</mo><mi>X</mi><mo separator=\"true\">,</mo><mi>Y</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>3</mn></mrow></math></li>\n</ul>",
+"s": [
+[
+"Variance of the difference.",
+"<p><math><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow></math>, <math><mrow><mi>b</mi><mo>=</mo><mo form=\"prefix\">−</mo><mn>1</mn></mrow></math>:\n<math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mi>X</mi><mo>−</mo><mi>Y</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>13</mn><mo>−</mo><mn>6</mn><mo>=</mo><mn>7</mn></mrow></math></p>"
+],
+[
+"What if we wrongly assume independence?",
+"<p><math><mrow><mn>4</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>13</mn></mrow></math>, which is almost twice too big.</p>"
+],
+[
+"Variance of the sum.",
+"<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>19</mn></mrow></math></p>"
+],
+[
+"Scaling.",
+"<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mn>3</mn><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>9</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>36</mn></mrow></math></p>\n<p><math display=\"block\"><mrow><mtext>Var</mtext><mo stretchy=\"false\">(</mo><mi>X</mi><mo>+</mo><mn>10</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>4</mn></mrow></math></p>"
+],
+[
+"Correlation.",
+"<p><math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mfrac><mtext>Cov</mtext><mrow><msub><mi>σ</mi><mi>X</mi></msub><msub><mi>σ</mi><mi>Y</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mn>3</mn><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow></mfrac><mo>=</mo><mn>0.5</mn></mrow></math></p>"
+]
+]
+}
+],
+"18-4-law_of_large_numbers_and_central_limit_theorem": [
+{
+"name": "Example",
+"q": "<ul>\n<li>Waiting times follow an exponential distribution with mean <math><mrow><mi>μ</mi><mo>=</mo><mn>2</mn></mrow></math> minutes and SD <math><mrow><mi>σ</mi><mo>=</mo><mn>2</mn></mrow></math> minutes.</li>\n<li>The distribution is strongly right-skewed (skewness 2).</li>\n</ul>",
+"s": [
+[
+"The SD of the mean for several <math><mrow><mi>n</mi></mrow></math>.",
+"<table>\n<thead>\n<tr>\n<th align=\"right\"><math><mrow><mi>n</mi></mrow></math></th>\n<th align=\"right\">SD of <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math> = <math><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></math></th>\n<th align=\"right\">Skewness of <math><mrow><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math> = <math><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></math></th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">1</td>\n<td align=\"right\">2.00</td>\n<td align=\"right\">2.00 (very skewed)</td>\n</tr>\n<tr>\n<td align=\"right\">5</td>\n<td align=\"right\">0.89</td>\n<td align=\"right\">0.89</td>\n</tr>\n<tr>\n<td align=\"right\">30</td>\n<td align=\"right\">0.37</td>\n<td align=\"right\">0.37 (mild)</td>\n</tr>\n<tr>\n<td align=\"right\">100</td>\n<td align=\"right\">0.20</td>\n<td align=\"right\">0.20</td>\n</tr>\n</tbody></table>\n<p>(For exponential data the skewness of the mean also shrinks like <math><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mrow></math>.)</p>"
+],
+[
+"A probability using the CLT.",
+"<p>For <math><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow></math>, what is <math><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo>&gt;</mo><mn>2.5</mn><mo stretchy=\"false\">)</mo></mrow></math>?\n<math display=\"block\"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>2.5</mn><mo>−</mo><mn>2</mn></mrow><mn>0.365</mn></mfrac><mo>=</mo><mn>1.37</mn></mrow></math></p>\n<p><math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&gt;</mo><mn>1.37</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.085</mn></mrow></math></p>\n<ul>\n<li>So about 8.5% of samples of 30 waiting times would average more than 2.5 minutes.</li>\n<li>Because a little skew remains at <math><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow></math>, the exact value is slightly different (about 0.09).</li>\n<li>That's the \"approximately\" in the CLT.</li>\n</ul>"
+],
+[
+"The LLN in action.",
+"<ul>\n<li>Each running mean in the left panel wanders a lot for the first 10–20 observations.</li>\n<li>It then stays within a few tenths of 2 after about 1,000.</li>\n</ul>"
+]
+]
+}
+],
+"18-5-derivatives_and_the_chain_rule": [
+{
+"name": "Example",
+"q": "<p>Minimise <math><mrow><mi>L</mi><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mn>5</mn><mo>−</mo><mn>2</mn><mi>m</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math>.</p>",
+"s": [
+[
+"Derivative by the chain rule.",
+"<ul>\n<li>Outside: <math><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>→</mo><mn>2</mn><mi>u</mi></mrow></math></li>\n<li>Inside: <math><mrow><mi>u</mi><mo>=</mo><mn>5</mn><mo>−</mo><mn>2</mn><mi>m</mi><mo>→</mo><mo form=\"prefix\">−</mo><mn>2</mn></mrow></math></li>\n</ul>\n<p><math display=\"block\"><mrow><mrow><mi>L</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>5</mn><mo>−</mo><mn>2</mn><mi>m</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo form=\"prefix\">−</mo><mn>4</mn><mo stretchy=\"false\">(</mo><mn>5</mn><mo>−</mo><mn>2</mn><mi>m</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>8</mn><mi>m</mi><mo>−</mo><mn>20</mn></mrow></math></p>"
+],
+[
+"Set it to 0.",
+"<p><math display=\"block\"><mrow><mn>8</mn><mi>m</mi><mo>−</mo><mn>20</mn><mo>=</mo><mn>0</mn><mspace width=\"1em\"></mspace><mo>⇒</mo><mspace width=\"1em\"></mspace><mi>m</mi><mo>=</mo><mn>2.5</mn></mrow></math></p>"
+],
+[
+"Second derivative.",
+"<p><math display=\"block\"><mrow><mrow><mi>L</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>8</mn><mo>&gt;</mo><mn>0</mn><mspace width=\"1em\"></mspace><mo>⇒</mo><mtext>&nbsp;a&nbsp;minimum</mtext></mrow></math></p>"
+],
+[
+"Check.",
+"<ul>\n<li><math><mrow><mi>L</mi><mo stretchy=\"false\">(</mo><mn>2.5</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mn>5</mn><mo>−</mo><mn>5</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math>, the smallest possible value of a square.</li>\n<li>Tangent slopes at other points: <math><mrow><mrow><mi>L</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo form=\"prefix\">−</mo><mn>12</mn></mrow></math> and <math><mrow><mrow><mi>L</mi><mo mathvariant=\"normal\" lspace=\"0\" rspace=\"0\">′</mo></mrow><mo stretchy=\"false\">(</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo>+</mo><mn>12</mn></mrow></math>, as in the figure.</li>\n</ul>"
+],
+[
+"Numerical check at <math><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow></math>.",
+"<p>With <math><mrow><mi>h</mi><mo>=</mo><mn>0.001</mn></mrow></math>:\n<math display=\"block\"><mrow><mfrac><mrow><mi>L</mi><mo stretchy=\"false\">(</mo><mn>1.001</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>L</mi><mo stretchy=\"false\">(</mo><mn>0.999</mn><mo stretchy=\"false\">)</mo></mrow><mn>0.002</mn></mfrac><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mn>2.998</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy=\"false\">(</mo><mn>3.002</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mn>0.002</mn></mfrac><mo>=</mo><mfrac><mrow><mn>8.988</mn><mo>−</mo><mn>9.012</mn></mrow><mn>0.002</mn></mfrac><mo>=</mo><mo form=\"prefix\">−</mo><mn>12</mn><mi mathvariant=\"normal\">✓</mi></mrow></math></p>"
+]
+]
+}
+],
+"18-6-deriving_the_least_squares_line": [
+{
+"name": "Example",
+"q": "<p><math><mrow><mi>x</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo stretchy=\"false\">)</mo></mrow></math>, <math><mrow><mi>y</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>4</mn><mo stretchy=\"false\">)</mo></mrow></math>.</p>",
+"s": [
+[
+"Means.",
+"<ul>\n<li><math><mrow><mrow class=\"ov\"><mi>x</mi></mrow><mo>=</mo><mn>6</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo>=</mo><mn>1.5</mn></mrow></math></li>\n<li><math><mrow><mrow class=\"ov\"><mi>y</mi></mrow><mo>=</mo><mn>9</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo>=</mo><mn>2.25</mn></mrow></math></li>\n</ul>"
+],
+[
+"Deviations.",
+"<table>\n<thead>\n<tr>\n<th align=\"right\"><math><mrow><mi>x</mi></mrow></math></th>\n<th align=\"right\"><math><mrow><mi>y</mi></mrow></math></th>\n<th align=\"right\"><math><mrow><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow></mrow></math></th>\n<th align=\"right\"><math><mrow><mi>y</mi><mo>−</mo><mrow class=\"ov\"><mi>y</mi></mrow></mrow></math></th>\n<th align=\"right\"><math><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>y</mi><mo>−</mo><mrow class=\"ov\"><mi>y</mi></mrow><mo stretchy=\"false\">)</mo></mrow></math></th>\n<th align=\"right\"><math><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mrow class=\"ov\"><mi>x</mi></mrow><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math></th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">−1.5</td>\n<td align=\"right\">−1.25</td>\n<td align=\"right\">1.875</td>\n<td align=\"right\">2.25</td>\n</tr>\n<tr>\n<td align=\"right\">1</td>\n<td align=\"right\">2</td>\n<td align=\"right\">−0.5</td>\n<td align=\"right\">−0.25</td>\n<td align=\"right\">0.125</td>\n<td align=\"right\">0.25</td>\n</tr>\n<tr>\n<td align=\"right\">2</td>\n<td align=\"right\">2</td>\n<td align=\"right\">0.5</td>\n<td align=\"right\">−0.25</td>\n<td align=\"right\">−0.125</td>\n<td align=\"right\">0.25</td>\n</tr>\n<tr>\n<td align=\"right\">3</td>\n<td align=\"right\">4</td>\n<td align=\"right\">1.5</td>\n<td align=\"right\">1.75</td>\n<td align=\"right\">2.625</td>\n<td align=\"right\">2.25</td>\n</tr>\n<tr>\n<td align=\"right\"></td>\n<td align=\"right\"></td>\n<td align=\"right\"></td>\n<td align=\"right\"><strong>Sum</strong></td>\n<td align=\"right\"><strong>4.5</strong></td>\n<td align=\"right\"><strong>5</strong></td>\n</tr>\n</tbody></table>"
+],
+[
+"Slope and intercept.",
+"<p><math display=\"block\"><mrow><mover accent=\"true\"><mi>m</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>4.5</mn><mn>5</mn></mfrac><mo>=</mo><mn>0.9</mn></mrow></math></p>\n<p><math display=\"block\"><mrow><mover accent=\"true\"><mi>b</mi><mo>^</mo></mover><mo>=</mo><mn>2.25</mn><mo>−</mo><mn>0.9</mn><mo stretchy=\"false\">(</mo><mn>1.5</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.9</mn></mrow></math></p>\n<p><math display=\"block\"><mrow><mrow class=\"bx\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>0.9</mn><mo>+</mo><mn>0.9</mn><mi>x</mi></mrow></mstyle></mstyle></mstyle></mrow></mrow></math></p>"
+],
+[
+"Residuals and SSE.",
+"<ul>\n<li>Fitted values: 0.9, 1.8, 2.7, 3.6.</li>\n<li>Residuals: 0.1, 0.2, −0.7, 0.4.</li>\n</ul>\n<p><math display=\"block\"><mrow><mtext>SSE</mtext><mo>=</mo><mn>0.01</mn><mo>+</mo><mn>0.04</mn><mo>+</mo><mn>0.49</mn><mo>+</mo><mn>0.16</mn><mo>=</mo><mn>0.7</mn></mrow></math></p>"
+],
+[
+"Check the normal equations.",
+"<ul>\n<li><math><mrow><mo>∑</mo><mi>e</mi><mo>=</mo><mn>0.1</mn><mo>+</mo><mn>0.2</mn><mo>−</mo><mn>0.7</mn><mo>+</mo><mn>0.4</mn><mo>=</mo><mn>0</mn></mrow></math> ✓</li>\n<li><math><mrow><mo>∑</mo><mi>x</mi><mi>e</mi><mo>=</mo><mn>0</mn><mo>+</mo><mn>0.2</mn><mo>−</mo><mn>1.4</mn><mo>+</mo><mn>1.2</mn><mo>=</mo><mn>0</mn></mrow></math> ✓</li>\n</ul>"
+]
+]
+}
+],
+"18-7-matrix_notation_and_r_squared": [
+{
+"name": "Example",
+"q": "<p>The four points of Lesson 18.6:</p>\n<ul>\n<li><math><mrow><mi>x</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo stretchy=\"false\">)</mo></mrow></math>, <math><mrow><mi>y</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>4</mn><mo stretchy=\"false\">)</mo></mrow></math></li>\n<li>So <math><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>, <math><mrow><mi>K</mi><mo>=</mo><mn>2</mn></mrow></math>.</li>\n</ul>",
+"s": [
+[
+"Design matrix.",
+"<p><math display=\"block\"><mrow><mi>X</mi><mo>=</mo><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>3</mn></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi mathvariant=\"bold\">y</mi><mo>=</mo><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>4</mn></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow></mrow></math></p>"
+],
+[
+"<math><mrow><msup><mi>X</mi><mi mathvariant=\"normal\">⊤</mi></msup><mi>X</mi></mrow></math> and <math><mrow><msup><mi>X</mi><mi mathvariant=\"normal\">⊤</mi></msup><mi mathvariant=\"bold\">y</mi></mrow></math>.",
+"<p><math display=\"block\"><mrow><msup><mi>X</mi><mi mathvariant=\"normal\">⊤</mi></msup><mi>X</mi><mo>=</mo><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mi>n</mi></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>∑</mo><mi>x</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>∑</mo><mi>x</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>∑</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow><mo>=</mo><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>6</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>6</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>14</mn></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow></mrow></math></p>\n<p><math display=\"block\"><mrow><msup><mi>X</mi><mi mathvariant=\"normal\">⊤</mi></msup><mi mathvariant=\"bold\">y</mi><mo>=</mo><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>∑</mo><mi>y</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>∑</mo><mi>x</mi><mi>y</mi></mrow></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow><mo>=</mo><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>9</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>18</mn></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow></mrow></math></p>"
+],
+[
+"Invert and multiply.",
+"<p><math><mrow><mi>det</mi><mo>⁡</mo><mo>=</mo><mn>4</mn><mo stretchy=\"false\">(</mo><mn>14</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>6</mn><mo stretchy=\"false\">(</mo><mn>6</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>20</mn></mrow></math>.\n<math display=\"block\"><mrow><mover accent=\"true\"><mi mathvariant=\"bold-italic\">β</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>20</mn></mfrac><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>14</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>−</mo><mn>6</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>−</mo><mn>6</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>4</mn></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>9</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>18</mn></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>20</mn></mfrac><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mn>126</mn><mo>−</mo><mn>108</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>−</mo><mn>54</mn><mo>+</mo><mn>72</mn></mrow></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow><mo>=</mo><mrow><mo fence=\"true\">[</mo><mtable rowspacing=\"0.16em\" columnalign=\"center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>0.9</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>0.9</mn></mstyle></mtd></mtr></mtable><mo fence=\"true\">]</mo></mrow></mrow></math></p>\n<p>The same line as Lesson 18.6: <math><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>0.9</mn><mo>+</mo><mn>0.9</mn><mi>x</mi></mrow></math>.</p>"
+],
+[
+"<math><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></math>.",
+"<ul>\n<li><math><mrow><mtext>SSE</mtext><mo>=</mo><mn>0.7</mn></mrow></math></li>\n<li><math><mrow><mrow class=\"ov\"><mi>y</mi></mrow><mo>=</mo><mn>2.25</mn></mrow></math>, so</li>\n</ul>\n<p><math display=\"block\"><mrow><mtext>TSS</mtext><mo>=</mo><mn>1.5625</mn><mo>+</mo><mn>0.0625</mn><mo>+</mo><mn>0.0625</mn><mo>+</mo><mn>3.0625</mn><mo>=</mo><mn>4.75</mn></mrow></math>\n<math display=\"block\"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>0.7</mn><mn>4.75</mn></mfrac><mo>=</mo><mn>0.853</mn></mrow></math></p>"
+],
+[
+"Adjusted <math><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></math>.",
+"<p><math display=\"block\"><mrow><msup><mrow class=\"ov\"><mi>R</mi></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>0.7</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow><mrow><mn>4.75</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>0.35</mn><mn>1.583</mn></mfrac><mo>=</mo><mn>0.779</mn></mrow></math></p>"
+]
+]
+}
+]
+}

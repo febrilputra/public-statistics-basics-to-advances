@@ -1,0 +1,94 @@
+{
+"15-1-what_is_statistical_power": [
+{
+"name": "Example",
+"q": "<p>A workshop compares an old and a new process.</p>\n<ul>\n<li>They want to detect a true saving of <math><mrow><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><mn>2</mn></mrow></math> minutes.</li>\n<li>The SD of times is <math><mrow><mi>σ</mi><mo>=</mo><mn>4</mn></mrow></math> minutes.</li>\n<li>They plan <math><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow></math> per group and a two-sided test at <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>.</li>\n</ul>",
+"s": [
+[
+"Standard error.",
+"<p><math display=\"block\"><mrow><mtext>SE</mtext><mo>=</mo><mn>4</mn><msqrt><mfrac><mn>2</mn><mn>64</mn></mfrac></msqrt><mo>=</mo><mn>4</mn><mo stretchy=\"false\">(</mo><mn>0.17678</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.7071</mn><mtext>&nbsp;minutes</mtext></mrow></math></p>"
+],
+[
+"Cutoff.",
+"<p>Reject if the observed difference is beyond\n<math display=\"block\"><mrow><mn>1.96</mn><mo>×</mo><mn>0.7071</mn><mo>=</mo><mn>1.386</mn><mtext>&nbsp;minutes</mtext></mrow></math></p>"
+],
+[
+"Power.",
+"<p>If the true difference is 2, the observed difference is centred at 2:\n<math display=\"block\"><mrow><mtext>Power</mtext><mo>≈</mo><mi>P</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>Z</mi><mo>&gt;</mo><mfrac><mrow><mn>1.386</mn><mo>−</mo><mn>2</mn></mrow><mn>0.7071</mn></mfrac><mo fence=\"true\">)</mo></mrow><mo>=</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&gt;</mo><mo form=\"prefix\">−</mo><mn>0.868</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.807</mn></mrow></math></p>"
+],
+[
+"Β.",
+"<p><math display=\"block\"><mrow><mi>β</mi><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.807</mn><mo>=</mo><mn>0.193</mn></mrow></math></p>"
+]
+]
+}
+],
+"15-2-effect_size_for_planning": [
+{
+"name": "Example",
+"q": "<ul>\n<li>The workshop would adopt the new process only if it saves <strong>at least 2 minutes</strong> on average.</li>\n<li>Past records show the SD of preparation times is about <strong>4 minutes</strong>.</li>\n</ul>",
+"s": [
+[
+"Planning effect size.",
+"<p><math display=\"block\"><mrow><mi>d</mi><mo>=</mo><mfrac><mn>2</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.5</mn></mrow></math></p>"
+],
+[
+"Overlap.",
+"<p><math display=\"block\"><mrow><mn>2</mn><mtext> </mtext><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mn>0.25</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>0.4013</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.80</mn></mrow></math></p>\n<ul>\n<li>So 80% of the two distributions overlap.</li>\n<li>Many individual new-process batches will still be slower than many old-process ones, even when the average saving is 2 minutes.</li>\n</ul>"
+],
+[
+"What to report.",
+"<ul>\n<li>Report <strong>both</strong> scales: \"We plan to detect a 2-minute difference (SD 4 minutes, <math><mrow><mi>d</mi><mo>=</mo><mn>0.5</mn></mrow></math>).\"</li>\n<li>The minutes are what people care about.</li>\n<li><math><mrow><mi>d</mi></mrow></math> is what goes into the power calculation.</li>\n</ul>\n<table>\n<thead>\n<tr>\n<th align=\"right\"><math><mrow><mi>d</mi></mrow></math></th>\n<th>Label</th>\n<th align=\"right\">Overlap <math><mrow><mn>2</mn><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><mo form=\"prefix\">−</mo><mi>d</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></math></th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"right\">0.2</td>\n<td>small</td>\n<td align=\"right\">92%</td>\n</tr>\n<tr>\n<td align=\"right\">0.5</td>\n<td>medium</td>\n<td align=\"right\">80%</td>\n</tr>\n<tr>\n<td align=\"right\">0.8</td>\n<td>large</td>\n<td align=\"right\">69%</td>\n</tr>\n</tbody></table>"
+]
+]
+}
+],
+"15-4-sample_size_for_comparing_two_means": [
+{
+"name": "Example",
+"q": "<p>Workshop study:</p>\n<ul>\n<li>detect <math><mrow><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><mn>2</mn></mrow></math> minutes with <math><mrow><mi>σ</mi><mo>=</mo><mn>4</mn></mrow></math> (<math><mrow><mi>d</mi><mo>=</mo><mn>0.5</mn></mrow></math>), two-sided <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>, power 80%;</li>\n<li>expect 20% of batches to be unusable.</li>\n</ul>",
+"s": [
+[
+"Approximate formula.",
+"<p><math display=\"block\"><mrow><mi>n</mi><mo>≈</mo><mfrac><mrow><mn>2</mn><mo stretchy=\"false\">(</mo><mn>1.9600</mn><mo>+</mo><mn>0.8416</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mn>0.</mn><msup><mn>5</mn><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo stretchy=\"false\">(</mo><mn>2.8016</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mn>0.25</mn></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo stretchy=\"false\">(</mo><mn>7.8489</mn><mo stretchy=\"false\">)</mo></mrow><mn>0.25</mn></mfrac><mo>=</mo><mn>62.79</mn></mrow></math></p>"
+],
+[
+"Exact t-test calculation",
+"<p>(software): <math><mrow><mi>n</mi><mo>=</mo><mn>63.77</mn></mrow></math> per group.</p>"
+],
+[
+"Round up.",
+"<ul>\n<li><strong>64 per group, 128 in total.</strong></li>\n<li>Check: power at 64 per group is 0.8015 (at 63 it would be 0.795).</li>\n</ul>"
+],
+[
+"Dropout.",
+"<p><math display=\"block\"><mrow><msub><mi>n</mi><mtext>recruit</mtext></msub><mo>=</mo><mrow><mo fence=\"true\">⌈</mo><mfrac><mn>64</mn><mrow><mn>1</mn><mo>−</mo><mn>0.20</mn></mrow></mfrac><mo fence=\"true\">⌉</mo></mrow><mo>=</mo><mo stretchy=\"false\">⌈</mo><mn>80</mn><mo stretchy=\"false\">⌉</mo><mo>=</mo><mn>80</mn><mtext>&nbsp;per&nbsp;group</mtext></mrow></math></p>"
+]
+]
+}
+],
+"15-5-checking_power_by_simulation": [
+{
+"name": "Example",
+"q": "<p>Simulate the workshop plan: <math><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow></math> per group, <math><mrow><mi>σ</mi><mo>=</mo><mn>4</mn></mrow></math>, <math><mrow><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><mn>2</mn></mrow></math>, pooled t-test at <math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>.</p>",
+"s": [
+[
+"Run it.",
+"<p>In 10,000 simulated studies, 8,029 had <math><mrow><mi>p</mi><mo>&lt;</mo><mn>0.05</mn></mrow></math>:\n<math display=\"block\"><mrow><mover accent=\"true\"><mtext>Power</mtext><mo stretchy=\"true\">^</mo></mover><mo>=</mo><mfrac><mn>8029</mn><mn>10000</mn></mfrac><mo>=</mo><mn>0.803</mn></mrow></math></p>"
+],
+[
+"Simulation accuracy.",
+"<p><math display=\"block\"><mrow><mtext>MC&nbsp;SE</mtext><mo>=</mo><msqrt><mfrac><mrow><mn>0.803</mn><mo stretchy=\"false\">(</mo><mn>0.197</mn><mo stretchy=\"false\">)</mo></mrow><mn>10000</mn></mfrac></msqrt><mo>=</mo><msqrt><mn>0.0000158</mn></msqrt><mo>=</mo><mn>0.004</mn></mrow></math></p>"
+],
+[
+"Compare with theory.",
+"<ul>\n<li>Exact power = 0.8015.</li>\n<li>The difference is <math><mrow><mn>0.803</mn><mo>−</mo><mn>0.8015</mn><mo>=</mo><mn>0.0015</mn></mrow></math>, less than half an MC SE.</li>\n<li>The simulation agrees with the calculation in Lesson 15.4.</li>\n</ul>"
+],
+[
+"The t cutoff.",
+"<p>With <math><mrow><mi>d</mi><mi>f</mi><mo>=</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mn>64</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>2</mn><mo>=</mo><mn>126</mn></mrow></math>, the two-sided cutoff is <math><mrow><msub><mi>t</mi><mrow><mn>0.025</mn><mo separator=\"true\">,</mo><mn>126</mn></mrow></msub><mo>=</mo><mn>1.979</mn></mrow></math> (a little more than 1.96).</p>"
+]
+]
+}
+]
+}
