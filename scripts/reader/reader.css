@@ -25,18 +25,16 @@ button{font:inherit;cursor:pointer}
 .tabs a.on{background:var(--blue);color:#fff}
 #menu{display:none}
 
-/* the two checkboxes */
+/* the checkbox */
 .tk{display:inline-flex;gap:0;flex:none}
-.tk label{display:flex;justify-content:center;align-items:center;gap:6px;width:34px;height:26px;cursor:pointer}
+.tk label{display:flex;justify-content:center;align-items:center;gap:6px;width:62px;height:26px;cursor:pointer}
 .tk input{appearance:none;width:18px;height:18px;margin:0;border:1.6px solid #7b8794;border-radius:5px;background:#fff center/14px no-repeat;cursor:pointer;flex:none}
 .tk input:hover{border-color:var(--ink)}
-.tk .r:checked,.tk .r:indeterminate{background-color:var(--blue);border-color:var(--blue)}
-.tk .u:checked,.tk .u:indeterminate{background-color:var(--green);border-color:var(--green)}
+.tk input:checked,.tk input:indeterminate{background-color:var(--green);border-color:var(--green)}
 .tk input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .tk input:indeterminate{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
 .tk.say label{width:auto;height:auto;padding:4px 10px;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.tk.say label:first-child{border-radius:8px 0 0 8px;border-right:0}
-.tk.say label:last-child{border-radius:0 8px 8px 0}
+.tk.say label{border-radius:8px}
 .chg{display:inline-block;border:1px solid var(--orange);color:var(--orange);background:#FDF3EC;border-radius:20px;font-size:12.5px;font-weight:600;padding:0 9px;line-height:21px;white-space:nowrap}
 button.chg:hover{background:#fff}
 
@@ -44,9 +42,8 @@ button.chg:hover{background:#fff}
 #wrap{display:flex;align-items:flex-start}
 #side{width:var(--side);flex:none;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;border-right:1px solid var(--line);background:#fbfcfd;padding:0 0 40px;font-size:14.5px;line-height:1.38}
 #side .keys{position:sticky;top:0;z-index:2;background:#fbfcfd;display:flex;justify-content:flex-end;padding:10px 10px 4px;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--line)}
-#side .keys span{width:34px;text-align:center}
+#side .keys span{width:62px;text-align:center;line-height:1.25}
 #side .keys span:first-child{width:auto;flex:1;text-align:left;padding-left:16px;font-size:13px}
-#side .keys span:nth-child(2){margin-right:10px}
 .row{display:flex;align-items:flex-start;padding:4px 10px 4px 16px;gap:6px;border-left:3px solid transparent}
 .row>a{flex:1;color:inherit;text-decoration:none;padding:3px 0;min-width:0;overflow-wrap:anywhere}
 .row>a:hover{color:var(--blue);text-decoration:underline}
@@ -104,13 +101,14 @@ hr{border:0;border-top:1px solid var(--line);margin:1.6em 0}
 #playbar>span:first-child{flex:1;min-width:200px}
 
 /* start page */
+.none .stat,.none .chs .p{display:none}
+.none .chs summary{grid-template-columns:20px minmax(0,1fr) auto}
 .homepage{padding:30px 20px 80px;max-width:1040px}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:18px 0}
 .box{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .box h2{font-size:17px;margin:0 0 8px}
 .bar{height:10px;border-radius:6px;background:#e4e8ec;overflow:hidden;position:relative;margin:7px 0}
-.bar i{position:absolute;inset:0 auto 0 0;background:#56B4E9;border-radius:6px}
-.bar i+i{background:var(--green)}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--green);border-radius:6px}
 .num{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .chs{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
 .chs details+details{border-top:1px solid var(--line)}
@@ -124,7 +122,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.6em 0}
 .chs .row{padding-left:54px;padding-right:16px;border-left:0}
 .chs .row small{color:var(--muted);margin-right:8px;padding-top:5px;white-space:nowrap}
 .head{display:flex;justify-content:flex-end;padding:8px 16px 0;font-size:11.5px;color:var(--muted)}
-.head span{width:34px;text-align:center;line-height:1.2}
+.head span{width:62px;text-align:center;line-height:1.2}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .note{color:var(--muted);font-size:14.5px}
 .text{padding:30px 20px 80px}

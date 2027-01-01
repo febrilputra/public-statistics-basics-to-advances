@@ -14,8 +14,8 @@
 #   perl scripts/export_markdown.pl 09_confidence_intervals 05_introduction_to_probability
 # Set CHROME to the chrome.exe path if Chrome is not in the default location.
 #
-# The PDFs are clean copies for printing or reading offline. Progress is ticked in the reading pages
-# (index.html, made by scripts/reader/build_reader.py), so notes drawn on a lesson PDF are not moved to
+# The PDFs are clean copies for printing or reading offline. The lessons are read in the reading pages
+# (index.html, made by scripts/reader/build_reader.py), and notes drawn on a lesson PDF are not moved to
 # the new one. They are not lost either: if a PDF you are about to replace has notes drawn on it, the old
 # file is first copied to my_annotated_pdfs/. The notes files (5-2b-notes_...) are never touched.
 # With --carry the old way is used: scripts/carry_annotations.py moves each note onto the same words in the

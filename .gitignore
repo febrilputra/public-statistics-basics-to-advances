@@ -15,5 +15,5 @@ __pycache__/
 # Local safety copy kept when PDF notes could not be carried over (scripts/export_markdown.pl)
 *.before_update.pdf
 
-# Saved ticks of the reading pages: personal
+# Saved checks of the reading pages
 reading_ticks*.json

@@ -4,7 +4,7 @@ My statistics notes in one place, from the first definitions to multiple regress
 
 - **Chapters 1–13 (basics)** follow [The Organic Chemistry Tutor's statistics course](https://www.video-tutor.net/statistic.html). Each note covers one video and links to it. Where a video contains a slip, the note says so and gives the corrected value. Chapters 5 to 13 also have a `handwritten_note/` folder.
 - **Chapters 14–18 (advanced)** cover topics the course above does not: multiple regression, power and sample size, p-value pitfalls and multiple testing, ANOVA and ANCOVA, and a mathematical and Python prerequisites toolbox. They follow the topic order of Josh Starmer's *The StatQuest Illustrated Guide to Statistics*, with new explanations, made-up teaching data, and figures drawn by each chapter's `figures/make_figures.py`.
-- **Read it in the browser and tick what you have done:** download or clone the repository and open [index.html](index.html) in Chrome or Edge. See [Reading pages](#reading-pages).
+- **Read it in the browser:** download or clone the repository and open [index.html](index.html) in Chrome or Edge. See [Reading pages](#reading-pages).
 - Each chapter folder has a `short_course/` folder (the chapter in one short lesson) and a `detailed_course/` folder (every full lesson, and the whole chapter in one PDF). In both, each lesson is there as Markdown (`4-1-….md`), as PDF (`4-1-….pdf`) and with a PDF for my own notes (`4-1b-notes_….pdf`, blank lined paper until I write in it).
 - **Want to play with it?** Every chapter has an [interactive page](#interactive-pages) with sliders and animations.
 - **New to statistics, or revising?** Start with the [short course](00_short_course/README.md): one short lesson per chapter with its fundamental concepts, key formulas and a quick check, 18 in all.
@@ -250,10 +250,9 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 
 [index.html](index.html) is the start page. Every chapter has one page, e.g. [01_introduction_to_statistics.html](01_introduction_to_statistics/01_introduction_to_statistics.html), with the short course, the detailed course and the interactive page in tabs.
 
-- **Two checkboxes, *Read* and *Understood*,** stand beside every chapter, lesson, section and point. Ticking a lesson ticks everything in it, and a lesson is ticked by itself when all its parts are.
-- The start page shows a progress bar for every chapter and a button to continue where you stopped.
-- **The ticks are kept by your browser**, not in the files, so always use the same browser. Use *Save ticks to a file* on the start page now and then, because clearing the browser data removes them. *Load ticks from a file* brings them back.
-- If a part is rewritten after you ticked it, the tick stays and the part shows *Changed since you ticked it*.
+- **A checkbox, *Confirmed correct*,** stands beside every chapter, lesson, section and point. Checking a lesson checks everything in it.
+- The checks are kept by your own browser, not in the files, so the boxes are empty when you first open the pages. *Save checks to a file* and *Load checks from a file* on the start page keep a copy.
+- If a part is rewritten after it was checked, it shows *Changed since it was confirmed*.
 - *Open in PDF app* and *My handwritten notes* work on Windows after a one-time setup: run `powershell -ExecutionPolicy Bypass -File scripts/interactive/enable_open_in_app.ps1` in this folder. It registers a link type (`statistics-notes:`) for your user account that opens only the PDFs of these notes. Add `-Remove` to undo it.
 - The pages need no internet and no installation. (GitHub itself only shows the source code of an HTML file.)
 

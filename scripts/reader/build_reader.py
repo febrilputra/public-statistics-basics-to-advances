@@ -3,8 +3,8 @@
     python scripts/reader/build_reader.py          # every chapter, takes a few seconds
     python scripts/reader/build_reader.py 05       # only the chapters whose folder starts with 05 (and index.html)
 
-A chapter page has the short course, the detailed course and the interactive page of that chapter, with two
-checkboxes (read, understood) on every chapter, lesson, section and point. The ticks are kept by the browser,
+A chapter page has the short course, the detailed course and the interactive page of that chapter, with a
+checkbox (confirmed correct) on every chapter, lesson, section and point. The checks are kept by the browser,
 not in these files, so rebuilding never touches them. The lessons (.md) stay the only place where text is written.
 Needs only Python. The pages need reader.css, reader.js and katex/ beside this file, and work offline.
 """
@@ -86,7 +86,7 @@ def points(title, text):
                 out.append((key, tidy(name), "\n\n".join(first), 0))
                 out += [(f"{key}-{k}", n, x, 1) for k, n, x in rest]
             intro = bl[:at[0][0]]
-            if sum(map(len, intro)) > LONG:                            # a long text before point 1 gets its own ticks
+            if sum(map(len, intro)) > LONG:                            # a long text before point 1 gets its own checks
                 intro, rest = leads(intro, False)
                 out = [(k, n, x, 0) for k, n, x in rest] + out
             return "\n\n".join(intro), out
@@ -246,7 +246,7 @@ def main():
         extra.append({"t": name, "u": out})
     write("index.html", book.title, 0, f"const BOOK = {js({**common, 'page': 'home', 'up': '', 'extra': extra, 'tree': [book.tree(c) for c in book.chapters]})};")
     leaves = sum(len(s.get("p", [1])) for c in book.chapters for k in ("short", "detailed") for x in c[k] for s in x["parts"])
-    print(f"{ROOT.name}: {made} chapter pages, {sum(len(c['short']) + len(c['detailed']) for c in book.chapters)} lessons, {leaves} parts to tick")
+    print(f"{ROOT.name}: {made} chapter pages, {sum(len(c['short']) + len(c['detailed']) for c in book.chapters)} lessons, {leaves} parts")
 
 
 if __name__ == "__main__":
