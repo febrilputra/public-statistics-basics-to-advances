@@ -35,8 +35,8 @@ function count(id) { const n = NODES.get(id), c = {n: n.leaves.length, r: 0, c: 
 
 /* ---- the checkbox ---- */
 function box(id, name, say) {
-  const e = make('span', 'tk' + (say ? ' say' : ''), `<label title="Confirmed correct"><input type="checkbox">${say ? 'Confirmed correct' : ''}</label>`), b = $('input', e); e.dataset.t = id;
-  b.setAttribute('aria-label', `Confirmed correct: ${name}`); b.onchange = () => set(id, b.checked); return e;
+  const e = make('span', 'tk' + (say ? ' say' : ''), '<label><input type="checkbox"></label>'), b = $('input', e); e.dataset.t = id;
+  b.setAttribute('aria-label', name); b.onchange = () => set(id, b.checked); return e;
 }
 const textOf = h => { const e = make('div', '', h); return e.textContent; };
 function set(id, on) {
@@ -50,7 +50,7 @@ function seen(id) { Store.write(d => { for (const x of NODES.get(id).leaves) if 
 function paint() {
   for (const e of $$('[data-t]')) { const c = count(e.dataset.t), b = $('input', e); b.checked = c.n > 0 && c.r === c.n; b.indeterminate = c.r > 0 && c.r < c.n; }
   for (const e of $$('[data-c]')) e.hidden = !count(e.dataset.c).c;
-  for (const e of $$('[data-bar]')) { const c = count(e.dataset.bar), p = 100 * c.r / c.n; e.innerHTML = `<div class="bar" role="img" aria-label="${c.r} of ${c.n} parts confirmed"><i style="width:${p}%"></i></div>${e.dataset.long ? `<div class="num">${c.r} of ${c.n} parts confirmed (${Math.floor(p)}%)</div>` : ''}`; }
+  for (const e of $$('[data-bar]')) { const c = count(e.dataset.bar), p = 100 * c.r / c.n; e.innerHTML = `<div class="bar" role="img" aria-label="${c.r} of ${c.n} parts"><i style="width:${p}%"></i></div>${e.dataset.long ? `<div class="num">${c.r} of ${c.n} parts (${Math.floor(p)}%)</div>` : ''}`; }
   document.body.classList.toggle('none', !Object.keys(Store.data.t).length);   // no bars while nothing is checked
 }
 addEventListener('storage', e => { if (e.key === KEY || !e.key) { Store.read(); paint(); } });
@@ -97,9 +97,9 @@ function chapter() {
   const menu = on => { document.body.classList.toggle('menu', on); $('#menu').setAttribute('aria-expanded', on); };
   $('#menu').onclick = () => menu(!document.body.classList.contains('menu')); main.addEventListener('click', () => menu(false));
 
-  const row = (cls, href, title, id) => { const r = make('div', 'row ' + cls, `<a href="${href}">${title}</a>`); const d = make('span', 'dot'); d.dataset.c = id; d.title = 'Changed since it was confirmed'; r.append(d, box(id, textOf(title))); return r; };
+  const row = (cls, href, title, id) => { const r = make('div', 'row ' + cls, `<a href="${href}">${title}</a>`); const d = make('span', 'dot'); d.dataset.c = id; d.title = 'Changed'; r.append(d, box(id, textOf(title))); return r; };
   function list() {                                                    // the contents beside the lesson: the open lesson shows its parts
-    side.innerHTML = ''; side.append(make('div', 'keys', '<span>Contents</span><span>Confirmed correct</span>'));
+    side.innerHTML = ''; side.append(make('div', 'keys', '<span>Contents</span>'));
     if (lessons.filter(l => l.kind === tab).length > 1) side.append(row('all', '#' + tab, 'Whole chapter ' + ch.n, `${tab}/${ch.n}`));
     for (const l of lessons.filter(l => l.kind === tab)) {
       const g = make('div', 'grp'); g.append(row('les' + (l === cur ? ' on' : ''), '#' + l.no, tab === 'short' ? l.t : `${l.no} ${l.t}`, l.k));
@@ -119,7 +119,7 @@ function chapter() {
     const names = {}; for (const s of l.s) { names[s.i] = s; for (const p of s.p || []) names[p.i] = p; }
     for (const e of $$('[data-u]', sheet)) {
       const u = e.dataset.u, id = l.k + '/' + u, hd = make('div', 'hd'), h2 = e.matches('section') && $('h2', e); if (h2) { h2.before(hd); hd.append(h2); } else e.prepend(hd);
-      if (!names[u].p) { const c = make('button', 'chg', 'Changed since it was confirmed ✓'); c.type = 'button'; c.title = 'Click to confirm the new text'; c.dataset.c = id; c.onclick = () => seen(id); hd.append(c); }
+      if (!names[u].p) { const c = make('button', 'chg', 'Changed ✓'); c.type = 'button'; c.title = 'The text was changed. Click to hide this.'; c.dataset.c = id; c.onclick = () => seen(id); hd.append(c); }
       hd.append(box(id, textOf(names[u].t), true));
     }
     const same = lessons.filter(x => x.kind === l.kind), i = same.indexOf(l), end = make('div', 'end', `<b>End of ${l.kind === 'short' ? 'the short course' : 'lesson ' + l.no}.</b> `); end.append(box(l.k, 'all of ' + label(l), true));
@@ -158,7 +158,7 @@ function home() {
   const m = make('main', 'homepage', `<h1>${esc(BOOK.title)}</h1><div class="sum"><div class="box stat"><h2>Short course</h2><div data-bar="short" data-long="1"></div></div><div class="box stat"><h2>Detailed course</h2><div data-bar="detailed" data-long="1"></div></div><div class="box" id="go"></div></div>
     <p class="note">Click a chapter to see its lessons.</p>`), list = make('div', 'chs'); document.body.append(m);
   for (const c of BOOK.tree) {
-    const file = `${c.dir}/${c.dir}.html`, d = make('details', '', `<summary><span><b>${c.n}. ${c.t}</b></span><span class="p"><span class="num">Short</span><span data-bar="short/${c.n}"></span></span><span class="p"><span class="num">Detailed</span><span data-bar="detailed/${c.n}"></span></span><a class="btn" href="${file}#detailed" aria-label="Open chapter ${c.n}">Open</a></summary>`), inn = make('div', 'in', '<div class="head"><span>Confirmed correct</span></div>');
+    const file = `${c.dir}/${c.dir}.html`, d = make('details', '', `<summary><span><b>${c.n}. ${c.t}</b></span><span class="p"><span class="num">Short</span><span data-bar="short/${c.n}"></span></span><span class="p"><span class="num">Detailed</span><span data-bar="detailed/${c.n}"></span></span><a class="btn" href="${file}#detailed" aria-label="Open chapter ${c.n}">Open</a></summary>`), inn = make('div', 'in', '');
     const row = (small, href, t, id, cls = '') => { const r = make('div', 'row ' + cls, `<small>${small}</small><a href="${file}#${href}">${t}</a>`), dot = make('span', 'chg', 'Changed'); dot.dataset.c = id; r.append(dot, box(id, `${small} ${textOf(t)}`)); inn.append(r); };
     row('All', 'detailed', `Whole chapter ${c.n}, short and detailed`, `all/${c.n}`, 'les');
     for (const l of c.short) row('Short', l.no, l.t, l.k); for (const l of c.detailed) row(l.no, l.no, l.t, l.k); if (c.play) row('Interactive', 'play', 'Graphs and sliders', `play/${c.n}`);

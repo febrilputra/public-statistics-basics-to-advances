@@ -4,7 +4,7 @@
     python scripts/reader/build_reader.py 05       # only the chapters whose folder starts with 05 (and index.html)
 
 A chapter page has the short course, the detailed course and the interactive page of that chapter, with a
-checkbox (confirmed correct) on every chapter, lesson, section and point. The checks are kept by the browser,
+checkbox on every chapter, lesson, section and point. The checks are kept by the browser,
 not in these files, so rebuilding never touches them. The lessons (.md) stay the only place where text is written.
 Needs only Python. The pages need reader.css, reader.js and katex/ beside this file, and work offline.
 """

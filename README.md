@@ -250,9 +250,9 @@ Lesson numbers in the text (e.g. "Lesson 13.1") point to other notes, so you can
 
 [index.html](index.html) is the start page. Every chapter has one page, e.g. [01_introduction_to_statistics.html](01_introduction_to_statistics/01_introduction_to_statistics.html), with the short course, the detailed course and the interactive page in tabs.
 
-- **A checkbox, *Confirmed correct*,** stands beside every chapter, lesson, section and point. Checking a lesson checks everything in it.
+- A checkbox stands beside every chapter, lesson, section and point. Checking a lesson checks everything in it.
 - The checks are kept by your own browser, not in the files, so the boxes are empty when you first open the pages. *Save checks to a file* and *Load checks from a file* on the start page keep a copy.
-- If a part is rewritten after it was checked, it shows *Changed since it was confirmed*.
+- If a part is rewritten after it was checked, it shows *Changed*.
 - *Open in PDF app* and *My handwritten notes* work on Windows after a one-time setup: run `powershell -ExecutionPolicy Bypass -File scripts/interactive/enable_open_in_app.ps1` in this folder. It registers a link type (`statistics-notes:`) for your user account that opens only the PDFs of these notes. Add `-Remove` to undo it.
 - The pages need no internet and no installation. (GitHub itself only shows the source code of an HTML file.)
 
