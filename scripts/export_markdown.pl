@@ -14,12 +14,12 @@
 #   perl scripts/export_markdown.pl 09_confidence_intervals 05_introduction_to_probability
 # Set CHROME to the chrome.exe path if Chrome is not in the default location.
 #
-# Your annotations survive an update. If a PDF you are about to replace has notes
-# drawn on it (pen, highlights, text boxes, from Drawboard PDF, Acrobat, Edge...),
-# scripts/carry_annotations.py moves each one onto the same words or figure in the
-# new PDF; notes whose text or figure changed go on a page at the end. That step
-# needs Python with PyMuPDF (pip install pymupdf); set PYTHON to that python.exe if
-# it is not found. Without it, an annotated PDF is kept as <name>.before_update.pdf.
+# The PDFs are clean copies for printing or reading offline. Progress is ticked in the reading pages
+# (index.html, made by scripts/reader/build_reader.py), so notes drawn on a lesson PDF are not moved to
+# the new one. They are not lost either: if a PDF you are about to replace has notes drawn on it, the old
+# file is first copied to my_annotated_pdfs/. The notes files (5-2b-notes_...) are never touched.
+# With --carry the old way is used: scripts/carry_annotations.py moves each note onto the same words in the
+# new PDF. That needs Python with PyMuPDF (pip install pymupdf); set PYTHON to that python.exe if it is not found.
 use strict; use warnings;
 use MIME::Base64 qw(encode_base64);
 use File::Basename qw(dirname);
@@ -29,7 +29,8 @@ use File::Copy qw(copy);
 
 my $ROOT = dirname(dirname(abs_path(__FILE__)));
 my $WORK = (($ENV{TEMP} // File::Spec->tmpdir) =~ tr{\\}{/}r) . '/' . File::Basename::basename($ROOT) . '-markdown-export';
-my @only = map { s{[\\/]+$}{}r } @ARGV;
+my $CARRY = grep { $_ eq '--carry' } @ARGV;
+my @only = map { s{[\\/]+$}{}r } grep { $_ ne '--carry' } @ARGV;
 my $CHROME = $ENV{CHROME} // 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 die "Chrome not found at $CHROME (set CHROME to its path)\n" unless -x $CHROME;
 mkdir $WORK;
@@ -152,7 +153,20 @@ sub looks_annotated {
   return $raw =~ m{/Subtype\s*/(?:Ink|Highlight|FreeText|Underline|StrikeOut|Squiggly|Square|Circle|Line|Polygon|PolyLine|Stamp|Caret)\b};
 }
 
-# Move the notes drawn on the previous PDF onto the new one (see scripts/carry_annotations.py).
+# Copy a PDF with notes drawn on it to my_annotated_pdfs/ before it is replaced.
+sub set_aside {
+  my ($prev, $pdf) = @_;
+  return unless looks_annotated($prev);
+  my $dir = "$ROOT/my_annotated_pdfs";
+  (my $name = $pdf) =~ s{.*/|\.pdf$}{}g;
+  mkdir $dir;
+  my ($keep, $n) = ("$dir/$name.pdf", 2);
+  while (-e $keep) { return if slurp($keep) eq slurp($prev); $keep = "$dir/$name-" . $n++ . '.pdf'; }
+  copy($prev, $keep) or die "could not keep your notes in $keep: $!";
+  print "    your notes are kept in my_annotated_pdfs/", $keep =~ s{.*/}{}r, "\n";
+}
+
+# Move the notes drawn on the previous PDF onto the new one (see scripts/carry_annotations.py), for --carry.
 sub carry_annotations {
   my ($prev, $pdf) = @_;
   my $py = python();
@@ -167,7 +181,7 @@ sub print_pdf {
   my ($html, $pdf) = @_;
   my $prev = "$WORK/previous.pdf";
   unlink $prev;
-  copy($pdf, $prev) if -s $pdf;
+  if (-s $pdf) { copy($pdf, $prev) or die "$prev: $!"; set_aside($prev, $pdf) unless $CARRY; }
   unlink $pdf;
   my @cmd = ($CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
     '--generate-pdf-document-outline', '--virtual-time-budget=20000', '--run-all-compositor-stages-before-draw',
@@ -176,7 +190,7 @@ sub print_pdf {
   my $ok = -s $pdf;
   printf "  %-80s %s\n", $pdf =~ s{.*/([^/]+/[^/]+/[^/]+)$}{$1}r, $ok ? sprintf('%d KB', $ok / 1024) : 'MISSING';
   if (!$ok && -s $prev) { copy($prev, $pdf); print "    (kept the previous PDF)\n"; }
-  carry_annotations($prev, $pdf) if $ok && -s $prev;
+  carry_annotations($prev, $pdf) if $CARRY && $ok && -s $prev;
   return $ok;
 }
 

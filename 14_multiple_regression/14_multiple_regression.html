@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. Multiple Regression | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/multiple_regression">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 14 - Multiple Regression</a> (Lessons 14.1-14.6) · <strong>Previous:</strong> <a href="../13_regression_and_correlation/13_regression_and_correlation.html#0.13">Short course 13</a> · <strong>Next:</strong> <a href="../15_power_and_power_analysis/15_power_and_power_analysis.html#0.15">Short course 15</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>Multiple regression fits <span class="tex">\hat y = b_0 + b_1x_1 + \dots + b_px_p</span> by the same least-squares rule.</li>
+<li>Each slope is the effect of one predictor with the others held fixed.</li>
+<li>Categories enter as dummy variables.</li>
+<li>Interactions let slopes differ.</li>
+<li>F-tests compare models.</li>
+<li>Adjusted <span class="tex">R^2</span> and new data guard against overfitting.</li>
+</ul>
+<p><img src="figures/multiple_regression_idea.png" alt="Three panels. Left: preparation time against batch size with one fitted line. Middle: a 3-D scatter of time against batch size and staff experience, with a fitted orange plane and red residual sticks. Right: the design matrix, a table with a y column and columns 1, x1, x2, boxed as K = 3 columns for 3 coefficients" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. The model.</strong></p>
+<ul>
+<li>Each slope is the change in <span class="tex">\hat y</span> when that predictor rises by 1 <strong>and the others stay fixed</strong>.</li>
+<li>With <span class="tex">K</span> coefficients (including the intercept) you need <span class="tex">n &gt; K</span>.</li>
+<li>Predict only inside the range of the data.</li>
+</ul>
+<p><em>(Lesson 14.1)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Dummy variables.</strong></p>
+<ul>
+<li>A 0/1 variable for a category.</li>
+<li>In an additive model it gives parallel lines, and its coefficient is the gap between them.</li>
+<li><span class="tex">g</span> categories need <span class="tex">g - 1</span> dummies.</li>
+<li>The noise variance is <span class="tex">s^2 = \text{SSE}/(n - K)</span>.</li>
+</ul>
+<p><em>(Lesson 14.2)</em></p>
+<p><img src="figures/dummy_variable_parallel_lines.png" alt="Left: eight batches plotted as preparation time against batch size, blue circles uncoated and orange squares coated, with two parallel fitted lines. A black arrow shows the 3-minute gap, a green step shows +1 item gives +2 minutes, and dotted red residuals are all 1 minute. Right: a table coding uncoated as z = 0 and coated as z = 1, and a second table coding three finishes with two dummies, with a warning about the dummy variable trap" loading="lazy"></p>
+<ul>
+<li>The two fitted lines are parallel because the model gives both groups the same slope.</li>
+<li>The gap between them is <span class="tex">b_2 = 3</span> minutes everywhere.</li>
+<li>Every data point misses its line by exactly 1 minute.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Adjustment and interactions.</strong></p>
+<ul>
+<li>Leaving out a predictor related to both <span class="tex">x</span> and <span class="tex">y</span> can bend a slope (confounding).</li>
+<li>An interaction term <span class="tex">xz</span> lets the slope of <span class="tex">x</span> differ between groups; keep the main terms too.</li>
+</ul>
+<p><em>(Lesson 14.3)</em></p>
+<p><img src="figures/confounding_and_interaction.png" alt="Three panels. A: six batches where big batches are coated; ignoring coating gives a dashed line with slope 2.9, while each group has slope 2. B: two parallel lines, uncoated and coated, with green arrows showing a gap of 3 at x = -1, 0 and 1. C: with an interaction the coated line is steeper and the gaps are 2, 3 and 4" loading="lazy"></p>
+<ul>
+<li>A: leaving coating out bends the size slope from 2 up to 2.9, because the larger batches here are mostly coated.</li>
+<li>B: without an interaction the gap is the same everywhere.</li>
+<li>C: with an interaction the lines spread apart, so the gap depends on batch size.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Nested models and the F-test.</strong> Adding predictors never raises SSE, so test whether the drop beats chance:</p>
+<p><span class="tex d">F = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}</span></p>
+<p>With one added coefficient, <span class="tex">F = t^2</span>. <em>(Lesson 14.4)</em></p>
+<p><img src="figures/nested_models_f_test.png" alt="Left: bars of SSE falling from 58 for the mean-only model to 26 after adding batch size and to 8 after adding coating, with drops of 32 and 18 marked. Right: the F distribution with 1 and 5 degrees of freedom, the critical value 6.61 dashed, and the observed F = 11.25 in the far right tail; an inset zooms in on the tail, where the red area beyond 11.25 is the p-value 0.020" loading="lazy"></p>
+<ul>
+<li>Left: each added term lowers SSE. Adding coating removes another 18.</li>
+<li>Right: compared with the F(1, 5) distribution, an F of 11.25 is far out in the right tail. Only 2% of the area lies beyond it, so p = 0.020.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. <span class="tex">R^2</span>, adjusted <span class="tex">R^2</span> and overfitting.</strong></p>
+<ul>
+<li><span class="tex">R^2 = 1 - \text{SSE}/\text{TSS}</span> never falls when predictors are added; adjusted <span class="tex">R^2</span> can.</li>
+<li>Overfitting: training error falls while error on new data rises.</li>
+</ul>
+<p><em>(Lesson 14.5)</em></p>
+<p><img src="figures/r_squared_and_overfitting.png" alt="Left: a bar of TSS = 58 split into 50 explained and 8 SSE, with R² = 1 − 8/58 = 0.862 and adjusted R² = 0.807. Right: a simulation where only 2 of 30 predictors are real; as predictors are added, error on the 40 training rows falls from 0.94 to 0.50 while error on 3,000 new rows rises from 1.01 to 1.82" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p6">
+<p><strong>6. Multicollinearity.</strong></p>
+<ul>
+<li>Predictors that move together leave little information about their separate effects.</li>
+<li>Slopes become unstable.</li>
+<li><span class="tex">\text{VIF}_j = 1/(1 - R_j^2)</span> multiplies the SE of <span class="tex">b_j</span> by <span class="tex">\sqrt{\text{VIF}_j}</span>.</li>
+</ul>
+<p><em>(Lesson 14.6)</em></p>
+<p><img src="figures/multicollinearity_vif.png" alt="Three panels. A: a scatter of x1 against x2 with r = 0.98. B: estimated slopes b1 and b2 from 400 repeated samples; with unrelated predictors the estimates form a tight green cluster around the true values (1, 1), but with r = 0.98 they form a long red streak along b1 + b2 ≈ 2. C: the VIF curve 1/(1 − R²j) rising steeply, with points at R²j = 0.5, 0.8, 0.9 giving VIF = 2, 5, 10" loading="lazy"></p>
+<ul>
+<li>A: two predictors with correlation 0.98.</li>
+<li>B: when the same experiment is repeated 400 times, unrelated predictors give slope estimates that cluster tightly around the truth (green). Nearly duplicate predictors give estimates that swing wildly, though always along the line <span class="tex">b_1 + b_2 \approx 2</span> (red).</li>
+<li>C: the variance inflation factor rises steeply as <span class="tex">R^2_j</span> approaches 1.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>model</td><td><span class="tex">\hat y = b_0 + b_1x_1 + \dots + b_px_p</span></td></tr>
+<tr><td>noise variance</td><td><span class="tex">s^2 = \text{SSE}/(n - K)</span></td></tr>
+<tr><td>partial F</td><td><span class="tex">\dfrac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}</span></td></tr>
+<tr><td><span class="tex">R^2</span></td><td><span class="tex">1 - \text{SSE}/\text{TSS}</span></td></tr>
+<tr><td>adjusted <span class="tex">R^2</span></td><td><span class="tex">1 - (1 - R^2)\dfrac{n - 1}{n - K}</span></td></tr>
+<tr><td>VIF</td><td><span class="tex">1/(1 - R_j^2)</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<ol>
+<li>A model with 3 predictors fitted to 30 cases has <span class="tex">R^2 = 0.80</span>. What is the adjusted <span class="tex">R^2</span>?</li>
+<li>A predictor has <span class="tex">R_j^2 = 0.9</span> against the others. By how much is its standard error inflated?</li>
+</ol>
+<p><strong>Answers:</strong></p>
+<p><strong>(1)</strong></p>
+<ul>
+<li><span class="tex">K = 4</span></li>
+<li><span class="tex">1 - 0.2 \times 29/26 = 0.777</span></li>
+</ul>
+<p><strong>(2)</strong></p>
+<ul>
+<li>VIF <span class="tex">= 10</span></li>
+<li>So the SE is <span class="tex">\sqrt{10} = 3.16</span> times larger.</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 15 asks the planning question: how big must a study be to detect an effect?</p>
+</section>
+</template>
+<template data-k="introduction_to_multiple_regression">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 7 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 14 - Multiple Regression</p>
+</blockquote>
+<section data-u="the-big-picture-one-line-is-rarely-enough">
+<h2>The big picture: one line is rarely enough</h2>
+<p>Chapter 13 predicted <span class="tex">y</span> from <strong>one</strong> variable <span class="tex">x</span> with the line <span class="tex">\hat y = mx + b</span>.</p>
+<ul>
+<li>Real outcomes usually depend on several things at once.</li>
+<li>A workshop's preparation time depends on the batch size, but also on whether the batch is coated and on who does the work.</li>
+<li><strong>Multiple regression</strong> puts all of these predictors into one equation.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Question</th><th>Tool</th><th>Lesson</th></tr></thead>
+<tbody>
+<tr><td>How do I write and read a model with several predictors?</td><td><span class="tex">\hat y = b_0 + b_1x_1 + \dots + b_px_p</span></td><td>14.1 (this one)</td></tr>
+<tr><td>How do I put a <strong>category</strong> (coated / uncoated) into the model?</td><td>0/1 dummy variables</td><td>14.2</td></tr>
+<tr><td>What does "holding the others fixed" mean? What if a slope differs by group?</td><td>adjustment and interaction terms</td><td>14.3</td></tr>
+<tr><td>Does an extra predictor really help?</td><td>the partial F-test</td><td>14.4</td></tr>
+<tr><td>How well does the model fit, and will it predict new data?</td><td><span class="tex">R^2</span>, adjusted <span class="tex">R^2</span>, overfitting</td><td>14.5</td></tr>
+<tr><td>What if two predictors say the same thing?</td><td>multicollinearity and VIF</td><td>14.6</td></tr>
+</tbody></table></div>
+<div class="pt" data-u="the-big-picture-one-line-is-rarely-enough/p1">
+<p><strong>1. One equation, several slopes.</strong> With <span class="tex">p</span> predictors the model is</p>
+<p><span class="tex d">\hat y = b_0 + b_1x_1 + b_2x_2 + \dots + b_px_p</span></p>
+<p><span class="tex">b_0</span> is the intercept and each <span class="tex">b_j</span> is a slope.</p>
+</div>
+<div class="pt" data-u="the-big-picture-one-line-is-rarely-enough/p2">
+<p><strong>2. Each slope is an "all else equal" change.</strong></p>
+<ul>
+<li><span class="tex">b_1</span> is how much <span class="tex">\hat y</span> changes when <span class="tex">x_1</span> goes up by 1 <strong>while every other predictor stays the same</strong>.</li>
+<li>This is the big difference from Chapter 13.</li>
+<li>A slope in a multiple regression is a comparison <em>inside</em> the model, between cases that differ only in that one predictor.</li>
+</ul>
+<p><strong>Why the slope is that change.</strong> We start from the model with two predictors:</p>
+<p><span class="tex d">\hat y = b_0 + b_1x_1 + b_2x_2.</span></p>
+<p><em>Step 1. Raise <span class="tex">x_1</span> by 1 and leave <span class="tex">x_2</span> alone.</em></p>
+<p><span class="tex d">\hat y_{\text{new}} = b_0 + b_1(x_1 + 1) + b_2x_2 = b_0 + b_1x_1 + b_1 + b_2x_2.</span></p>
+<p><em>Step 2. Subtract the old prediction.</em> <span class="tex">b_0</span>, <span class="tex">b_1x_1</span> and <span class="tex">b_2x_2</span> are in both and cancel:</p>
+<p><span class="tex d">\boxed{\hat y_{\text{new}} - \hat y = b_1}</span></p>
+<p><strong>If both change,</strong> the changes add: raise <span class="tex">x_1</span> by 1 and <span class="tex">x_2</span> by 1, and <span class="tex">\hat y</span> changes by <span class="tex">b_1 + b_2</span>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-one-line-is-rarely-enough/p3">
+<p><strong>3. Same fitting rule as Lesson 13.1.</strong> The coefficients are again chosen by <strong>least squares</strong>: make the sum of squared residuals as small as possible.</p>
+<p><span class="tex d">\text{SSE} = \sum (y - \hat y)^2</span></p>
+<p>This is the same SSE (sum of squared errors) as in Lesson 13.1.</p>
+<p>The method is the same too. SSE now depends on <span class="tex">K</span> numbers, <span class="tex">b_0, b_1, \dots, b_p</span>. At the lowest point the slope is 0 in the direction of each of them. That gives <span class="tex">K</span> equations for <span class="tex">K</span> unknowns (the <strong>normal equations</strong>): the residuals add up to 0, and the residuals times each predictor column add up to 0. Lesson 14.2 solves them for a small data set.</p>
+<ul>
+<li>With one predictor the best fit is a line.</li>
+<li>With two numerical predictors it is a flat <strong>plane</strong>.</li>
+<li>With more it is a "hyperplane" that we can't draw, but the rule doesn't change.</li>
+</ul>
+<p><img src="figures/multiple_regression_idea.png" alt="Three panels. Left: preparation time against batch size with one fitted line. Middle: a 3-D scatter of time against batch size and staff experience, with a fitted orange plane and red residual sticks. Right: the design matrix, a table with a y column and columns 1, x1, x2, boxed as K = 3 columns for 3 coefficients" loading="lazy"></p>
+<ul>
+<li>Left: with one predictor, least squares fits a line.</li>
+<li>Middle: with two numerical predictors it fits a plane. The red sticks are the residuals, and least squares makes their squares add up to as little as possible.</li>
+<li>Right: what the software works with. A column of 1s (for the intercept) plus one column per predictor.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-one-line-is-rarely-enough/p4">
+<p><strong>4. Count the coefficients: <span class="tex">K</span>.</strong></p>
+<p><span class="tex">K</span> is the number of coefficients <strong>including the intercept</strong>, so <span class="tex">K = p + 1</span>. Two things are needed:</p>
+<ul>
+<li><strong>No redundant columns.</strong> No predictor may be an exact combination of the others. Mass in kilograms and mass in grams together carry the same information twice, and the software can't split the effect between them (Lesson 14.6).</li>
+<li><strong>More rows than coefficients</strong>, <span class="tex">n &gt; K</span>. The leftover variation is measured with <span class="tex">n - K</span> degrees of freedom, just like the <span class="tex">n - 1</span> of the sample variance (Lesson 3.13). In practice you want many more rows than coefficients.</li>
+<li>Why <span class="tex">n - K</span>: the <span class="tex">K</span> normal equations are <span class="tex">K</span> conditions on the <span class="tex">n</span> residuals. Once <span class="tex">n - K</span> residuals are known, the other <span class="tex">K</span> are forced.</li>
+<li>With <span class="tex">n = K</span> nothing is left over. A line (<span class="tex">K = 2</span>) through two points hits both exactly, so SSE = 0, and the points say nothing about the noise.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-one-line-is-rarely-enough/p5">
+<p><strong>5. Software does the arithmetic.</strong></p>
+<ul>
+<li>For one predictor you can fill in Lesson 13.1's table by hand.</li>
+<li>For several predictors the formulas are matrix algebra (Lesson 18.7), so we let Excel or Python do it.</li>
+<li>The important skill is <strong>reading</strong> the result.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Write a model with several predictors, read what each coefficient means, and use the fitted equation to make predictions.</p>
+</section>
+<section data-u="the-model">
+<h2>The model</h2>
+<div class="wide"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">y</span></td><td>the response (what we predict)</td></tr>
+<tr><td><span class="tex">x_1, \dots, x_p</span></td><td>the <span class="tex">p</span> predictors</td></tr>
+<tr><td><span class="tex">b_0</span></td><td>intercept: <span class="tex">\hat y</span> when every predictor is 0</td></tr>
+<tr><td><span class="tex">b_j</span></td><td>slope of <span class="tex">x_j</span>: change in <span class="tex">\hat y</span> when <span class="tex">x_j</span> rises by 1 and the other predictors stay fixed</td></tr>
+<tr><td><span class="tex">K = p + 1</span></td><td>number of coefficients</td></tr>
+<tr><td><span class="tex">s^2 = \dfrac{\text{SSE}}{n - K}</span></td><td>estimate of the noise variance around the fitted plane</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>A workshop fits a model for preparation time (minutes) using two predictors:</p>
+<ul>
+<li><span class="tex">x</span> = batch size <strong>minus 5</strong> (so <span class="tex">x = 0</span> means a batch of 5 items, <span class="tex">x = 1</span> means 6 items)</li>
+<li><span class="tex">z</span> = 1 if the batch is coated, 0 if not</li>
+</ul>
+<p>The fitted equation (Lesson 14.2 shows where it comes from) is</p>
+<p><span class="tex d">\hat y = 10 + 2x + 3z</span></p>
+<p><strong>Reading the coefficients:</strong></p>
+<ul>
+<li><span class="tex">b_0 = 10</span>: an <strong>uncoated</strong> batch of <strong>5 items</strong> (<span class="tex">x = 0</span>, <span class="tex">z = 0</span>) is predicted to take 10 minutes.</li>
+<li><span class="tex">b_1 = 2</span>: for batches with the <strong>same coating</strong>, one extra item adds 2 minutes.</li>
+<li><span class="tex">b_2 = 3</span>: for batches of the <strong>same size</strong>, coating adds 3 minutes.</li>
+</ul>
+<p><strong>Why subtract 5?</strong> This is called <strong>centring</strong>.</p>
+<p><strong>What centring does to the equation.</strong> We start from the fitted model, with <span class="tex">x = \text{size} - 5</span>:</p>
+<p><span class="tex d">\hat y = 10 + 2x + 3z.</span></p>
+<p><em>Step 1. Put the real size back.</em></p>
+<p><span class="tex d">\hat y = 10 + 2(\text{size} - 5) + 3z.</span></p>
+<p><em>Step 2. Multiply out.</em></p>
+<p><span class="tex d">\hat y = 10 + 2\,\text{size} - 10 + 3z.</span></p>
+<p><em>Step 3. Add the numbers.</em></p>
+<p><span class="tex d">\boxed{\hat y = 0 + 2\,\text{size} + 3z}</span></p>
+<p><strong>Compare the two forms.</strong> The slopes 2 and 3 are the same, and so is every prediction. For 6 items, uncoated: <span class="tex">10 + 2(1) = 12</span> and <span class="tex">2(6) = 12</span>. Only the intercept changed, from 0 to 10.</p>
+<ul>
+<li>Without it the intercept would describe a batch of 0 items, which doesn't exist.</li>
+<li>After centring, <span class="tex">b_0</span> describes a typical batch.</li>
+<li>The slopes don't change.</li>
+</ul>
+<p><strong>Predictions:</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Batch</th><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">z</span></th><th class="right"><span class="tex">\hat y = 10 + 2x + 3z</span></th></tr></thead>
+<tbody>
+<tr><td>6 items, uncoated</td><td class="right">1</td><td class="right">0</td><td class="right"><span class="tex">10 + 2(1) + 3(0) = 12</span></td></tr>
+<tr><td>4 items, coated</td><td class="right">−1</td><td class="right">1</td><td class="right"><span class="tex">10 + 2(-1) + 3(1) = 11</span></td></tr>
+<tr><td>8 items, coated</td><td class="right">3</td><td class="right">1</td><td class="right"><span class="tex">10 + 2(3) + 3(1) = 19</span></td></tr>
+</tbody></table></div>
+<p>The last row is a warning sign.</p>
+<ul>
+<li>If the data only had batches of 4 to 6 items, predicting a batch of 8 is <strong>extrapolation</strong> (Lesson 13.1).</li>
+<li>The model can't show that the straight-line pattern continues.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>Put <span class="tex">y</span> in column A and the predictors side by side in columns B and C (rows 2 to 9).</p>
+<div class="wide"><table>
+<thead><tr><th>Want</th><th>How</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>All coefficients at once</td><td><code>=LINEST(A2:A9, B2:C9)</code></td><td>returns <span class="tex">b_2, b_1, b_0</span> (<strong>right to left!</strong>)</td></tr>
+<tr><td>Full output (SEs, <span class="tex">R^2</span>, F)</td><td><code>=LINEST(A2:A9, B2:C9, TRUE, TRUE)</code> or <em>Data → Data Analysis → Regression</em></td><td>a table</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>A data set has temperature in Celsius (<span class="tex">C</span>) as one predictor.</p>
+<ul>
+<li>Someone also adds temperature in Fahrenheit, <span class="tex">F = 32 + 1.8C</span>, as a second predictor.</li>
+<li>The model has an intercept.</li>
+</ul>
+<p>Why can't the software find unique coefficients?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>The Fahrenheit column is an exact combination of the intercept column (all 1s, times 32) and the Celsius column (times 1.8).</li>
+<li>The columns are redundant, so infinitely many coefficient combinations give the same predictions.</li>
+<li>Keep only one temperature column.</li>
+</ul>
+<p><strong>The same answer in equations.</strong> We start from the model with both columns:</p>
+<p><span class="tex d">\hat y = b_0 + b_1C + b_2F.</span></p>
+<p><em>Step 1. Put in <span class="tex">F = 32 + 1.8C</span>.</em></p>
+<p><span class="tex d">\hat y = b_0 + b_1C + b_2(32 + 1.8C).</span></p>
+<p><em>Step 2. Sort by <span class="tex">C</span>.</em></p>
+<p><span class="tex d">\hat y = (b_0 + 32b_2) + (b_1 + 1.8b_2)\,C.</span></p>
+<p><em>Step 3. Count.</em> The data fix only the two brackets, but there are three unknowns. Suppose the best line is <span class="tex">\hat y = 50 + 2C</span>:</p>
+<p><span class="tex d">b_0 + 32b_2 = 50, \qquad b_1 + 1.8b_2 = 2.</span></p>
+<p><em>Step 4. Find two different solutions.</em> Choose any <span class="tex">b_2</span> and solve for the others:</p>
+<p><span class="tex d">b_2 = 0:\ (50,\ 2,\ 0), \qquad b_2 = 1:\ (18,\ 0.2,\ 1).</span></p>
+<p><strong>Both give the same predictions.</strong> At <span class="tex">C = 10</span>, so <span class="tex">F = 50</span>: <span class="tex">50 + 2(10) = 70</span> and <span class="tex">18 + 0.2(10) + 1(50) = 70</span>. No data can choose between them.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Multiple regression: <span class="tex">\hat y = b_0 + b_1x_1 + \dots + b_px_p</span>, fitted by least squares, the same rule as Lesson 13.1.</li>
+<li>Each slope is the change in <span class="tex">\hat y</span> when that predictor rises by 1 <strong>and the others stay fixed</strong>.</li>
+<li><span class="tex">K</span> = number of coefficients including the intercept. You need <span class="tex">n &gt; K</span> and no redundant predictor columns.</li>
+<li>Centring a predictor (subtracting a typical value) makes the intercept meaningful without changing the slopes.</li>
+<li>Predict only inside the range of the data.</li>
+</ul>
+</section>
+</template>
+<template data-k="dummy_variables_for_categories">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 7 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 14 - Multiple Regression</p>
+</blockquote>
+<section data-u="the-big-picture-turning-a-category-into-a-number">
+<h2>The big picture: turning a category into a number</h2>
+<p>Regression needs numbers, but many useful predictors are <strong>categories</strong>: coated or uncoated, method A or B, morning or evening shift.</p>
+<p>The trick is a <strong>dummy variable</strong> (also called an <em>indicator</em>): a column that is 1 if the row is in the category and 0 if it isn't.</p>
+<div class="pt" data-u="the-big-picture-turning-a-category-into-a-number/p1">
+<p><strong>1. One dummy shifts the line up or down.</strong> With <span class="tex">z = 1</span> for coated and <span class="tex">z = 0</span> for uncoated, the model <span class="tex">\hat y = b_0 + b_1x + b_2z</span> is really <strong>two lines</strong>:</p>
+<ul>
+<li>uncoated (<span class="tex">z = 0</span>): <span class="tex">\hat y = b_0 + b_1x</span></li>
+<li>coated (<span class="tex">z = 1</span>): <span class="tex">\hat y = (b_0 + b_2) + b_1x</span></li>
+</ul>
+<p>The second line comes from <span class="tex">b_0 + b_1x + b_2 \cdot 1</span>, with the two fixed numbers put together. In the first line <span class="tex">b_2 \cdot 0 = 0</span>, so <span class="tex">b_2</span> disappears.</p>
+<p>Same slope <span class="tex">b_1</span>, different heights.</p>
+<p><span class="tex">b_2</span> is the vertical gap between them: the coated-minus-uncoated difference <strong>at the same batch size</strong>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-turning-a-category-into-a-number/p2">
+<p><strong>2. The 0 group is the reference.</strong></p>
+<ul>
+<li>Every dummy coefficient is a comparison with the group that gets 0, called the <strong>reference group</strong>.</li>
+<li>Switching which group is 0 flips the sign and changes the intercept, but all the predictions stay exactly the same.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-turning-a-category-into-a-number/p3">
+<p><strong>3. <span class="tex">g</span> categories need <span class="tex">g - 1</span> dummies.</strong></p>
+<ul>
+<li>A finish with three levels (none, matte, gloss) needs two dummies, <code>d_matte</code> and <code>d_gloss</code>.</li>
+<li>"None" is the row where both are 0.</li>
+</ul>
+<p><strong>Example with three finishes.</strong> The model <span class="tex">\hat y = 10 + 2x + 1.5\,d_\text{matte} + 4\,d_\text{gloss}</span> is three parallel lines:</p>
+<div class="wide"><table>
+<thead><tr><th>Finish</th><th class="right"><span class="tex">d_\text{matte}</span></th><th class="right"><span class="tex">d_\text{gloss}</span></th><th>Line</th></tr></thead>
+<tbody>
+<tr><td>none</td><td class="right">0</td><td class="right">0</td><td><span class="tex">\hat y = 10 + 2x</span></td></tr>
+<tr><td>matte</td><td class="right">1</td><td class="right">0</td><td><span class="tex">\hat y = 11.5 + 2x</span></td></tr>
+<tr><td>gloss</td><td class="right">0</td><td class="right">1</td><td><span class="tex">\hat y = 14 + 2x</span></td></tr>
+</tbody></table></div>
+<ul>
+<li><p>1.5 is matte minus none, and 4 is gloss minus none. Gloss minus matte is the difference of the two, <span class="tex">4 - 1.5 = 2.5</span>.</p></li>
+<li><p>Do <strong>not</strong> use one column with the codes 0, 1, 2. That would force matte to lie exactly halfway between none and gloss.</p></li>
+<li><p>A third dummy for "none" would equal <span class="tex">1 - d_\text{matte} - d_\text{gloss}</span>.</p></li>
+<li><p>It repeats the intercept column, so the software can't separate the coefficients.</p></li>
+<li><p>This is the <strong>dummy variable trap</strong>.</p></li>
+<li><p>In every row, exactly one of the three dummies is 1, so <span class="tex">d_\text{none} + d_\text{matte} + d_\text{gloss} = 1</span>. That is the intercept column. You could add 5 to <span class="tex">b_0</span> and take 5 from each dummy coefficient, and no prediction would change.</p></li>
+</ul>
+<p><img src="figures/dummy_variable_parallel_lines.png" alt="Left: eight batches plotted as preparation time against batch size, blue circles uncoated and orange squares coated, with two parallel fitted lines. A black arrow shows the 3-minute gap, a green step shows +1 item gives +2 minutes, and dotted red residuals are all 1 minute. Right: a table coding uncoated as z = 0 and coated as z = 1, and a second table coding three finishes with two dummies, with a warning about the dummy variable trap" loading="lazy"></p>
+<ul>
+<li>The two fitted lines are parallel because the model gives both groups the same slope.</li>
+<li>The gap between them is <span class="tex">b_2 = 3</span> minutes everywhere.</li>
+<li>Every data point misses its line by exactly 1 minute.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-turning-a-category-into-a-number/p4">
+<p><strong>4. Where the numbers come from.</strong></p>
+<ul>
+<li>For one predictor we had formulas (Lesson 13.1).</li>
+<li>With several, software solves the least squares problem.</li>
+<li>This data set is <strong>balanced</strong> (every size has the same number of coated and uncoated batches), so here the coefficients can also be found from simple averages, as the example shows.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Code a category as 0/1, fit and read a model with one numerical predictor and one dummy, and compute its residuals, SSE and <span class="tex">s^2</span>.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\hat y = b_0 + b_1x + b_2z, \qquad z = \begin{cases}1 &amp; \text{in the category}\\ 0 &amp; \text{reference group}\end{cases}</span></p>
+<p><span class="tex d">\text{SSE} = \sum (y - \hat y)^2, \qquad s^2 = \frac{\text{SSE}}{n - K}</span></p>
+<p>For <span class="tex">g</span> categories, use <span class="tex">g - 1</span> dummies.</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>A workshop times 8 batches.</p>
+<ul>
+<li><span class="tex">x</span> = batch size − 5.</li>
+<li><span class="tex">z</span> = 1 for coated.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th class="right">Batch size</th><th class="right"><span class="tex">x</span></th><th class="right">Coated <span class="tex">z</span></th><th>Times (minutes)</th></tr></thead>
+<tbody>
+<tr><td class="right">4</td><td class="right">−1</td><td class="right">0</td><td>7, 9</td></tr>
+<tr><td class="right">4</td><td class="right">−1</td><td class="right">1</td><td>10, 12</td></tr>
+<tr><td class="right">6</td><td class="right">+1</td><td class="right">0</td><td>11, 13</td></tr>
+<tr><td class="right">6</td><td class="right">+1</td><td class="right">1</td><td>14, 16</td></tr>
+</tbody></table></div>
+<p><strong>Step 1: the size slope <span class="tex">b_1</span>.</strong></p>
+<ul>
+<li>Average time at 6 items: <span class="tex">(11 + 13 + 14 + 16)/4 = 13.5</span>.</li>
+<li>At 4 items: <span class="tex">(7 + 9 + 10 + 12)/4 = 9.5</span>.</li>
+<li>Two extra items add <span class="tex">13.5 - 9.5 = 4</span> minutes, so</li>
+</ul>
+<p><span class="tex d">b_1 = \frac{4}{2} = 2 \text{ minutes per item}</span></p>
+<p><strong>Step 2: the coating gap <span class="tex">b_2</span>.</strong></p>
+<ul>
+<li>Average coated time: <span class="tex">(10 + 12 + 14 + 16)/4 = 13</span>.</li>
+<li>Average uncoated time: <span class="tex">(7 + 9 + 11 + 13)/4 = 10</span>.</li>
+<li>Both groups have the same mix of sizes, so</li>
+</ul>
+<p><span class="tex d">b_2 = 13 - 10 = 3 \text{ minutes}</span></p>
+<p><strong>Step 3: the intercept <span class="tex">b_0</span>.</strong></p>
+<ul>
+<li>The overall mean is <span class="tex">\bar y = 92/8 = 11.5</span>, at <span class="tex">\bar x = 0</span> and <span class="tex">\bar z = 0.5</span>.</li>
+<li>Here 92 is the sum of all 8 times. <span class="tex">\bar x = 0</span> because four batches have <span class="tex">x = -1</span> and four have <span class="tex">x = +1</span>. <span class="tex">\bar z = 4/8</span> because four of the eight are coated.</li>
+<li>The fitted plane passes through the point of means (like Lesson 13.1's line), so</li>
+</ul>
+<p><span class="tex d">b_0 = \bar y - b_1\bar x - b_2\bar z = 11.5 - 2(0) - 3(0.5) = 10</span></p>
+<p><strong>Fitted model:</strong>
+<span class="tex d">\boxed{\hat y = 10 + 2x + 3z}</span></p>
+<p><strong>Step 4: residuals.</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">z</span></th><th class="right"><span class="tex">\hat y</span></th><th>Actual <span class="tex">y</span></th><th>Residuals <span class="tex">y - \hat y</span></th></tr></thead>
+<tbody>
+<tr><td class="right">−1</td><td class="right">0</td><td class="right">8</td><td>7, 9</td><td>−1, +1</td></tr>
+<tr><td class="right">−1</td><td class="right">1</td><td class="right">11</td><td>10, 12</td><td>−1, +1</td></tr>
+<tr><td class="right">+1</td><td class="right">0</td><td class="right">12</td><td>11, 13</td><td>−1, +1</td></tr>
+<tr><td class="right">+1</td><td class="right">1</td><td class="right">15</td><td>14, 16</td><td>−1, +1</td></tr>
+</tbody></table></div>
+<p><span class="tex d">\text{SSE} = 8 \times 1^2 = 8</span></p>
+<p><span class="tex d">s^2 = \frac{8}{8 - 3} = 1.6</span></p>
+<p><span class="tex d">s = \sqrt{1.6} \approx 1.26 \text{ minutes}</span></p>
+<p><span class="tex">n = 8</span> batches and <span class="tex">K = 3</span> coefficients, so 5 degrees of freedom are left for the noise.</p>
+<p><strong>The numbers without the balance trick.</strong> For data that are not balanced, the averages above do not work, but the normal equations always do. We start from</p>
+<p><span class="tex d">\text{SSE} = \sum (y - b_0 - b_1x - b_2z)^2.</span></p>
+<p><em>Step 1. Set the slope to 0 in each direction.</em> This goes as in Lesson 13.1. The residuals must add up to 0 by themselves, after multiplying by <span class="tex">x</span>, and after multiplying by <span class="tex">z</span>:</p>
+<p><span class="tex d">\sum (y - b_0 - b_1x - b_2z) = 0</span></p>
+<p><span class="tex d">\sum x(y - b_0 - b_1x - b_2z) = 0</span></p>
+<p><span class="tex d">\sum z(y - b_0 - b_1x - b_2z) = 0</span></p>
+<p><em>Step 2. Split the sums.</em> Remember <span class="tex">z^2 = z</span>, because <span class="tex">z</span> is 0 or 1:</p>
+<p><span class="tex d">\sum y = nb_0 + b_1\sum x + b_2\sum z</span></p>
+<p><span class="tex d">\sum xy = b_0\sum x + b_1\sum x^2 + b_2\sum xz</span></p>
+<p><span class="tex d">\sum zy = b_0\sum z + b_1\sum xz + b_2\sum z</span></p>
+<p><em>Step 3. Calculate the sums from the 8 batches.</em> For example <span class="tex">\sum xy = -(7 + 9 + 10 + 12) + (11 + 13 + 14 + 16) = -38 + 54 = 16</span>, and <span class="tex">\sum zy = 10 + 12 + 14 + 16 = 52</span>:</p>
+<p><span class="tex d">\sum x = 0, \quad \sum x^2 = 8, \quad \sum z = 4, \quad \sum xz = 0</span></p>
+<p><span class="tex d">\sum y = 92, \quad \sum xy = 16, \quad \sum zy = 52</span></p>
+<p><em>Step 4. Put them in.</em></p>
+<p><span class="tex d">92 = 8b_0 + 4b_2, \qquad 16 = 8b_1, \qquad 52 = 4b_0 + 4b_2.</span></p>
+<p><em>Step 5. Solve.</em> The middle equation gives <span class="tex">b_1 = 2</span>. Subtract the third from the first: <span class="tex">40 = 4b_0</span>, so <span class="tex">b_0 = 10</span>. Then <span class="tex">4b_2 = 52 - 40 = 12</span>, so <span class="tex">b_2 = 3</span>:</p>
+<p><span class="tex d">\boxed{b_0 = 10, \qquad b_1 = 2, \qquad b_2 = 3}</span></p>
+<p><strong>Why the plane goes through the means.</strong> Divide the first equation of Step 2 by <span class="tex">n</span>: <span class="tex">\bar y = b_0 + b_1\bar x + b_2\bar z</span>. That is what Step 3 of the example used.</p>
+<p><strong>Changing the reference group.</strong> Let <span class="tex">w = 1 - z</span> (1 = uncoated). Substitute <span class="tex">z = 1 - w</span>:</p>
+<p><span class="tex d">\hat y = 10 + 2x + 3(1 - w) = 13 + 2x - 3w</span></p>
+<ul>
+<li>Now the intercept describes a coated batch of 5, and the dummy coefficient is −3 (uncoated minus coated).</li>
+<li>Multiply out to see it: <span class="tex">3(1 - w) = 3 - 3w</span>, and <span class="tex">10 + 3 = 13</span>.</li>
+<li>The predictions haven't changed.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>Type the dummy column yourself (<code>=IF(B2="coated",1,0)</code>), then use <code>=LINEST(y_range, x_and_z_range)</code> or <em>Data Analysis → Regression</em>. Excel doesn't create dummies automatically.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>A three-level predictor "shift" (morning, afternoon, night) goes into a regression with an intercept.</p>
+<p>How many dummy columns do you need, and what does each coefficient compare?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>Two.</li>
+<li>If morning is the reference, the coefficients are afternoon − morning and night − morning, each at the same values of the other predictors.</li>
+<li>As an equation: <span class="tex">\hat y = b_0 + b_1x + b_2\,d_\text{afternoon} + b_3\,d_\text{night}</span>. Morning has both dummies 0, so its height is <span class="tex">b_0</span>. Afternoon has <span class="tex">b_0 + b_2</span> and night has <span class="tex">b_0 + b_3</span>. Subtract <span class="tex">b_0</span>, and <span class="tex">b_2</span> and <span class="tex">b_3</span> are left.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>A dummy variable is 1 for "in the category" and 0 for the reference group.</li>
+<li>One dummy in an additive model gives <strong>parallel lines</strong>. Its coefficient is the gap between them, at equal values of the other predictors.</li>
+<li><span class="tex">g</span> categories → <span class="tex">g - 1</span> dummies. Using <span class="tex">g</span> dummies plus an intercept is the dummy variable trap.</li>
+<li>Changing the reference group changes the labels and signs, not the predictions.</li>
+<li><span class="tex">s^2 = \text{SSE}/(n - K)</span> estimates the noise variance.</li>
+</ul>
+</section>
+</template>
+<template data-k="adjustment_and_interaction_terms">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 7 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 14 - Multiple Regression</p>
+</blockquote>
+<section data-u="the-big-picture-what-holding-the-others-fixed-re">
+<h2>The big picture: what "holding the others fixed" really means</h2>
+
+<div class="pt" data-u="the-big-picture-what-holding-the-others-fixed-re/p1">
+<p><strong>1. A slope can change when you add a predictor.</strong></p>
+<ul>
+<li>Suppose the big batches in a data set happen to be mostly coated.</li>
+<li>If you regress time on batch size <strong>alone</strong>, the size slope also picks up the extra coating time, because size and coating travel together.</li>
+<li>Put coating in the model and the size slope becomes the change <strong>within</strong> a coating group.</li>
+<li>That is called <strong>adjusting</strong> for coating.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-what-holding-the-others-fixed-re/p2">
+<p><strong>2. Adjusting is not the same as proving cause.</strong></p>
+<ul>
+<li>A multiple regression slope is an "all else <strong>in the model</strong> equal" comparison.</li>
+<li>A variable left out of the model can still bias it (<strong>confounding</strong>).</li>
+<li>Adding the wrong variable can also hurt, for example one that is itself caused by the thing you're studying.</li>
+<li>For example, a training course raises skill, and skill raises output. If you hold skill fixed, you remove the way in which the course works, and its slope looks like 0.</li>
+<li>Choose predictors from your understanding of the process, not by the rule "more is always better".</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-what-holding-the-others-fixed-re/p3">
+<p><strong>3. An interaction lets a slope depend on a group.</strong></p>
+<p>The model <span class="tex">\hat y = b_0 + b_1x + b_2z</span> forces both groups to share the slope <span class="tex">b_1</span>, which gives parallel lines. Adding the product <span class="tex">xz</span>,</p>
+<p><span class="tex d">\hat y = b_0 + b_1x + b_2z + b_3\,xz</span></p>
+<p>gives each group its own slope:</p>
+<ul>
+<li><span class="tex">z = 0</span>: <span class="tex">\hat y = b_0 + b_1x</span>, slope <span class="tex">b_1</span></li>
+<li><span class="tex">z = 1</span>: <span class="tex">\hat y = (b_0 + b_2) + (b_1 + b_3)x</span>, slope <span class="tex">b_1 + b_3</span></li>
+</ul>
+<p>The second line, slowly: put <span class="tex">z = 1</span> into <span class="tex">b_0 + b_1x + b_2z + b_3xz</span>. That gives <span class="tex">b_0 + b_1x + b_2 + b_3x</span>. Now put the two fixed numbers together and the two terms with <span class="tex">x</span> together.</p>
+<p>So <span class="tex">b_3</span> is the <strong>difference between the two slopes</strong>. If <span class="tex">b_3 = 0</span>, the lines are parallel again.</p>
+</div>
+<div class="pt" data-u="the-big-picture-what-holding-the-others-fixed-re/p4">
+<p><strong>4. With an interaction, the group gap changes along <span class="tex">x</span>.</strong></p>
+<ul>
+<li>Gap = coated − uncoated <span class="tex">= b_2 + b_3x</span>.</li>
+<li>Subtract the two lines: <span class="tex">\big[(b_0 + b_2) + (b_1 + b_3)x\big] - \big[b_0 + b_1x\big] = b_2 + b_3x</span>. The terms <span class="tex">b_0</span> and <span class="tex">b_1x</span> cancel.</li>
+<li>There is no longer one single "coating effect", so you report the gap at chosen values of <span class="tex">x</span>.</li>
+</ul>
+<p><img src="figures/confounding_and_interaction.png" alt="Three panels. A: six batches where big batches are coated; ignoring coating gives a dashed line with slope 2.9, while each group has slope 2. B: two parallel lines, uncoated and coated, with green arrows showing a gap of 3 at x = -1, 0 and 1. C: with an interaction the coated line is steeper and the gaps are 2, 3 and 4" loading="lazy"></p>
+<ul>
+<li>A: leaving coating out bends the size slope from 2 up to 2.9, because the larger batches here are mostly coated.</li>
+<li>B: without an interaction the gap is the same everywhere.</li>
+<li>C: with an interaction the lines spread apart, so the gap depends on batch size.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-what-holding-the-others-fixed-re/p5">
+<p><strong>5. Keep the lower-order terms.</strong></p>
+<ul>
+<li>If you include <span class="tex">xz</span>, also keep <span class="tex">x</span> and <span class="tex">z</span> in the model.</li>
+<li>Otherwise the model forces the gap or a slope to be 0 at <span class="tex">x = 0</span> for no good reason.</li>
+<li>Without <span class="tex">z</span>: the gap is <span class="tex">b_2 + b_3x</span> with <span class="tex">b_2 = 0</span>, so it is <span class="tex">b_3x</span>. Both lines must meet at <span class="tex">x = 0</span>.</li>
+<li>Without <span class="tex">x</span>: the slope of the <span class="tex">z = 0</span> group is <span class="tex">b_1 = 0</span>. That line must be flat.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Explain what an adjusted slope means, and write, read and evaluate a model with an interaction term.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Model</th><th>Slope of <span class="tex">x</span></th><th>Gap (group 1 − group 0) at a given <span class="tex">x</span></th></tr></thead>
+<tbody>
+<tr><td>Additive: <span class="tex">b_0 + b_1x + b_2z</span></td><td><span class="tex">b_1</span> in both groups</td><td><span class="tex">b_2</span> (constant)</td></tr>
+<tr><td>Interaction: <span class="tex">b_0 + b_1x + b_2z + b_3xz</span></td><td><span class="tex">b_1</span> (<span class="tex">z = 0</span>), <span class="tex">b_1 + b_3</span> (<span class="tex">z = 1</span>)</td><td><span class="tex">b_2 + b_3x</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="example-1-a-slope-that-is-bent-by-a-missing-pred">
+<h2>Example 1: a slope that is bent by a missing predictor</h2>
+<div class="wide"><table>
+<thead><tr><th>Group</th><th>Centred size <span class="tex">x</span></th><th>Time <span class="tex">y</span></th></tr></thead>
+<tbody>
+<tr><td>uncoated</td><td>−2, −1, 0</td><td>6, 8, 10</td></tr>
+<tr><td>coated</td><td>0, 1, 2</td><td>13, 15, 17</td></tr>
+</tbody></table></div>
+<p>Within each group, time rises by exactly <strong>2 minutes per item</strong>, and coated batches are 3 minutes higher.</p>
+<p><strong>Ignoring coating</strong> (Lesson 13.1 on all six points): <span class="tex">\bar x = 0</span>, <span class="tex">\bar y = 11.5</span>.</p>
+<p><span class="tex d">S_{xy} = \sum (x - \bar x)(y - \bar y) = (-2)(-5.5) + (-1)(-3.5) + 0 + 0 + (1)(3.5) + (2)(5.5) = 29</span></p>
+<p><span class="tex d">S_{xx} = \sum (x - \bar x)^2 = 4 + 1 + 0 + 0 + 1 + 4 = 10</span></p>
+<p><span class="tex d">\text{slope} = \frac{29}{10} = 2.9</span></p>
+<ul>
+<li><strong>With coating in the model</strong>, the slope is <strong>2</strong>.</li>
+<li>The extra 0.9 came from the fact that the big batches were coated, not from batch size.</li>
+</ul>
+<p><strong>Where the 2 comes from.</strong> The points of each group lie exactly on a line: <span class="tex">\hat y = 10 + 2x</span> for uncoated (6, 8, 10 at <span class="tex">-2, -1, 0</span>) and <span class="tex">\hat y = 13 + 2x</span> for coated (13, 15, 17 at <span class="tex">0, 1, 2</span>). So the model <span class="tex">\hat y = 10 + 2x + 3z</span> has SSE = 0, and no other can be better.</p>
+<p><strong>Where the 0.9 comes from.</strong> We can calculate the extra part exactly. We start from the slope of <span class="tex">y</span> on <span class="tex">x</span> alone (Lesson 13.1):</p>
+<p><span class="tex d">\text{slope} = \frac{S_{xy}}{S_{xx}}, \qquad S_{xy} = \sum (x - \bar x)(y - \bar y).</span></p>
+<p><em>Step 1. Put the full model in for <span class="tex">y</span>.</em> With <span class="tex">y = b_0 + b_1x + b_2z</span>, the <span class="tex">b_0</span> cancels in the deviation:</p>
+<p><span class="tex d">y - \bar y = b_1(x - \bar x) + b_2(z - \bar z).</span></p>
+<p><em>Step 2. Multiply by <span class="tex">(x - \bar x)</span> and add up.</em></p>
+<p><span class="tex d">S_{xy} = b_1S_{xx} + b_2S_{xz}, \qquad S_{xz} = \sum (x - \bar x)(z - \bar z).</span></p>
+<p><em>Step 3. Divide by <span class="tex">S_{xx}</span>.</em></p>
+<p><span class="tex d">\boxed{\text{slope alone} = b_1 + b_2\,\frac{S_{xz}}{S_{xx}}}</span></p>
+<p><em>Step 4. Put in the numbers.</em> Here <span class="tex">\bar x = 0</span>, so <span class="tex">S_{xz} = \sum xz = 0 + 1 + 2 = 3</span>:</p>
+<p><span class="tex d">\text{slope alone} = 2 + 3 \times \frac{3}{10} = 2.9 \;✓</span></p>
+<p><strong>What the formula says.</strong> The fraction <span class="tex">S_{xz}/S_{xx} = 0.3</span> is the slope of <span class="tex">z</span> on <span class="tex">x</span>: how fast coating goes up with size. The slope is bent only if <strong>both</strong> parts are not zero:</p>
+<ul>
+<li><span class="tex">b_2 \ne 0</span>: the missing predictor really changes <span class="tex">y</span>.</li>
+<li><span class="tex">S_{xz} \ne 0</span>: it is related to <span class="tex">x</span> in this data set.</li>
+</ul>
+<p>In the balanced data of Lesson 14.2, <span class="tex">S_{xz} = 0</span>. There the size slope is 2 with or without coating. (With noise in the data, the formula still holds for the fitted coefficients, because the residuals of the full model times <span class="tex">x</span> add up to 0.)</p>
+</section>
+<section data-u="example-2-reading-an-interaction">
+<h2>Example 2: reading an interaction</h2>
+<p><span class="tex d">\hat y = 5 + 2x - 3z + 4xz</span></p>
+<ul>
+<li><span class="tex">z = 0</span>: <span class="tex">\hat y = 5 + 2x</span></li>
+<li><span class="tex">z = 1</span>: <span class="tex">\hat y = 5 + 2x - 3 + 4x = 2 + 6x</span></li>
+<li>Gap (<span class="tex">z = 1</span> minus <span class="tex">z = 0</span>): <span class="tex">-3 + 4x</span></li>
+<li>How to get it: <span class="tex">(2 + 6x) - (5 + 2x) = -3 + 4x</span>.</li>
+<li>The lines cross where the gap is 0: <span class="tex">-3 + 4x = 0</span>, so <span class="tex">4x = 3</span> and <span class="tex">x = 0.75</span>.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right">Gap <span class="tex">-3 + 4x</span></th></tr></thead>
+<tbody>
+<tr><td class="right">0</td><td class="right">−3</td></tr>
+<tr><td class="right">0.75</td><td class="right">0</td></tr>
+<tr><td class="right">1</td><td class="right">+1</td></tr>
+<tr><td class="right">2</td><td class="right">+5</td></tr>
+</tbody></table></div>
+<ul>
+<li>Saying "the effect of <span class="tex">z</span> is −3" is only correct at <span class="tex">x = 0</span>.</li>
+<li>The lines cross at <span class="tex">x = 0.75</span>, and after that group 1 is <strong>higher</strong>.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>Make the interaction column yourself, e.g. <code>=B2*C2</code> for <span class="tex">x \times z</span>, and include it with <span class="tex">x</span> and <span class="tex">z</span> in <code>LINEST</code> or <em>Data Analysis → Regression</em>.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>The fitted model is <span class="tex">\hat y = 10 + 2x + 3z + 1\cdot xz</span>. Find the coated-minus-uncoated gap at <span class="tex">x = -1</span>, <span class="tex">0</span> and <span class="tex">1</span>.</p>
+<p><strong>Answer:</strong> Put in both values of <span class="tex">z</span>.</p>
+<ul>
+<li>Uncoated, <span class="tex">z = 0</span>: <span class="tex">\hat y = 10 + 2x</span>.</li>
+<li>Coated, <span class="tex">z = 1</span>: <span class="tex">\hat y = 10 + 2x + 3 + x = 13 + 3x</span>.</li>
+<li>Subtract: <span class="tex">(13 + 3x) - (10 + 2x) = 3 + x</span>.</li>
+<li>At <span class="tex">x = -1</span>: <span class="tex">3 - 1 = 2</span>. At <span class="tex">x = 0</span>: <span class="tex">3</span>. At <span class="tex">x = 1</span>: <span class="tex">3 + 1 = 4</span>.</li>
+</ul>
+<p>Gap <span class="tex">= 3 + 1\cdot x</span>, which gives 2, 3 and 4 minutes (panel C of the figure).</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>A multiple regression slope compares cases that differ in that predictor only, with the other <strong>included</strong> predictors held fixed.</li>
+<li>Leaving out a predictor that is related to both <span class="tex">x</span> and <span class="tex">y</span> can bend a slope (2 became 2.9 in the example).</li>
+<li>Adjusting for variables in a regression does not by itself prove cause and effect.</li>
+<li>An interaction term <span class="tex">xz</span> lets the slope of <span class="tex">x</span> differ between groups. The group gap becomes <span class="tex">b_2 + b_3x</span>.</li>
+<li>When you include an interaction, keep the main terms <span class="tex">x</span> and <span class="tex">z</span> too.</li>
+</ul>
+</section>
+</template>
+<template data-k="comparing_nested_models_with_the_f_test">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 7 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 14 - Multiple Regression</p>
+</blockquote>
+<section data-u="the-big-picture-is-the-extra-predictor-worth-it">
+<h2>The big picture: is the extra predictor worth it?</h2>
+
+<div class="pt" data-u="the-big-picture-is-the-extra-predictor-worth-it/p1">
+<p><strong>1. Adding a predictor always lowers SSE.</strong></p>
+<ul>
+<li>The bigger model can always set the new coefficient to 0 and get back the smaller model, so its SSE can only go down or stay the same.</li>
+<li>Even a column of random numbers lowers SSE a little.</li>
+<li>The question is whether the drop is <strong>bigger than chance</strong>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-is-the-extra-predictor-worth-it/p2">
+<p><strong>2. Nested models.</strong> A <strong>reduced</strong> model is <em>nested</em> in a <strong>full</strong> model when you get it by setting some of the full model's coefficients to 0:</p>
+<ul>
+<li>reduced: <span class="tex">\hat y = b_0 + b_1x</span> (<span class="tex">K_R = 2</span> coefficients)</li>
+<li>full: <span class="tex">\hat y = b_0 + b_1x + b_2z</span> (<span class="tex">K_F = 3</span> coefficients)</li>
+</ul>
+<p>Fit <strong>both</strong> models separately, on exactly the same rows.</p>
+<p>Don't just delete a term from the fitted full equation, because the other coefficients can change when you refit.</p>
+<p>In the example below you can see it: the intercept is 10 in the full model, but 11.5 in the reduced one.</p>
+</div>
+<div class="pt" data-u="the-big-picture-is-the-extra-predictor-worth-it/p3">
+<p><strong>3. The F statistic compares "improvement" with "noise".</strong></p>
+<p><span class="tex d">F = \frac{\text{drop in SSE per added coefficient}}{\text{leftover noise variance}} = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}</span></p>
+<ul>
+<li>If the new predictors are useless, the top and bottom both estimate the same noise variance, so <span class="tex">F \approx 1</span>.</li>
+<li>A large <span class="tex">F</span> means the SSE dropped much more than noise alone would explain.</li>
+</ul>
+<p><strong>Why top and bottom estimate the same thing.</strong> Let <span class="tex">\sigma^2</span> be the true noise variance.</p>
+<ul>
+<li><strong>Bottom.</strong> The sample variance divides a sum of squares by its degrees of freedom, and on average gives <span class="tex">\sigma^2</span> (Lesson 12.2). In the same way <span class="tex">\text{SSE}_F/(n - K_F)</span> is on average <span class="tex">\sigma^2</span>.</li>
+<li><strong>Top.</strong> Each useless coefficient still fits a little noise. It uses up one degree of freedom, and one degree of freedom is worth <span class="tex">\sigma^2</span> on average. So the drop is about <span class="tex">(K_F - K_R)\,\sigma^2</span>. Divide by <span class="tex">K_F - K_R</span> and you have <span class="tex">\sigma^2</span> again.</li>
+<li>If a new coefficient is <strong>not</strong> 0, the drop also holds real signal, and the top becomes larger than <span class="tex">\sigma^2</span>.</li>
+</ul>
+<p><strong>What the F distribution is.</strong> It is the distribution of a ratio of two independent χ² variables (Lesson 12.1), each divided by its own degrees of freedom:</p>
+<p><span class="tex d">F = \frac{\chi^2_{a}/a}{\chi^2_{b}/b}, \qquad \text{df} = (a,\ b).</span></p>
+<p>Here <span class="tex">a = K_F - K_R</span> belongs to the top and <span class="tex">b = n - K_F</span> to the bottom. The unknown <span class="tex">\sigma^2</span> is in both, so it cancels. That is why we can use <span class="tex">F</span> without knowing the noise. That the two parts are independent for normal errors is proved in more advanced courses.</p>
+</div>
+<div class="pt" data-u="the-big-picture-is-the-extra-predictor-worth-it/p4">
+<p><strong>4. Use the right tail of the F distribution.</strong> Under <span class="tex">{\color{#0072B2}H_0}</span> (all added coefficients are 0) and the usual regression assumptions (independent, normal errors with constant variance), <span class="tex">F</span> follows an <strong>F distribution</strong> with</p>
+<p><span class="tex d">\text{df} = (K_F - K_R,\; n - K_F)</span></p>
+<p>Like the chi-square test in Lesson 12.1, only <strong>large</strong> values are evidence against <span class="tex">{\color{#0072B2}H_0}</span>, so the test is always right-tailed.</p>
+<p><img src="figures/nested_models_f_test.png" alt="Left: bars of SSE falling from 58 for the mean-only model to 26 after adding batch size and to 8 after adding coating, with drops of 32 and 18 marked. Right: the F distribution with 1 and 5 degrees of freedom, the critical value 6.61 dashed, and the observed F = 11.25 in the far right tail; an inset zooms in on the tail, where the red area beyond 11.25 is the p-value 0.020" loading="lazy"></p>
+<ul>
+<li>Left: each added term lowers SSE. Adding coating removes another 18.</li>
+<li>Right: compared with the F(1, 5) distribution, an F of 11.25 is far out in the right tail. Only 2% of the area lies beyond it, so p = 0.020.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-is-the-extra-predictor-worth-it/p5">
+<p><strong>5. Two special cases.</strong></p>
+<ul>
+<li><strong>One added coefficient:</strong> <span class="tex">F = t^2</span>, where <span class="tex">t</span> is that coefficient's t statistic. The F-test and the t-test give the same p-value.</li>
+<li><strong>Overall F-test:</strong> compare the full model with the <strong>mean-only</strong> model <span class="tex">\hat y = \bar y</span>, whose SSE is the total sum of squares <span class="tex">\text{TSS} = \sum(y - \bar y)^2</span>. It tests whether <strong>any</strong> predictor helps.</li>
+<li>The mean-only model has one coefficient (<span class="tex">K = 1</span>). Its best constant is <span class="tex">\bar y</span>: the normal equation <span class="tex">\sum (y - b_0) = 0</span> gives <span class="tex">b_0 = \sum y/n</span>.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Test whether one or more added predictors significantly improve a regression model.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">{\color{#0072B2}H_0}: \text{all added coefficients} = 0 \qquad {\color{#D55E00}H_a}: \text{at least one} \ne 0</span></p>
+<p><span class="tex d">F = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}, \qquad \text{df} = (K_F - K_R,\; n - K_F)</span></p>
+<p>Reject <span class="tex">{\color{#0072B2}H_0}</span> if <span class="tex">F &gt; F_{\alpha}</span>, or equivalently if p-value <span class="tex">&lt; \alpha</span>.</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Same 8 batches as Lesson 14.2.</p>
+<ul>
+<li>Does coating add anything beyond batch size?</li>
+<li>Use <span class="tex">\alpha = 0.05</span>.</li>
+</ul>
+<p><strong>Step 1: fit both models.</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Model</th><th>Fitted equation</th><th class="right">SSE</th><th class="right"><span class="tex">K</span></th></tr></thead>
+<tbody>
+<tr><td>mean only</td><td><span class="tex">\hat y = 11.5</span></td><td class="right">58</td><td class="right">1</td></tr>
+<tr><td>reduced (size)</td><td><span class="tex">\hat y = 11.5 + 2x</span></td><td class="right">26</td><td class="right">2</td></tr>
+<tr><td>full (size + coating)</td><td><span class="tex">\hat y = 10 + 2x + 3z</span></td><td class="right">8</td><td class="right">3</td></tr>
+</tbody></table></div>
+<p>The reduced model's SSE, row by row:</p>
+<ul>
+<li><p>Its line: <span class="tex">S_{xy} = \sum xy = 16</span> and <span class="tex">S_{xx} = 8</span> (Lesson 14.2, <span class="tex">\bar x = 0</span>), so the slope is <span class="tex">16/8 = 2</span> and the intercept is <span class="tex">\bar y - 2(0) = 11.5</span>.</p></li>
+<li><p>At <span class="tex">x = -1</span> it predicts 9.5, and the times 7, 9, 10, 12 give residuals −2.5, −0.5, 0.5, 2.5.</p></li>
+<li><p>Their squares add to <span class="tex">6.25 + 0.25 + 0.25 + 6.25 = 13</span>.</p></li>
+<li><p>The same happens at <span class="tex">x = +1</span>: it predicts 13.5, and the times 11, 13, 14, 16 give the same four residuals. So <span class="tex">\text{SSE}_R = 26</span>.</p></li>
+</ul>
+<p><strong>Step 2: F statistic.</strong></p>
+<ul>
+<li><span class="tex">n = 8</span></li>
+<li><span class="tex">K_F - K_R = 1</span></li>
+<li><span class="tex">n - K_F = 5</span></li>
+</ul>
+<p><span class="tex d">F = \frac{(26 - 8)/1}{8/5} = \frac{18}{1.6} = 11.25</span></p>
+<p><strong>Step 3: decision.</strong></p>
+<ul>
+<li>Critical value <span class="tex">F_{0.05}(1, 5) = 6.61</span>.</li>
+<li>Since <span class="tex">11.25 &gt; 6.61</span>, reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>The p-value is <span class="tex">P(F_{1,5} &gt; 11.25) \approx 0.020 &lt; 0.05</span>.</li>
+</ul>
+<p><strong>Conclusion:</strong></p>
+<ul>
+<li>At the same batch size, coating changes the average preparation time.</li>
+<li>The estimate is +3 minutes.</li>
+</ul>
+<p><strong>Check with <span class="tex">t</span>:</strong> the t statistic for the coating coefficient is <span class="tex">3.354</span>, and <span class="tex">3.354^2 = 11.25 = F</span>.</p>
+<p><strong>Where the 3.354 comes from.</strong> We start from the usual form of a t statistic:</p>
+<p><span class="tex d">t = \frac{b_2 - 0}{SE(b_2)}.</span></p>
+<p><em>Step 1. Write <span class="tex">b_2</span> as a difference of two means.</em> In this balanced data set it is mean coated minus mean uncoated, 4 batches each (Lesson 14.2). Variances add, and the noise variance is <span class="tex">s^2 = 1.6</span>:</p>
+<p><span class="tex d">SE(b_2) = \sqrt{\frac{s^2}{4} + \frac{s^2}{4}} = \sqrt{\frac{1.6}{2}} = \sqrt{0.8} = 0.894.</span></p>
+<p><em>Step 2. Divide.</em></p>
+<p><span class="tex d">t = \frac{3}{0.894} = 3.354.</span></p>
+<p><em>Step 3. Square it with letters, to see why it is <span class="tex">F</span>.</em></p>
+<p><span class="tex d">t^2 = \frac{b_2^2}{s^2/2} = \frac{2b_2^2}{s^2} = \frac{2 \times 9}{1.6} = \frac{18}{1.6} = 11.25.</span></p>
+<p><strong>Compare with <span class="tex">F</span>.</strong> The bottom is the same <span class="tex">s^2</span>. The top, <span class="tex">2b_2^2 = 18</span>, is exactly the drop in SSE. The critical values fit too: <span class="tex">t_{0.025,\,5}^2 = 2.571^2 = 6.61</span>. (For other data the same thing happens, with a different number in the place of the 2.)</p>
+<p><strong>Overall F-test</strong> (full model vs mean only):</p>
+<p><span class="tex d">F = \frac{(58 - 8)/(3 - 1)}{8/5} = \frac{25}{1.6} = 15.625</span></p>
+<p><span class="tex d">\text{df} = (2, 5)</span></p>
+<p><span class="tex d">p \approx 0.007</span></p>
+<ul>
+<li>The 58 is worked out in Lesson 14.5. The top counts two added coefficients, <span class="tex">3 - 1 = 2</span>.</li>
+<li>The critical value is <span class="tex">F_{0.05}(2, 5) = 5.79</span>, and <span class="tex">15.6 &gt; 5.79</span>. So size and coating together help.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<div class="wide"><table>
+<thead><tr><th>Want</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>p-value</td><td><code>=F.DIST.RT(11.25, 1, 5)</code></td><td>0.0202</td></tr>
+<tr><td>Critical value</td><td><code>=F.INV.RT(0.05, 1, 5)</code></td><td>6.608</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<ul>
+<li>A reduced model has SSE = 120 with <span class="tex">K_R = 2</span>.</li>
+<li>A full model, fitted to the same 30 rows, has SSE = 90 with <span class="tex">K_F = 4</span>.</li>
+</ul>
+<p>Find <span class="tex">F</span>, its df and the p-value.</p>
+<p><strong>Answer:</strong></p>
+<p><span class="tex d">F = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}</span></p>
+<ul>
+<li><span class="tex">K_F - K_R = 4 - 2 = 2</span> added coefficients.</li>
+<li><span class="tex">n - K_F = 30 - 4 = 26</span> degrees of freedom are left.</li>
+</ul>
+<p><span class="tex d">F = \frac{(120 - 90)/2}{90/26} = \frac{15}{3.4615} \approx 4.333</span></p>
+<p><span class="tex d">\text{df} = (2, 26)</span></p>
+<p><span class="tex d">p = \texttt{F.DIST.RT(4.333, 2, 26)} \approx 0.024</span></p>
+<p>At <span class="tex">\alpha = 0.05</span> the two added predictors improve the model.</p>
+<p>The critical value agrees: <span class="tex">F_{0.05}(2, 26) = 3.37</span>, and <span class="tex">4.33 &gt; 3.37</span>. The test says that <strong>at least one</strong> of the two helps. It does not say which one.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Adding predictors never raises SSE, so test whether the drop is bigger than chance.</li>
+<li>Partial F <span class="tex">= \dfrac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n - K_F)}</span>, with df <span class="tex">= (K_F - K_R, n - K_F)</span>. It is always right-tailed.</li>
+<li>Fit both models separately, on exactly the same rows.</li>
+<li>With one added coefficient, <span class="tex">F = t^2</span>.</li>
+<li>The overall F-test compares the full model with the mean-only model.</li>
+</ul>
+</section>
+</template>
+<template data-k="r_squared_adjusted_r_squared_and_overfitting">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 7 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 14 - Multiple Regression</p>
+</blockquote>
+<section data-u="the-big-picture-a-good-fit-is-not-the-same-as-a">
+<h2>The big picture: a good fit is not the same as a good prediction</h2>
+
+<div class="pt" data-u="the-big-picture-a-good-fit-is-not-the-same-as-a/p1">
+<p><strong>1. <span class="tex">R^2</span>: the share of variation explained.</strong> Lesson 13.3 met <span class="tex">r^2</span> for one predictor. In general,</p>
+<p><span class="tex d">R^2 = 1 - \frac{\text{SSE}}{\text{TSS}}, \qquad \text{TSS} = \sum (y - \bar y)^2</span></p>
+<ul>
+<li>TSS is the total scatter of <span class="tex">y</span> around its mean (the SSE of the mean-only model).</li>
+<li>SSE is the scatter left over after the model.</li>
+<li><span class="tex">R^2 = 0.86</span> means the model accounts for 86% of the squared variation in <span class="tex">y</span>.</li>
+</ul>
+<p><strong>Why "explained + left over = total".</strong> For every point, split the distance to the mean in two, through the prediction <span class="tex">\hat y</span>:</p>
+<p><span class="tex d">y - \bar y = (\hat y - \bar y) + (y - \hat y).</span></p>
+<p><em>Step 1. Square and add over all points.</em> Write <span class="tex">e = y - \hat y</span> for the residual:</p>
+<p><span class="tex d">\sum (y - \bar y)^2 = \sum (\hat y - \bar y)^2 + \sum e^2 + 2\sum (\hat y - \bar y)\,e.</span></p>
+<p><em>Step 2. Look at the last sum.</em> <span class="tex">\hat y</span> is a mix of 1 and the predictors. The normal equations (Lesson 14.2) say that <span class="tex">\sum e = 0</span> and <span class="tex">\sum x_je = 0</span> for every predictor. So <span class="tex">\sum \hat y\,e = 0</span> and <span class="tex">\bar y\sum e = 0</span>:</p>
+<p><span class="tex d">2\sum (\hat y - \bar y)\,e = 0.</span></p>
+<p><em>Step 3. Name what is left.</em></p>
+<p><span class="tex d">\boxed{\text{TSS} = \underbrace{\sum (\hat y - \bar y)^2}_{\text{explained}} + \underbrace{\sum e^2}_{\text{SSE}}}</span></p>
+<p><strong>So</strong> <span class="tex">R^2 = \dfrac{\text{explained}}{\text{TSS}} = \dfrac{\text{TSS} - \text{SSE}}{\text{TSS}} = 1 - \dfrac{\text{SSE}}{\text{TSS}}</span>. On the training data it lies between 0 (no better than the mean) and 1 (every point hit exactly).</p>
+</div>
+<div class="pt" data-u="the-big-picture-a-good-fit-is-not-the-same-as-a/p2">
+<p><strong>2. <span class="tex">R^2</span> never goes down when you add a predictor.</strong></p>
+<ul>
+<li>SSE can't increase (Lesson 14.4), so <span class="tex">R^2</span> can't decrease, even if the new predictor is pure noise.</li>
+<li>A higher <span class="tex">R^2</span> alone doesn't prove the bigger model is better.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-a-good-fit-is-not-the-same-as-a/p3">
+<p><strong>3. Adjusted <span class="tex">R^2</span> charges for each coefficient.</strong> It replaces both sums of squares with their <strong>variances</strong>, i.e. divides by the degrees of freedom:</p>
+<p><span class="tex d">\bar R^2 = 1 - \frac{\text{SSE}/(n - K)}{\text{TSS}/(n - 1)}</span></p>
+<ul>
+<li><p>An extra coefficient makes <span class="tex">n - K</span> smaller.</p></li>
+<li><p>If it doesn't lower SSE enough to make up for that, <span class="tex">\bar R^2</span> goes <strong>down</strong>.</p></li>
+<li><p>It can even be negative.</p></li>
+<li><p>Example: <span class="tex">R^2 = 0.10</span> with <span class="tex">n = 8</span> and <span class="tex">K = 3</span> gives <span class="tex">\bar R^2 = 1 - 0.90 \times \frac75 = 1 - 1.26 = -0.26</span>. The model is worse than its cost.</p></li>
+</ul>
+<p><strong>When does <span class="tex">\bar R^2</span> go up?</strong> Its bottom, <span class="tex">\text{TSS}/(n - 1)</span>, never changes. So <span class="tex">\bar R^2</span> goes up exactly when the noise estimate <span class="tex">s^2 = \text{SSE}/(n - K)</span> goes down. Add <span class="tex">q</span> coefficients and compare. We start from the F statistic of Lesson 14.4, solved for the old SSE:</p>
+<p><span class="tex d">\text{SSE}_R = \text{SSE}_F + q\,F\,s_F^2, \qquad \text{SSE}_F = (n - K_F)\,s_F^2.</span></p>
+<p><em>Step 1. Put the second into the first.</em></p>
+<p><span class="tex d">\text{SSE}_R = (n - K_F + qF)\,s_F^2.</span></p>
+<p><em>Step 2. Divide by the old degrees of freedom.</em> The reduced model has <span class="tex">q</span> more of them, <span class="tex">n - K_R = n - K_F + q</span>:</p>
+<p><span class="tex d">s_R^2 = \frac{n - K_F + qF}{n - K_F + q}\;s_F^2.</span></p>
+<p><em>Step 3. Compare top and bottom.</em> The fraction is bigger than 1 exactly when <span class="tex">qF &gt; q</span>:</p>
+<p><span class="tex d">\boxed{\bar R^2 \text{ goes up} \iff s_F^2 &lt; s_R^2 \iff F &gt; 1}</span></p>
+<p><strong>What it tells you.</strong> <span class="tex">F &gt; 1</span> is much weaker than a significant <span class="tex">F</span> (for one coefficient and 5 df you need 6.61). So a rise in <span class="tex">\bar R^2</span> is a mild sign, not a proof.</p>
+</div>
+<div class="pt" data-u="the-big-picture-a-good-fit-is-not-the-same-as-a/p4">
+<p><strong>4. Overfitting.</strong></p>
+<ul>
+<li><p>A model with too many coefficients starts fitting the random noise in <strong>this</strong> data set.</p></li>
+<li><p>It looks great on the data it was fitted to (the <em>training</em> data) and does worse on new data.</p></li>
+<li><p>The only honest check of prediction is data the model hasn't seen: a held-out <strong>test</strong> set.</p></li>
+<li><p>The extreme case: with as many coefficients as rows, <span class="tex">n = K</span>, the model hits every point. A line through 2 points has SSE = 0 and <span class="tex">R^2 = 1</span>, whatever the points are.</p></li>
+</ul>
+<p><img src="figures/r_squared_and_overfitting.png" alt="Left: a bar of TSS = 58 split into 50 explained and 8 SSE, with R² = 1 − 8/58 = 0.862 and adjusted R² = 0.807. Right: a simulation where only 2 of 30 predictors are real; as predictors are added, error on the 40 training rows falls from 0.94 to 0.50 while error on 3,000 new rows rises from 1.01 to 1.82" loading="lazy"></p>
+<ul>
+<li>Left: the batch model explains 50 of the 58 units of squared variation.</li>
+<li>Right: a simulation with 40 training rows where only the first 2 predictors matter. Adding the 28 noise predictors keeps lowering the training error, while the error on new data climbs.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-a-good-fit-is-not-the-same-as-a/p5">
+<p><strong>5. What the simulation shows.</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right">Predictors in model</th><th class="right">Training error</th><th class="right">Error on new data</th><th class="right"><span class="tex">R^2</span></th><th class="right">Adjusted <span class="tex">R^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">2 (the real ones)</td><td class="right">0.94</td><td class="right">1.01</td><td class="right">0.827</td><td class="right">0.817</td></tr>
+<tr><td class="right">10</td><td class="right">0.85</td><td class="right">1.10</td><td class="right">0.857</td><td class="right">0.807</td></tr>
+<tr><td class="right">20</td><td class="right">0.75</td><td class="right">1.24</td><td class="right">0.890</td><td class="right">0.774</td></tr>
+<tr><td class="right">30</td><td class="right">0.50</td><td class="right">1.82</td><td class="right">0.950</td><td class="right">0.785</td></tr>
+</tbody></table></div>
+<p>(Error = root mean squared error: <span class="tex">\sqrt{\frac{1}{n}\sum (y - \hat y)^2}</span>. Square the misses, average them, take the root. It is the size of a typical miss, in the units of <span class="tex">y</span>.)</p>
+<p>The last column follows from the one before it. For 10 predictors, <span class="tex">K = 11</span> and <span class="tex">n = 40</span>: <span class="tex">\bar R^2 = 1 - (1 - 0.857)\dfrac{39}{29} = 1 - 0.192 = 0.808</span>. (The table shows 0.807, because it was calculated with the unrounded <span class="tex">R^2</span>.)</p>
+<ul>
+<li><span class="tex">R^2</span> climbs all the way to 0.95, while the predictions for new data get almost twice as bad.</li>
+<li>Adjusted <span class="tex">R^2</span> drops away from 0.817, but it is still only a training-data summary.</li>
+<li>It doesn't replace testing on new data.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Calculate and interpret <span class="tex">R^2</span> and adjusted <span class="tex">R^2</span>, and recognise overfitting.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">R^2 = 1 - \frac{\text{SSE}}{\text{TSS}} \qquad \bar R^2 = 1 - \frac{\text{SSE}/(n - K)}{\text{TSS}/(n - 1)} = 1 - (1 - R^2)\frac{n - 1}{n - K}</span></p>
+<p><strong>From the first form of <span class="tex">\bar R^2</span> to the second.</strong> We start from</p>
+<p><span class="tex d">\bar R^2 = 1 - \frac{\text{SSE}/(n - K)}{\text{TSS}/(n - 1)}.</span></p>
+<p><em>Step 1. Turn the double fraction into two fractions.</em> Dividing by <span class="tex">\text{TSS}/(n - 1)</span> is multiplying by <span class="tex">(n - 1)/\text{TSS}</span>:</p>
+<p><span class="tex d">\bar R^2 = 1 - \frac{\text{SSE}}{\text{TSS}}\cdot\frac{n - 1}{n - K}.</span></p>
+<p><em>Step 2. Replace SSE/TSS.</em> From <span class="tex">R^2 = 1 - \text{SSE}/\text{TSS}</span> we get <span class="tex">\text{SSE}/\text{TSS} = 1 - R^2</span>:</p>
+<p><span class="tex d">\boxed{\bar R^2 = 1 - (1 - R^2)\,\frac{n - 1}{n - K}}</span></p>
+<p><strong>The overall F-test from <span class="tex">R^2</span>.</strong> In Lesson 14.4 the overall test is <span class="tex">F = \dfrac{(\text{TSS} - \text{SSE})/(K - 1)}{\text{SSE}/(n - K)}</span>. Divide top and bottom by TSS:</p>
+<p><span class="tex d">F = \frac{R^2/(K - 1)}{(1 - R^2)/(n - K)}.</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>The batch model <span class="tex">\hat y = 10 + 2x + 3z</span> from Lesson 14.2: <span class="tex">n = 8</span>, <span class="tex">K = 3</span>, SSE = 8.</p>
+<p><strong>Step 1: TSS.</strong></p>
+<ul>
+<li><span class="tex">\bar y = 11.5</span></li>
+<li>The deviations of 7, 9, 10, 12, 11, 13, 14, 16 from 11.5 are −4.5, −2.5, −1.5, 0.5, −0.5, 1.5, 2.5, 4.5.</li>
+</ul>
+<p><span class="tex d">\text{TSS} = 20.25 + 6.25 + 2.25 + 0.25 + 0.25 + 2.25 + 6.25 + 20.25 = 58</span></p>
+<p><strong>Check: explained + left over.</strong> The four predictions are 8, 11, 12 and 15, each used for two batches. Their distances from 11.5 are <span class="tex">-3.5</span>, <span class="tex">-0.5</span>, <span class="tex">0.5</span> and <span class="tex">3.5</span>.</p>
+<ul>
+<li>Explained: <span class="tex">2(12.25 + 0.25 + 0.25 + 12.25) = 50</span>.</li>
+<li>Left over: SSE = 8. Together <span class="tex">50 + 8 = 58</span> ✓.</li>
+</ul>
+<p><strong>Step 2: <span class="tex">R^2</span>.</strong>
+<span class="tex d">R^2 = 1 - \frac{8}{58} = 0.862</span></p>
+<p><strong>Step 3: adjusted <span class="tex">R^2</span>.</strong>
+<span class="tex d">\bar R^2 = 1 - \frac{8/5}{58/7} = 1 - \frac{1.6}{8.286} = 0.807</span></p>
+<ul>
+<li>The model explains about 86% of the variation in preparation time.</li>
+<li>After allowing for its 3 coefficients, adjusted <span class="tex">R^2</span> is 0.81.</li>
+<li>The second form gives the same: <span class="tex">1 - (1 - 0.862)\dfrac{7}{5} = 1 - 0.193 = 0.807</span> ✓.</li>
+<li>The overall F from <span class="tex">R^2</span>: <span class="tex">\dfrac{0.862/2}{0.138/5} = \dfrac{0.431}{0.0276} = 15.6</span>, as in Lesson 14.4 ✓.</li>
+</ul>
+<p><strong>Compare with the size-only model</strong> (SSE = 26, <span class="tex">K = 2</span>):</p>
+<ul>
+<li><span class="tex">R^2 = 1 - 26/58 = 0.552</span></li>
+<li><span class="tex">\bar R^2 = 1 - (26/6)/(58/7) = 0.477</span></li>
+</ul>
+<p>Adding coating raises both, which agrees with the F-test in Lesson 14.4.</p>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=RSQ(y, x)</code> works only for one predictor. For several, <code>=INDEX(LINEST(y, xs, TRUE, TRUE), 3, 1)</code> returns <span class="tex">R^2</span>. <em>Data Analysis → Regression</em> prints both "R Square" and "Adjusted R Square".</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>An analyst adds 10 columns of random numbers to a model and sees the training <span class="tex">R^2</span> rise from 0.60 to 0.66.</p>
+<p>Is the new model better?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>Not necessarily.</li>
+<li><span class="tex">R^2</span> is guaranteed not to fall when columns are added, so the rise is expected even from pure noise.</li>
+<li>Check adjusted <span class="tex">R^2</span>, ask whether the variables make sense, and above all test the model on new data.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">R^2 = 1 - \text{SSE}/\text{TSS}</span> is the share of the squared variation in <span class="tex">y</span> that the model explains.</li>
+<li><span class="tex">R^2</span> never goes down when you add predictors, even useless ones.</li>
+<li>Adjusted <span class="tex">R^2</span> divides by degrees of freedom, so it can fall when a predictor isn't worth its coefficient.</li>
+<li>Overfitting: training error keeps falling while error on new data rises.</li>
+<li>To judge prediction, test on data the model hasn't seen.</li>
+</ul>
+</section>
+</template>
+<template data-k="multicollinearity_and_vif">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 7 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 14 - Multiple Regression</p>
+</blockquote>
+<section data-u="the-big-picture-two-predictors-telling-the-same">
+<h2>The big picture: two predictors telling the same story</h2>
+
+<div class="pt" data-u="the-big-picture-two-predictors-telling-the-same/p1">
+<p><strong>1. Separate slopes need separate information.</strong></p>
+<ul>
+<li>To estimate the slope of <span class="tex">x_1</span> "with <span class="tex">x_2</span> held fixed", the data must contain cases where <span class="tex">x_1</span> changes <strong>while <span class="tex">x_2</span> doesn't</strong>.</li>
+<li>If two predictors almost always move together, there are very few such cases.</li>
+<li>This is called <strong>multicollinearity</strong>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-two-predictors-telling-the-same/p2">
+<p><strong>2. The total is stable, the split is not.</strong></p>
+<ul>
+<li>With two nearly identical predictors the model can still predict <span class="tex">y</span> well, because their <strong>combined</strong> effect is clear.</li>
+<li>But it can't tell how to divide that effect between them.</li>
+<li>Why: if <span class="tex">x_2 \approx x_1</span>, then <span class="tex">b_1x_1 + b_2x_2 \approx (b_1 + b_2)\,x_1</span>. The data see only the sum <span class="tex">b_1 + b_2</span>.</li>
+<li>One sample might give <span class="tex">b_1 = 3</span>, <span class="tex">b_2 = -1</span> and the next <span class="tex">b_1 = -1</span>, <span class="tex">b_2 = 3</span>. Both add up to about 2.</li>
+</ul>
+<p><strong>The sum is easy, the difference is hard.</strong> Take two centred predictors with the same spread, <span class="tex">\sum x_1^2 = \sum x_2^2 = S</span>, and correlation <span class="tex">r</span>, so <span class="tex">\sum x_1x_2 = rS</span>. We start from the two normal equations (Lesson 14.2), with <span class="tex">A_1 = \sum x_1y</span> and <span class="tex">A_2 = \sum x_2y</span>:</p>
+<p><span class="tex d">S\,b_1 + rS\,b_2 = A_1, \qquad rS\,b_1 + S\,b_2 = A_2.</span></p>
+<p><em>Step 1. Add the two equations.</em></p>
+<p><span class="tex d">(1 + r)\,S\,(b_1 + b_2) = A_1 + A_2.</span></p>
+<p><em>Step 2. Subtract the second from the first.</em></p>
+<p><span class="tex d">(1 - r)\,S\,(b_1 - b_2) = A_1 - A_2.</span></p>
+<p><em>Step 3. Solve both.</em></p>
+<p><span class="tex d">\boxed{b_1 + b_2 = \frac{A_1 + A_2}{(1 + r)\,S}, \qquad b_1 - b_2 = \frac{A_1 - A_2}{(1 - r)\,S}}</span></p>
+<p><strong>Put in <span class="tex">r = 0.98</span>.</strong> The sum is divided by <span class="tex">1.98\,S</span>, a normal size. The difference is divided by <span class="tex">0.02\,S</span>. Dividing by 0.02 is multiplying by 50, so a small random error in <span class="tex">A_1 - A_2</span> becomes 50 times bigger. That is the instability. With <span class="tex">r = 1</span> we would divide by 0, and there is no answer at all.</p>
+</div>
+<div class="pt" data-u="the-big-picture-two-predictors-telling-the-same/p3">
+<p><strong>3. Perfect collinearity is the extreme case.</strong></p>
+<ul>
+<li>One column may be an exact combination of the others (Celsius and Fahrenheit, kilograms and grams, all <span class="tex">g</span> dummies plus an intercept).</li>
+<li>Then the coefficients can't be found at all (Lessons 14.1 and 14.2).</li>
+</ul>
+<p><img src="figures/multicollinearity_vif.png" alt="Three panels. A: a scatter of x1 against x2 with r = 0.98. B: estimated slopes b1 and b2 from 400 repeated samples; with unrelated predictors the estimates form a tight green cluster around the true values (1, 1), but with r = 0.98 they form a long red streak along b1 + b2 ≈ 2. C: the VIF curve 1/(1 − R²j) rising steeply, with points at R²j = 0.5, 0.8, 0.9 giving VIF = 2, 5, 10" loading="lazy"></p>
+<ul>
+<li>A: two predictors with correlation 0.98.</li>
+<li>B: when the same experiment is repeated 400 times, unrelated predictors give slope estimates that cluster tightly around the truth (green). Nearly duplicate predictors give estimates that swing wildly, though always along the line <span class="tex">b_1 + b_2 \approx 2</span> (red).</li>
+<li>C: the variance inflation factor rises steeply as <span class="tex">R^2_j</span> approaches 1.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-two-predictors-telling-the-same/p4">
+<p><strong>4. Measuring it: the VIF.</strong> For each predictor <span class="tex">x_j</span>, regress it on <strong>all the other predictors</strong> and take that regression's <span class="tex">R^2_j</span>. Then</p>
+<p><span class="tex d">\text{VIF}_j = \frac{1}{1 - R^2_j}</span></p>
+<ul>
+<li>The variance of <span class="tex">b_j</span> is multiplied by <span class="tex">\text{VIF}_j</span> compared with predictors that are unrelated to each other.</li>
+<li>Its <strong>standard error</strong> is multiplied by <span class="tex">\sqrt{\text{VIF}_j}</span>.</li>
+<li>The root appears because the standard error is the root of the variance.</li>
+<li>A common habit: a VIF above 5 deserves a look, and above 10 is a warning. These borders are only a rule of thumb.</li>
+</ul>
+<p><strong>Where the VIF comes from.</strong> First the case of one predictor. We start from the slope formula (Lesson 13.1):</p>
+<p><span class="tex d">b = \frac{\sum (x - \bar x)(y - \bar y)}{S_{xx}} = \sum c\,y, \qquad c = \frac{x - \bar x}{S_{xx}}, \qquad S_{xx} = \sum (x - \bar x)^2.</span></p>
+<p><em>Step 1. See why <span class="tex">\bar y</span> may go.</em> The deviations <span class="tex">x - \bar x</span> add up to 0, so <span class="tex">\bar y\sum (x - \bar x) = 0</span>. The slope is a sum of the <span class="tex">y</span> values, each times a fixed number <span class="tex">c</span>.</p>
+<p><em>Step 2. Take the variance.</em> Each <span class="tex">y</span> has its own independent noise with variance <span class="tex">\sigma^2</span>. Constants come out squared, and variances add (Lesson 11.1):</p>
+<p><span class="tex d">\text{Var}(b) = \sigma^2\sum c^2 = \sigma^2\,\frac{\sum (x - \bar x)^2}{S_{xx}^2} = \frac{\sigma^2}{S_{xx}}.</span></p>
+<p><em>Step 3. Now add other predictors.</em> The slope of <span class="tex">x_j</span> can use only the part of <span class="tex">x_j</span> that the others cannot explain. This leftover part, <span class="tex">e</span>, is the residual when you regress <span class="tex">x_j</span> on the others. Why only <span class="tex">e</span>: write <span class="tex">y = b_0 + b_jx_j + \dots + \text{residual}</span>, multiply by <span class="tex">e</span> and add up over the rows. The normal equations make <span class="tex">e</span> times 1, <span class="tex">e</span> times the other predictors, and <span class="tex">e</span> times the residual all add up to 0. Only <span class="tex">\sum e\,y = b_j\sum e\,x_j = b_j\sum e^2</span> is left, so <span class="tex">b_j = \sum e\,y/\sum e^2</span>. By the definition of <span class="tex">R^2_j</span> (Lesson 14.5) its sum of squares is</p>
+<p><span class="tex d">\text{SSE}_j = (1 - R^2_j)\,S_{jj}, \qquad S_{jj} = \sum (x_j - \bar x_j)^2.</span></p>
+<p><em>Step 4. Use the leftover part in place of <span class="tex">x</span>.</em> Its sum of squares takes the place of <span class="tex">S_{xx}</span>:</p>
+<p><span class="tex d">\boxed{\text{Var}(b_j) = \frac{\sigma^2}{(1 - R^2_j)\,S_{jj}} = \frac{\sigma^2}{S_{jj}}\times\underbrace{\frac{1}{1 - R^2_j}}_{\text{VIF}_j}}</span></p>
+<p><strong>What each part does.</strong> Less noise (<span class="tex">\sigma^2</span>) and a wider spread of <span class="tex">x_j</span> (<span class="tex">S_{jj}</span>) make the slope more precise. Overlap with the other predictors makes it less precise. Without overlap, <span class="tex">R^2_j = 0</span> and the VIF is 1.</p>
+<p><strong>The leftover idea on numbers.</strong> Take the six batches of Lesson 14.3: <span class="tex">x = -2, -1, 0, 0, 1, 2</span>, with <span class="tex">z = 0</span> for the first three and 1 for the last three, and <span class="tex">y = 6, 8, 10, 13, 15, 17</span>. We start from the question: which slope does the leftover part of <span class="tex">x</span> give?</p>
+<p><span class="tex d">b_1 = \frac{\sum e\,y}{\sum e^2}, \qquad e = \text{the part of } x \text{ that } z \text{ does not explain}.</span></p>
+<p><em>Step 1. Regress <span class="tex">x</span> on <span class="tex">z</span>.</em> A dummy alone predicts the mean of each group, here <span class="tex">-1</span> and <span class="tex">+1</span>. Subtract:</p>
+<p><span class="tex d">e = -1,\ 0,\ 1,\ -1,\ 0,\ 1.</span></p>
+<p><em>Step 2. Find the slope.</em></p>
+<p><span class="tex d">b_1 = \frac{-6 + 0 + 10 - 13 + 0 + 17}{1 + 0 + 1 + 1 + 0 + 1} = \frac{8}{4} = 2 \;✓</span></p>
+<p><em>Step 3. Find the VIF.</em> Here <span class="tex">S_{jj} = \sum x^2 = 10</span> and the leftover sum of squares is 4:</p>
+<p><span class="tex d">1 - R^2_j = \frac{4}{10} = 0.4 \quad\Rightarrow\quad \text{VIF} = \frac{1}{0.4} = 2.5.</span></p>
+<p><strong>The result.</strong> The leftover part gives 2, exactly the slope of the full model in Lesson 14.3. Size and coating overlap there, so the variance of the size slope is 2.5 times larger than without overlap.</p>
+</div>
+<div class="pt" data-u="the-big-picture-two-predictors-telling-the-same/p5">
+<p><strong>5. What to do about it.</strong> A high VIF is a reason to think, not an automatic order to delete a predictor:</p>
+<ul>
+<li>If you only care about <strong>prediction</strong>, collinearity may not matter much.</li>
+<li>If two columns really measure the same thing, keep one or combine them (e.g. average them).</li>
+<li>If you need the separate effects, you need data where the predictors vary separately.</li>
+<li>Centring helps with interpretation, but it can't separate two predictors that carry the same information.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Recognise multicollinearity, compute and interpret the VIF, and know what it does to coefficient estimates.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\text{VIF}_j = \frac{1}{1 - R^2_j}, \qquad \text{SE}(b_j) \text{ is inflated by } \sqrt{\text{VIF}_j}</span></p>
+<p><span class="tex">R^2_j</span> = the <span class="tex">R^2</span> from regressing <span class="tex">x_j</span> on the other predictors (with an intercept).</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>How does the VIF grow as <span class="tex">x_j</span> becomes more predictable from the other predictors?</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">R^2_j</span></th><th class="right"><span class="tex">\text{VIF}_j = 1/(1 - R^2_j)</span></th><th class="right">SE multiplied by <span class="tex">\sqrt{\text{VIF}}</span></th></tr></thead>
+<tbody>
+<tr><td class="right">0</td><td class="right">1</td><td class="right">1.00 (no inflation)</td></tr>
+<tr><td class="right">0.5</td><td class="right"><span class="tex">1/0.5 = 2</span></td><td class="right">1.41</td></tr>
+<tr><td class="right">0.8</td><td class="right"><span class="tex">1/0.2 = 5</span></td><td class="right">2.24</td></tr>
+<tr><td class="right">0.9</td><td class="right"><span class="tex">1/0.1 = 10</span></td><td class="right">3.16</td></tr>
+<tr><td class="right">0.99</td><td class="right"><span class="tex">1/0.01 = 100</span></td><td class="right">10.0</td></tr>
+</tbody></table></div>
+<p>Read the last row:</p>
+<ul>
+<li>If the other predictors explain 99% of <span class="tex">x_j</span>, its slope's standard error is <strong>10 times</strong> larger than it would be with unrelated predictors.</li>
+<li>Its confidence interval is 10 times wider.</li>
+</ul>
+<p><strong>Two predictors only.</strong> Then <span class="tex">R^2_j</span> is just the squared correlation between them (Lesson 13.3). With <span class="tex">r = 0.98</span>:</p>
+<p><span class="tex d">R^2_j = 0.98^2 = 0.9604</span></p>
+<p><span class="tex d">\text{VIF} = \frac{1}{1 - 0.9604} = \frac{1}{0.0396} \approx 25.3</span></p>
+<p><span class="tex d">\sqrt{25.3} \approx 5.0</span></p>
+<ul>
+<li>Each slope's SE is about 5 times bigger than with unrelated predictors.</li>
+<li>That is why the red estimates in panel B are spread so widely.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>For two predictors: <code>=1/(1-RSQ(B2:B31, C2:C31))</code>. For more, regress each predictor on the others with <em>Data Analysis → Regression</em> and use its "R Square".</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>A model of house price uses floor area in m² and floor area in ft² (<span class="tex">1\text{ m}^2 = 10.764\text{ ft}^2</span>) together with an intercept.</p>
+<p>What will happen?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>The ft² column equals 10.764 × the m² column exactly, so <span class="tex">R^2_j = 1</span> and the VIF is infinite.</li>
+<li>The software can't separate the two slopes.</li>
+<li>It will either refuse, drop one column, or return arbitrary values.</li>
+<li>Keep only one area column.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Multicollinearity: predictors that move together leave little information about their separate effects.</li>
+<li>The combined prediction can be fine while the individual slopes are unstable, with large SEs and sometimes surprising signs.</li>
+<li><span class="tex">\text{VIF}_j = 1/(1 - R^2_j)</span>. The SE of <span class="tex">b_j</span> is multiplied by <span class="tex">\sqrt{\text{VIF}_j}</span>.</li>
+<li>Exact duplicates (VIF = ∞) make the coefficients impossible to estimate.</li>
+<li>A high VIF calls for thought (combine, drop, or collect better data), not automatic deletion.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression","play":true,"short":[{"k":"s/multiple_regression","no":"0.14","t":"Multiple Regression","f":"0-14-multiple_regression","s":[{"i":"the-one-idea","t":"The one idea","h":"cd627470"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. The model","h":"28e3e12d"},{"i":"the-fundamental-concepts/p2","t":"2. Dummy variables","h":"03cfdba8"},{"i":"the-fundamental-concepts/p3","t":"3. Adjustment and interactions","h":"9f6882ad"},{"i":"the-fundamental-concepts/p4","t":"4. Nested models and the F-test","h":"245c71a7"},{"i":"the-fundamental-concepts/p5","t":"5. <span class=\"tex\">R^2<\/span>, adjusted <span class=\"tex\">R^2<\/span> and overfitting","h":"b929e61c"},{"i":"the-fundamental-concepts/p6","t":"6. Multicollinearity","h":"1fe30bfc"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"9849ff08"},{"i":"quick-check","t":"Quick check","h":"c9888f53"},{"i":"where-it-leads","t":"Where it leads","h":"d5e08736"}]}],"detailed":[{"k":"introduction_to_multiple_regression","no":"14.1","t":"Introduction to Multiple Regression","f":"14-1-introduction_to_multiple_regression","s":[{"i":"the-big-picture-one-line-is-rarely-enough","t":"The big picture: one line is rarely enough","p":[{"i":"the-big-picture-one-line-is-rarely-enough/p1","t":"1. One equation, several slopes","h":"2de77ba0"},{"i":"the-big-picture-one-line-is-rarely-enough/p2","t":"2. Each slope is an \"all else equal\" change","h":"a767e243"},{"i":"the-big-picture-one-line-is-rarely-enough/p3","t":"3. Same fitting rule as Lesson 13.1","h":"6c523d11"},{"i":"the-big-picture-one-line-is-rarely-enough/p4","t":"4. Count the coefficients: <span class=\"tex\">K<\/span>","h":"1eae9ac1"},{"i":"the-big-picture-one-line-is-rarely-enough/p5","t":"5. Software does the arithmetic","h":"a88615d9"}]},{"i":"goal","t":"Goal","h":"b843fa1a"},{"i":"the-model","t":"The model","h":"8b023511"},{"i":"example","t":"Example","h":"aacb922b"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"12c7dfb9"},{"i":"your-turn","t":"Your turn","h":"41e48399"},{"i":"key-takeaways","t":"Key takeaways","h":"444e8250"}]},{"k":"dummy_variables_for_categories","no":"14.2","t":"Dummy Variables for Categories","f":"14-2-dummy_variables_for_categories","s":[{"i":"the-big-picture-turning-a-category-into-a-number","t":"The big picture: turning a category into a number","p":[{"i":"the-big-picture-turning-a-category-into-a-number/p1","t":"1. One dummy shifts the line up or down","h":"358b29be"},{"i":"the-big-picture-turning-a-category-into-a-number/p2","t":"2. The 0 group is the reference","h":"0c6b54d4"},{"i":"the-big-picture-turning-a-category-into-a-number/p3","t":"3. <span class=\"tex\">g<\/span> categories need <span class=\"tex\">g - 1<\/span> dummies","h":"99b136e6"},{"i":"the-big-picture-turning-a-category-into-a-number/p4","t":"4. Where the numbers come from","h":"efd45a2f"}]},{"i":"goal","t":"Goal","h":"96715283"},{"i":"formulas","t":"Formulas","h":"5668df70"},{"i":"example","t":"Example","h":"333bebc2"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"7d14d295"},{"i":"your-turn","t":"Your turn","h":"24b681ff"},{"i":"key-takeaways","t":"Key takeaways","h":"0a5fa850"}]},{"k":"adjustment_and_interaction_terms","no":"14.3","t":"Adjustment and Interaction Terms","f":"14-3-adjustment_and_interaction_terms","s":[{"i":"the-big-picture-what-holding-the-others-fixed-re","t":"The big picture: what \"holding the others fixed\" really means","p":[{"i":"the-big-picture-what-holding-the-others-fixed-re/p1","t":"1. A slope can change when you add a predictor","h":"728eaaec"},{"i":"the-big-picture-what-holding-the-others-fixed-re/p2","t":"2. Adjusting is not the same as proving cause","h":"95cc0463"},{"i":"the-big-picture-what-holding-the-others-fixed-re/p3","t":"3. An interaction lets a slope depend on a group","h":"9df2ed6f"},{"i":"the-big-picture-what-holding-the-others-fixed-re/p4","t":"4. With an interaction, the group gap changes along <span class=\"tex\">x<\/span>","h":"3ec92fcc"},{"i":"the-big-picture-what-holding-the-others-fixed-re/p5","t":"5. Keep the lower-order terms","h":"09aa24d6"}]},{"i":"goal","t":"Goal","h":"148c3864"},{"i":"formulas","t":"Formulas","h":"b74681d2"},{"i":"example-1-a-slope-that-is-bent-by-a-missing-pred","t":"Example 1: a slope that is bent by a missing predictor","h":"926151ff"},{"i":"example-2-reading-an-interaction","t":"Example 2: reading an interaction","h":"a2d566c7"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"ab53fe83"},{"i":"your-turn","t":"Your turn","h":"17c6e1bd"},{"i":"key-takeaways","t":"Key takeaways","h":"e58c75ad"}]},{"k":"comparing_nested_models_with_the_f_test","no":"14.4","t":"Comparing Nested Models with the F-Test","f":"14-4-comparing_nested_models_with_the_f_test","s":[{"i":"the-big-picture-is-the-extra-predictor-worth-it","t":"The big picture: is the extra predictor worth it?","p":[{"i":"the-big-picture-is-the-extra-predictor-worth-it/p1","t":"1. Adding a predictor always lowers SSE","h":"d700ed5e"},{"i":"the-big-picture-is-the-extra-predictor-worth-it/p2","t":"2. Nested models","h":"c444258b"},{"i":"the-big-picture-is-the-extra-predictor-worth-it/p3","t":"3. The F statistic compares \"improvement\" with \"noise\"","h":"0f389414"},{"i":"the-big-picture-is-the-extra-predictor-worth-it/p4","t":"4. Use the right tail of the F distribution","h":"aa5bb33e"},{"i":"the-big-picture-is-the-extra-predictor-worth-it/p5","t":"5. Two special cases","h":"2ac0d36e"}]},{"i":"goal","t":"Goal","h":"ae0b23ac"},{"i":"formulas","t":"Formulas","h":"00400694"},{"i":"example","t":"Example","h":"f0085655"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"76ddeef3"},{"i":"your-turn","t":"Your turn","h":"10382e81"},{"i":"key-takeaways","t":"Key takeaways","h":"7e170590"}]},{"k":"r_squared_adjusted_r_squared_and_overfitting","no":"14.5","t":"R², Adjusted R², and Overfitting","f":"14-5-r_squared_adjusted_r_squared_and_overfitting","s":[{"i":"the-big-picture-a-good-fit-is-not-the-same-as-a","t":"The big picture: a good fit is not the same as a good prediction","p":[{"i":"the-big-picture-a-good-fit-is-not-the-same-as-a/p1","t":"1. <span class=\"tex\">R^2<\/span>: the share of variation explained","h":"1d564f41"},{"i":"the-big-picture-a-good-fit-is-not-the-same-as-a/p2","t":"2. <span class=\"tex\">R^2<\/span> never goes down when you add a predictor","h":"ee05675f"},{"i":"the-big-picture-a-good-fit-is-not-the-same-as-a/p3","t":"3. Adjusted <span class=\"tex\">R^2<\/span> charges for each coefficient","h":"4a3945a3"},{"i":"the-big-picture-a-good-fit-is-not-the-same-as-a/p4","t":"4. Overfitting","h":"7d06b7db"},{"i":"the-big-picture-a-good-fit-is-not-the-same-as-a/p5","t":"5. What the simulation shows","h":"fbdb3735"}]},{"i":"goal","t":"Goal","h":"5986c3da"},{"i":"formulas","t":"Formulas","h":"0fa4f508"},{"i":"example","t":"Example","h":"fec04a15"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"7eb12a3b"},{"i":"your-turn","t":"Your turn","h":"20b0621d"},{"i":"key-takeaways","t":"Key takeaways","h":"0c7b52c3"}]},{"k":"multicollinearity_and_vif","no":"14.6","t":"Multicollinearity and the VIF","f":"14-6-multicollinearity_and_vif","s":[{"i":"the-big-picture-two-predictors-telling-the-same","t":"The big picture: two predictors telling the same story","p":[{"i":"the-big-picture-two-predictors-telling-the-same/p1","t":"1. Separate slopes need separate information","h":"8fbfef36"},{"i":"the-big-picture-two-predictors-telling-the-same/p2","t":"2. The total is stable, the split is not","h":"9ac890c5"},{"i":"the-big-picture-two-predictors-telling-the-same/p3","t":"3. Perfect collinearity is the extreme case","h":"220dd278"},{"i":"the-big-picture-two-predictors-telling-the-same/p4","t":"4. Measuring it: the VIF","h":"23e999c9"},{"i":"the-big-picture-two-predictors-telling-the-same/p5","t":"5. What to do about it","h":"5a359e19"}]},{"i":"goal","t":"Goal","h":"92038e14"},{"i":"formulas","t":"Formulas","h":"ab97e320"},{"i":"example","t":"Example","h":"c74c824d"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"b706ccf7"},{"i":"your-turn","t":"Your turn","h":"320a397b"},{"i":"key-takeaways","t":"Key takeaways","h":"29061896"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

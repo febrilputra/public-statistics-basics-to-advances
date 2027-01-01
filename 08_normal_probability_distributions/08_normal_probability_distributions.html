@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Normal Probability Distributions | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/normal_probability_distributions">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 8 - Normal Probability Distributions</a> (Lessons 8.1-8.5) · <strong>Previous:</strong> <a href="../07_continuous_distributions/07_continuous_distributions.html#0.7">Short course 7</a> · <strong>Next:</strong> <a href="../09_confidence_intervals/09_confidence_intervals.html#0.9">Short course 9</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>The normal curve is described by its mean and standard deviation.</li>
+<li>A z-score converts any normal value to the standard one.</li>
+</ul>
+<p>It matters so much because of the central limit theorem:</p>
+<ul>
+<li>averages of many observations are approximately normal, with a spread that shrinks as <span class="tex">\sigma/\sqrt n</span>;</li>
+<li>this holds whatever the shape of the original data.</li>
+</ul>
+<p><img src="figures/empirical_rule.png" alt="Bell curve of test scores with the eight empirical-rule regions and the 68, 95 and 99.7 percent brackets" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. The standard normal distribution.</strong> Convert with</p>
+<p><span class="tex d">z = \frac{x - \mu}{\sigma}, \qquad x = \mu + z\sigma</span></p>
+<ul>
+<li>A z-table gives the left area.</li>
+<li>The empirical rule: about 68%, 95% and 99.7% lie within 1, 2 and 3 SDs.</li>
+</ul>
+<p><em>(Lesson 8.1)</em></p>
+<p><img src="figures/normal_distribution_z_scores.png" alt="Normal bell curve showing z-scores from -3 to 3 and corresponding values from mu minus 3 sigma to mu plus 3 sigma" loading="lazy"></p>
+<ul>
+<li>Each step of one <span class="tex">\sigma</span> in <span class="tex">x</span> is one step in <span class="tex">z</span>.</li>
+<li>The mean <span class="tex">\mu</span> sits at <span class="tex">z = 0</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Exact areas.</strong></p>
+<ul>
+<li>The precise values are 68.27, 95.45 and 99.73%: integrals of the normal PDF, computed with technology.</li>
+<li>Multiply a probability by the group size to get a count.</li>
+</ul>
+<p><em>(Lesson 8.2)</em></p>
+<p><img src="figures/normal_precise_and_tail.png" alt="Normal curve with precise empirical-rule percentages, the plus or minus 2 sigma area, and a zoom on the right tail" loading="lazy"></p>
+<ul>
+<li>Top: the more precise region percentages.</li>
+<li>Bottom right: integrating only up to 100 captures the orange part (0.00117) but misses the purple part beyond 100.</li>
+<li>Integrating to infinity gives the full 0.00135.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. The law of large numbers.</strong></p>
+<ul>
+<li>As the number of trials grows, the observed average gets closer to the true average.</li>
+<li>It says nothing about any single trial.</li>
+</ul>
+<p><em>(Lesson 8.3)</em></p>
+<p><img src="figures/law_of_large_numbers.png" alt="Running proportion of heads over 1,000 flips, and sample mean weights by sample size" loading="lazy"></p>
+<ul>
+<li>Left: three simulated runs of 1,000 coin flips. Each wanders early on, then all three close in on 0.5.</li>
+<li>Right: the sample mean weights from the lesson, which jump around for small samples and settle near 161-162 lb.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. The central limit theorem.</strong> Sample means are approximately normal for large <span class="tex">n</span> (often <span class="tex">n \ge 30</span>), with</p>
+<p><span class="tex d">\mu_{\bar x} = \mu, \qquad \sigma_{\bar x} = \frac{\sigma}{\sqrt n}</span></p>
+<p>Ask whether the question is about one value, a mean or a sum. <em>(Lesson 8.4)</em></p>
+<p><img src="figures/central_limit_theorem.png" alt="Histograms of simulated sample means from a uniform and an exponential population for n = 5 and n = 30" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. The standard error of the mean.</strong></p>
+<ul>
+<li>SE <span class="tex">= \text{SD}/\sqrt n</span>.</li>
+<li>The SD describes individual values.</li>
+<li>The SE describes sample means.</li>
+</ul>
+<p><em>(Lesson 8.5)</em></p>
+<p><img src="figures/standard_error.png" alt="Five ages with s and SE bars, and sampling distributions for n = 25 and n = 100" loading="lazy"></p>
+<ul>
+<li>Left: the SD describes how spread out the five ages are, while the SE describes how much the mean of five ages would vary.</li>
+<li>Right: going from n = 25 to n = 100 halves the SE, so the curve of sample means gets twice as narrow.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>z-score</td><td><span class="tex">z = (x - \mu)/\sigma</span></td></tr>
+<tr><td>empirical rule</td><td>68 / 95 / 99.7% within 1 / 2 / 3 SD</td></tr>
+<tr><td>mean of <span class="tex">\bar x</span></td><td><span class="tex">\mu</span></td></tr>
+<tr><td>standard error</td><td><span class="tex">\sigma/\sqrt n</span></td></tr>
+<tr><td>z for a mean</td><td><span class="tex">z = (\bar x - \mu)/(\sigma/\sqrt n)</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>IQ scores are normal with <span class="tex">\mu = 100</span>, <span class="tex">\sigma = 15</span>.</p>
+<ol>
+<li>What share score above 130?</li>
+<li>A sample of 25 people is taken. What is the chance their mean is above 106?</li>
+</ol>
+<p><strong>Answers:</strong></p>
+<p><strong>(1)</strong></p>
+<ul>
+<li><span class="tex">z = 2</span>: about 2.3%.</li>
+</ul>
+<p><strong>(2)</strong></p>
+<ul>
+<li>SE <span class="tex">= 15/5 = 3</span></li>
+<li><span class="tex">z = 6/3 = 2</span>: also about 2.3%.</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 9 turns the standard error around to build confidence intervals.</p>
+</section>
+</template>
+<template data-k="standard_normal_distributions">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=CjF_yQ2N638">Standard Normal Distribution Tables, Z Scores, Probability &amp; Empirical Rule</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/normal-probability-distributions.html">8 - Normal Probability Distributions</a></p>
+</blockquote>
+<section data-u="the-normal-distribution">
+<h2>The normal distribution</h2>
+<ul>
+<li>A <strong>bell-shaped</strong>, symmetric curve, written <span class="tex">X \sim N(\mu, \sigma)</span>: the first number is the <strong>mean</strong>, the second the <strong>standard deviation</strong>.</li>
+<li>The mean sits at the center. Each standard deviation away from it is one unit of <strong>z-score</strong>.</li>
+</ul>
+<p><img src="figures/normal_distribution_z_scores.png" alt="Normal bell curve showing z-scores from -3 to 3 and corresponding values from mu minus 3 sigma to mu plus 3 sigma" loading="lazy"></p>
+</section>
+<section data-u="key-formulas">
+<h2>Key formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Purpose</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>z-score of a value <span class="tex">x</span></td><td><span class="tex">z = \dfrac{x - \mu}{\sigma}</span></td></tr>
+<tr><td>Value <span class="tex">x</span> from a z-score</td><td><span class="tex">x = \mu + z\sigma</span></td></tr>
+<tr><td>PDF (for reference)</td><td><span class="tex">f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}</span></td></tr>
+</tbody></table></div>
+<p>You don't need the PDF to find probabilities in an intro course.</p>
+<p>Use z-tables (or calculus, see Lesson 8.2).</p>
+<ul>
+<li><strong>Positive <span class="tex">z</span></strong> → the value is <strong>above</strong> the mean. <strong>Negative <span class="tex">z</span></strong> → <strong>below</strong> the mean.</li>
+</ul>
+<p><strong>Where the z formula comes from.</strong> The z-score counts how many standard deviations <span class="tex">x</span> lies from the mean. Written as an equation:</p>
+<p><span class="tex d">x = \mu + z\,\sigma.</span></p>
+<p><em>Step 1. Take the mean away.</em> What is left is the distance from the mean:</p>
+<p><span class="tex d">x - \mu = z\,\sigma.</span></p>
+<p><em>Step 2. Divide by the standard deviation.</em> This counts how many times <span class="tex">\sigma</span> fits into the distance:</p>
+<p><span class="tex d">\boxed{z = \frac{x - \mu}{\sigma}}</span></p>
+<ul>
+<li>The units cancel. A z-score of 2 means "2 standard deviations above the mean" for grams, for years and for test points.</li>
+</ul>
+<p><strong>What "standard normal" means.</strong> Turn every value of <span class="tex">X</span> into its z-score.</p>
+<ul>
+<li>Taking <span class="tex">\mu</span> away moves the centre of the curve to 0. Dividing by <span class="tex">\sigma</span> changes the spread from <span class="tex">\sigma</span> to 1.</li>
+<li>The result is always the same curve, with mean 0 and standard deviation 1. It is called the <strong>standard normal distribution</strong>, <span class="tex">Z \sim N(0, 1)</span>.</li>
+<li>That is why one table is enough for every normal distribution. Lesson 8.2 shows with calculus that the areas do not change.</li>
+</ul>
+<p><strong>How to read the PDF.</strong> With <span class="tex">z = (x - \mu)/\sigma</span> the formula is a fixed number times <span class="tex">e^{-z^2/2}</span>, where <span class="tex">e \approx 2.718</span>.</p>
+<ul>
+<li>At the mean <span class="tex">z = 0</span> and <span class="tex">e^0 = 1</span>. This is the top of the curve.</li>
+<li><span class="tex">z</span> is squared, so <span class="tex">+z</span> and <span class="tex">-z</span> give the same height. The curve is symmetric.</li>
+<li>The height falls slowly at first and then fast: <span class="tex">e^{-1/2} \approx 0.607</span> of the top at <span class="tex">z = \pm1</span>, <span class="tex">e^{-2} \approx 0.135</span> at <span class="tex">z = \pm2</span>, and <span class="tex">e^{-9/2} \approx 0.011</span> at <span class="tex">z = \pm3</span>.</li>
+<li>The number in front, <span class="tex">\dfrac{1}{\sigma\sqrt{2\pi}} \approx \dfrac{0.399}{\sigma}</span>, is the height of the top. It is chosen so that the total area is 1 (Lesson 8.2). A bigger <span class="tex">\sigma</span> gives a lower and wider curve.</li>
+</ul>
+</section>
+<section data-u="the-empirical-rule-68-95-99-7">
+<h2>The empirical rule (68-95-99.7)</h2>
+<div class="wide"><table>
+<thead><tr><th>Within</th><th class="right">Percent of the data</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu \pm 1\sigma</span></td><td class="right">68%</td></tr>
+<tr><td><span class="tex">\mu \pm 2\sigma</span></td><td class="right">95%</td></tr>
+<tr><td><span class="tex">\mu \pm 3\sigma</span></td><td class="right">99.7%</td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tex">68/2 = 34\%</span></li>
+<li><span class="tex">(95 - 68)/2 = 13.5\%</span></li>
+<li><span class="tex">(99.7 - 95)/2 = 2.35\%</span></li>
+<li><span class="tex">(100 - 99.7)/2 = 0.15\%</span></li>
+</ul>
+<p><strong>What these four numbers are.</strong> They are the shares of the four strips on <strong>one</strong> side of the mean. We halve because both sides are equal.</p>
+<div class="wide"><table>
+<thead><tr><th>Strip on one side</th><th class="right">Share</th><th>How to get it</th></tr></thead>
+<tbody>
+<tr><td>from the mean to <span class="tex">1\sigma</span></td><td class="right">34%</td><td>half of the 68%</td></tr>
+<tr><td>from <span class="tex">1\sigma</span> to <span class="tex">2\sigma</span></td><td class="right">13.5%</td><td>take the inner 68% out of the 95%, then halve</td></tr>
+<tr><td>from <span class="tex">2\sigma</span> to <span class="tex">3\sigma</span></td><td class="right">2.35%</td><td>take the inner 95% out of the 99.7%, then halve</td></tr>
+<tr><td>beyond <span class="tex">3\sigma</span></td><td class="right">0.15%</td><td>what is left of the 100%, then halve</td></tr>
+</tbody></table></div>
+<p>Check: <span class="tex">34 + 13.5 + 2.35 + 0.15 = 50\%</span>, which is one half of the curve.</p>
+<p>The total area under the curve is 1 (100%).</p>
+</section>
+<section data-u="example-1-x-n-50-10">
+<h2>Example 1 - <span class="tex">X \sim N(50, 10)</span></h2>
+<p><strong>(a)</strong> <span class="tex">\mu = 50</span>, <span class="tex">\sigma = 10</span>.</p>
+<p><strong>(b) Which <span class="tex">x</span> has <span class="tex">z = 1.4</span>?</strong>
+<span class="tex d">x = \mu + z\sigma = 50 + 1.4(10) = 64</span></p>
+<p><strong>(c) What is the z-score of <span class="tex">x = 30</span>?</strong>
+<span class="tex d">z = \frac{x - \mu}{\sigma} = \frac{30 - 50}{10} = -2</span></p>
+<p><strong>(d)</strong></p>
+<ul>
+<li>Negative z-scores (like −2 for 30) are left of the mean.</li>
+<li>Positive ones (like 1.4 for 64) are right of it.</li>
+</ul>
+</section>
+<section data-u="example-2-empirical-rule-test-scores-74-8-2-000">
+<h2>Example 2 - empirical rule: test scores, <span class="tex">\mu = 74</span>, <span class="tex">\sigma = 8</span>, 2,000 students</h2>
+<p>Mark the axis: 50, 58, 66, <strong>74</strong>, 82, 90, 98 (from <span class="tex">-3\sigma</span> to <span class="tex">+3\sigma</span>).</p>
+<div class="wide"><table>
+<thead><tr><th>Question</th><th>Regions</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>(a) % below 58 (<span class="tex">&lt; \mu - 2\sigma</span>)</td><td>0.15 + 2.35</td><td><strong>2.5%</strong></td></tr>
+<tr><td>(b) P(66 &lt; X &lt; 82) (<span class="tex">\mu \pm 1\sigma</span>)</td><td>34 + 34</td><td><strong>68%</strong></td></tr>
+<tr><td>(c) <strong>How many</strong> scored at most 90?</td><td>everything below <span class="tex">+2\sigma</span> = 100 − (2.35 + 0.15) = 97.5%</td><td><span class="tex">0.975 \times 2000 =</span> <strong>1,950 students</strong></td></tr>
+<tr><td>(d) % at least 66</td><td>34 + 34 + 13.5 + 2.35 + 0.15</td><td><strong>84%</strong></td></tr>
+<tr><td>(e) <strong>How many</strong> scored more than 98?</td><td>0.15%</td><td><span class="tex">0.0015 \times 2000 =</span> <strong>3 students</strong></td></tr>
+</tbody></table></div>
+<p><img src="figures/empirical_rule.png" alt="Bell curve of test scores with the eight empirical-rule regions and the 68, 95 and 99.7 percent brackets" loading="lazy"></p>
+<p>The empirical rule on the test-score example (μ = 74, σ = 8).</p>
+<p>Each question in Example 2 adds up the regions it covers.</p>
+</section>
+<section data-u="using-z-tables">
+<h2>Using z-tables</h2>
+<p>When <span class="tex">z</span> is not a whole number, such as <span class="tex">z = 1.56</span>, the empirical rule can't be used.</p>
+<p>Use a <strong>standard normal (z) table</strong> instead.</p>
+<p><strong>A z-table gives the area to the LEFT of <span class="tex">z</span>.</strong></p>
+<ul>
+<li>Find the row for the first decimal (<strong>1.5</strong>) and the column for the second decimal (<strong>0.06</strong>): area = <strong>0.94062</strong>.</li>
+<li>For <span class="tex">z = -0.43</span>: row <strong>−0.4</strong>, column <strong>0.03</strong>, area = <strong>0.33360</strong> (33.36%).</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>To find</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">P(X &lt; x)</span></td><td>the table value directly</td></tr>
+<tr><td><span class="tex">P(X &gt; x)</span></td><td><span class="tex">1 - \text{table value}</span></td></tr>
+<tr><td><span class="tex">P(a &lt; X &lt; b)</span></td><td>table(<span class="tex">z_b</span>) − table(<span class="tex">z_a</span>)</td></tr>
+</tbody></table></div>
+<p><strong>Why these three rules work.</strong></p>
+<ul>
+<li><strong>Right area:</strong> left area + right area = 1, because the total area is 1. So right = 1 − left.</li>
+<li><strong>Area between:</strong> the area left of <span class="tex">b</span> also contains everything left of <span class="tex">a</span>. Take that part away.</li>
+<li><strong>Negative <span class="tex">z</span>:</strong> the curve is symmetric, so the area left of <span class="tex">-z</span> equals the area right of <span class="tex">+z</span>. If your table has only positive values, use</li>
+</ul>
+<p><span class="tex d">P(Z &lt; -z) = 1 - P(Z &lt; z).</span></p>
+<p>Check with <span class="tex">z = 0.43</span>: the table gives 0.66640, and <span class="tex">1 - 0.66640 = 0.33360</span>, the same as above.</p>
+<p><strong>Where 68, 95 and 99.7 come from.</strong> They are areas between two z-values, so the table gives them:</p>
+<p><span class="tex d">P(-1 &lt; Z &lt; 1) = 0.84134 - 0.15866 = 0.68268,</span></p>
+<p><span class="tex d">P(-2 &lt; Z &lt; 2) = 0.97725 - 0.02275 = 0.95450,</span></p>
+<p><span class="tex d">P(-3 &lt; Z &lt; 3) = 0.99865 - 0.00135 = 0.99730.</span></p>
+</section>
+<section data-u="example-3-iq-scores-100-15">
+<h2>Example 3 - IQ scores, <span class="tex">\mu = 100</span>, <span class="tex">\sigma = 15</span></h2>
+<p><strong>(a) P(IQ &lt; 80)</strong>
+<span class="tex d">z = \frac{x - \mu}{\sigma} = \frac{80 - 100}{15} = -1.33 \;\Rightarrow\; \text{area} = 0.09176 \approx 9.18\%</span></p>
+<p><strong>(b) P(IQ &gt; 136)</strong>
+<span class="tex d">z = \frac{x - \mu}{\sigma} = \frac{136 - 100}{15} = 2.40 \;\Rightarrow\; \text{left area} = 0.99180</span>
+<span class="tex d">P(X &gt; 136) = 1 - P(X &lt; 136) = 1 - 0.99180 = 0.0082 = 0.82\%</span>
+(The video says "eight point two" at one point; the correct value is 0.0082, which is <strong>0.82%</strong>.)</p>
+<p><strong>(c) P(95 &lt; IQ &lt; 110)</strong>
+<span class="tex d">z = \frac{x - \mu}{\sigma}</span></p>
+<p><span class="tex d">z_{110} = \frac{110 - 100}{15} = \frac{10}{15} \approx 0.67 \to 0.74857</span></p>
+<p><span class="tex d">z_{95} = \frac{95 - 100}{15} = \frac{-5}{15} \approx -0.33 \to 0.37070</span></p>
+<p><span class="tex d">P(95 &lt; X &lt; 110) = P(z &lt; 0.67) - P(z &lt; -0.33) = 0.74857 - 0.37070 = 0.37787 \approx 37.8\%</span></p>
+<p><strong>(d) IQ at the 90th percentile</strong> (work backwards from the area)</p>
+<ul>
+<li>The left area is 0.90.</li>
+<li>In the table, <span class="tex">z = 1.28</span> gives 0.89973 and <span class="tex">z = 1.29</span> gives 0.90147.</li>
+<li>0.89973 is closer to 0.90, so take <span class="tex">z = 1.28</span>.</li>
+</ul>
+<p><span class="tex d">x = \mu + z\sigma = 100 + 1.28(15) = 119.2</span></p>
+<p><strong>(e) Between which two IQs are the middle 30%?</strong></p>
+<p>The middle 30% leaves 15% on each side of the mean, so it runs from the <strong>35th</strong> to the <strong>65th</strong> percentile.</p>
+<p>(The mean is the 50th percentile, so the ends are <span class="tex">50 - 15 = 35</span> and <span class="tex">50 + 15 = 65</span>.)</p>
+<ul>
+<li>For an area of 0.65:
+<ul>
+<li><span class="tex">z = 0.38</span> gives 0.64803 and <span class="tex">z = 0.39</span> gives 0.65173.</li>
+<li>0.65 is about halfway, so <span class="tex">z \approx 0.385</span>.</li>
+</ul></li>
+<li>By symmetry, the 35th percentile is <span class="tex">z \approx -0.385</span>.</li>
+</ul>
+<p><span class="tex d">x = \mu + z\sigma</span></p>
+<p><span class="tex d">x_2 = 100 + 0.385(15) \approx 105.8</span></p>
+<p><span class="tex d">x_1 = 100 - 0.385(15) \approx 94.2</span></p>
+<p>The middle 30% of IQs lie between about <strong>94.2 and 105.8</strong>.</p>
+<p><img src="figures/normal_probability_examples.png" alt="Six normal curves shading the IQ questions and the tire approximation" loading="lazy"></p>
+<p>Each IQ question as a shaded area.</p>
+<ul>
+<li>A left area comes straight from the z-table.</li>
+<li>A right area is 1 minus it.</li>
+<li>A middle area is the difference of two left areas.</li>
+<li>For percentiles, start from the area and work back to x.</li>
+<li>In (f) the normal curve closely follows the exact binomial bars.</li>
+</ul>
+</section>
+<section data-u="example-4-normal-approximation-to-a-binomial-def">
+<h2>Example 4 - normal approximation to a binomial (defective tires)</h2>
+<p>2% of tires are defective, and a sample of <span class="tex">n = 500</span> is checked.</p>
+<p>So <span class="tex">p = 0.02</span>, <span class="tex">q = 0.98</span>.</p>
+<p><strong>Why may we use the normal curve?</strong> Each tire is defective or not, so the number of defective tires is binomial (Lesson 6.2). It is a sum of 500 small yes/no results, and sums of many independent results are close to a normal curve (Lesson 8.4).</p>
+<ul>
+<li>The usual check is that <span class="tex">np</span> and <span class="tex">nq</span> are both at least 10. Here <span class="tex">np = 10</span> and <span class="tex">nq = 490</span>, so it is just good enough.</li>
+<li>The formulas <span class="tex">\mu = np</span> and <span class="tex">\sigma = \sqrt{npq}</span> are those of the binomial distribution (Lesson 6.2).</li>
+</ul>
+<p><strong>(a) Mean and standard deviation</strong>
+<span class="tex d">\mu = np = 500(0.02) = 10</span></p>
+<p><span class="tex d">\sigma = \sqrt{npq} = \sqrt{500(0.02)(0.98)} = \sqrt{9.8} \approx 3.13</span></p>
+<p><strong>(b) P(fewer than 8 defective)</strong>
+<span class="tex d">z = \frac{x - \mu}{\sigma} = \frac{8 - 10}{3.13} \approx -0.64 \;\Rightarrow\; P \approx 0.2611 = 26.1\%</span></p>
+<p><strong>(c) P(more than 15 defective)</strong>
+<span class="tex d">z = \frac{x - \mu}{\sigma} = \frac{15 - 10}{3.13} \approx 1.60 \;\Rightarrow\; \text{left} = 0.9452</span></p>
+<p><span class="tex d">P = 1 - 0.9452 = 0.0548 = 5.48\%</span></p>
+<p><strong>(d) P(between 7 and 14 defective)</strong>
+<span class="tex d">z = \frac{x - \mu}{\sigma}</span></p>
+<p><span class="tex d">z_{14} = \frac{14 - 10}{3.13} \approx 1.28 \to 0.89973</span></p>
+<p><span class="tex d">z_7 = \frac{7 - 10}{3.13} \approx -0.96 \to 0.16853</span></p>
+<p><span class="tex d">P(7 &lt; X &lt; 14) = P(z &lt; 1.28) - P(z &lt; -0.96) = 0.89973 - 0.16853 = 0.7312 = 73.1\%</span></p>
+<blockquote>
+<p><strong>Note:</strong> the video uses the normal curve directly on the counts. Many textbooks add a <strong>continuity correction</strong> of ±0.5 (e.g. "fewer than 8" → <span class="tex">x &lt; 7.5</span>) when approximating a discrete binomial with the continuous normal, which gives slightly different, more accurate answers.</p>
+</blockquote>
+<p><strong>Where the 0.5 comes from.</strong> In a histogram the count 7 is a bar of width 1, from 6.5 to 7.5. "Fewer than 8" means the bars 0, 1, ..., 7, and the last of them ends at 7.5. So the normal area must also end at 7.5.</p>
+<p><strong>Part (b) with the correction.</strong> We start from the z-score:</p>
+<p><span class="tex d">z = \frac{x - \mu}{\sigma}.</span></p>
+<p><em>Step 1. Find the edge.</em> The bars 0 to 7 count, so <span class="tex">x = 7.5</span>.</p>
+<p><em>Step 2. Put in the numbers.</em></p>
+<p><span class="tex d">z = \frac{7.5 - 10}{3.13} \approx -0.80.</span></p>
+<p><em>Step 3. Look up the left area.</em></p>
+<p><span class="tex d">\boxed{P(X &lt; 8) \approx 0.2119}</span></p>
+<p>The exact binomial answer is 0.2175. So 0.2119 is much closer than the 0.2611 without the correction. The same for all three parts:</p>
+<div class="wide"><table>
+<thead><tr><th>Question</th><th>Counts</th><th>Edges</th><th><span class="tex">z</span></th><th class="right">With correction</th><th class="right">Exact</th><th class="right">Without</th></tr></thead>
+<tbody>
+<tr><td>(b) fewer than 8</td><td>0 to 7</td><td>below 7.5</td><td><span class="tex">-0.80</span></td><td class="right">0.2119</td><td class="right">0.2175</td><td class="right">0.2611</td></tr>
+<tr><td>(c) more than 15</td><td>16 and up</td><td>above 15.5</td><td>1.76</td><td class="right">0.0392</td><td class="right">0.0470</td><td class="right">0.0548</td></tr>
+<tr><td>(d) between 7 and 14</td><td>8 to 13</td><td>7.5 to 13.5</td><td><span class="tex">-0.80</span> and 1.12</td><td class="right">0.6567</td><td class="right">0.6492</td><td class="right">0.7312</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">z = (x - \mu)/\sigma</span> and <span class="tex">x = \mu + z\sigma</span>.</li>
+<li>Empirical rule: 68 / 95 / 99.7, which splits into 34 / 13.5 / 2.35 / 0.15 per region.</li>
+<li>A z-table gives the <strong>left</strong> area. Right area = 1 − left. Between = difference of two left areas.</li>
+<li>For percentiles, look up the <strong>area</strong> in the table to find <span class="tex">z</span>, then convert to <span class="tex">x</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="standard_normal_distribution_with_calculus">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=gHBL5Zau3NE">Normal Distribution &amp; Probability Problems</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/normal-probability-distributions.html">8 - Normal Probability Distributions</a></p>
+</blockquote>
+<section data-u="more-precise-empirical-rule-percentages">
+<h2>More precise empirical-rule percentages</h2>
+<p>The bell curve runs from <span class="tex">-\infty</span> to <span class="tex">+\infty</span> with total area 1 (100%).</p>
+<p>Each half is 50%.</p>
+<div class="wide"><table>
+<thead><tr><th>Within</th><th class="right">Percent</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu \pm 1\sigma</span></td><td class="right">68.27%</td></tr>
+<tr><td><span class="tex">\mu \pm 2\sigma</span></td><td class="right">95.45%</td></tr>
+<tr><td><span class="tex">\mu \pm 3\sigma</span></td><td class="right">99.73%</td></tr>
+</tbody></table></div>
+<p>Per region, using symmetry:</p>
+<pre><code> 0.135% | 2.14% | 13.59% | 34.13% | 34.13% | 13.59% | 2.14% | 0.135%
+     μ-3σ    μ-2σ     μ-σ        μ       μ+σ     μ+2σ    μ+3σ
+</code></pre>
+<ul>
+<li><span class="tex">68.27 / 2 \approx 34.13</span></li>
+<li><span class="tex">(95.45 - 68.27)/2 \approx 13.59</span></li>
+<li><span class="tex">(99.73 - 95.45)/2 = 2.14</span></li>
+<li><span class="tex">(100 - 99.73)/2 = 0.135</span></li>
+</ul>
+</section>
+<section data-u="the-exact-method-integrate-the-pdf">
+<h2>The exact method: integrate the PDF</h2>
+<p><span class="tex d">P(a &lt; X &lt; b) = \int_a^b \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}\, dx</span></p>
+<p>There is no simple antiderivative, so evaluate it with a <strong>graphing calculator</strong> or an online tool such as a definite-integral calculator (e.g. Wolfram|Alpha).</p>
+<p>(The antiderivative is the function whose slope is the PDF. For <span class="tex">e^{-x^2/2}</span> it exists, but it cannot be written with ordinary functions such as powers, <span class="tex">e^x</span> or <span class="tex">\sin x</span>. So the area is always found with numbers. A calculation by hand is shown below.)</p>
+<p><strong>Typing tips:</strong></p>
+<ul>
+<li>Put the whole exponent in parentheses.</li>
+<li>Include the negative sign.</li>
+</ul>
+<p>For <span class="tex">\mu = 75</span>, <span class="tex">\sigma = 7</span>:</p>
+<pre><code>e^(-((x-75)^2)/(2*7^2)) / (7*sqrt(2*pi))
+</code></pre>
+<p><strong>For "greater than" questions, the upper limit is <span class="tex">+\infty</span>, not the maximum score.</strong></p>
+<ul>
+<li>Integrating up to 100 underestimates the answer.</li>
+<li>Use a very large number (1,000; 100,000), or ∞ if the tool accepts it.</li>
+<li>Check that the result has stopped changing.</li>
+</ul>
+</section>
+<section data-u="where-the-formula-comes-from">
+<h2>Where the formula comes from</h2>
+
+<div class="pt" data-u="where-the-formula-comes-from/from-any-normal-curve-to-the-standard-on">
+<p><strong>From any normal curve to the standard one.</strong> We start from the integral above:</p>
+<p><span class="tex d">P(a &lt; X &lt; b) = \int_a^b \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}\, dx.</span></p>
+<p><em>Step 1. Substitute the z-score.</em> Give the bracket a new name:</p>
+<p><span class="tex d">z = \frac{x - \mu}{\sigma} \quad\Rightarrow\quad \frac{(x - \mu)^2}{2\sigma^2} = \frac{z^2}{2}.</span></p>
+<p><em>Step 2. Change <span class="tex">dx</span>.</em> The slope of <span class="tex">z</span> with respect to <span class="tex">x</span> is <span class="tex">1/\sigma</span>:</p>
+<p><span class="tex d">\frac{dz}{dx} = \frac{1}{\sigma} \quad\Rightarrow\quad dx = \sigma\,dz.</span></p>
+<p><em>Step 3. Change the limits.</em> When <span class="tex">x = a</span>, <span class="tex">z</span> has the value <span class="tex">z_a</span>, and the same for <span class="tex">b</span>:</p>
+<p><span class="tex d">z_a = \frac{a - \mu}{\sigma}, \qquad z_b = \frac{b - \mu}{\sigma}.</span></p>
+<p><em>Step 4. Put everything in.</em> The <span class="tex">\sigma</span> from <span class="tex">dx</span> cancels the <span class="tex">\sigma</span> in front:</p>
+<p><span class="tex d">\boxed{P(a &lt; X &lt; b) = \int_{z_a}^{z_b} \frac{1}{\sqrt{2\pi}}\, e^{-z^2/2}\, dz}</span></p>
+<ul>
+<li>There is no <span class="tex">\mu</span> and no <span class="tex">\sigma</span> left. The area depends only on the two z-scores.</li>
+<li>That is why the z-table of Lesson 8.1 works for every normal distribution.</li>
+</ul>
+</div>
+<div class="pt" data-u="where-the-formula-comes-from/why-the-total-area-is-1">
+<p><strong>Why the total area is 1.</strong> Call the area without the number in front <span class="tex">I</span>. We want its value:</p>
+<p><span class="tex d">I = \int_{-\infty}^{\infty} e^{-z^2/2}\, dz.</span></p>
+<p><em>Step 1. Multiply <span class="tex">I</span> by itself.</em> Use the letter <span class="tex">y</span> in the second copy. Exponents add:</p>
+<p><span class="tex d">I^2 = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{-(z^2 + y^2)/2}\, dz\, dy.</span></p>
+<p><em>Step 2. Use polar coordinates.</em> A point in the plane has a distance <span class="tex">r</span> from the centre and an angle <span class="tex">\theta</span>, with <span class="tex">z^2 + y^2 = r^2</span>. A small patch is <span class="tex">dr</span> long and <span class="tex">r\,d\theta</span> wide, so <span class="tex">dz\,dy</span> becomes <span class="tex">r\,dr\,d\theta</span>:</p>
+<p><span class="tex d">I^2 = \int_0^{2\pi}\int_0^{\infty} e^{-r^2/2}\, r\, dr\, d\theta.</span></p>
+<p><em>Step 3. Do the inner integral.</em> Put <span class="tex">u = r^2/2</span>, so <span class="tex">du = r\,dr</span>. The extra <span class="tex">r</span> is just what we need:</p>
+<p><span class="tex d">\int_0^{\infty} e^{-u}\, du = \big[-e^{-u}\big]_0^{\infty} = 0 - (-1) = 1.</span></p>
+<p><em>Step 4. Do the outer integral.</em></p>
+<p><span class="tex d">I^2 = \int_0^{2\pi} 1\, d\theta = 2\pi.</span></p>
+<p><em>Step 5. Take the square root.</em></p>
+<p><span class="tex d">\boxed{I = \sqrt{2\pi} \approx 2.5066}</span></p>
+<p>So <span class="tex">\dfrac{1}{\sqrt{2\pi}}</span> in front makes the total area 1. The extra <span class="tex">\dfrac1\sigma</span> makes up for <span class="tex">dx = \sigma\,dz</span>.</p>
+</div>
+<div class="pt" data-u="where-the-formula-comes-from/why-the-standard-deviation-is-1">
+<p><strong>Why the standard deviation is 1.</strong> The variance is the average squared distance from the mean. The mean of <span class="tex">Z</span> is 0, because the curve is the same on both sides of 0. So we need</p>
+<p><span class="tex d">\text{Var}(Z) = \int_{-\infty}^{\infty} z^2\, \frac{1}{\sqrt{2\pi}}\, e^{-z^2/2}\, dz.</span></p>
+<p><em>Step 1. Choose the parts.</em> Integration by parts says <span class="tex">\int u\,dv = uv - \int v\,du</span>. Split <span class="tex">z^2</span> into <span class="tex">z \cdot z</span> and take</p>
+<p><span class="tex d">u = z, \qquad dv = z\,e^{-z^2/2}\,dz.</span></p>
+<p><em>Step 2. Find <span class="tex">du</span> and <span class="tex">v</span>.</em> The slope of <span class="tex">-e^{-z^2/2}</span> is <span class="tex">z\,e^{-z^2/2}</span> (chain rule), so</p>
+<p><span class="tex d">du = dz, \qquad v = -e^{-z^2/2}.</span></p>
+<p><em>Step 3. Put them in.</em></p>
+<p><span class="tex d">\int_{-\infty}^{\infty} z^2 e^{-z^2/2}\,dz = \big[-z\,e^{-z^2/2}\big]_{-\infty}^{\infty} + \int_{-\infty}^{\infty} e^{-z^2/2}\,dz.</span></p>
+<p><em>Step 4. Work out both parts.</em> Far out, <span class="tex">e^{-z^2/2}</span> goes to 0 much faster than <span class="tex">z</span> grows, so the bracket is 0. The last integral is <span class="tex">\sqrt{2\pi}</span> from above:</p>
+<p><span class="tex d">\int_{-\infty}^{\infty} z^2 e^{-z^2/2}\,dz = 0 + \sqrt{2\pi}.</span></p>
+<p><em>Step 5. Divide by <span class="tex">\sqrt{2\pi}</span>.</em></p>
+<p><span class="tex d">\boxed{\text{Var}(Z) = 1}</span></p>
+<p>Then <span class="tex">X = \mu + \sigma Z</span> has mean <span class="tex">\mu</span> and standard deviation <span class="tex">\sigma</span>. So the two letters in the PDF really are the mean and the standard deviation.</p>
+</div>
+<div class="pt" data-u="where-the-formula-comes-from/where-you-can-see-on-the-curve">
+<p><strong>Where you can see <span class="tex">\sigma</span> on the curve.</strong> Write <span class="tex">\varphi(z)</span> for the standard curve <span class="tex">\frac{1}{\sqrt{2\pi}}e^{-z^2/2}</span> and take slopes with the chain rule and the product rule:</p>
+<p><span class="tex d">\varphi'(z) = -z\,\varphi(z), \qquad \varphi''(z) = (z^2 - 1)\,\varphi(z).</span></p>
+<ul>
+<li>The slope is 0 only at <span class="tex">z = 0</span>. That is the top, at the mean.</li>
+<li>The second slope is 0 at <span class="tex">z = \pm1</span>. There the curve changes from bending down to bending up (an <strong>inflection point</strong>).</li>
+<li>So <span class="tex">\mu - \sigma</span> and <span class="tex">\mu + \sigma</span> are the places where the bell is steepest.</li>
+</ul>
+<p><strong>The 34.13% by hand.</strong> We want the area from the mean to one standard deviation:</p>
+<p><span class="tex d">P(0 &lt; Z &lt; 1) = \frac{1}{\sqrt{2\pi}}\int_0^1 e^{-z^2/2}\,dz.</span></p>
+<p><em>Step 1. Replace the exponential by a series.</em> Use <span class="tex">e^u = 1 + u + \frac{u^2}{2} + \frac{u^3}{6} + \frac{u^4}{24} + \dots</span> with <span class="tex">u = -z^2/2</span>:</p>
+<p><span class="tex d">e^{-z^2/2} \approx 1 - \frac{z^2}{2} + \frac{z^4}{8} - \frac{z^6}{48} + \frac{z^8}{384}.</span></p>
+<p><em>Step 2. Integrate each term from 0 to 1.</em> The integral of <span class="tex">z^n</span> is <span class="tex">\frac{1}{n+1}</span> here:</p>
+<p><span class="tex d">\int_0^1 e^{-z^2/2}\,dz \approx 1 - \frac16 + \frac1{40} - \frac1{336} + \frac1{3456} \approx 0.85565.</span></p>
+<p><em>Step 3. Multiply by <span class="tex">1/\sqrt{2\pi}</span>.</em></p>
+<p><span class="tex d">P(0 &lt; Z &lt; 1) \approx 0.39894 \times 0.85565 \approx 0.3413.</span></p>
+<p><em>Step 4. Double it.</em> The left side is equal:</p>
+<p><span class="tex d">\boxed{P(-1 &lt; Z &lt; 1) \approx 0.6827}</span></p>
+<p>This is the 68.27% of the table. A calculator does the same kind of work with more terms.</p>
+</div>
+</section>
+<section data-u="example-physics-test-scores">
+<h2>Example - physics test scores</h2>
+<p>800 students; scores are normal with <span class="tex">\mu = 75</span>, <span class="tex">\sigma = 7</span>.</p>
+<p>Before each integral, turn the limits into z-scores. For 68 and 82:</p>
+<p><span class="tex d">z = \frac{68 - 75}{7} = -1, \qquad z = \frac{82 - 75}{7} = 1.</span></p>
+<p>In the same way 61 and 89 are <span class="tex">z = \pm2</span>, and 54 and 96 are <span class="tex">z = \pm3</span>. Whole z-scores mean that the percentages above can be used as a check.</p>
+<p>Axis marks: 54, 61, 68, <strong>75</strong>, 82, 89, 96 (from <span class="tex">-3\sigma</span> to <span class="tex">+3\sigma</span>).</p>
+<p><strong>(a) What percentage scored between 68 and 82?</strong> (<span class="tex">\pm 1\sigma</span>)</p>
+<ul>
+<li>Empirical rule: <span class="tex">34.134 + 34.134 = 68.27\%</span></li>
+<li>Integral from 68 to 82: <span class="tex">0.682689 \to</span> <strong>68.27%</strong> ✓</li>
+</ul>
+<p><strong>(b) About how many students scored between 61 and 89?</strong> (<span class="tex">\pm 2\sigma</span>)</p>
+<ul>
+<li>Empirical rule: <span class="tex">13.59 + 34.13 + 34.13 + 13.59 \approx 95.45\%</span></li>
+<li>Integral from 61 to 89: <span class="tex">0.954500</span></li>
+<li>Number of students: <span class="tex">0.9545 \times 800 \approx 763.6 \to</span> <strong>about 764 students</strong></li>
+</ul>
+<p><strong>(c) P(score between 54 and 75)</strong> (<span class="tex">-3\sigma</span> to the mean)</p>
+<ul>
+<li>Empirical rule: <span class="tex">2.14 + 13.59 + 34.13 \approx 49.87\%</span></li>
+<li>Integral from 54 to 75: <span class="tex">0.498650 \to</span> <strong>49.87%</strong></li>
+</ul>
+<p><strong>(d) About how many students scored 96 or more?</strong> (beyond <span class="tex">+3\sigma</span>)</p>
+<ul>
+<li>Empirical rule: <strong>0.135%</strong></li>
+<li>Integral from 96 to 100: 0.00117. This is <strong>too small</strong>, because the curve continues past 100 (think of extra credit).</li>
+<li>Integral from 96 to 1,000 (effectively ∞): <span class="tex">0.0013499 \approx 0.135\%</span> ✓</li>
+<li>Number of students: <span class="tex">0.0013499 \times 800 \approx 1.08 \to</span> <strong>about 1 student</strong></li>
+</ul>
+<p><img src="figures/normal_precise_and_tail.png" alt="Normal curve with precise empirical-rule percentages, the plus or minus 2 sigma area, and a zoom on the right tail" loading="lazy"></p>
+<ul>
+<li>Top: the more precise region percentages.</li>
+<li>Bottom right: integrating only up to 100 captures the orange part (0.00117) but misses the purple part beyond 100.</li>
+<li>Integrating to infinity gives the full 0.00135.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>More precise empirical-rule values: <strong>68.27 / 95.45 / 99.73</strong>, which split into 34.13 / 13.59 / 2.14 / 0.135 per region.</li>
+<li>The exact probability is the integral of the normal PDF between the limits. Use technology.</li>
+<li>For tails, integrate out to <strong>infinity</strong>, using a very large number if needed.</li>
+<li>To get a <strong>count</strong>, multiply the probability by the group size and round to a whole number.</li>
+</ul>
+</section>
+</template>
+<template data-k="law_of_large_numbers">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=ihTpK6dXSas">Law of Large Numbers</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/normal-probability-distributions.html">8 - Normal Probability Distributions</a></p>
+</blockquote>
+<section data-u="statement">
+<h2>Statement</h2>
+<blockquote>
+<p>If an experiment is repeated many times, the <strong>observed average</strong> (or observed proportion) gets <strong>closer and closer to the true, theoretical value</strong> as the number of trials increases.</p>
+</blockquote>
+<p>In symbols, with <span class="tex">x_1, x_2, \dots, x_n</span> for the results of <span class="tex">n</span> independent trials and <span class="tex">\mu</span> for the true mean:</p>
+<p><span class="tex d">\bar x_n = \frac{x_1 + x_2 + \dots + x_n}{n} \;\to\; \mu \quad \text{as } n \text{ grows}.</span></p>
+<p>A proportion is an average too. Write 1 for heads and 0 for tails: the average of the 1s and 0s is the share of heads.</p>
+</section>
+<section data-u="example-1-flipping-coins">
+<h2>Example 1 - flipping coins</h2>
+<p>The theoretical probability of heads is <span class="tex">P(H) = \tfrac12 = 0.5</span>.</p>
+<p>A few trials can stray far from 0.5, but many trials land close to it:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Number of flips</th><th class="right">Heads observed (example)</th><th class="right">Observed proportion</th></tr></thead>
+<tbody>
+<tr><td class="right">10</td><td class="right">4</td><td class="right">0.40</td></tr>
+<tr><td class="right">50</td><td class="right">26</td><td class="right">0.52</td></tr>
+<tr><td class="right">100</td><td class="right">49</td><td class="right">0.49</td></tr>
+<tr><td class="right">1,000</td><td class="right">497</td><td class="right">0.497</td></tr>
+</tbody></table></div>
+<p>As the number of flips grows, the observed proportion <strong>approaches 0.5</strong>.</p>
+<p><img src="figures/law_of_large_numbers.png" alt="Running proportion of heads over 1,000 flips, and sample mean weights by sample size" loading="lazy"></p>
+<ul>
+<li>Left: three simulated runs of 1,000 coin flips. Each wanders early on, then all three close in on 0.5.</li>
+<li>Right: the sample mean weights from the lesson, which jump around for small samples and settle near 161-162 lb.</li>
+</ul>
+<p><strong>Why does it happen?</strong> One result can be far from <span class="tex">\mu</span>, but in an average high and low results partly cancel. Lesson 8.4 shows that the typical distance between <span class="tex">\bar x_n</span> and <span class="tex">\mu</span>, the <strong>standard error</strong>, is</p>
+<p><span class="tex d">\text{SE} = \frac{\sigma}{\sqrt n}.</span></p>
+<ul>
+<li><span class="tex">\sigma</span> is the standard deviation of one result. It stays the same, but <span class="tex">\sqrt n</span> grows, so the typical distance shrinks to 0.</li>
+<li>For a fair coin with 1 and 0, each result is 0.5 away from the mean 0.5, so <span class="tex">\sigma = 0.5</span>.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th class="right">Flips <span class="tex">n</span></th><th class="right">Typical distance <span class="tex">0.5/\sqrt n</span></th><th class="right">Distance in the table above</th></tr></thead>
+<tbody>
+<tr><td class="right">10</td><td class="right">0.158</td><td class="right"><span class="tex">0.40 - 0.5 = -0.10</span></td></tr>
+<tr><td class="right">50</td><td class="right">0.071</td><td class="right"><span class="tex">0.52 - 0.5 = +0.02</span></td></tr>
+<tr><td class="right">100</td><td class="right">0.050</td><td class="right"><span class="tex">0.49 - 0.5 = -0.01</span></td></tr>
+<tr><td class="right">1,000</td><td class="right">0.016</td><td class="right"><span class="tex">0.497 - 0.5 = -0.003</span></td></tr>
+</tbody></table></div>
+<p><strong>A short proof.</strong> Chebyshev's theorem (Lesson 9.6) holds for every distribution. It says that at most <span class="tex">1/k^2</span> of the values lie <span class="tex">k</span> or more standard deviations from the mean. For the average <span class="tex">\bar X</span> of <span class="tex">n</span> trials the standard deviation is the SE, so</p>
+<p><span class="tex d">P\big(\lvert\bar X - \mu\rvert \ge k\,\text{SE}\big) \le \frac{1}{k^2}, \qquad \text{SE} = \frac{\sigma}{\sqrt n}.</span></p>
+<p><em>Step 1. Choose a small distance.</em> Call it <span class="tex">d</span>, for example 0.05, and write it as <span class="tex">k</span> standard errors:</p>
+<p><span class="tex d">d = k\,\frac{\sigma}{\sqrt n} \quad\Rightarrow\quad k = \frac{d\sqrt n}{\sigma}.</span></p>
+<p><em>Step 2. Put this <span class="tex">k</span> in.</em> Squaring and turning the fraction over gives</p>
+<p><span class="tex d">P\big(\lvert\bar X - \mu\rvert \ge d\big) \le \frac{\sigma^2}{n\,d^2}.</span></p>
+<p><em>Step 3. Let <span class="tex">n</span> grow.</em> <span class="tex">\sigma</span> and <span class="tex">d</span> are fixed, and <span class="tex">n</span> is in the denominator:</p>
+<p><span class="tex d">\boxed{P\big(\lvert\bar X - \mu\rvert \ge d\big) \to 0}</span></p>
+<ul>
+<li>In words: name any small distance you like. With enough trials, the chance that the average is further away than that goes to 0.</li>
+<li>Fair coin, <span class="tex">d = 0.05</span>: the limit is <span class="tex">\dfrac{0.25}{n \times 0.0025} = \dfrac{100}{n}</span>. So for <span class="tex">n = 1{,}000</span> the chance is at most 0.1, and for <span class="tex">n = 10{,}000</span> at most 0.01. The true chances are even smaller.</li>
+</ul>
+<p><strong>The share settles, the count does not.</strong> After 10 flips the table is 1 head away from the expected 5. After 1,000 flips it is 3 heads away from the expected 500.</p>
+<ul>
+<li>The typical gap in the <strong>count</strong> is <span class="tex">\sigma\sqrt n</span>, which grows: about 1.6 heads for <span class="tex">n = 10</span> and about 16 heads for <span class="tex">n = 1{,}000</span>.</li>
+<li>The gap in the <strong>share</strong> is that number divided by <span class="tex">n</span>, which shrinks.</li>
+</ul>
+<p><strong>The coin does not pay back.</strong> Suppose the first 10 flips are all heads. From then on the coin gives heads half of the time, as always:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Flips in total</th><th class="right">Heads</th><th class="right">Share</th></tr></thead>
+<tbody>
+<tr><td class="right">10</td><td class="right">10</td><td class="right">1.000</td></tr>
+<tr><td class="right">100</td><td class="right"><span class="tex">10 + 45 = 55</span></td><td class="right">0.550</td></tr>
+<tr><td class="right">1,000</td><td class="right"><span class="tex">10 + 495 = 505</span></td><td class="right">0.505</td></tr>
+<tr><td class="right">10,000</td><td class="right"><span class="tex">10 + 4{,}995 = 5{,}005</span></td><td class="right">0.5005</td></tr>
+</tbody></table></div>
+<p>The 10 extra heads are never taken back. They only matter less and less, because <span class="tex">n</span> gets so big.</p>
+</section>
+<section data-u="example-2-estimating-an-average-weight">
+<h2>Example 2 - estimating an average weight</h2>
+<p>A town has 20,000 residents.</p>
+<p>Instead of weighing everyone, take samples of increasing size:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Sample size <span class="tex">n</span></th><th class="right">Sample mean weight (example)</th></tr></thead>
+<tbody>
+<tr><td class="right">5</td><td class="right">160 lb</td></tr>
+<tr><td class="right">10</td><td class="right">154 lb</td></tr>
+<tr><td class="right">50</td><td class="right">163 lb</td></tr>
+<tr><td class="right">100</td><td class="right">161 lb</td></tr>
+<tr><td class="right">200</td><td class="right">162 lb</td></tr>
+<tr><td class="right">500</td><td class="right">161.5 lb</td></tr>
+<tr><td class="right">1,000</td><td class="right">161.8 lb</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Small samples</strong> jump around, because one unusually heavy (230 lb) or light (110 lb) person has a big effect.</li>
+<li><strong>Large samples</strong> settle down. Here they converge to about <strong>161-162 lb</strong>, which estimates the population mean.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>More trials or a bigger sample → the observed average gets closer to the true average.</li>
+<li>This is why large samples give reliable estimates of population <strong>parameters</strong>.</li>
+<li>The law says nothing about any single trial. Even after many heads in a row, the next flip is still 50/50.</li>
+</ul>
+</section>
+</template>
+<template data-k="the_central_limit_theorem">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=4YLtvNeRIrg">Central Limit Theorem - Sampling Distribution of Sample Means</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/normal-probability-distributions.html">8 - Normal Probability Distributions</a></p>
+</blockquote>
+<section data-u="the-idea">
+<h2>The idea</h2>
+<ol>
+<li>Take many samples of size <span class="tex">n</span> from a population.</li>
+<li>Compute the mean <span class="tex">\bar x</span> of each sample.</li>
+<li>Plot all those sample means in a histogram.</li>
+</ol>
+<p>That histogram is the <strong>sampling distribution of the sample means</strong>, and it is <strong>approximately normal</strong>:</p>
+<div class="wide"><table>
+<thead><tr><th>Population shape</th><th>Sampling distribution of <span class="tex">\bar x</span></th></tr></thead>
+<tbody>
+<tr><td>Normal</td><td>Normal for <strong>any</strong> <span class="tex">n</span></td></tr>
+<tr><td>Anything else (uniform, exponential, skewed, irregular, ...)</td><td>Approximately normal when <span class="tex">n</span> is large enough. <strong><span class="tex">n \ge 30</span></strong> is the usual rule of thumb</td></tr>
+</tbody></table></div>
+<p><em>Example:</em></p>
+<ul>
+<li>In a town of 100,000, take repeated samples of 30 people and record each sample's mean age (41.8, 39.6, 40.5, ...).</li>
+<li>Those means form a bell curve even if individual ages do not.</li>
+</ul>
+<p><img src="figures/central_limit_theorem.png" alt="Histograms of simulated sample means from a uniform and an exponential population for n = 5 and n = 30" loading="lazy"></p>
+<ul>
+<li>Neither population is normal, yet the sample means pile up into a bell shape.</li>
+<li>With n = 30 they match the normal curve N(μ, σ/√n) closely, even for the skewed exponential population, where n = 5 is still visibly lopsided.</li>
+</ul>
+</section>
+<section data-u="symbols">
+<h2>Symbols</h2>
+<div class="wide"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu</span></td><td>Population mean</td></tr>
+<tr><td><span class="tex">\sigma</span></td><td>Population standard deviation</td></tr>
+<tr><td><span class="tex">\bar x</span></td><td>Mean of <strong>one</strong> sample</td></tr>
+<tr><td><span class="tex">s</span></td><td>Standard deviation of <strong>one</strong> sample</td></tr>
+<tr><td><span class="tex">\mu_{\bar x}</span></td><td>Mean of the <strong>sampling distribution</strong>: <span class="tex">\mu_{\bar x} = \mu</span></td></tr>
+<tr><td><span class="tex">\sigma_{\bar x}</span></td><td>SD of the sampling distribution, the <strong>standard error</strong>: <span class="tex">\sigma_{\bar x} = \dfrac{\sigma}{\sqrt n}</span></td></tr>
+<tr><td><span class="tex">n</span></td><td>Sample size</td></tr>
+</tbody></table></div>
+<p><strong>Law of large numbers link:</strong></p>
+<ul>
+<li>As <span class="tex">n</span> grows, <span class="tex">\bar x</span> gets closer to <span class="tex">\mu</span>.</li>
+<li>For example, mean ages from samples of 10, 50, 100 and 1,000 people might be 32, 38.5, 35.3 and 36.1, approaching the true 36.</li>
+</ul>
+</section>
+<section data-u="where-x-and-x-n-come-from">
+<h2>Where <span class="tex">\mu_{\bar x} = \mu</span> and <span class="tex">\sigma_{\bar x} = \sigma/\sqrt n</span> come from</h2>
+<p>We need three rules (Lesson 18.3). <span class="tex">E</span> is the mean of a random quantity, and <span class="tex">\text{Var}</span> is its variance, the standard deviation squared.</p>
+<ul>
+<li><strong>Means add:</strong> <span class="tex">E(X + Y) = E(X) + E(Y)</span>.</li>
+<li><strong>Variances add, if the values are independent:</strong> <span class="tex">\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)</span>. Independent means that one value tells you nothing about the other.</li>
+<li><strong>A constant factor:</strong> <span class="tex">E(cX) = c\,E(X)</span> and <span class="tex">\text{Var}(cX) = c^2\,\text{Var}(X)</span>. The factor is squared because a variance is made of squared distances.</li>
+</ul>
+<p><strong>The sum of many values.</strong> Each value has mean <span class="tex">\mu</span> and variance <span class="tex">\sigma^2</span>. We start from the sum:</p>
+<p><span class="tex d">\sum X = X_1 + X_2 + \dots + X_n.</span></p>
+<p><em>Step 1. Add the means.</em> There are <span class="tex">n</span> of them, all equal to <span class="tex">\mu</span>:</p>
+<p><span class="tex d">E\Big(\sum X\Big) = \mu + \mu + \dots + \mu = n\mu.</span></p>
+<p><em>Step 2. Add the variances.</em> There are <span class="tex">n</span> of them, all equal to <span class="tex">\sigma^2</span>:</p>
+<p><span class="tex d">\text{Var}\Big(\sum X\Big) = \sigma^2 + \sigma^2 + \dots + \sigma^2 = n\sigma^2.</span></p>
+<p><em>Step 3. Take the square root.</em> This gives the standard deviation of the sum:</p>
+<p><span class="tex d">\boxed{\sigma_{\text{sum}} = \sqrt{n\sigma^2} = \sqrt n\,\sigma}</span></p>
+<p><strong>The mean of many values.</strong> The mean is the sum divided by <span class="tex">n</span>, so the constant factor is <span class="tex">c = 1/n</span>:</p>
+<p><span class="tex d">\bar X = \frac{1}{n}\sum X.</span></p>
+<p><em>Step 1. Find its mean.</em></p>
+<p><span class="tex d">\mu_{\bar x} = \frac1n \cdot n\mu = \mu.</span></p>
+<p><em>Step 2. Find its variance.</em> The factor is squared:</p>
+<p><span class="tex d">\text{Var}(\bar X) = \frac{1}{n^2} \cdot n\sigma^2 = \frac{\sigma^2}{n}.</span></p>
+<p><em>Step 3. Take the square root.</em></p>
+<p><span class="tex d">\boxed{\sigma_{\bar x} = \frac{\sigma}{\sqrt n}}</span></p>
+<ul>
+<li>With <span class="tex">\sigma = 6</span> and <span class="tex">n = 9</span>: the sum has SD <span class="tex">\sqrt9 \times 6 = 18</span>, not <span class="tex">9 \times 6 = 54</span>, because high and low values partly cancel. The mean has SD <span class="tex">6/\sqrt9 = 2</span>.</li>
+<li>These two results are true for <strong>every</strong> population shape. Only the <strong>bell shape</strong> needs the central limit theorem.</li>
+</ul>
+<p><strong>Why a bell shape?</strong> The full proof is beyond this course. The idea is counting: a middle result can be made in many ways, an extreme result in only a few. See it with dice. One die is flat, but look at the sums:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Dice</th><th>Number of ways for each sum, from the smallest to the largest</th><th>Shape</th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td>1, 1, 1, 1, 1, 1</td><td>flat</td></tr>
+<tr><td class="right">2</td><td>1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1</td><td>triangle</td></tr>
+<tr><td class="right">3</td><td>1, 3, 6, 10, 15, 21, 25, 27, 27, 25, 21, 15, 10, 6, 3, 1</td><td>already a bell</td></tr>
+</tbody></table></div>
+<ul>
+<li>With 2 dice, the sum 7 has 6 ways (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), but the sum 12 has only one (6+6).</li>
+<li>The mean is the sum divided by <span class="tex">n</span>, so it has the same shape.</li>
+</ul>
+</section>
+<section data-u="larger-n-narrower-curve">
+<h2>Larger <span class="tex">n</span> → narrower curve</h2>
+<p><span class="tex d">\sigma_{\bar x} = \frac{\sigma}{\sqrt n}</span></p>
+<ul>
+<li><span class="tex">n</span> is in the denominator, so <strong>a larger sample gives a smaller standard error</strong>.</li>
+<li>The sampling distribution becomes <strong>taller and narrower</strong>: <span class="tex">n = 50</span> is narrower than <span class="tex">n = 30</span>, which is narrower than <span class="tex">n = 10</span>.</li>
+</ul>
+</section>
+<section data-u="z-scores-individuals-vs-means-vs-sums">
+<h2>z-scores: individuals vs means vs sums</h2>
+<div class="wide"><table>
+<thead><tr><th>Question about...</th><th>Distribution</th><th>z-score</th></tr></thead>
+<tbody>
+<tr><td><strong>One</strong> value <span class="tex">x</span></td><td><span class="tex">X \sim N(\mu, \sigma)</span></td><td><span class="tex">z = \dfrac{x - \mu}{\sigma}</span></td></tr>
+<tr><td>The <strong>mean</strong> of <span class="tex">n</span> values</td><td><span class="tex">\bar X \sim N\!\left(\mu, \dfrac{\sigma}{\sqrt n}\right)</span></td><td><span class="tex">z = \dfrac{\bar x - \mu}{\sigma/\sqrt n}</span></td></tr>
+<tr><td>The <strong>sum</strong> of <span class="tex">n</span> values</td><td><span class="tex">\sum X \sim N\!\left(n\mu, \sqrt n\,\sigma\right)</span></td><td><span class="tex">z = \dfrac{\sum x - n\mu}{\sqrt n\,\sigma}</span></td></tr>
+</tbody></table></div>
+<ul>
+<li>Then use the z-table (left area); right area = 1 − left area.</li>
+<li>To go from a percentile back to a value: <span class="tex">\bar x = \mu + z\,\dfrac{\sigma}{\sqrt n}</span>.</li>
+</ul>
+<p><strong>All three rows are the same rule:</strong> (value − its mean) ÷ its standard deviation. Only the mean and the standard deviation change. The percentile formula is the second row solved for <span class="tex">\bar x</span>: multiply by <span class="tex">\sigma/\sqrt n</span>, then add <span class="tex">\mu</span>.</p>
+<p><strong>The mean and the sum give the same z.</strong> Start from the z-score of the sum:</p>
+<p><span class="tex d">z = \frac{\sum x - n\mu}{\sqrt n\,\sigma}.</span></p>
+<p><em>Step 1. Divide the top by <span class="tex">n</span>.</em> Use <span class="tex">\sum x / n = \bar x</span>:</p>
+<p><span class="tex d">\frac{\sum x - n\mu}{n} = \bar x - \mu.</span></p>
+<p><em>Step 2. Divide the bottom by <span class="tex">n</span> too.</em> Use <span class="tex">\sqrt n / n = 1/\sqrt n</span>:</p>
+<p><span class="tex d">\frac{\sqrt n\,\sigma}{n} = \frac{\sigma}{\sqrt n}.</span></p>
+<p><em>Step 3. Put them together.</em> This is the z-score of the mean:</p>
+<p><span class="tex d">\boxed{z = \frac{\bar x - \mu}{\sigma/\sqrt n}}</span></p>
+<p>So a question about a total can always be turned into a question about a mean.</p>
+<h3>Reminders from earlier lessons</h3>
+<p>The uniform distribution is in Lesson 7.3 and the exponential distribution in Lesson 7.4.</p>
+<ul>
+<li><strong>Uniform</strong> <span class="tex">U(a, b)</span>: <span class="tex">f(x) = \tfrac{1}{b-a}</span>, <span class="tex">\mu = \tfrac{a+b}{2}</span>, <span class="tex">\sigma = \tfrac{b-a}{\sqrt{12}}</span>, probability = base × height.</li>
+<li><strong>Exponential</strong>: <span class="tex">f(x) = \lambda e^{-\lambda x}</span>, <span class="tex">\lambda = 1/\mu</span>, <strong><span class="tex">\sigma = \mu</span></strong>, <span class="tex">P(X &lt; x) = 1 - e^{-\lambda x}</span>.</li>
+</ul>
+</section>
+<section data-u="example-1-entrance-exam-scores-normal-74-6-8">
+<h2>Example 1 - entrance exam scores: normal, <span class="tex">\mu = 74</span>, <span class="tex">\sigma = 6.8</span></h2>
+<p><strong>(a) One student scores below 65</strong> (<span class="tex">n = 1</span>, so use the population distribution)
+<span class="tex d">z = \frac{x - \mu}{\sigma} = \frac{65 - 74}{6.8} \approx -1.32 \;\Rightarrow\; P = 0.09342 \approx 9.34\%</span></p>
+<p><strong>(b) The mean of 50 students is above 75</strong>
+<span class="tex d">\sigma_{\bar x} = \frac{\sigma}{\sqrt n} = \frac{6.8}{\sqrt{50}} \approx 0.9617</span></p>
+<p><span class="tex d">z = \frac{\bar x - \mu}{\sigma_{\bar x}} = \frac{75 - 74}{0.9617} \approx 1.04</span></p>
+<p><span class="tex d">P(\bar X &gt; 75) = 1 - P(z &lt; 1.04) = 1 - 0.85083 = 0.14917 \approx 14.9\%</span></p>
+<p><strong>(c) Distribution of the mean of 50 scores</strong>
+<span class="tex d">\bar X \sim N(74,\; 0.9617)</span></p>
+<p><strong>(d) 80th percentile of the mean score</strong>
+A left area of 0.80 gives <span class="tex">z \approx 0.84</span> (table value 0.79955):
+<span class="tex d">\bar x = \mu + z\,\sigma_{\bar x} = 74 + 0.84(0.9617) \approx 74.81</span></p>
+<p><img src="figures/one_value_vs_sample_mean.png" alt="Wide normal curve for one score next to a narrow curve for the mean of 50 scores" loading="lazy"></p>
+<p>Example 1 on a shared axis.</p>
+<ul>
+<li>A question about one student uses σ = 6.8.</li>
+<li>A question about the mean of 50 students uses the much smaller standard error 6.8/√50 ≈ 0.96.</li>
+</ul>
+</section>
+<section data-u="example-2-carbs-in-a-snack-bar-uniform-from-21-g">
+<h2>Example 2 - carbs in a snack bar: uniform from 21 g to 29 g, <span class="tex">n = 100</span></h2>
+<p><strong>(a) One bar</strong>
+<span class="tex d">X \sim U(21, 29)</span></p>
+<p><span class="tex d">\mu = \frac{a + b}{2} = \frac{21 + 29}{2} = 25</span></p>
+<p><span class="tex d">\sigma = \frac{b - a}{\sqrt{12}} = \frac{29 - 21}{\sqrt{12}} \approx 2.3094</span></p>
+<p><strong>(b) Mean of 100 bars.</strong> By the CLT (<span class="tex">n \ge 30</span>) it is <strong>normal</strong>, even though one bar is uniform:
+<span class="tex d">\bar X \sim N\!\left(\mu,\; \frac{\sigma}{\sqrt n}\right) = N\!\left(25,\; \frac{2.3094}{\sqrt{100}}\right) = N(25,\; 0.23094)</span></p>
+<p><strong>(c) One bar has 24-26 g</strong> (uniform, so base × height)
+<span class="tex d">P(24 &lt; X &lt; 26) = \text{width} \times \frac{1}{b - a} = (26 - 24) \times \frac18 = 0.25</span></p>
+<p><strong>(d) The mean of 100 bars is between 24.9 g and 25.1 g</strong> (normal)
+<span class="tex d">z = \frac{\bar x - \mu}{\sigma_{\bar x}} = \frac{25 \pm 0.1 - 25}{0.23094} = \frac{\pm 0.1}{0.23094} \approx \pm 0.43 \;\Rightarrow\; P = 0.66640 - 0.33360 = 0.3328</span></p>
+<p><strong>(e) Distribution of the total carbs in 100 bars</strong>
+<span class="tex d">\sum X \sim N\big(n\mu,\; \sqrt n\,\sigma\big) = N\big(100 \cdot 25,\; 10 \cdot 2.3094\big) = N(2500,\; 23.094)</span></p>
+<p><strong>(f) The total is more than 2,540 g</strong>
+<span class="tex d">z = \frac{\sum x - n\mu}{\sqrt n\,\sigma} = \frac{2540 - 2500}{23.094} \approx 1.73 \;\Rightarrow\; P = 1 - 0.95818 = 0.04182 \approx 4.2\%</span></p>
+</section>
+<section data-u="example-3-car-lifetimes-exponential-with-mean-7">
+<h2>Example 3 - car lifetimes: exponential with mean 7 years, <span class="tex">n = 40</span> cars</h2>
+<p><strong>(a) Rate and SD (one car)</strong>
+<span class="tex d">\lambda = \frac17 \text{ per year}</span></p>
+<p><span class="tex d">\sigma = \mu = 7 \text{ years}</span></p>
+<p><strong>(b) Distribution of the mean lifetime of 40 cars</strong> (CLT: normal)
+<span class="tex d">\sigma_{\bar x} = \frac{\sigma}{\sqrt n} = \frac{7}{\sqrt{40}} \approx 1.1068</span></p>
+<p><span class="tex d">\bar X \sim N(7,\; 1.1068)</span></p>
+<p><strong>(c) P(sample mean &lt; 6.5 years)</strong>
+<span class="tex d">z = \frac{\bar x - \mu}{\sigma_{\bar x}} = \frac{6.5 - 7}{1.1068} \approx -0.45 \;\Rightarrow\; P = 0.32636 \approx 32.6\%</span></p>
+<p>(The exact value, without the CLT, is 34.1%. The exponential distribution is very lopsided, so at <span class="tex">n = 40</span> the bell curve is good but not perfect. That is what "approximately normal" means.)</p>
+<p><strong>(d) IQR of the sample mean</strong></p>
+<ul>
+<li><span class="tex">Q_1</span> (left area 0.25): the table gives <span class="tex">z = -0.67 \to 0.2514</span> and <span class="tex">z = -0.68 \to 0.2483</span>, so use <span class="tex">z \approx -0.675</span>. (0.25 lies about halfway between the two areas, so take the average of the two z-values.)
+<span class="tex d">Q_1 = 7 - 0.675(1.1068) \approx 6.253</span></li>
+<li><span class="tex">Q_3</span> (left area 0.75): <span class="tex">z \approx +0.675</span>
+<span class="tex d">Q_3 = 7 + 0.675(1.1068) \approx 7.747</span></li>
+<li><span class="tex d">\text{IQR} = 7.747 - 6.253 \approx 1.494 \text{ years}</span></li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Sample means are approximately <strong>normal</strong> for <span class="tex">n \ge 30</span>, whatever the population's shape (exactly normal if the population is normal).</li>
+<li><span class="tex">\mu_{\bar x} = \mu</span> and <span class="tex">\sigma_{\bar x} = \sigma/\sqrt n</span>, so a bigger <span class="tex">n</span> gives a smaller spread.</li>
+<li>Decide whether the question is about <strong>one</strong> value (use <span class="tex">\sigma</span> and the population's own shape), a <strong>mean</strong> (use <span class="tex">\sigma/\sqrt n</span>, normal), or a <strong>sum</strong> (use <span class="tex">n\mu</span> and <span class="tex">\sqrt n\,\sigma</span>, normal).</li>
+</ul>
+</section>
+</template>
+<template data-k="the_standard_error_of_the_mean">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=UuHqq09nTAk">Standard Error of the Mean</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/normal-probability-distributions.html">8 - Normal Probability Distributions</a></p>
+</blockquote>
+<section data-u="formula">
+<h2>Formula</h2>
+<p>The <strong>standard error of the mean (SE)</strong> is the standard deviation of the sampling distribution of <span class="tex">\bar x</span>.</p>
+<p>It measures how much sample means vary from sample to sample.</p>
+<div class="wide"><table>
+<thead><tr><th>You know</th><th>Standard error</th></tr></thead>
+<tbody>
+<tr><td>The <strong>sample</strong> SD <span class="tex">s</span></td><td><span class="tex">\text{SE} = \dfrac{s}{\sqrt n}</span></td></tr>
+<tr><td>The <strong>population</strong> SD <span class="tex">\sigma</span></td><td><span class="tex">\sigma_{\bar x} = \dfrac{\sigma}{\sqrt n}</span></td></tr>
+</tbody></table></div>
+<ul>
+<li>Lesson 8.4 derives <span class="tex">\sigma/\sqrt n</span>: the variance of a mean of <span class="tex">n</span> independent values is <span class="tex">\sigma^2/n</span>, and the standard deviation is the square root of that.</li>
+<li>In practice <span class="tex">\sigma</span> is almost never known. The sample SD <span class="tex">s</span> is our best estimate of it, so we put <span class="tex">s</span> in its place. The result is an <strong>estimated</strong> standard error.</li>
+</ul>
+</section>
+<section data-u="example-1-from-sample-data">
+<h2>Example 1 - from sample data</h2>
+<p>The ages of 5 randomly selected college students are 18, 21, 19, 20, 26.</p>
+<p><strong>(a) Sample standard deviation</strong></p>
+<p>Mean: <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{104}{5} = 20.8</span></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">x - 20.8</span></th><th class="right">squared</th></tr></thead>
+<tbody>
+<tr><td class="right">18</td><td class="right">−2.8</td><td class="right">7.84</td></tr>
+<tr><td class="right">21</td><td class="right">0.2</td><td class="right">0.04</td></tr>
+<tr><td class="right">19</td><td class="right">−1.8</td><td class="right">3.24</td></tr>
+<tr><td class="right">20</td><td class="right">−0.8</td><td class="right">0.64</td></tr>
+<tr><td class="right">26</td><td class="right">5.2</td><td class="right">27.04</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"></td><td class="right"><strong>38.80</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}} = \sqrt{\frac{38.8}{5 - 1}} = \sqrt{9.7} \approx 3.114</span></p>
+<p><strong>(b) Standard error</strong>
+<span class="tex d">\text{SE} = \frac{s}{\sqrt n} = \frac{3.114}{\sqrt5} \approx 1.393</span></p>
+<p><strong>What it tells you:</strong> if you asked 5 other students, and 5 others again, the mean age would typically move by about 1.4 years. One single age typically lies about 3.1 years from the mean.</p>
+</section>
+<section data-u="example-2-from-the-population-sd">
+<h2>Example 2 - from the population SD</h2>
+<p>At a university, student ages have mean 20.5 and <strong>population</strong> SD <span class="tex">\sigma = 0.8</span>.</p>
+<p><strong>(a) Samples of <span class="tex">n = 25</span></strong>
+<span class="tex d">\sigma_{\bar x} = \frac{\sigma}{\sqrt n} = \frac{0.8}{\sqrt{25}} = \frac{0.8}{5} = 0.16</span></p>
+<p><strong>(b) Samples of <span class="tex">n = 100</span></strong>
+<span class="tex d">\sigma_{\bar x} = \frac{\sigma}{\sqrt n} = \frac{0.8}{\sqrt{100}} = \frac{0.8}{10} = 0.08</span></p>
+<p><strong>Quadrupling <span class="tex">n</span> halves the standard error</strong>, because <span class="tex">\sqrt 4 = 2</span>.</p>
+<p>For any <span class="tex">n</span>:</p>
+<p><span class="tex d">\frac{\sigma}{\sqrt{4n}} = \frac{\sigma}{\sqrt4\,\sqrt n} = \frac12 \cdot \frac{\sigma}{\sqrt n}.</span></p>
+</section>
+<section data-u="check-it-on-a-tiny-population">
+<h2>Check it on a tiny population</h2>
+<p>The formula is easy to test when the population is so small that we can list <strong>every</strong> sample. Take the population 2, 4, 6. Its mean is <span class="tex">\mu = 4</span> and its variance is</p>
+<p><span class="tex d">\sigma^2 = \frac{(2 - 4)^2 + (4 - 4)^2 + (6 - 4)^2}{3} = \frac83 \approx 2.667, \qquad \sigma \approx 1.633.</span></p>
+<p>Draw <span class="tex">n = 2</span> values, one after the other, and put the first one back before the second draw. There are <span class="tex">3 \times 3 = 9</span> equally likely samples. Their means are</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">second 2</th><th class="right">second 4</th><th class="right">second 6</th></tr></thead>
+<tbody>
+<tr><td><strong>first 2</strong></td><td class="right">2</td><td class="right">3</td><td class="right">4</td></tr>
+<tr><td><strong>first 4</strong></td><td class="right">3</td><td class="right">4</td><td class="right">5</td></tr>
+<tr><td><strong>first 6</strong></td><td class="right">4</td><td class="right">5</td><td class="right">6</td></tr>
+</tbody></table></div>
+<p><strong>Nine samples from 2, 4, 6.</strong> The formula predicts the spread of these nine means:</p>
+<p><span class="tex d">\sigma_{\bar x} = \frac{\sigma}{\sqrt n} = \frac{1.633}{\sqrt2} \approx 1.155.</span></p>
+<p><em>Step 1. Find the mean of the nine means.</em> It equals <span class="tex">\mu</span>:</p>
+<p><span class="tex d">\mu_{\bar x} = \frac{2 + 3 + 4 + 3 + 4 + 5 + 4 + 5 + 6}{9} = \frac{36}{9} = 4.</span></p>
+<p><em>Step 2. Add the squared distances from 4.</em> The mean 2 and the mean 6 give 4 each, the two 3s and the two 5s give 1 each, the three 4s give 0:</p>
+<p><span class="tex d">4 + 4 + 1 + 1 + 1 + 1 + 0 + 0 + 0 = 12.</span></p>
+<p><em>Step 3. Divide by 9 and take the square root.</em></p>
+<p><span class="tex d">\boxed{\sigma_{\bar x} = \sqrt{\frac{12}{9}} \approx 1.155}</span></p>
+<p>This is exactly what the formula predicts.</p>
+<p><strong>Why <span class="tex">s</span> divides by <span class="tex">n - 1</span>.</strong> The same nine samples show it. For a sample of two values <span class="tex">a</span> and <span class="tex">b</span>, dividing by <span class="tex">n - 1 = 1</span> gives <span class="tex">s^2 = \dfrac{(a - b)^2}{2}</span> (each value lies <span class="tex">\frac{a - b}{2}</span> from the mean, and two such squares add up to this).</p>
+<div class="wide"><table>
+<thead><tr><th>Sample</th><th class="right"><span class="tex">s^2</span> with <span class="tex">n - 1</span></th><th class="right">how many samples</th></tr></thead>
+<tbody>
+<tr><td>both values equal</td><td class="right">0</td><td class="right">3</td></tr>
+<tr><td>values 2 apart</td><td class="right">2</td><td class="right">4</td></tr>
+<tr><td>values 4 apart</td><td class="right">8</td><td class="right">2</td></tr>
+</tbody></table></div>
+<ul>
+<li>The average is <span class="tex">\dfrac{3(0) + 4(2) + 2(8)}{9} = \dfrac{24}{9} = 2.667</span>, exactly the true <span class="tex">\sigma^2</span>.</li>
+<li>Dividing by <span class="tex">n = 2</span> would give half of that, 1.333, which is too small.</li>
+<li>Reason: <span class="tex">\bar x</span> is computed from the same sample, so it always sits in the middle of the sample. The distances to <span class="tex">\bar x</span> are a little smaller than the distances to the true <span class="tex">\mu</span>. Dividing by <span class="tex">n - 1</span> corrects for this.</li>
+</ul>
+</section>
+<section data-u="what-it-looks-like">
+<h2>What it looks like</h2>
+<p>Plot the means of many samples to get the <strong>sampling distribution of the mean</strong>, a bell curve centered at <span class="tex">\mu</span>.</p>
+<ul>
+<li><p>With <span class="tex">n = 25</span> it is wider and shorter.</p></li>
+<li><p>With <span class="tex">n = 50</span> (or 100) it is <strong>narrower and taller</strong>.</p></li>
+<li><p>A smaller SE means the sample means cluster more tightly around <span class="tex">\mu</span>.</p></li>
+<li><p>So any one sample mean is a <strong>more accurate</strong> estimate.</p></li>
+</ul>
+<p><img src="figures/standard_error.png" alt="Five ages with s and SE bars, and sampling distributions for n = 25 and n = 100" loading="lazy"></p>
+<ul>
+<li>Left: the SD describes how spread out the five ages are, while the SE describes how much the mean of five ages would vary.</li>
+<li>Right: going from n = 25 to n = 100 halves the SE, so the curve of sample means gets twice as narrow.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>SE = SD ÷ <span class="tex">\sqrt n</span>. Use <span class="tex">s</span> from a sample or <span class="tex">\sigma</span> from the population.</li>
+<li>The SD describes spread among <strong>individual values</strong>. The SE describes spread among <strong>sample means</strong>.</li>
+<li>SE ∝ <span class="tex">1/\sqrt n</span>: a larger sample gives a smaller SE and a more precise estimate.</li>
+<li>(The sign ∝ means "is proportional to": the SE is a fixed number times <span class="tex">1/\sqrt n</span>.)</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions","play":true,"short":[{"k":"s/normal_probability_distributions","no":"0.8","t":"Normal Probability Distributions","f":"0-8-normal_probability_distributions","s":[{"i":"the-one-idea","t":"The one idea","h":"9a3d7dd1"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. The standard normal distribution","h":"ae947b1a"},{"i":"the-fundamental-concepts/p2","t":"2. Exact areas","h":"6453d49d"},{"i":"the-fundamental-concepts/p3","t":"3. The law of large numbers","h":"13c7752d"},{"i":"the-fundamental-concepts/p4","t":"4. The central limit theorem","h":"dfedf846"},{"i":"the-fundamental-concepts/p5","t":"5. The standard error of the mean","h":"4d986e4f"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"63955160"},{"i":"quick-check","t":"Quick check","h":"4be6c307"},{"i":"where-it-leads","t":"Where it leads","h":"fcf5c327"}]}],"detailed":[{"k":"standard_normal_distributions","no":"8.1","t":"Standard Normal Distributions","f":"8-1-standard_normal_distributions","s":[{"i":"the-normal-distribution","t":"The normal distribution","h":"b349d80a"},{"i":"key-formulas","t":"Key formulas","h":"dca2d4af"},{"i":"the-empirical-rule-68-95-99-7","t":"The empirical rule (68-95-99.7)","h":"31ce727f"},{"i":"example-1-x-n-50-10","t":"Example 1 - <span class=\"tex\">X \\sim N(50, 10)<\/span>","h":"51187832"},{"i":"example-2-empirical-rule-test-scores-74-8-2-000","t":"Example 2 - empirical rule: test scores, <span class=\"tex\">\\mu = 74<\/span>, <span class=\"tex\">\\sigma = 8<\/span>, 2,000 students","h":"e3e1856e"},{"i":"using-z-tables","t":"Using z-tables","h":"87a29032"},{"i":"example-3-iq-scores-100-15","t":"Example 3 - IQ scores, <span class=\"tex\">\\mu = 100<\/span>, <span class=\"tex\">\\sigma = 15<\/span>","h":"b6aeb797"},{"i":"example-4-normal-approximation-to-a-binomial-def","t":"Example 4 - normal approximation to a binomial (defective tires)","h":"45b1ad34"},{"i":"key-takeaways","t":"Key takeaways","h":"9db6b8cd"}]},{"k":"standard_normal_distribution_with_calculus","no":"8.2","t":"Standard Normal Distribution with Calculus","f":"8-2-standard_normal_distribution_with_calculus","s":[{"i":"more-precise-empirical-rule-percentages","t":"More precise empirical-rule percentages","h":"913e3a81"},{"i":"the-exact-method-integrate-the-pdf","t":"The exact method: integrate the PDF","h":"f4c9a71c"},{"i":"where-the-formula-comes-from","t":"Where the formula comes from","p":[{"i":"where-the-formula-comes-from/from-any-normal-curve-to-the-standard-on","t":"From any normal curve to the standard one","h":"468f79c5"},{"i":"where-the-formula-comes-from/why-the-total-area-is-1","t":"Why the total area is 1","h":"e69c26da"},{"i":"where-the-formula-comes-from/why-the-standard-deviation-is-1","t":"Why the standard deviation is 1","h":"fd8c741e"},{"i":"where-the-formula-comes-from/where-you-can-see-on-the-curve","t":"Where you can see <span class=\"tex\">\\sigma<\/span> on the curve","h":"de63e6b8"}]},{"i":"example-physics-test-scores","t":"Example - physics test scores","h":"35c42a76"},{"i":"key-takeaways","t":"Key takeaways","h":"517f21c4"}]},{"k":"law_of_large_numbers","no":"8.3","t":"Law of Large Numbers","f":"8-3-law_of_large_numbers","s":[{"i":"statement","t":"Statement","h":"36ac130f"},{"i":"example-1-flipping-coins","t":"Example 1 - flipping coins","h":"e78df284"},{"i":"example-2-estimating-an-average-weight","t":"Example 2 - estimating an average weight","h":"f74cfc70"},{"i":"key-takeaways","t":"Key takeaways","h":"67dd7116"}]},{"k":"the_central_limit_theorem","no":"8.4","t":"The Central Limit Theorem","f":"8-4-the_central_limit_theorem","s":[{"i":"the-idea","t":"The idea","h":"6e4458df"},{"i":"symbols","t":"Symbols","h":"2fa406b2"},{"i":"where-x-and-x-n-come-from","t":"Where <span class=\"tex\">\\mu_{\\bar x} = \\mu<\/span> and <span class=\"tex\">\\sigma_{\\bar x} = \\sigma/\\sqrt n<\/span> come from","h":"cc0d179e"},{"i":"larger-n-narrower-curve","t":"Larger <span class=\"tex\">n<\/span> → narrower curve","h":"fa294679"},{"i":"z-scores-individuals-vs-means-vs-sums","t":"z-scores: individuals vs means vs sums","h":"f0773bd7"},{"i":"example-1-entrance-exam-scores-normal-74-6-8","t":"Example 1 - entrance exam scores: normal, <span class=\"tex\">\\mu = 74<\/span>, <span class=\"tex\">\\sigma = 6.8<\/span>","h":"bf5b60b8"},{"i":"example-2-carbs-in-a-snack-bar-uniform-from-21-g","t":"Example 2 - carbs in a snack bar: uniform from 21 g to 29 g, <span class=\"tex\">n = 100<\/span>","h":"b4ef93bb"},{"i":"example-3-car-lifetimes-exponential-with-mean-7","t":"Example 3 - car lifetimes: exponential with mean 7 years, <span class=\"tex\">n = 40<\/span> cars","h":"3853d1bc"},{"i":"key-takeaways","t":"Key takeaways","h":"c57551d2"}]},{"k":"the_standard_error_of_the_mean","no":"8.5","t":"The Standard Error of the Mean","f":"8-5-the_standard_error_of_the_mean","s":[{"i":"formula","t":"Formula","h":"e7d9ac64"},{"i":"example-1-from-sample-data","t":"Example 1 - from sample data","h":"d8906883"},{"i":"example-2-from-the-population-sd","t":"Example 2 - from the population SD","h":"904b15b0"},{"i":"check-it-on-a-tiny-population","t":"Check it on a tiny population","h":"a8b6419c"},{"i":"what-it-looks-like","t":"What it looks like","h":"6bca3ae4"},{"i":"key-takeaways","t":"Key takeaways","h":"0ea2351a"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

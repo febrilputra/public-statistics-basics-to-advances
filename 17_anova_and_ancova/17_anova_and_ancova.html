@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. ANOVA and ANCOVA | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/anova_and_ancova">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 17 - ANOVA and ANCOVA</a> (Lessons 17.1-17.5) · <strong>Previous:</strong> <a href="../16_p_value_pitfalls/16_p_value_pitfalls.html#0.16">Short course 16</a> · <strong>Next:</strong> <a href="../18_prerequisites/18_prerequisites.html#0.18">Short course 18</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>To compare several group means at once, split the total variation into a part between groups and a part within groups.</li>
+<li>If the groups really differ, the between part is large compared with the within part, and their ratio <span class="tex">F</span> is large.</li>
+<li>ANCOVA adds a numerical covariate to remove noise and compare groups at the same covariate value.</li>
+</ul>
+<p><img src="figures/anova_sum_of_squares.png" alt="Three panels of the same 12 completion times for layouts A, B and C. Left: red sticks from each point to the grand mean 7, SS_T = 38. Middle: red bars from each group mean (5, 7, 9) to the grand mean, SS_B = 32. Right: red sticks from each point to its own group mean, SS_W = 6. An equals sign and a plus sign between the panels show 38 = 32 + 6" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. One-way ANOVA.</strong></p>
+<p><span class="tex">{\color{#0072B2}H_0}</span>: all group means are equal.</p>
+<p>The sums of squares add up, <span class="tex">SS_T = SS_B + SS_W</span>, and</p>
+<p><span class="tex d">F = \frac{MS_B}{MS_W} = \frac{SS_B/(g - 1)}{SS_W/(n_T - g)}</span></p>
+<ul>
+<li><span class="tex">F \approx 1</span> under <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>With two groups <span class="tex">F = t^2</span>.</li>
+</ul>
+<p><em>(Lesson 17.1)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. The ANOVA table and effect size.</strong></p>
+<ul>
+<li>SS, df, MS = SS/df and <span class="tex">F</span>; right-tailed.</li>
+<li>Report an effect size, <span class="tex">\eta^2 = SS_B/SS_T</span> (or the less biased <span class="tex">\omega^2</span>), and the group means in real units.</li>
+</ul>
+<p><em>(Lesson 17.2)</em></p>
+<p><img src="figures/anova_f_test.png" alt="Left: the ANOVA table for the three layouts: between SS 32, df 2, MS 16; within SS 6, df 9, MS 0.667; total SS 38, df 11; F = 16/0.667 = 24; below it η² = 32/38 = 0.842 and ω² = 0.793. Right: the F distribution with 2 and 9 degrees of freedom, the critical value 4.26 dashed, and the observed F = 24 far to the right with p = 0.000247" loading="lazy"></p>
+<ul>
+<li>The observed F = 24 lies far beyond the critical value 4.26, deep in the right tail of F(2, 9).</li>
+<li>The p-value is about 0.00025.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Post-hoc comparisons.</strong></p>
+<ul>
+<li>A significant <span class="tex">F</span> says some mean differs, not which.</li>
+<li><span class="tex">g</span> groups give <span class="tex">g(g - 1)/2</span> pairs.</li>
+<li>Tukey's HSD or Holm control the error rate across them.</li>
+</ul>
+<p><em>(Lesson 17.3)</em></p>
+<p><img src="figures/pairwise_comparisons.png" alt="Left: dot plot of the three layouts with group means 5, 7 and 9. Right: for B − A, C − A and C − B, a blue Tukey 95% interval and a grey unadjusted interval; Tukey intervals [0.39, 3.61], [2.39, 5.61] and [0.39, 3.61] are wider than the unadjusted [0.69, 3.31], [2.69, 5.31] and [0.69, 3.31]; all intervals lie to the right of the red zero line" loading="lazy"></p>
+<ul>
+<li>Tukey's intervals (blue) are wider than unadjusted ones (grey), because they hold <strong>together</strong> with 95% confidence.</li>
+<li>Every interval still misses 0, so all three layouts differ from each other.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. ANCOVA.</strong></p>
+<ul>
+<li>Add a covariate: <span class="tex">\hat y = b_0 + b_1x + \tau z</span>.</li>
+<li><span class="tex">\tau</span> is the group difference at the same covariate value.</li>
+<li>A covariate that predicts the outcome shrinks the noise and raises power.</li>
+</ul>
+<p><em>(Lesson 17.4)</em></p>
+<p><img src="figures/ancova_adjustment.png" alt="Three panels. A: drying times for methods A and B ignoring moisture, means 10 and 7, with lots of scatter; B − A = −3, p = 0.19, 95% CI [−7.84, 1.84]. B: drying time against initial moisture with two parallel fitted lines, A: ŷ = 10 + 2x and B: ŷ = 7 + 2x, a gap τ = −3, residuals small; B − A = −3, p = 0.003, 95% CI [−4.60, −1.40]. C: sum of squared errors 88 for a method-only model, 30.5 for moisture only, and 8 for moisture plus method" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. ANCOVA assumptions.</strong></p>
+<ul>
+<li>Check parallel slopes (no strong interaction).</li>
+<li>Make sure the groups overlap on the covariate.</li>
+<li>Adjust only for covariates measured before treatment.</li>
+</ul>
+<p><em>(Lesson 17.5)</em></p>
+<p><img src="figures/ancova_assumptions.png" alt="Three panels. A: two non-parallel lines, A: 12 + 0.5x and B: 10 + 0.8x; the B − A gap is −2.0 at x = 0, 0 at x = 6.67 and +1.0 at x = 10. B: method A batches all at low moisture and method B batches all at high moisture, with a shaded empty band around 20% labelled &quot;no data here: comparison at x = 20 is extrapolation&quot;. C: a diagram where method and baseline moisture both point to drying time (green: adjust for baseline moisture), and method points to moisture after 1 hour which points to drying time (red: don&#x27;t adjust for it)" loading="lazy"></p>
+<ul>
+<li>A: with an interaction, method B is faster at low x (less time), the same at <span class="tex">x = 6.67</span>, and slower at high x.</li>
+<li>B: with no overlap, an "adjusted" comparison is pure extrapolation.</li>
+<li>C: adjust for baseline variables, not for variables on the path from treatment to outcome.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>sums of squares</td><td><span class="tex">SS_T = SS_B + SS_W</span></td></tr>
+<tr><td>mean squares</td><td><span class="tex">MS_B = SS_B/(g - 1)</span>, <span class="tex">MS_W = SS_W/(n_T - g)</span></td></tr>
+<tr><td>F statistic</td><td><span class="tex">F = MS_B/MS_W</span>, df <span class="tex">(g - 1, n_T - g)</span></td></tr>
+<tr><td>effect size</td><td><span class="tex">\eta^2 = SS_B/SS_T</span></td></tr>
+<tr><td>pairs</td><td><span class="tex">g(g - 1)/2</span></td></tr>
+<tr><td>ANCOVA</td><td><span class="tex">\hat y = b_0 + b_1x + \tau z</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>Three groups, 15 observations in total, <span class="tex">SS_B = 40</span> and <span class="tex">SS_W = 60</span>.</p>
+<p>Find <span class="tex">F</span> and <span class="tex">\eta^2</span>.</p>
+<p>Is it significant at 5% (<span class="tex">F_{0.05}(2, 12) = 3.89</span>)?</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li><span class="tex">MS_B = 20</span></li>
+<li><span class="tex">MS_W = 60/12 = 5</span></li>
+<li><span class="tex">F = 4.0 &gt; 3.89</span>: significant.</li>
+<li><span class="tex">\eta^2 = 40/100 = 0.40</span></li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 18 collects the maths and Python behind the advanced chapters.</p>
+</section>
+</template>
+<template data-k="one_way_anova_and_sums_of_squares">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 11 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 17 - ANOVA and ANCOVA</p>
+</blockquote>
+<section data-u="the-big-picture-comparing-more-than-two-means-at">
+<h2>The big picture: comparing more than two means at once</h2>
+<ul>
+<li>Lesson 11.1 compared <strong>two</strong> means with a t-test.</li>
+<li>With three or more groups, we could run a t-test for every pair, but Chapter 16 showed that many tests mean many chances for a false positive.</li>
+<li><strong>ANOVA</strong> (ANalysis Of VAriance) asks one joint question first.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Question</th><th>Tool</th><th>Lesson</th></tr></thead>
+<tbody>
+<tr><td>Are all the group means equal?</td><td>sums of squares and the F statistic</td><td>17.1 (this one)</td></tr>
+<tr><td>How do I fill in and read the ANOVA table?</td><td>ANOVA table, η², ω²</td><td>17.2</td></tr>
+<tr><td>Which groups differ?</td><td>pairwise comparisons, Tukey, Holm</td><td>17.3</td></tr>
+<tr><td>How do I compare groups fairly when a measured variable differs?</td><td>ANCOVA</td><td>17.4</td></tr>
+<tr><td>When can I trust an adjusted comparison?</td><td>interaction, overlap, covariate choice</td><td>17.5</td></tr>
+</tbody></table></div>
+<div class="pt" data-u="the-big-picture-comparing-more-than-two-means-at/p1">
+<p><strong>1. One joint null hypothesis.</strong> For <span class="tex">g</span> groups with population means <span class="tex">\mu_1, \dots, \mu_g</span>:</p>
+<p><span class="tex d">{\color{#0072B2}H_0}: \mu_1 = \mu_2 = \dots = \mu_g \qquad {\color{#D55E00}H_a}: \text{at least one mean is different}</span></p>
+<p><span class="tex">{\color{#D55E00}H_a}</span> does <strong>not</strong> say that every mean differs, or which one is biggest.</p>
+</div>
+<div class="pt" data-u="the-big-picture-comparing-more-than-two-means-at/p2">
+<p><strong>2. Why "analysis of variance" compares means.</strong> Split the variation of all observations into two parts:</p>
+<ul>
+<li><strong>Between groups</strong>: how far the group means are from the overall (grand) mean. If the population means really differ, this part is big.</li>
+<li><strong>Within groups</strong>: how far observations are from their own group's mean. This is just noise, and it's there whether or not <span class="tex">{\color{#0072B2}H_0}</span> is true.</li>
+</ul>
+<p><span class="tex d">\underbrace{\sum\sum (y_{ij} - \bar y)^2}_{SS_T \text{ (total)}} = \underbrace{\sum n_j(\bar y_j - \bar y)^2}_{SS_B \text{ (between)}} + \underbrace{\sum\sum (y_{ij} - \bar y_j)^2}_{SS_W \text{ (within)}}</span></p>
+<p>How to read the symbols:</p>
+<ul>
+<li><span class="tex">y_{ij}</span> is observation number <span class="tex">i</span> in group <span class="tex">j</span>.</li>
+<li><span class="tex">\bar y_j</span> is the mean of group <span class="tex">j</span>. <span class="tex">\bar y</span> without a letter is the grand mean of all observations.</li>
+<li>The two signs <span class="tex">\sum\sum</span> mean: add over the observations inside each group, then add over the groups.</li>
+<li><span class="tex">SS_B</span> has the factor <span class="tex">n_j</span> because each of the <span class="tex">n_j</span> observations in group <span class="tex">j</span> counts the same distance <span class="tex">\bar y_j - \bar y</span>.</li>
+</ul>
+<p><img src="figures/anova_sum_of_squares.png" alt="Three panels of the same 12 completion times for layouts A, B and C. Left: red sticks from each point to the grand mean 7, SS_T = 38. Middle: red bars from each group mean (5, 7, 9) to the grand mean, SS_B = 32. Right: red sticks from each point to its own group mean, SS_W = 6. An equals sign and a plus sign between the panels show 38 = 32 + 6" loading="lazy"></p>
+<ul>
+<li>The total scatter around the grand mean (left) splits exactly into the scatter <strong>of the group means</strong> (middle) plus the scatter <strong>inside the groups</strong> (right).</li>
+<li>Here most of the variation, 32 of 38, comes from differences between the layouts.</li>
+</ul>
+<p><strong>Why the split is exact.</strong> Take one group <span class="tex">j</span>. We start from the distance of one observation to the grand mean:</p>
+<p><span class="tex d">y_{ij} - \bar y.</span></p>
+<p><em>Step 1. Go through the group mean.</em> Subtract <span class="tex">\bar y_j</span> and add it again, so nothing changes:</p>
+<p><span class="tex d">y_{ij} - \bar y = (y_{ij} - \bar y_j) + (\bar y_j - \bar y).</span></p>
+<p><em>Step 2. Square, with <span class="tex">(a + b)^2 = a^2 + 2ab + b^2</span>, and add over the group.</em> The bracket <span class="tex">\bar y_j - \bar y</span> is the same for every <span class="tex">i</span>, so it can stand in front of the sums:</p>
+<p><span class="tex d">\sum_i (y_{ij} - \bar y)^2 = \sum_i (y_{ij} - \bar y_j)^2 + 2(\bar y_j - \bar y)\sum_i (y_{ij} - \bar y_j) + n_j(\bar y_j - \bar y)^2.</span></p>
+<p><em>Step 3. Remove the middle term.</em> Deviations from a group's own mean add to 0 (Lesson 18.1):</p>
+<p><span class="tex d">\sum_i (y_{ij} - \bar y)^2 = \sum_i (y_{ij} - \bar y_j)^2 + n_j(\bar y_j - \bar y)^2.</span></p>
+<p><em>Step 4. Add over all groups.</em> The three sums are the three sums of squares:</p>
+<p><span class="tex d">\boxed{SS_T = SS_W + SS_B}</span></p>
+<p>Check with layout A (times 4, 5, 6, 5, mean 5, grand mean 7): <span class="tex">9 + 4 + 1 + 4 = 18</span> on the left, and <span class="tex">2 + 4(5 - 7)^2 = 2 + 16 = 18</span> on the right ✓.</p>
+</div>
+<div class="pt" data-u="the-big-picture-comparing-more-than-two-means-at/p3">
+<p><strong>3. The F statistic.</strong> Turn each sum of squares into a variance estimate (a <strong>mean square</strong>) by dividing by its degrees of freedom:</p>
+<p><span class="tex d">MS_B = \frac{SS_B}{g - 1}, \qquad MS_W = \frac{SS_W}{n_T - g}, \qquad F = \frac{MS_B}{MS_W}</span></p>
+<ul>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is true, both mean squares estimate the same noise variance, so <span class="tex">F \approx 1</span>.</li>
+<li>If the means differ, <span class="tex">MS_B</span> grows and <span class="tex">F</span> gets large.</li>
+<li>Compare with the <strong>F distribution</strong> with <span class="tex">(g - 1, n_T - g)</span> degrees of freedom, right tail only.</li>
+</ul>
+<p><strong>Where the degrees of freedom come from.</strong></p>
+<ul>
+<li>Within: each group uses its own mean, which costs one degree of freedom per group. That leaves <span class="tex">n_T - g</span>.</li>
+<li>Between: there are <span class="tex">g</span> group means, and they are compared with the grand mean, which costs one. That leaves <span class="tex">g - 1</span>.</li>
+</ul>
+<p><strong>Why both mean squares estimate the noise variance.</strong> Call the noise variance <span class="tex">\sigma^2</span>. <span class="tex">MS_W</span> is the average of the sample variances inside the groups (weighted by their degrees of freedom), so it estimates <span class="tex">\sigma^2</span> in every case. For <span class="tex">MS_B</span>, take equal group sizes <span class="tex">n</span>:</p>
+<p><span class="tex d">MS_B = \frac{\sum_j n(\bar y_j - \bar y)^2}{g - 1}.</span></p>
+<p><em>Step 1. Take the <span class="tex">n</span> out of the sum.</em> What is left is the sample variance of the <span class="tex">g</span> group means:</p>
+<p><span class="tex d">MS_B = n \times \frac{\sum_j (\bar y_j - \bar y)^2}{g - 1}.</span></p>
+<p><em>Step 2. Use <span class="tex">{\color{#0072B2}H_0}</span>.</em> If all population means are equal, the group means differ only by chance. A mean of <span class="tex">n</span> values has variance <span class="tex">\sigma^2/n</span> (Lesson 8.5), so</p>
+<p><span class="tex d">\frac{\sum_j (\bar y_j - \bar y)^2}{g - 1} \quad\text{estimates}\quad \frac{\sigma^2}{n}.</span></p>
+<p><em>Step 3. Multiply by <span class="tex">n</span> again.</em></p>
+<p><span class="tex d">\boxed{MS_B \ \text{ estimates } \ n \times \frac{\sigma^2}{n} = \sigma^2 \quad \text{if } {\color{#0072B2}H_0} \text{ is true}}</span></p>
+<ul>
+<li>If the population means differ, the group means are spread more than chance alone allows. Then <span class="tex">MS_B</span> is too large, and so is <span class="tex">F</span>.</li>
+<li>In the example below the group means 5, 7, 9 have sample variance <span class="tex">(4 + 0 + 4)/2 = 4</span>. Times <span class="tex">n = 4</span> gives <span class="tex">MS_B = 16</span>, while the noise is only <span class="tex">MS_W = 0.667</span>.</li>
+<li>The <strong>F distribution</strong> is the pattern that such a ratio of two independent variance estimates follows when <span class="tex">{\color{#0072B2}H_0}</span> is true (Lesson 14.4).</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-comparing-more-than-two-means-at/p4">
+<p><strong>4. ANOVA is regression in disguise.</strong></p>
+<ul>
+<li>One-way ANOVA is the nested-model F-test of Lesson 14.4 with <span class="tex">g - 1</span> dummy variables (Lesson 14.2).</li>
+<li>The reduced model is "one common mean" and the full model is "one mean per group".</li>
+<li><span class="tex">SS_W</span> is the full model's SSE and <span class="tex">SS_T</span> is the reduced model's SSE.</li>
+<li>With <span class="tex">g = 2</span> groups, <span class="tex">F = t^2</span> from the pooled two-sample t-test.</li>
+</ul>
+<p><strong>Check with the F formula of Lesson 14.4.</strong> The reduced model has <span class="tex">K_R = 1</span> coefficient and the full model has <span class="tex">K_F = g = 3</span>. With the layout data:</p>
+<p><span class="tex d">F = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n_T - K_F)} = \frac{(38 - 6)/(3 - 1)}{6/(12 - 3)} = \frac{16}{0.667} = 24.</span></p>
+<p><strong>With two groups, F is t squared.</strong> Take two groups of <span class="tex">n</span> each, and call the difference of their means <span class="tex">D = \bar y_1 - \bar y_2</span>. The pooled t-test uses</p>
+<p><span class="tex d">t = \frac{D}{\sqrt{MS_W \cdot \frac{2}{n}}}.</span></p>
+<p><em>Step 1. Find the distances to the grand mean.</em> With equal sizes the grand mean lies half-way, so each group mean is <span class="tex">D/2</span> away from it.</p>
+<p><span class="tex d">SS_B = n\left(\frac{D}{2}\right)^2 + n\left(\frac{D}{2}\right)^2 = \frac{nD^2}{2}.</span></p>
+<p><em>Step 2. Write down <span class="tex">F</span>.</em> Two groups give <span class="tex">g - 1 = 1</span>, so <span class="tex">MS_B = SS_B</span>:</p>
+<p><span class="tex d">F = \frac{nD^2/2}{MS_W} = \frac{nD^2}{2\,MS_W}.</span></p>
+<p><em>Step 3. Square <span class="tex">t</span> and compare.</em></p>
+<p><span class="tex d">\boxed{t^2 = \frac{D^2}{MS_W \cdot \frac{2}{n}} = \frac{nD^2}{2\,MS_W} = F}</span></p>
+<p>Check with layouts A and B only: <span class="tex">D = 2</span>, <span class="tex">n = 4</span>, <span class="tex">MS_W = (2 + 2)/6 = 0.667</span>. Then <span class="tex">t = 2/\sqrt{0.667 \times 0.5} = 3.46</span> and <span class="tex">F = 4(4)/(2 \times 0.667) = 12 = 3.46^2</span> ✓.</p>
+</div>
+<div class="pt" data-u="the-big-picture-comparing-more-than-two-means-at/p5">
+<p><strong>5. Assumptions.</strong></p>
+<ul>
+<li>Independent observations, roughly normal errors, and <strong>equal variances</strong> in all groups (like the pooled t-test).</li>
+<li>With clearly unequal variances, especially with unequal group sizes, use Welch's ANOVA instead.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Split the total variation into between-group and within-group sums of squares, and compute the ANOVA F statistic.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th><th>df</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">SS_B</span></td><td><span class="tex">\sum_j n_j(\bar y_j - \bar y)^2</span></td><td><span class="tex">g - 1</span></td></tr>
+<tr><td><span class="tex">SS_W</span></td><td><span class="tex">\sum_j\sum_i (y_{ij} - \bar y_j)^2</span></td><td><span class="tex">n_T - g</span></td></tr>
+<tr><td><span class="tex">SS_T</span></td><td><span class="tex">\sum_j\sum_i (y_{ij} - \bar y)^2 = SS_B + SS_W</span></td><td><span class="tex">n_T - 1</span></td></tr>
+<tr><td><span class="tex">F</span></td><td><span class="tex">\dfrac{SS_B/(g - 1)}{SS_W/(n_T - g)}</span></td><td><span class="tex">(g - 1, n_T - g)</span></td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tex">g</span> = number of groups</li>
+<li><span class="tex">n_j</span> = size of group <span class="tex">j</span></li>
+<li><span class="tex">n_T = \sum n_j</span> = total number of observations</li>
+<li><span class="tex">\bar y</span> = grand mean of all <span class="tex">n_T</span> observations</li>
+</ul>
+<p>(We write <span class="tex">n_T</span>, not <span class="tex">N</span>, because <span class="tex">N</span> already means a population size in Lessons 1.4 and 13.2.)</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Three packing layouts are each timed 4 times (minutes):</p>
+<div class="wide"><table>
+<thead><tr><th>Layout</th><th>Times</th><th class="right">Mean <span class="tex">\bar y_j</span></th><th class="right">Within: <span class="tex">\sum(y - \bar y_j)^2</span></th></tr></thead>
+<tbody>
+<tr><td>A</td><td>4, 5, 6, 5</td><td class="right">5</td><td class="right"><span class="tex">1 + 0 + 1 + 0 = 2</span></td></tr>
+<tr><td>B</td><td>6, 7, 8, 7</td><td class="right">7</td><td class="right"><span class="tex">1 + 0 + 1 + 0 = 2</span></td></tr>
+<tr><td>C</td><td>8, 9, 10, 9</td><td class="right">9</td><td class="right"><span class="tex">1 + 0 + 1 + 0 = 2</span></td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tex">g = 3</span></li>
+<li><span class="tex">n_T = 12</span></li>
+<li>Grand mean <span class="tex">\bar y = 84/12 = 7</span></li>
+</ul>
+<p>The sums are <span class="tex">4 + 5 + 6 + 5 = 20</span>, <span class="tex">6 + 7 + 8 + 7 = 28</span> and <span class="tex">8 + 9 + 10 + 9 = 36</span>. Together that is 84. In layout A the distances from the mean 5 are <span class="tex">-1, 0, 1, 0</span>, so the squares are <span class="tex">1, 0, 1, 0</span>.</p>
+<p><strong>Step 1: within.</strong>
+<span class="tex d">SS_W = 2 + 2 + 2 = 6</span></p>
+<p><strong>Step 2: between.</strong>
+<span class="tex d">SS_B = 4(5 - 7)^2 + 4(7 - 7)^2 + 4(9 - 7)^2 = 16 + 0 + 16 = 32</span></p>
+<p><strong>Step 3: total (check).</strong> Deviations from 7:</p>
+<ul>
+<li>A gives <span class="tex">9 + 4 + 1 + 4 = 18</span></li>
+<li>B gives <span class="tex">1 + 0 + 1 + 0 = 2</span></li>
+<li>C gives <span class="tex">1 + 4 + 9 + 4 = 18</span></li>
+</ul>
+<p><span class="tex d">SS_T = 18 + 2 + 18 = 38 = 32 + 6 \checkmark</span></p>
+<p><strong>Step 4: F.</strong>
+<span class="tex d">MS_B = \frac{32}{2} = 16</span></p>
+<p><span class="tex d">MS_W = \frac{6}{9} = 0.667</span></p>
+<p>The 2 is <span class="tex">g - 1 = 3 - 1</span>, and the 9 is <span class="tex">n_T - g = 12 - 3</span>.</p>
+<p><span class="tex d">F = \frac{16}{0.667} = 24</span></p>
+<ul>
+<li>The variation between layouts is 24 times larger than what noise alone would produce.</li>
+<li>Lesson 17.2 turns this into a p-value.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><em>Data → Data Analysis → Anova: Single Factor</em>, with the three layouts in three columns, prints SS, df, MS, F, the p-value and the critical F.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<ul>
+<li>Four groups have five observations each.</li>
+<li>The within-group SS is 80 and the between-group SS is 60.</li>
+<li>Find <span class="tex">F</span> and its degrees of freedom.</li>
+</ul>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><span class="tex">g = 4</span></li>
+<li><span class="tex">n_T = 20</span></li>
+</ul>
+<p><span class="tex d">F = \frac{60/3}{80/16} = \frac{20}{5} = 4</span></p>
+<p>Here <span class="tex">4 \times 5 = 20</span> observations give <span class="tex">g - 1 = 4 - 1 = 3</span> and <span class="tex">n_T - g = 20 - 4 = 16</span>.</p>
+<p><span class="tex d">\text{df} = (3, 16)</span></p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>ANOVA tests <span class="tex">{\color{#0072B2}H_0}</span>: all group means are equal, in one test instead of many t-tests.</li>
+<li><span class="tex">SS_T = SS_B + SS_W</span>: total = between groups + within groups.</li>
+<li><span class="tex">F = MS_B/MS_W</span>, with df <span class="tex">(g - 1, n_T - g)</span>. <span class="tex">F \approx 1</span> under <span class="tex">{\color{#0072B2}H_0}</span>, and a large <span class="tex">F</span> is evidence against it.</li>
+<li>One-way ANOVA is a nested-model F-test using dummy variables. With 2 groups, <span class="tex">F = t^2</span>.</li>
+<li>It assumes independence, normal errors and equal group variances (use Welch's ANOVA if the variances clearly differ).</li>
+</ul>
+</section>
+</template>
+<template data-k="the_anova_table_and_effect_size">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 11 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 17 - ANOVA and ANCOVA</p>
+</blockquote>
+<section data-u="the-big-picture-one-table-holds-the-whole-test">
+<h2>The big picture: one table holds the whole test</h2>
+
+<div class="pt" data-u="the-big-picture-one-table-holds-the-whole-test/p1">
+<p><strong>1. The ANOVA table.</strong> Every ANOVA output, by hand or by software, has the same layout:</p>
+<div class="wide"><table>
+<thead><tr><th>Source</th><th>SS</th><th>df</th><th>MS = SS/df</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>Between groups</td><td><span class="tex">SS_B</span></td><td><span class="tex">g - 1</span></td><td><span class="tex">MS_B</span></td><td><span class="tex">MS_B/MS_W</span></td></tr>
+<tr><td>Within groups (error)</td><td><span class="tex">SS_W</span></td><td><span class="tex">n_T - g</span></td><td><span class="tex">MS_W</span></td><td></td></tr>
+<tr><td>Total</td><td><span class="tex">SS_T</span></td><td><span class="tex">n_T - 1</span></td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Both columns add up:</p>
+<ul>
+<li><span class="tex">SS_B + SS_W = SS_T</span>;</li>
+<li><span class="tex">(g - 1) + (n_T - g) = n_T - 1</span>.</li>
+</ul>
+<p>These make handy checks.</p>
+</div>
+<div class="pt" data-u="the-big-picture-one-table-holds-the-whole-test/p2">
+<p><strong>2. The F-test is always right-tailed.</strong></p>
+<ul>
+<li>Only a <strong>large</strong> F is evidence that the means differ (like the chi-square tests of Chapter 12).</li>
+<li>Reject <span class="tex">{\color{#0072B2}H_0}</span> when <span class="tex">F &gt; F_\alpha(g - 1, n_T - g)</span>, or when the p-value <span class="tex">&lt; \alpha</span>.</li>
+</ul>
+<p>Why not the left tail? <span class="tex">F</span> near 0 means the group means lie even closer together than chance usually puts them. That says nothing in favour of "the means differ".</p>
+<p><strong>Where the critical value comes from.</strong> <span class="tex">F_\alpha</span> is the point with area <span class="tex">\alpha</span> to its right. It comes from an F-table or software. Only when the first number of degrees of freedom is 2, as here (<span class="tex">g - 1 = 2</span>), is there a short formula (we use it without proof), with <span class="tex">\nu = n_T - g</span>:</p>
+<p><span class="tex d">P(F_{2,\nu} &gt; f) = \left(1 + \frac{2f}{\nu}\right)^{-\nu/2}.</span></p>
+<ul>
+<li>For <span class="tex">f = 4.26</span> and <span class="tex">\nu = 9</span>: <span class="tex">(1 + 8.52/9)^{-4.5} = 1.947^{-4.5} = 0.050</span>. So 4.26 is the critical value for <span class="tex">\alpha = 0.05</span>.</li>
+<li>For <span class="tex">f = 24</span>: <span class="tex">(1 + 48/9)^{-4.5} = 6.333^{-4.5} = 0.00025</span>. That is the p-value below.</li>
+</ul>
+<p><img src="figures/anova_f_test.png" alt="Left: the ANOVA table for the three layouts: between SS 32, df 2, MS 16; within SS 6, df 9, MS 0.667; total SS 38, df 11; F = 16/0.667 = 24; below it η² = 32/38 = 0.842 and ω² = 0.793. Right: the F distribution with 2 and 9 degrees of freedom, the critical value 4.26 dashed, and the observed F = 24 far to the right with p = 0.000247" loading="lazy"></p>
+<ul>
+<li>The observed F = 24 lies far beyond the critical value 4.26, deep in the right tail of F(2, 9).</li>
+<li>The p-value is about 0.00025.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-one-table-holds-the-whole-test/p3">
+<p><strong>3. Significance is not size: report an effect size.</strong></p>
+<p>A tiny difference can be significant with huge samples.</p>
+<p>Two common effect sizes for ANOVA:</p>
+<ul>
+<li><strong>Eta squared</strong>, the share of the observed variation explained by group membership (the same as <span class="tex">R^2</span> in Lesson 14.5):</li>
+</ul>
+<p><span class="tex d">\eta^2 = \frac{SS_B}{SS_T}</span></p>
+<ul>
+<li><strong>Omega squared</strong>, a less biased estimate of the share in the <strong>population</strong>. <span class="tex">\eta^2</span> tends to overestimate, especially in small samples:</li>
+</ul>
+<p><span class="tex d">\omega^2 = \frac{SS_B - (g - 1)MS_W}{SS_T + MS_W}</span></p>
+<p><strong>Where omega squared comes from.</strong> We want the share of the real differences in the whole variation:</p>
+<p><span class="tex d">\omega^2 = \frac{\text{signal}}{\text{signal} + \text{noise}}.</span></p>
+<p><em>Step 1. Take the noise out of <span class="tex">SS_B</span>.</em> Even with equal population means, <span class="tex">SS_B</span> is not 0. It has <span class="tex">g - 1</span> degrees of freedom, and each one brings one noise variance on average (Lesson 17.1). <span class="tex">MS_W</span> estimates that variance:</p>
+<p><span class="tex d">\text{signal} = SS_B - (g - 1)MS_W.</span></p>
+<p><em>Step 2. Write down the noise.</em> Each of the <span class="tex">n_T</span> observations carries one noise variance:</p>
+<p><span class="tex d">\text{noise} = n_T\,MS_W.</span></p>
+<p><em>Step 3. Add the two.</em> Split <span class="tex">n_T MS_W - (g - 1)MS_W</span> into <span class="tex">(n_T - g)MS_W + MS_W</span>:</p>
+<p><span class="tex d">\text{signal} + \text{noise} = SS_B + (n_T - g)MS_W + MS_W.</span></p>
+<p><em>Step 4. Use <span class="tex">(n_T - g)MS_W = SS_W</span>.</em> Then <span class="tex">SS_B + SS_W = SS_T</span>:</p>
+<p><span class="tex d">\boxed{\omega^2 = \frac{SS_B - (g - 1)MS_W}{SS_T + MS_W}}</span></p>
+<ul>
+<li><span class="tex">\omega^2</span> can come out negative when <span class="tex">F &lt; 1</span>.</li>
+<li>It is usually reported as 0 then, and you should say so if you do that.</li>
+</ul>
+<p>Why <span class="tex">F &lt; 1</span>: the top is negative when <span class="tex">SS_B &lt; (g - 1)MS_W</span>. Divide both sides by <span class="tex">(g - 1)MS_W</span>, and this says <span class="tex">MS_B/MS_W &lt; 1</span>, so <span class="tex">F &lt; 1</span>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-one-table-holds-the-whole-test/p4">
+<p><strong>4. Always give the means in real units too.</strong> "Layout C takes 4 minutes longer than A on average" means more to a reader than "<span class="tex">\eta^2 = 0.84</span>".</p>
+<p><strong>Eta squared from F.</strong> Papers often give only <span class="tex">F</span> and its degrees of freedom. That is enough to find <span class="tex">\eta^2</span>. Start from</p>
+<p><span class="tex d">F = \frac{SS_B/(g - 1)}{SS_W/(n_T - g)}.</span></p>
+<p><em>Step 1. Divide top and bottom by <span class="tex">SS_T</span>.</em> Then <span class="tex">SS_B/SS_T = \eta^2</span> and <span class="tex">SS_W/SS_T = 1 - \eta^2</span>:</p>
+<p><span class="tex d">F = \frac{\eta^2/(g - 1)}{(1 - \eta^2)/(n_T - g)}.</span></p>
+<p><em>Step 2. Solve for <span class="tex">\eta^2</span>.</em> Write <span class="tex">A = (g - 1)F</span> and <span class="tex">B = n_T - g</span>. The line above says <span class="tex">\eta^2 B = A(1 - \eta^2)</span>, so <span class="tex">\eta^2(A + B) = A</span>:</p>
+<p><span class="tex d">\boxed{\eta^2 = \frac{(g - 1)F}{(g - 1)F + (n_T - g)}}</span></p>
+<p>Check: <span class="tex">F = 24</span> with df <span class="tex">(2, 9)</span> gives <span class="tex">48/(48 + 9) = 0.842</span> ✓. For the same <span class="tex">F</span>, a larger sample means a smaller <span class="tex">\eta^2</span>. This is how a tiny effect can be significant.</p>
+</div>
+<div class="pt" data-u="the-big-picture-one-table-holds-the-whole-test/p5">
+<p><strong>5. A significant F says "some means differ", not which.</strong></p>
+<p>Lesson 17.3 finds out which.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Complete an ANOVA table, carry out the F-test with a critical value or p-value, and report <span class="tex">\eta^2</span> and <span class="tex">\omega^2</span>.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">F = \frac{MS_B}{MS_W}, \qquad \text{p-value} = P(F_{g - 1,\, n_T - g} &gt; F_\text{obs})</span></p>
+<p><span class="tex d">\eta^2 = \frac{SS_B}{SS_T}, \qquad \omega^2 = \frac{SS_B - (g - 1)MS_W}{SS_T + MS_W}</span></p>
+<p><span class="tex d">\eta^2 = \frac{(g - 1)F}{(g - 1)F + (n_T - g)}</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Continue the three layouts of Lesson 17.1 at <span class="tex">\alpha = 0.05</span>.</p>
+<p><strong>Step 1: hypotheses.</strong></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}: \mu_A = \mu_B = \mu_C</span></li>
+<li><span class="tex">{\color{#D55E00}H_a}</span>: at least one mean differs.</li>
+</ul>
+<p><strong>Step 2: ANOVA table.</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Source</th><th class="right">SS</th><th class="right">df</th><th class="right">MS</th><th class="right">F</th></tr></thead>
+<tbody>
+<tr><td>Between layouts</td><td class="right">32</td><td class="right">2</td><td class="right">16</td><td class="right"><strong>24</strong></td></tr>
+<tr><td>Within layouts</td><td class="right">6</td><td class="right">9</td><td class="right">0.667</td><td class="right"></td></tr>
+<tr><td>Total</td><td class="right">38</td><td class="right">11</td><td class="right"></td><td class="right"></td></tr>
+</tbody></table></div>
+<p><strong>Step 3: critical value.</strong></p>
+<ul>
+<li><span class="tex">F_{0.05}(2, 9) = 4.26</span></li>
+<li>Since <span class="tex">24 &gt; 4.26</span>, <strong>reject <span class="tex">{\color{#0072B2}H_0}</span></strong>.</li>
+</ul>
+<p><strong>Step 4: p-value.</strong> <span class="tex">P(F_{2,9} &gt; 24) = 0.000247</span>, far below 0.05.</p>
+<p><strong>Step 5: effect sizes.</strong>
+<span class="tex d">\eta^2 = \frac{32}{38} = 0.842</span>
+<span class="tex d">\omega^2 = \frac{32 - 2(0.667)}{38 + 0.667} = \frac{30.67}{38.67} = 0.793</span></p>
+<p><strong>Conclusion:</strong></p>
+<ul>
+<li>The layouts do not all have the same mean completion time (<span class="tex">F(2, 9) = 24</span>, <span class="tex">p &lt; 0.001</span>).</li>
+<li>Layout explains about 84% of the observed variation (about 79% after correcting for small-sample bias).</li>
+<li>The means are 5, 7 and 9 minutes.</li>
+</ul>
+<p>"Explains" here is statistical.</p>
+<p>It doesn't prove that the layout <strong>causes</strong> the difference unless layouts were assigned at random.</p>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<div class="wide"><table>
+<thead><tr><th>Want</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>p-value</td><td><code>=F.DIST.RT(24, 2, 9)</code></td><td>0.000247</td></tr>
+<tr><td>critical value</td><td><code>=F.INV.RT(0.05, 2, 9)</code></td><td>4.256</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<ul>
+<li>With <span class="tex">F = 4</span> and df <span class="tex">= (3, 16)</span> from Lesson 17.1's exercise, what is the p-value?</li>
+<li>If <span class="tex">SS_B = 60</span> and <span class="tex">SS_W = 80</span>, what is <span class="tex">\eta^2</span>?</li>
+</ul>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>p <span class="tex">=</span> <code>F.DIST.RT(4, 3, 16)</code> <span class="tex">\approx 0.027</span>, so reject <span class="tex">{\color{#0072B2}H_0}</span> at <span class="tex">\alpha = 0.05</span>.</li>
+<li><span class="tex">\eta^2 = 60/(60 + 80) = 0.429</span></li>
+</ul>
+<p>For <span class="tex">\omega^2</span> we also need <span class="tex">MS_W = 80/16 = 5</span>:</p>
+<p><span class="tex d">\omega^2 = \frac{60 - 3(5)}{140 + 5} = \frac{45}{145} = 0.31.</span></p>
+<p>It is well below 0.429, because this sample is small.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>ANOVA table: SS, df, MS = SS/df, and F = <span class="tex">MS_B/MS_W</span>. The SS column and the df column each add up to their totals.</li>
+<li>The test is right-tailed: reject when <span class="tex">F &gt; F_\alpha(g - 1, n_T - g)</span>.</li>
+<li>Report an effect size: <span class="tex">\eta^2 = SS_B/SS_T</span>, or the less biased <span class="tex">\omega^2</span>.</li>
+<li>Also report the group means in real units.</li>
+<li>A significant F means at least one mean differs. Follow-up comparisons find which.</li>
+</ul>
+</section>
+</template>
+<template data-k="post_hoc_comparisons">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 11 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 17 - ANOVA and ANCOVA</p>
+</blockquote>
+<section data-u="the-big-picture-following-up-a-significant-f">
+<h2>The big picture: following up a significant F</h2>
+
+<div class="pt" data-u="the-big-picture-following-up-a-significant-f/p1">
+<p><strong>1. Pairwise comparisons are a family of tests.</strong> With <span class="tex">g</span> groups there are</p>
+<p><span class="tex d">\binom{g}{2} = \frac{g(g - 1)}{2}</span></p>
+<p>pairs: 3 pairs for 3 groups, 10 pairs for 5 groups, 45 pairs for 10 groups.</p>
+<p>Why <span class="tex">g(g - 1)/2</span>: each of the <span class="tex">g</span> groups can be paired with <span class="tex">g - 1</span> others. That counts A with B and B with A, so divide by 2.</p>
+<ul>
+<li>Testing each pair at 0.05 brings back the multiple testing problem of Lesson 16.1.</li>
+<li>A significant ANOVA does <strong>not</strong> license unadjusted tests of every pair.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-following-up-a-significant-f/p2">
+<p><strong>2. Use the ANOVA's noise estimate.</strong> ANOVA assumes all groups share one noise variance, estimated by <span class="tex">MS_W</span> with <span class="tex">n_T - g</span> degrees of freedom.</p>
+<p>A pairwise comparison uses that same estimate:</p>
+<p><span class="tex d">\text{SE}(\bar y_j - \bar y_k) = \sqrt{MS_W\left(\frac{1}{n_j} + \frac{1}{n_k}\right)}, \qquad t = \frac{\bar y_j - \bar y_k}{\text{SE}}, \qquad \text{df} = n_T - g</span></p>
+<p>This borrows information from <strong>all</strong> groups, so it's more precise than a separate two-sample t-test that uses only the two groups involved.</p>
+<p><strong>Where this SE comes from.</strong> A group mean has variance <span class="tex">\sigma^2/n_j</span> (Lesson 8.5). For the difference of two independent means, the variances add (Lesson 11.1):</p>
+<p><span class="tex d">\text{Var}(\bar y_j - \bar y_k) = \frac{\sigma^2}{n_j} + \frac{\sigma^2}{n_k} = \sigma^2\left(\frac{1}{n_j} + \frac{1}{n_k}\right).</span></p>
+<p>Put <span class="tex">MS_W</span> in the place of the unknown <span class="tex">\sigma^2</span> and take the root.</p>
+<p>What we gain, with the layouts: <span class="tex">MS_W</span> from three groups has 9 degrees of freedom, and the t cutoff is 2.262. From two groups alone it would have 6, and the cutoff would be 2.447.</p>
+</div>
+<div class="pt" data-u="the-big-picture-following-up-a-significant-f/p3">
+<p><strong>3. Two standard ways to control the error rate.</strong></p>
+<ul>
+<li><strong>Tukey's HSD</strong> ("honestly significant difference") is built for <strong>all pairs</strong>. It uses the <em>studentized range</em> distribution <span class="tex">q</span>, and gives simultaneous 95% intervals: all of them together cover the true differences 95% of the time.</li>
+</ul>
+<p><span class="tex d">(\bar y_j - \bar y_k) \pm q_{0.05}(g, n_T - g)\sqrt{\frac{MS_W}{n}} \quad \text{(equal group sizes } n)</span></p>
+<ul>
+<li><strong>Holm</strong> (Lesson 16.3) applied to the pairwise p-values. It works for any chosen set of comparisons.</li>
+</ul>
+<p><img src="figures/pairwise_comparisons.png" alt="Left: dot plot of the three layouts with group means 5, 7 and 9. Right: for B − A, C − A and C − B, a blue Tukey 95% interval and a grey unadjusted interval; Tukey intervals [0.39, 3.61], [2.39, 5.61] and [0.39, 3.61] are wider than the unadjusted [0.69, 3.31], [2.69, 5.31] and [0.69, 3.31]; all intervals lie to the right of the red zero line" loading="lazy"></p>
+<ul>
+<li>Tukey's intervals (blue) are wider than unadjusted ones (grey), because they hold <strong>together</strong> with 95% confidence.</li>
+<li>Every interval still misses 0, so all three layouts differ from each other.</li>
+</ul>
+<p><strong>Why Tukey covers all pairs at once.</strong></p>
+<ul>
+<li>The studentized range is the gap between the <strong>largest</strong> and the <strong>smallest</strong> group mean, divided by <span class="tex">\sqrt{MS_W/n}</span>.</li>
+<li><span class="tex">q_{0.05}(g, n_T - g)</span> is the value that this gap passes in only 5% of studies when all population means are equal.</li>
+<li>Every other pair has a smaller gap than the largest one. So if the largest gap stays below the limit, all pairs do. One limit protects the whole family.</li>
+<li>The values of <span class="tex">q</span> come from a table or software.</li>
+</ul>
+<p><strong>Compare it with a t cutoff.</strong> For equal sizes, the pairwise SE is <span class="tex">\sqrt{2\,MS_W/n}</span>, which is <span class="tex">\sqrt 2</span> times <span class="tex">\sqrt{MS_W/n}</span>. So</p>
+<p><span class="tex d">q\sqrt{\frac{MS_W}{n}} = \frac{q}{\sqrt 2} \times \text{SE}.</span></p>
+<ul>
+<li>For the layouts, <span class="tex">q/\sqrt 2 = 3.948/1.414 = 2.79</span>. The unadjusted cutoff is 2.262. That is why the blue intervals are wider.</li>
+<li>With unequal group sizes, use this second form with the SE of that pair. It is called the <strong>Tukey-Kramer</strong> method.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-following-up-a-significant-f/p4">
+<p><strong>4. Planned contrasts can be sharper.</strong></p>
+<ul>
+<li>If, <strong>before</strong> seeing the data, you planned one specific question, such as "new layout C vs the average of A and B", test just that one contrast.</li>
+<li>The coefficients of a contrast add to zero, e.g. <span class="tex">\bar y_C - \tfrac12\bar y_A - \tfrac12\bar y_B</span>.</li>
+<li>One planned test needs no multiple-testing correction, and it doesn't require a significant overall F first.</li>
+</ul>
+<p><strong>A planned contrast, step by step.</strong> The question is "C against the average of A and B". The contrast is</p>
+<p><span class="tex d">L = \bar y_C - \tfrac12\bar y_A - \tfrac12\bar y_B.</span></p>
+<p><em>Step 1. Put in the means 5, 7, 9.</em></p>
+<p><span class="tex d">L = 9 - \tfrac12(5) - \tfrac12(7) = 9 - 6 = 3.</span></p>
+<p><em>Step 2. Find its variance.</em> The means are independent, and constants come out squared (Lesson 18.3):</p>
+<p><span class="tex d">\text{Var}(L) = \frac{\sigma^2}{n}\left(1^2 + \left(\tfrac12\right)^2 + \left(\tfrac12\right)^2\right) = 1.5\,\frac{\sigma^2}{n}.</span></p>
+<p><em>Step 3. Put in <span class="tex">MS_W = 0.667</span> and <span class="tex">n = 4</span>.</em></p>
+<p><span class="tex d">\text{SE} = \sqrt{1.5 \times \frac{0.667}{4}} = \sqrt{0.25} = 0.5.</span></p>
+<p><em>Step 4. Test it with <span class="tex">n_T - g = 9</span> degrees of freedom.</em></p>
+<p><span class="tex d">\boxed{t = \frac{3}{0.5} = 6, \qquad p = 0.0002}</span></p>
+<p>C takes about 3 minutes longer than the average of the other two. In general, with coefficients <span class="tex">c_j</span> that add to 0, <span class="tex">\text{SE} = \sqrt{MS_W \sum c_j^2/n_j}</span>.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Carry out pairwise comparisons after ANOVA with the pooled SE, and control the error rate with Tukey's HSD or Holm.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\text{SE} = \sqrt{MS_W\left(\tfrac{1}{n_j} + \tfrac{1}{n_k}\right)}, \qquad t = \frac{\bar y_j - \bar y_k}{\text{SE}}, \qquad \text{df} = n_T - g</span></p>
+<p><span class="tex d">\text{Tukey HSD half-width} = q_{0.05}(g, n_T - g)\sqrt{\frac{MS_W}{n}}</span></p>
+<p>Contrast <span class="tex">L = \sum c_j\bar y_j</span> with <span class="tex">\sum c_j = 0</span>:</p>
+<p><span class="tex d">\text{SE}(L) = \sqrt{MS_W\sum \frac{c_j^2}{n_j}}, \qquad t = \frac{L}{\text{SE}(L)}, \qquad \text{df} = n_T - g</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Layouts A, B, C (Lesson 17.1):</p>
+<ul>
+<li>Means 5, 7, 9</li>
+<li><span class="tex">n = 4</span> each</li>
+<li><span class="tex">MS_W = 0.667</span></li>
+<li>df <span class="tex">= 9</span></li>
+</ul>
+<p><strong>Step 1: pooled SE</strong> (the same for every pair, since all <span class="tex">n = 4</span>).
+<span class="tex d">\text{SE} = \sqrt{0.667\left(\tfrac14 + \tfrac14\right)} = \sqrt{0.333} = 0.577</span></p>
+<p><strong>Step 2: t statistics and raw p-values (df = 9).</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Pair</th><th class="right">Difference</th><th class="right"><span class="tex">t</span> = diff / 0.577</th><th class="right">Raw p</th><th class="right">Holm-adjusted p</th></tr></thead>
+<tbody>
+<tr><td>C − A</td><td class="right">4</td><td class="right">6.93</td><td class="right">0.00007</td><td class="right"><span class="tex">3 \times 0.00007 = 0.0002</span></td></tr>
+<tr><td>B − A</td><td class="right">2</td><td class="right">3.46</td><td class="right">0.0071</td><td class="right"><span class="tex">2 \times 0.0071 = 0.0142</span></td></tr>
+<tr><td>C − B</td><td class="right">2</td><td class="right">3.46</td><td class="right">0.0071</td><td class="right"><span class="tex">1 \times 0.0071 \to</span> running max <span class="tex">= 0.0142</span></td></tr>
+</tbody></table></div>
+<p>All three Holm-adjusted p-values are below 0.05.</p>
+<ul>
+<li><span class="tex">t</span> for C − A is <span class="tex">4/0.577 = 6.93</span>. For the other two pairs it is <span class="tex">2/0.577 = 3.46</span>.</li>
+<li>The raw p-values are two-tailed areas of the t distribution with 9 degrees of freedom, from software.</li>
+<li>Holm: sort the p-values and multiply by 3, 2, 1. The last one would be 0.0071, but the running maximum keeps it at 0.0142 (Lesson 16.3).</li>
+</ul>
+<p><strong>Step 3: Tukey HSD.</strong> <span class="tex">q_{0.05}(3, 9) = 3.948</span>, so
+<span class="tex d">\text{HSD} = 3.948\sqrt{\frac{0.667}{4}} = 3.948(0.408) = 1.61</span></p>
+<div class="wide"><table>
+<thead><tr><th>Pair</th><th class="right">Difference</th><th>Tukey 95% interval</th><th>Contains 0?</th></tr></thead>
+<tbody>
+<tr><td>B − A</td><td class="right">2</td><td><span class="tex">2 \pm 1.61 = [0.39,\ 3.61]</span></td><td>no</td></tr>
+<tr><td>C − A</td><td class="right">4</td><td><span class="tex">4 \pm 1.61 = [2.39,\ 5.61]</span></td><td>no</td></tr>
+<tr><td>C − B</td><td class="right">2</td><td><span class="tex">2 \pm 1.61 = [0.39,\ 3.61]</span></td><td>no</td></tr>
+</tbody></table></div>
+<p><strong>Conclusion:</strong></p>
+<ul>
+<li>All three layouts differ.</li>
+<li>C is slowest, A fastest, and each step is about 2 minutes, though with only 4 runs per layout the gaps could be anywhere from about 0.4 to 3.6 minutes.</li>
+</ul>
+<p>For comparison, an unadjusted 95% interval uses <span class="tex">t_{0.025, 9} = 2.262</span>:</p>
+<ul>
+<li><span class="tex">2 \pm 2.262(0.577) = 2 \pm 1.31 = [0.69, 3.31]</span></li>
+<li>It is narrower, but it doesn't protect the family.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>Excel has no Tukey function. Compute <span class="tex">t</span> by hand and get the p-values with <code>=T.DIST.2T(3.46, 9)</code> → 0.0071, then apply Holm (Lesson 16.3). In Python: <code>statsmodels.stats.multicomp.pairwise_tukeyhsd</code>.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>A significant omnibus F test is followed by a statement: "The group with the largest sample mean is higher than every other group."</p>
+<p>Is that justified by the F test alone?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>No.</li>
+<li>The F test only says that <strong>at least one</strong> mean differs.</li>
+<li>Claims about particular pairs need pairwise comparisons with suitable error control (Tukey, Holm) or pre-planned contrasts.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">g</span> groups give <span class="tex">g(g - 1)/2</span> pairs, a family of tests that needs error control.</li>
+<li>Pairwise SE uses the ANOVA's <span class="tex">MS_W</span> and df <span class="tex">= n_T - g</span>.</li>
+<li>Tukey's HSD gives simultaneous intervals for all pairs. Holm works on any set of p-values.</li>
+<li>Adjusted intervals are wider than unadjusted ones. That's the price of protecting the whole family.</li>
+<li>A single pre-planned contrast needs no adjustment and doesn't require a significant F first.</li>
+</ul>
+</section>
+</template>
+<template data-k="ancova_adjusting_for_a_covariate">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 11 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 17 - ANOVA and ANCOVA</p>
+</blockquote>
+<section data-u="the-big-picture-compare-groups-at-the-same-start">
+<h2>The big picture: compare groups "at the same starting point"</h2>
+
+<div class="pt" data-u="the-big-picture-compare-groups-at-the-same-start/p1">
+<p><strong>1. Some of the noise can be explained.</strong></p>
+<ul>
+<li>Two drying methods are compared.</li>
+<li>Drying time also depends strongly on how wet each batch was at the start (its <strong>initial moisture</strong>).</li>
+<li>In a plain comparison of the methods, that moisture effect looks like random scatter, so the comparison is noisy.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-compare-groups-at-the-same-start/p2">
+<p><strong>2. ANCOVA = ANOVA + a numerical covariate.</strong> <strong>AN</strong>alysis of <strong>CO</strong>-<strong>VA</strong>riance adds the covariate to the model:</p>
+<p><span class="tex d">\hat y = b_0 + b_1x + \tau z</span></p>
+<ul>
+<li><span class="tex">x</span> = covariate (moisture − 20, centred as in Lesson 14.1)</li>
+<li><span class="tex">z</span> = 1 for method B, 0 for method A (a dummy, Lesson 14.2)</li>
+<li><span class="tex">\tau</span> = the B − A difference <strong>at the same moisture</strong></li>
+</ul>
+<p>It is exactly the "parallel lines" model of Lesson 14.2, with a different story.</p>
+<p>Put in the two values of <span class="tex">z</span> to see the two lines:</p>
+<ul>
+<li>Method A, <span class="tex">z = 0</span>: <span class="tex">\hat y = b_0 + b_1x</span>.</li>
+<li>Method B, <span class="tex">z = 1</span>: <span class="tex">\hat y = (b_0 + \tau) + b_1x</span>. The same slope, and <span class="tex">\tau</span> higher (or lower, if <span class="tex">\tau</span> is negative).</li>
+</ul>
+<p><strong>Where the slope and the gap come from.</strong> Both lines share the slope <span class="tex">b_1</span>, and each has its own height. We want the smallest sum of squared errors over both groups:</p>
+<p><span class="tex d">\text{SSE} = \sum_A (y - \hat y)^2 + \sum_B (y - \hat y)^2.</span></p>
+<p><em>Step 1. Fix the heights.</em> For any slope, the best line of a group passes through that group's point of means (Lesson 18.6). For group <span class="tex">j</span>:</p>
+<p><span class="tex d">\hat y = \bar y_j + b_1(x - \bar x_j).</span></p>
+<p><em>Step 2. Put this into the SSE.</em> Now only <span class="tex">b_1</span> is unknown:</p>
+<p><span class="tex d">\text{SSE}(b_1) = \sum_{\text{both groups}} \big[(y - \bar y_j) - b_1(x - \bar x_j)\big]^2.</span></p>
+<p><em>Step 3. Take the derivative and set it to 0.</em> Use the chain rule (Lesson 18.5), then divide by <span class="tex">-2</span>:</p>
+<p><span class="tex d">\sum (x - \bar x_j)(y - \bar y_j) - b_1\sum (x - \bar x_j)^2 = 0.</span></p>
+<p><em>Step 4. Solve for <span class="tex">b_1</span>.</em> The first sum is <span class="tex">S_{xy}</span> of group A plus <span class="tex">S_{xy}</span> of group B, and the second is the same with <span class="tex">S_{xx}</span>:</p>
+<p><span class="tex d">\boxed{b_1 = \frac{S_{xy,A} + S_{xy,B}}{S_{xx,A} + S_{xx,B}}}</span></p>
+<p><em>Step 5. Subtract the two lines.</em> At the same <span class="tex">x</span>, the terms with <span class="tex">b_1x</span> cancel:</p>
+<p><span class="tex d">\boxed{\tau = (\bar y_B - \bar y_A) - b_1(\bar x_B - \bar x_A)}</span></p>
+<ul>
+<li>The first bracket is the raw difference of the means.</li>
+<li>The second part takes out what the different starting moisture alone would do.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-compare-groups-at-the-same-start/p3">
+<p><strong>3. Two benefits.</strong></p>
+<ul>
+<li><strong>Precision:</strong> the covariate explains part of the noise, so the residual variance and the standard error of <span class="tex">\tau</span> shrink. That gives a narrower interval and more power.</li>
+<li><strong>Fairness:</strong> if the groups happen to start with different moisture, ANCOVA compares them at the <strong>same</strong> moisture.</li>
+</ul>
+<p><img src="figures/ancova_adjustment.png" alt="Three panels. A: drying times for methods A and B ignoring moisture, means 10 and 7, with lots of scatter; B − A = −3, p = 0.19, 95% CI [−7.84, 1.84]. B: drying time against initial moisture with two parallel fitted lines, A: ŷ = 10 + 2x and B: ŷ = 7 + 2x, a gap τ = −3, residuals small; B − A = −3, p = 0.003, 95% CI [−4.60, −1.40]. C: sum of squared errors 88 for a method-only model, 30.5 for moisture only, and 8 for moisture plus method" loading="lazy"></p>
+<ul>
+<li>A: ignoring moisture, the scatter within each method hides the difference (p = 0.19).</li>
+<li>B: plotted against moisture, the points sit close to two parallel lines 3 minutes apart (p = 0.003).</li>
+<li>C: the leftover noise drops from 88 to 8 once moisture is in the model.</li>
+</ul>
+<p><strong>Fairness on numbers.</strong> Suppose the true lines are A: <span class="tex">\hat y = 10 + 2x</span> and B: <span class="tex">\hat y = 7 + 2x</span>. But now the A batches start wetter, <span class="tex">\bar x_A = 1</span>, and the B batches start drier, <span class="tex">\bar x_B = -1</span>. We use</p>
+<p><span class="tex d">\tau = (\bar y_B - \bar y_A) - b_1(\bar x_B - \bar x_A).</span></p>
+<p><em>Step 1. Find the raw means.</em></p>
+<p><span class="tex d">\bar y_A = 10 + 2(1) = 12, \qquad \bar y_B = 7 + 2(-1) = 5.</span></p>
+<p><em>Step 2. Take the raw difference.</em> It makes B look much better than it is:</p>
+<p><span class="tex d">\bar y_B - \bar y_A = 5 - 12 = -7.</span></p>
+<p><em>Step 3. Take out the moisture part.</em></p>
+<p><span class="tex d">\boxed{\tau = -7 - 2(-1 - 1) = -7 + 4 = -3}</span></p>
+<p>Only 3 of the 7 minutes belong to the method. The other 4 come from the drier start.</p>
+</div>
+<div class="pt" data-u="the-big-picture-compare-groups-at-the-same-start/p4">
+<p><strong>4. Test the method with a partial F-test</strong> (Lesson 14.4). Compare:</p>
+<ul>
+<li>reduced: <span class="tex">\hat y = b_0 + b_1x</span> (moisture only)</li>
+<li>full: <span class="tex">\hat y = b_0 + b_1x + \tau z</span> (moisture + method)</li>
+</ul>
+<p>This asks whether method matters <strong>after</strong> accounting for moisture.</p>
+</div>
+<div class="pt" data-u="the-big-picture-compare-groups-at-the-same-start/p5">
+<p><strong>5. Partial <span class="tex">R^2</span>.</strong> The share of the reduced model's leftover variation that the method removes:</p>
+<p><span class="tex d">R^2_\text{partial} = \frac{\text{SSE}_R - \text{SSE}_F}{\text{SSE}_R}</span></p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Fit and interpret an ANCOVA model, test the group effect with a partial F-test, and see how adjustment changes precision.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\hat y = b_0 + b_1x + \tau z</span></p>
+<p><span class="tex d">F = \frac{(\text{SSE}_R - \text{SSE}_F)/(K_F - K_R)}{\text{SSE}_F/(n_T - K_F)}, \qquad R^2_\text{partial} = \frac{\text{SSE}_R - \text{SSE}_F}{\text{SSE}_R}</span></p>
+<p><span class="tex d">b_1 = \frac{S_{xy,A} + S_{xy,B}}{S_{xx,A} + S_{xx,B}}, \qquad \tau = (\bar y_B - \bar y_A) - b_1(\bar x_B - \bar x_A)</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<ul>
+<li>Five batches per method.</li>
+<li>Moisture 18, 19, 20, 21, 22% in <strong>each</strong> group (<span class="tex">x = -2, -1, 0, 1, 2</span>).</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">x</span></th><th class="right">−2</th><th class="right">−1</th><th class="right">0</th><th class="right">1</th><th class="right">2</th><th class="right">Mean</th></tr></thead>
+<tbody>
+<tr><td>Method A time</td><td class="right">7</td><td class="right">7</td><td class="right">10</td><td class="right">11</td><td class="right">15</td><td class="right">10</td></tr>
+<tr><td>Method B time</td><td class="right">2</td><td class="right">6</td><td class="right">7</td><td class="right">10</td><td class="right">10</td><td class="right">7</td></tr>
+</tbody></table></div>
+<p><strong>Step 1: common slope.</strong> Within each group, <span class="tex">S_{xx} = 4 + 1 + 0 + 1 + 4 = 10</span>.</p>
+<ul>
+<li>A: <span class="tex">S_{xy} = (-2)(-3) + (-1)(-3) + 0 + (1)(1) + (2)(5) = 20</span></li>
+<li>B: <span class="tex">S_{xy} = (-2)(-5) + (-1)(-1) + 0 + (1)(3) + (2)(3) = 20</span></li>
+</ul>
+<p>The second number in each bracket is the time minus the group mean. For A it is <span class="tex">7 - 10 = -3</span>, <span class="tex">7 - 10 = -3</span>, <span class="tex">0</span>, <span class="tex">11 - 10 = 1</span>, <span class="tex">15 - 10 = 5</span>. For B it is <span class="tex">2 - 7 = -5</span>, <span class="tex">6 - 7 = -1</span>, <span class="tex">0</span>, <span class="tex">10 - 7 = 3</span>, <span class="tex">10 - 7 = 3</span>.</p>
+<p><span class="tex d">b_1 = \frac{20 + 20}{10 + 10} = 2 \text{ minutes per \% moisture}</span></p>
+<p><strong>Step 2: intercepts and <span class="tex">\tau</span>.</strong> Both groups have <span class="tex">\bar x = 0</span>, so each line passes through its group mean at <span class="tex">x = 0</span>: A at 10, B at 7.
+<span class="tex d">\boxed{\hat y = 10 + 2x - 3z}, \qquad \tau = -3</span></p>
+<p><strong>Step 3: SSE of the full model.</strong></p>
+<ul>
+<li>A's fitted values are 6, 8, 10, 12, 14, giving residuals 1, −1, 0, −1, 1.</li>
+<li>B's fitted values are 3, 5, 7, 9, 11, giving residuals −1, 1, 0, 1, −1.</li>
+</ul>
+<p><span class="tex d">\text{SSE}_F = 4 + 4 = 8</span></p>
+<p><strong>Step 4: SSE of the reduced model</strong> (moisture only).</p>
+<ul>
+<li>It fits one line through the overall mean 8.5 with slope 2.</li>
+<li>Its residuals are ±2.5, ±0.5, ±1.5, ±0.5, ±2.5, so</li>
+</ul>
+<p><span class="tex d">\text{SSE}_R = 2(6.25 + 0.25 + 2.25 + 0.25 + 6.25) = 30.5</span></p>
+<p>In detail:</p>
+<ul>
+<li>The slope is again 2. With all 10 batches together, <span class="tex">\bar x = 0</span>, <span class="tex">S_{xy} = 20 + 20 = 40</span> and <span class="tex">S_{xx} = 10 + 10 = 20</span>.</li>
+<li>The fitted values are <span class="tex">8.5 + 2x</span>: 4.5, 6.5, 8.5, 10.5, 12.5.</li>
+<li>A's residuals are <span class="tex">+2.5, +0.5, +1.5, +0.5, +2.5</span>. B's are <span class="tex">-2.5, -0.5, -1.5, -0.5, -2.5</span>.</li>
+<li>Their squares are the same in both groups, so there is a factor 2.</li>
+</ul>
+<p><strong>Step 5: partial F.</strong></p>
+<ul>
+<li><span class="tex">n_T = 10</span></li>
+<li><span class="tex">K_F = 3</span></li>
+<li><span class="tex">K_R = 2</span></li>
+</ul>
+<p><span class="tex d">F = \frac{(30.5 - 8)/1}{8/7} = \frac{22.5}{1.143} = 19.69</span></p>
+<p><span class="tex d">\text{df} = (1, 7)</span></p>
+<p><span class="tex d">p = 0.0030</span></p>
+<ul>
+<li><span class="tex">K</span> counts the coefficients. The full model has <span class="tex">b_0, b_1, \tau</span>, and the reduced model has <span class="tex">b_0, b_1</span>.</li>
+<li>So the df are <span class="tex">K_F - K_R = 1</span> and <span class="tex">n_T - K_F = 10 - 3 = 7</span>. The p-value is the right-tail area of that F distribution.</li>
+</ul>
+<p><strong>Step 6: partial <span class="tex">R^2</span>.</strong>
+<span class="tex d">R^2_\text{partial} = \frac{22.5}{30.5} = 0.738</span></p>
+<p><strong>Step 7: compare with no adjustment.</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Analysis</th><th class="right">Estimate B − A</th><th>95% CI</th><th class="right">p</th></tr></thead>
+<tbody>
+<tr><td>two-sample t-test (ignore moisture)</td><td class="right">−3</td><td>[−7.84, 1.84]</td><td class="right">0.19</td></tr>
+<tr><td>ANCOVA (adjust for moisture)</td><td class="right">−3</td><td>[−4.60, −1.40]</td><td class="right">0.003</td></tr>
+</tbody></table></div>
+<p><strong>Where the two intervals come from.</strong> Both have the form estimate <span class="tex">\pm\ t</span> cutoff <span class="tex">\times</span> SE. The variance of <span class="tex">\tau</span> has two parts: the two group means, and the slope with variance <span class="tex">\sigma^2/S_{xx}</span>, which is multiplied by the moisture gap:</p>
+<p><span class="tex d">\text{SE}(\tau) = \sqrt{\text{MSE}\left(\frac{1}{n_A} + \frac{1}{n_B} + \frac{(\bar x_B - \bar x_A)^2}{S_{xx,A} + S_{xx,B}}\right)}, \qquad \text{MSE} = \frac{\text{SSE}_F}{n_T - K_F}.</span></p>
+<p><em>Step 1. ANCOVA: the SE.</em> The moisture gap is 0, and <span class="tex">\text{MSE} = 8/7 = 1.143</span>:</p>
+<p><span class="tex d">\text{SE} = \sqrt{1.143\left(\tfrac15 + \tfrac15\right)} = \sqrt{0.457} = 0.676.</span></p>
+<p><em>Step 2. ANCOVA: the interval.</em> With 7 degrees of freedom the t cutoff is 2.365:</p>
+<p><span class="tex d">-3 \pm 2.365(0.676) = -3 \pm 1.60 = [-4.60,\ -1.40].</span></p>
+<p><em>Step 3. t-test: the SE.</em> Without moisture, the squared distances to the group means add to <span class="tex">44 + 44 = 88</span>, with <span class="tex">10 - 2 = 8</span> degrees of freedom:</p>
+<p><span class="tex d">\text{SE} = \sqrt{\tfrac{88}{8}\left(\tfrac15 + \tfrac15\right)} = \sqrt{4.4} = 2.098.</span></p>
+<p><em>Step 4. t-test: the interval.</em> The t cutoff for 8 degrees of freedom is 2.306:</p>
+<p><span class="tex d">-3 \pm 2.306(2.098) = -3 \pm 4.84 = [-7.84,\ 1.84].</span></p>
+<ul>
+<li>The variance per batch fell from 11 to 1.143, so the SE is about three times smaller.</li>
+<li>Check: <span class="tex">t = -3/0.676 = -4.44</span>, and <span class="tex">4.44^2 = 19.7</span>, the partial F of step 5 (one added coefficient, Lesson 14.4).</li>
+</ul>
+<p><strong>Why the slope has variance <span class="tex">\sigma^2/S_{xx}</span>.</strong> The slope is <span class="tex">\sum (x - \bar x)y / S_{xx}</span>. Each <span class="tex">y</span> has variance <span class="tex">\sigma^2</span>, and its factor comes out squared:</p>
+<p><span class="tex d">\text{Var}(b_1) = \frac{\sum (x - \bar x)^2\,\sigma^2}{S_{xx}^2} = \frac{S_{xx}\,\sigma^2}{S_{xx}^2} = \frac{\sigma^2}{S_{xx}}.</span></p>
+<p><strong>Conclusion:</strong></p>
+<ul>
+<li>At the same initial moisture, method B dries about 3 minutes faster (95% CI 1.4 to 4.6 minutes faster).</li>
+<li>The estimate didn't change, because moisture was perfectly balanced between the groups.</li>
+<li>What changed is the <strong>precision</strong>: moisture explained most of the scatter.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>Put time in A, moisture − 20 in B, and the method dummy in C. Use <em>Data Analysis → Regression</em> with B:C as the X range. The coefficient on C is <span class="tex">\tau</span>, with its SE, t, p-value and CI. Fit B alone too to get <span class="tex">\text{SSE}_R</span> (the "Residual SS" line).</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<ul>
+<li>A reduced ANCOVA model has SSE = 50.</li>
+<li>Adding two group dummies (three groups) gives SSE = 30.</li>
+<li>There are 24 observations and 4 coefficients in the full model.</li>
+<li>Find the partial F and the partial <span class="tex">R^2</span>.</li>
+</ul>
+<p><strong>Answer:</strong>
+<span class="tex d">F = \frac{(50 - 30)/2}{30/(24 - 4)} = \frac{10}{1.5} = 6.667</span></p>
+<p>The 2 is the number of added dummies, <span class="tex">K_F - K_R = 4 - 2</span>. The 20 is <span class="tex">n_T - K_F = 24 - 4</span>.</p>
+<p><span class="tex d">\text{df} = (2, 20)</span></p>
+<p><span class="tex d">p \approx 0.006</span></p>
+<p><span class="tex d">R^2_\text{partial} = \frac{50 - 30}{50} = 0.40</span></p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>ANCOVA adds a numerical covariate to a group comparison: <span class="tex">\hat y = b_0 + b_1x + \tau z</span>.</li>
+<li><span class="tex">\tau</span> is the group difference <strong>at the same covariate value</strong> (parallel lines).</li>
+<li>A covariate that predicts the outcome reduces the noise, so you get a smaller SE, a narrower CI and more power.</li>
+<li>Test the group with a partial F-test (moisture-only vs moisture + group). Report partial <span class="tex">R^2</span>.</li>
+<li>Use covariates measured <strong>before</strong> treatment (Lesson 17.5).</li>
+</ul>
+</section>
+</template>
+<template data-k="ancova_assumptions_and_interactions">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 11 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 17 - ANOVA and ANCOVA</p>
+</blockquote>
+<section data-u="the-big-picture-when-is-an-adjusted-difference-m">
+<h2>The big picture: when is an "adjusted difference" meaningful?</h2>
+<p>An ANCOVA result like "B is 3 minutes faster at the same moisture" relies on three things that the F-test does not check for you.</p>
+<div class="pt" data-u="the-big-picture-when-is-an-adjusted-difference-m/p1">
+<p><strong>1. Parallel slopes (no interaction).</strong> The additive model gives both groups the same slope, so the gap <span class="tex">\tau</span> is the same at every covariate value.</p>
+<p>If the slopes really differ, add an interaction (Lesson 14.3):</p>
+<p><span class="tex d">\hat y = b_0 + b_1x + \tau z + \gamma\,xz</span></p>
+<p>Then the B − A difference <strong>depends on <span class="tex">x</span></strong>:</p>
+<p><span class="tex d">\text{difference at } x = \tau + \gamma x</span></p>
+<p>To see this, put in <span class="tex">z = 1</span> and <span class="tex">z = 0</span> and subtract:</p>
+<p><span class="tex d">(b_0 + b_1x + \tau + \gamma x) - (b_0 + b_1x) = \tau + \gamma x.</span></p>
+<p>So <span class="tex">\gamma</span> (Greek "gamma") is the difference between the two slopes: slope of B minus slope of A. And <span class="tex">\tau</span> is now only the gap at <span class="tex">x = 0</span>.</p>
+<ul>
+<li>There is no single "adjusted effect" any more.</li>
+<li>Report the difference at several sensible covariate values.</li>
+<li>A non-significant interaction in a small study does <strong>not</strong> prove the slopes are parallel.</li>
+<li>It may just be low power.</li>
+</ul>
+<p><strong>How little a small study can say about the slopes.</strong> Take the drying data of Lesson 17.4. Both slopes are exactly 2, so <span class="tex">\gamma = 0</span>. How sure is that? Each slope has variance <span class="tex">\sigma^2/S_{xx}</span> (Lesson 17.4), and the two groups are independent, so</p>
+<p><span class="tex d">\text{SE}(\gamma) = \sqrt{\text{MSE}\left(\frac{1}{S_{xx,A}} + \frac{1}{S_{xx,B}}\right)}.</span></p>
+<p><em>Step 1. Find the MSE.</em> The interaction model has 4 coefficients, and its SSE is still 8:</p>
+<p><span class="tex d">\text{MSE} = \frac{8}{10 - 4} = 1.333.</span></p>
+<p><em>Step 2. Find the SE.</em> Both groups have <span class="tex">S_{xx} = 10</span>:</p>
+<p><span class="tex d">\text{SE}(\gamma) = \sqrt{1.333(0.1 + 0.1)} = \sqrt{0.267} = 0.516.</span></p>
+<p><em>Step 3. Make the 95% interval.</em> With 6 degrees of freedom the t cutoff is 2.447:</p>
+<p><span class="tex d">\boxed{\gamma = 0 \pm 2.447(0.516) = 0 \pm 1.26}</span></p>
+<p>So the slopes may still differ by more than 1 minute per % moisture, and that is half of the slope itself. "Not significant" does not mean "parallel".</p>
+</div>
+<div class="pt" data-u="the-big-picture-when-is-an-adjusted-difference-m/p2">
+<p><strong>2. Overlap.</strong></p>
+<ul>
+<li>Comparing groups "at the same moisture" only makes sense if both groups actually <strong>have</strong> batches at that moisture.</li>
+<li>If all A batches are dry and all B batches are wet, the comparison at a middle value comes entirely from <strong>extrapolating</strong> both lines into a region with no data.</li>
+<li>The model fills the gap with assumptions, not evidence.</li>
+</ul>
+<p><strong>On numbers.</strong> The SE of <span class="tex">\tau</span> in Lesson 17.4 has the term <span class="tex">(\bar x_B - \bar x_A)^2/(S_{xx,A} + S_{xx,B})</span>. Keep everything else of that example, but let the groups differ by 10% moisture:</p>
+<p><span class="tex d">\text{SE}(\tau) = \sqrt{1.143\left(\tfrac15 + \tfrac15 + \tfrac{10^2}{20}\right)} = \sqrt{6.17} = 2.48.</span></p>
+<p>Before, it was 0.676. And even this larger SE believes that both lines stay straight across the empty gap.</p>
+</div>
+<div class="pt" data-u="the-big-picture-when-is-an-adjusted-difference-m/p3">
+<p><strong>3. The right covariate: measured before treatment.</strong></p>
+<ul>
+<li>Adjust for things fixed <strong>before</strong> the groups were treated (baseline moisture, age at entry, a pre-test score).</li>
+<li>Don't adjust for something the treatment itself changes, such as moisture after one hour of drying.</li>
+<li>That variable is part of <strong>how</strong> the method works, so adjusting for it removes part of the effect you want to measure, and can add bias.</li>
+</ul>
+<p><strong>On numbers.</strong> Suppose method B saves 3 minutes in total. One minute comes from better heating. The other two come from moisture: after one hour B is 1% drier, and each % costs 2 minutes.</p>
+<ul>
+<li>Adjust for baseline moisture: B − A <span class="tex">= -3</span>. That is the full effect.</li>
+<li>Adjust for moisture after one hour: we compare batches that are equally wet <strong>after</strong> B has already dried more. The <span class="tex">1 \times 2 = 2</span> minutes disappear, and B − A <span class="tex">= -1</span>.</li>
+</ul>
+<p><img src="figures/ancova_assumptions.png" alt="Three panels. A: two non-parallel lines, A: 12 + 0.5x and B: 10 + 0.8x; the B − A gap is −2.0 at x = 0, 0 at x = 6.67 and +1.0 at x = 10. B: method A batches all at low moisture and method B batches all at high moisture, with a shaded empty band around 20% labelled &quot;no data here: comparison at x = 20 is extrapolation&quot;. C: a diagram where method and baseline moisture both point to drying time (green: adjust for baseline moisture), and method points to moisture after 1 hour which points to drying time (red: don&#x27;t adjust for it)" loading="lazy"></p>
+<ul>
+<li>A: with an interaction, method B is faster at low x (less time), the same at <span class="tex">x = 6.67</span>, and slower at high x.</li>
+<li>B: with no overlap, an "adjusted" comparison is pure extrapolation.</li>
+<li>C: adjust for baseline variables, not for variables on the path from treatment to outcome.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-when-is-an-adjusted-difference-m/p4">
+<p><strong>4. Other checks, as in any regression or ANOVA.</strong></p>
+<ul>
+<li>Independent observations, roughly constant residual spread (Welch-type methods if not), a straight-line relationship with the covariate, no single point driving the result.</li>
+<li>In <strong>observational</strong> data (groups not randomly assigned), adjusting for covariates helps but does not by itself prove cause and effect (Lesson 14.3).</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Check the main ANCOVA assumptions and interpret a model in which the group difference depends on the covariate.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\hat y = b_0 + b_1x + \tau z + \gamma xz</span></p>
+<div class="wide"><table>
+<thead><tr><th>Group</th><th>Line</th></tr></thead>
+<tbody>
+<tr><td>A (<span class="tex">z = 0</span>)</td><td><span class="tex">b_0 + b_1x</span></td></tr>
+<tr><td>B (<span class="tex">z = 1</span>)</td><td><span class="tex">(b_0 + \tau) + (b_1 + \gamma)x</span></td></tr>
+<tr><td>B − A</td><td><span class="tex">\tau + \gamma x</span>, equal to 0 at <span class="tex">x = -\tau/\gamma</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>A fitted interaction model is</p>
+<p><span class="tex d">\hat y = 12 + 0.5x - 2z + 0.3xz</span></p>
+<p><strong>Step 1: the two lines.</strong></p>
+<ul>
+<li>A: <span class="tex">\hat y = 12 + 0.5x</span></li>
+<li>B: <span class="tex">\hat y = 12 + 0.5x - 2 + 0.3x = 10 + 0.8x</span></li>
+</ul>
+<p><strong>Step 2: the difference B − A.</strong>
+<span class="tex d">-2 + 0.3x</span></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right">B − A</th></tr></thead>
+<tbody>
+<tr><td class="right">0</td><td class="right">−2.0</td></tr>
+<tr><td class="right">5</td><td class="right">−0.5</td></tr>
+<tr><td class="right">6.67</td><td class="right">0</td></tr>
+<tr><td class="right">10</td><td class="right">+1.0</td></tr>
+</tbody></table></div>
+<p>The gap is zero where <span class="tex">-2 + 0.3x = 0</span>. Add 2 on both sides and divide by 0.3: <span class="tex">x = 2/0.3 = 6.67</span>. In general <span class="tex">\tau + \gamma x = 0</span> gives <span class="tex">x = -\tau/\gamma</span>.</p>
+<p><strong>Step 3: interpretation.</strong></p>
+<ul>
+<li>B is lower than A at small <span class="tex">x</span> and higher at large <span class="tex">x</span>.</li>
+<li>The lines cross at <span class="tex">x = 2/0.3 = 6.67</span>.</li>
+<li>Saying "the effect of B is −2" would be true only at <span class="tex">x = 0</span>.</li>
+<li>Report the difference across the range of <span class="tex">x</span> that the data actually cover, and only where both groups have data.</li>
+</ul>
+<p><strong>The drying data of Lesson 17.4</strong> have exactly equal slopes in both groups (2 and 2), so the interaction coefficient is 0 and the additive model is appropriate there.</p>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>Add a column <code>=B2*C2</code> (covariate × group dummy) and include it in <em>Data Analysis → Regression</em>. Its coefficient is <span class="tex">\gamma</span>. Its p-value tests whether the slopes differ, but remember the low-power caveat.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>Why is adjusting for a measurement taken <strong>after</strong> treatment different from adjusting for baseline moisture?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>A post-treatment measurement can be affected by the treatment, so it may sit on the path from treatment to outcome or reflect who stayed in the study.</li>
+<li>Holding it fixed removes part of the treatment's effect and can introduce bias.</li>
+<li>Baseline moisture is fixed before treatment, so adjusting for it only removes noise and pre-existing differences.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Check parallel slopes: with an interaction, the group difference is <span class="tex">\tau + \gamma x</span> and must be reported at chosen <span class="tex">x</span> values.</li>
+<li>A non-significant interaction in a small sample doesn't prove parallel slopes.</li>
+<li>Make sure the groups overlap on the covariate. Otherwise the adjusted comparison is extrapolation.</li>
+<li>Adjust only for covariates measured before treatment, never for variables the treatment can change.</li>
+<li>Adjustment improves comparisons but does not turn observational data into proof of causation.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA","play":true,"short":[{"k":"s/anova_and_ancova","no":"0.17","t":"ANOVA and ANCOVA","f":"0-17-anova_and_ancova","s":[{"i":"the-one-idea","t":"The one idea","h":"ae18afa6"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. One-way ANOVA","h":"6e31135f"},{"i":"the-fundamental-concepts/p2","t":"2. The ANOVA table and effect size","h":"93f94ce5"},{"i":"the-fundamental-concepts/p3","t":"3. Post-hoc comparisons","h":"9ec39463"},{"i":"the-fundamental-concepts/p4","t":"4. ANCOVA","h":"8e641150"},{"i":"the-fundamental-concepts/p5","t":"5. ANCOVA assumptions","h":"a6ec11ae"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"d63a9cd6"},{"i":"quick-check","t":"Quick check","h":"5d2316c5"},{"i":"where-it-leads","t":"Where it leads","h":"ef84150c"}]}],"detailed":[{"k":"one_way_anova_and_sums_of_squares","no":"17.1","t":"One-Way ANOVA and Sums of Squares","f":"17-1-one_way_anova_and_sums_of_squares","s":[{"i":"the-big-picture-comparing-more-than-two-means-at","t":"The big picture: comparing more than two means at once","p":[{"i":"the-big-picture-comparing-more-than-two-means-at/p1","t":"1. One joint null hypothesis","h":"ae1beacb"},{"i":"the-big-picture-comparing-more-than-two-means-at/p2","t":"2. Why \"analysis of variance\" compares means","h":"294aef66"},{"i":"the-big-picture-comparing-more-than-two-means-at/p3","t":"3. The F statistic","h":"74da646f"},{"i":"the-big-picture-comparing-more-than-two-means-at/p4","t":"4. ANOVA is regression in disguise","h":"6f97e0c8"},{"i":"the-big-picture-comparing-more-than-two-means-at/p5","t":"5. Assumptions","h":"87a004f7"}]},{"i":"goal","t":"Goal","h":"bc030064"},{"i":"formulas","t":"Formulas","h":"20539799"},{"i":"example","t":"Example","h":"a3899cc3"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"60b825bf"},{"i":"your-turn","t":"Your turn","h":"ad36e6f2"},{"i":"key-takeaways","t":"Key takeaways","h":"b2fde9f4"}]},{"k":"the_anova_table_and_effect_size","no":"17.2","t":"The ANOVA Table and Effect Size","f":"17-2-the_anova_table_and_effect_size","s":[{"i":"the-big-picture-one-table-holds-the-whole-test","t":"The big picture: one table holds the whole test","p":[{"i":"the-big-picture-one-table-holds-the-whole-test/p1","t":"1. The ANOVA table","h":"0bf764b3"},{"i":"the-big-picture-one-table-holds-the-whole-test/p2","t":"2. The F-test is always right-tailed","h":"e8b39ce1"},{"i":"the-big-picture-one-table-holds-the-whole-test/p3","t":"3. Significance is not size: report an effect size","h":"be3335e5"},{"i":"the-big-picture-one-table-holds-the-whole-test/p4","t":"4. Always give the means in real units too","h":"43a9a212"},{"i":"the-big-picture-one-table-holds-the-whole-test/p5","t":"5. A significant F says \"some means differ\", not which","h":"25c0ff50"}]},{"i":"goal","t":"Goal","h":"58d84d58"},{"i":"formulas","t":"Formulas","h":"ba509ffa"},{"i":"example","t":"Example","h":"67d5ac87"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"0a1f065c"},{"i":"your-turn","t":"Your turn","h":"d22eee93"},{"i":"key-takeaways","t":"Key takeaways","h":"baa9e1b5"}]},{"k":"post_hoc_comparisons","no":"17.3","t":"Post-Hoc Comparisons: Which Groups Differ?","f":"17-3-post_hoc_comparisons","s":[{"i":"the-big-picture-following-up-a-significant-f","t":"The big picture: following up a significant F","p":[{"i":"the-big-picture-following-up-a-significant-f/p1","t":"1. Pairwise comparisons are a family of tests","h":"1ddfdf31"},{"i":"the-big-picture-following-up-a-significant-f/p2","t":"2. Use the ANOVA's noise estimate","h":"3a0d0419"},{"i":"the-big-picture-following-up-a-significant-f/p3","t":"3. Two standard ways to control the error rate","h":"f24b220f"},{"i":"the-big-picture-following-up-a-significant-f/p4","t":"4. Planned contrasts can be sharper","h":"2b4bb743"}]},{"i":"goal","t":"Goal","h":"d547f840"},{"i":"formulas","t":"Formulas","h":"7fe3e9c8"},{"i":"example","t":"Example","h":"ce992e86"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"56789866"},{"i":"your-turn","t":"Your turn","h":"d7556cb5"},{"i":"key-takeaways","t":"Key takeaways","h":"7f057a62"}]},{"k":"ancova_adjusting_for_a_covariate","no":"17.4","t":"ANCOVA: Adjusting for a Covariate","f":"17-4-ancova_adjusting_for_a_covariate","s":[{"i":"the-big-picture-compare-groups-at-the-same-start","t":"The big picture: compare groups \"at the same starting point\"","p":[{"i":"the-big-picture-compare-groups-at-the-same-start/p1","t":"1. Some of the noise can be explained","h":"86e16699"},{"i":"the-big-picture-compare-groups-at-the-same-start/p2","t":"2. ANCOVA = ANOVA + a numerical covariate","h":"90546914"},{"i":"the-big-picture-compare-groups-at-the-same-start/p3","t":"3. Two benefits","h":"d6bffea7"},{"i":"the-big-picture-compare-groups-at-the-same-start/p4","t":"4. Test the method with a partial F-test","h":"15d81252"},{"i":"the-big-picture-compare-groups-at-the-same-start/p5","t":"5. Partial <span class=\"tex\">R^2<\/span>","h":"938e6616"}]},{"i":"goal","t":"Goal","h":"4bb238d4"},{"i":"formulas","t":"Formulas","h":"08502f4b"},{"i":"example","t":"Example","h":"d057e162"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"06289893"},{"i":"your-turn","t":"Your turn","h":"38e912cd"},{"i":"key-takeaways","t":"Key takeaways","h":"4d762e02"}]},{"k":"ancova_assumptions_and_interactions","no":"17.5","t":"ANCOVA Assumptions and Interactions","f":"17-5-ancova_assumptions_and_interactions","s":[{"i":"the-big-picture-when-is-an-adjusted-difference-m","t":"The big picture: when is an \"adjusted difference\" meaningful?","p":[{"i":"the-big-picture-when-is-an-adjusted-difference-m/p1","t":"1. Parallel slopes (no interaction)","h":"760ba316"},{"i":"the-big-picture-when-is-an-adjusted-difference-m/p2","t":"2. Overlap","h":"18c257ad"},{"i":"the-big-picture-when-is-an-adjusted-difference-m/p3","t":"3. The right covariate: measured before treatment","h":"7abd9c38"},{"i":"the-big-picture-when-is-an-adjusted-difference-m/p4","t":"4. Other checks, as in any regression or ANOVA","h":"ca1825aa"}]},{"i":"goal","t":"Goal","h":"fdfdad14"},{"i":"formulas","t":"Formulas","h":"f6926619"},{"i":"example","t":"Example","h":"dc3d0db1"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"972f090e"},{"i":"your-turn","t":"Your turn","h":"fa7eaefd"},{"i":"key-takeaways","t":"Key takeaways","h":"9eb0837a"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Central Tendency | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/central_tendency">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 3 - Central Tendency</a> (Lessons 3.1-3.19) · <strong>Previous:</strong> <a href="../02_graphs_and_tables/02_graphs_and_tables.html#0.2">Short course 2</a> · <strong>Next:</strong> <a href="../04_measures_of_position/04_measures_of_position.html#0.4">Short course 4</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<p>Two numbers summarize most data sets:</p>
+<ul>
+<li>where the values sit (the <strong>center</strong>: mean, median, mode);</li>
+<li>how far they scatter (the <strong>spread</strong>: range, variance, standard deviation).</li>
+</ul>
+<p>The deviations from the mean always add to zero, so spread is measured with absolute values or squares.</p>
+<p><img src="figures/mean_median_mode_examples.png" alt="Dot plots of the four examples with mean, median, mode and range" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Mean, median, mode and range.</strong></p>
+<ul>
+<li>Sort first.</li>
+<li>The median is at position <span class="tex">(n + 1)/2</span> (for even <span class="tex">n</span>, the average of the two middle values).</li>
+<li>A data set can have no mode or several.</li>
+<li>The range and midrange use only the extremes.</li>
+</ul>
+<p><em>(Lessons 3.2-3.4)</em></p>
+<p><img src="figures/median_position.png" alt="Sorted values in numbered boxes with the median position highlighted" loading="lazy"></p>
+<p>The formula only tells you a position in the sorted list.</p>
+<ul>
+<li>With 7 values the 4th box is the median.</li>
+<li>With 8 values there is no single middle box, so the 4th and 5th are averaged.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Using the mean: missing values and weights.</strong></p>
+<ul>
+<li>Required total <span class="tex">= n \times</span> target mean, so a missing value = required total − known sum.</li>
+<li>When values don't count equally, use the weighted mean <span class="tex">\sum wx/\sum w</span>.</li>
+</ul>
+<p><em>(Lessons 3.5-3.6)</em></p>
+<p><img src="figures/missing_value.png" alt="Bar charts of known exam scores, the target average, and the score needed" loading="lazy"></p>
+<p>The needed score (orange) has to make up for the scores below the target line and use up the room left by the scores above it, so that the bars balance at the target average.</p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. The four means.</strong></p>
+<ul>
+<li>Arithmetic.</li>
+<li>Geometric (multiply, take the <span class="tex">n</span>-th root).</li>
+<li>Harmonic (for rates over equal distances).</li>
+<li>RMS.</li>
+</ul>
+<p>They are always ordered <span class="tex">H \le G \le A \le R</span>.</p>
+<p><em>(Lessons 3.1, 3.7)</em></p>
+<p><img src="figures/four_means_and_average_speed.png" alt="The four means of 10 and 20 on a number line, and the speed-time chart for the car trip" loading="lazy"></p>
+<ul>
+<li>Left: for 10 and 20 the four means always come in the order H, G, A, R.</li>
+<li>Right: on the round trip the car spends 8 hours at 50 mph but only 5 hours at 80 mph, so the true average speed (61.5 mph, a harmonic mean) is below the plain average of 65.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Variance and standard deviation.</strong> The standard deviation is the typical distance from the mean:</p>
+<p><span class="tex d">s = \sqrt{\frac{\sum(x - \bar x)^2}{n - 1}} \qquad \sigma = \sqrt{\frac{\sum(x - \mu)^2}{N}}</span></p>
+<ul>
+<li>Variance is <span class="tex">s^2</span>, in squared units.</li>
+<li>The coefficient of variation CV <span class="tex">= s/\bar x \times 100\%</span> is unitless, for comparing spreads on different scales.</li>
+</ul>
+<p><em>(Lessons 3.9-3.13)</em></p>
+<p><img src="figures/standard_deviation_deviations.png" alt="Deviations from the mean drawn as arrows, with the mean plus-or-minus one standard deviation band" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. Grouped data.</strong></p>
+<p>Replace each class by its midpoint <span class="tex">m</span>:</p>
+<ul>
+<li>mean <span class="tex">\approx \sum fm/\sum f</span>;</li>
+<li><span class="tex">s \approx \sqrt{\sum f(m - \bar x)^2/(n - 1)}</span>.</li>
+</ul>
+<p>The median and mode inside a class come from interpolation formulas using class boundaries.</p>
+<p><em>(Lessons 3.14-3.17)</em></p>
+<p><img src="figures/grouped_mean_median_mode.png" alt="Histograms of the grouped examples with the estimated mean, modal class and median class marked" loading="lazy"></p>
+<ul>
+<li>The estimated mean (red triangle) is computed from class midpoints.</li>
+<li>In both examples the class with the highest bar (the modal class) also contains the middle value (the median class).</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p6">
+<p><strong>6. Deviations always sum to zero.</strong></p>
+<ul>
+<li><span class="tex">\sum(x - \bar x) = 0</span>, which is a useful check.</li>
+<li>That is why spread uses the mean absolute deviation <span class="tex">\sum|x - \bar x|/n</span> or squares.</li>
+</ul>
+<p><em>(Lessons 3.18-3.19)</em></p>
+<p><img src="figures/deviations_cancel.png" alt="Signed deviations as arrows to the left and right of the mean, balancing on a beam" loading="lazy"></p>
+<ul>
+<li>The leftward pulls (-10, -6, -3) add to -19 and the rightward pulls (+1, +5, +13) add to +19.</li>
+<li>So the signed deviations always total zero.</li>
+<li>The mean is the point where the data balance.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>mean</td><td><span class="tex">\bar x = \sum x/n</span></td></tr>
+<tr><td>weighted mean</td><td><span class="tex">\sum wx/\sum w</span></td></tr>
+<tr><td>sample variance</td><td><span class="tex">s^2 = \sum(x - \bar x)^2/(n - 1)</span></td></tr>
+<tr><td>coefficient of variation</td><td><span class="tex">\text{CV} = s/\bar x \times 100\%</span></td></tr>
+<tr><td>mean absolute deviation</td><td><span class="tex">\sum\lvert x - \bar x\rvert/n</span></td></tr>
+<tr><td>grouped mean</td><td><span class="tex">\sum fm/\sum f</span></td></tr>
+<tr><td>order of means</td><td><span class="tex">H \le G \le A \le \text{RMS}</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>For 2, 4, 4, 4, 5, 5, 7, 9: find the mean, the sample standard deviation and the CV.</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li>Mean 5.</li>
+<li>Squared deviations sum to 32.</li>
+<li>So <span class="tex">s^2 = 32/7 = 4.57</span> and <span class="tex">s = 2.14</span>.</li>
+<li>CV <span class="tex">= 2.14/5 = 43\%</span></li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 4 describes where a single value sits within the data: quartiles, percentiles and box plots.</p>
+</section>
+</template>
+<template data-k="statistics_formulas_and_equations">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=FP6qS5d3Ly4">Statistics - Formulas and Equations</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<p>A reference sheet of the basic formulas used at the start of a statistics course.</p>
+<p>Later lessons in this chapter work through each one in detail.</p>
+<section data-u="1-median-mode-range-quartiles">
+<h2>1. Median, mode, range, quartiles</h2>
+<p><strong>Example data</strong> (<span class="tex">n = 9</span>, already sorted): 2, 3, 5, 5, 7, 8, 9, 10, 12</p>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Definition</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Median (<span class="tex">Q_2</span>, 50th percentile)</td><td>Middle value</td><td>7</td></tr>
+<tr><td>Mode</td><td>Most frequent value</td><td>5 (appears twice)</td></tr>
+<tr><td>Range</td><td>max − min</td><td><span class="tex">12 - 2 = 10</span></td></tr>
+<tr><td><span class="tex">Q_1</span> (25th percentile)</td><td>Median of the lower half</td><td>5 (video)</td></tr>
+<tr><td><span class="tex">Q_3</span> (75th percentile)</td><td>Median of the upper half</td><td>9 (video)</td></tr>
+<tr><td>IQR</td><td><span class="tex">Q_3 - Q_1</span></td><td><span class="tex">9 - 5 = 4</span></td></tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Quartile conventions differ.</strong> The video's <span class="tex">Q_1 = 5</span> and <span class="tex">Q_3 = 9</span> come from <strong>including</strong> the median 7 in both halves (2 3 5 <strong>5</strong> 7 and 7 8 <strong>9</strong> 10 12). The Lesson 1.1 method <strong>excludes</strong> the median, giving halves 2 3 5 5 and 8 9 10 12, so <span class="tex">Q_1 = 4</span> and <span class="tex">Q_3 = 9.5</span>. Use whichever method your course uses, and use it consistently.</p>
+</blockquote>
+<p><img src="figures/summary_numbers.png" alt="Dot plot of the example data with median, mean, mode, range and both quartile conventions" loading="lazy"></p>
+<p>The example data as a dot plot with the median (7), mode (5), mean (6.78) and range (10) marked.</p>
+<p>The two bars at the bottom show why quartiles can differ between textbooks:</p>
+<ul>
+<li>keeping the median in both halves gives Q1 = 5 and Q3 = 9;</li>
+<li>leaving it out gives Q1 = 4 and Q3 = 9.5.</li>
+</ul>
+</section>
+<section data-u="2-arithmetic-sample-mean">
+<h2>2. Arithmetic (sample) mean</h2>
+<p><span class="tex d">\bar x = \frac{\sum x}{n} = \frac{x_1 + x_2 + \dots + x_n}{n}</span></p>
+<p>Example: <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{2+3+5+5+7+8+9+10+12}{9} = \dfrac{61}{9} \approx 6.78</span></p>
+<ul>
+<li><span class="tex">\sum</span> (capital sigma) means "add up", so <span class="tex">\sum x</span> is the sum of all the values.</li>
+<li><span class="tex">x_1, x_2, \dots, x_n</span> are the first, second, ..., last value. The small number is only a label for the position.</li>
+</ul>
+</section>
+<section data-u="3-four-kinds-of-mean">
+<h2>3. Four kinds of mean</h2>
+
+<div class="pt" data-u="3-four-kinds-of-mean/for-two-numbers-a-and-b">
+<h3>For two numbers <span class="tex">a</span> and <span class="tex">b</span></h3>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Arithmetic (AM)</td><td><span class="tex">\dfrac{a+b}{2}</span></td></tr>
+<tr><td>Geometric (GM)</td><td><span class="tex">\sqrt{ab}</span></td></tr>
+<tr><td>Harmonic (HM)</td><td><span class="tex">\dfrac{2}{\frac1a + \frac1b} = \dfrac{2ab}{a+b}</span></td></tr>
+<tr><td>Root mean square (RMS)</td><td><span class="tex">\sqrt{\dfrac{a^2+b^2}{2}}</span></td></tr>
+</tbody></table></div>
+<p>For any two positive numbers:</p>
+<p><span class="tex d">\text{HM} \le \text{GM} \le \text{AM} \le \text{RMS}, \qquad \text{GM} = \sqrt{\text{AM} \cdot \text{HM}}</span></p>
+<p><strong>Quick check with <span class="tex">a = 4</span>, <span class="tex">b = 9</span>:</strong></p>
+<ul>
+<li>AM = 6.5, GM = 6, HM = <span class="tex">72/13 \approx 5.54</span>, RMS = <span class="tex">\sqrt{48.5} \approx 6.96</span>.</li>
+<li>The order is 5.54 ≤ 6 ≤ 6.5 ≤ 6.96 ✓, and <span class="tex">\sqrt{6.5 \times 5.54} = 6</span> ✓.</li>
+</ul>
+<p>The four calculations written out:</p>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Calculation</th></tr></thead>
+<tbody>
+<tr><td>AM</td><td><span class="tex">\dfrac{a+b}{2} = \dfrac{4 + 9}{2} = \dfrac{13}{2} = 6.5</span></td></tr>
+<tr><td>GM</td><td><span class="tex">\sqrt{ab} = \sqrt{4 \times 9} = \sqrt{36} = 6</span></td></tr>
+<tr><td>HM</td><td><span class="tex">\dfrac{2ab}{a+b} = \dfrac{2 \times 4 \times 9}{4 + 9} = \dfrac{72}{13} \approx 5.54</span></td></tr>
+<tr><td>RMS</td><td><span class="tex">\sqrt{\dfrac{a^2+b^2}{2}} = \sqrt{\dfrac{16 + 81}{2}} = \sqrt{48.5} \approx 6.96</span></td></tr>
+</tbody></table></div>
+<p>Lesson 3.7 shows why the order is always the same, where <span class="tex">\dfrac{2ab}{a+b}</span> comes from, and when to use which mean.</p>
+</div>
+<div class="pt" data-u="3-four-kinds-of-mean/for-n-numbers">
+<h3>For <span class="tex">n</span> numbers</h3>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Arithmetic</td><td><span class="tex">\bar x = \dfrac{x_1 + x_2 + \dots + x_n}{n}</span></td></tr>
+<tr><td>Geometric</td><td><span class="tex">(x_1 \cdot x_2 \cdots x_n)^{1/n}</span></td></tr>
+<tr><td>Harmonic</td><td><span class="tex">\dfrac{n}{\frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_n}}</span></td></tr>
+<tr><td>Root mean square</td><td><span class="tex">\sqrt{\dfrac{x_1^2 + x_2^2 + \dots + x_n^2}{n}}</span></td></tr>
+<tr><td><strong>Weighted</strong></td><td><span class="tex">\bar x_w = \dfrac{\sum w x}{\sum w} = \dfrac{w_1x_1 + w_2x_2 + \dots + w_nx_n}{w_1 + w_2 + \dots + w_n}</span></td></tr>
+</tbody></table></div>
+<p>With <span class="tex">n = 2</span> the geometric-mean formula becomes <span class="tex">(ab)^{1/2} = \sqrt{ab}</span>.</p>
+</div>
+</section>
+<section data-u="4-sample-vs-population-symbols">
+<h2>4. Sample vs population symbols</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th class="center">Sample</th><th class="center">Population</th></tr></thead>
+<tbody>
+<tr><td>Mean</td><td class="center"><span class="tex">\bar x</span></td><td class="center"><span class="tex">\mu</span></td></tr>
+<tr><td>Size</td><td class="center"><span class="tex">n</span></td><td class="center"><span class="tex">N</span></td></tr>
+<tr><td>Standard deviation</td><td class="center"><span class="tex">s</span></td><td class="center"><span class="tex">\sigma</span></td></tr>
+<tr><td>Variance</td><td class="center"><span class="tex">s^2</span></td><td class="center"><span class="tex">\sigma^2</span></td></tr>
+</tbody></table></div>
+<ul>
+<li>Example: a city has <span class="tex">N = 10{,}000</span> residents, but a study surveys <span class="tex">n = 300</span> of them.</li>
+<li><span class="tex">n</span> and <span class="tex">N</span> are different numbers.</li>
+</ul>
+</section>
+<section data-u="5-standard-deviation-and-variance">
+<h2>5. Standard deviation and variance</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th>Sample</th><th>Population</th></tr></thead>
+<tbody>
+<tr><td>Standard deviation</td><td><span class="tex">s = \sqrt{\dfrac{\sum (x - \bar x)^2}{n - 1}}</span></td><td><span class="tex">\sigma = \sqrt{\dfrac{\sum (x - \mu)^2}{N}}</span></td></tr>
+<tr><td>Variance</td><td><span class="tex">s^2 = \dfrac{\sum (x - \bar x)^2}{n - 1}</span></td><td><span class="tex">\sigma^2 = \dfrac{\sum (x - \mu)^2}{N}</span></td></tr>
+</tbody></table></div>
+<ul>
+<li>The <strong>sample</strong> formulas divide by <span class="tex">n - 1</span>. The <strong>population</strong> formulas divide by <span class="tex">N</span>.</li>
+<li>Variance = (standard deviation)², the same formula without the square root.</li>
+</ul>
+<p><strong>On the example data of Section 1</strong> (<span class="tex">n = 9</span>, <span class="tex">\bar x = 61/9 \approx 6.78</span>). We treat the nine numbers as a sample:</p>
+<p><span class="tex d">s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}}</span></p>
+<p><em>Step 1. Find the deviations.</em> These are the distances with sign, <span class="tex">x - 6.78</span>:</p>
+<p><span class="tex d">-4.78,\ -3.78,\ -1.78,\ -1.78,\ 0.22,\ 1.22,\ 2.22,\ 3.22,\ 5.22</span></p>
+<p><em>Step 2. Square them and add.</em> With the unrounded mean:</p>
+<p><span class="tex d">\sum (x - \bar x)^2 = 22.83 + 14.27 + 3.16 + 3.16 + 0.05 + 1.49 + 4.94 + 10.38 + 27.27 \approx 87.56</span></p>
+<p><em>Step 3. Divide by <span class="tex">n - 1</span>.</em> This is the variance:</p>
+<p><span class="tex d">s^2 = \frac{87.56}{9 - 1} \approx 10.94</span></p>
+<p><em>Step 4. Take the square root.</em></p>
+<p><span class="tex d">\boxed{s = \sqrt{10.94} \approx 3.31}</span></p>
+<p>Lesson 3.11 explains why we square and why a sample divides by <span class="tex">n - 1</span>.</p>
+</section>
+<section data-u="6-coefficient-of-variation-cv">
+<h2>6. Coefficient of variation (CV)</h2>
+<p><span class="tex d">\text{CV}_{\text{sample}} = \frac{s}{\bar x} \times 100\%, \qquad \text{CV}_{\text{population}} = \frac{\sigma}{\mu} \times 100\%</span></p>
+<ul>
+<li><p>The CV expresses the standard deviation as a <strong>percentage of the mean</strong>.</p></li>
+<li><p>A CV of 0.25 (25%) means the standard deviation is 25% of the mean.</p></li>
+<li><p>For the example data: <span class="tex">\text{CV} = \dfrac{s}{\bar x} \times 100\% = \dfrac{3.31}{6.78} \times 100\% \approx 48.8\%</span>.</p></li>
+</ul>
+</section>
+<section data-u="7-mean-absolute-deviation-mad">
+<h2>7. Mean absolute deviation (MAD)</h2>
+<p><span class="tex d">\text{MAD} = \frac{\sum |x - \bar x|}{n}</span></p>
+<p>It looks like the standard deviation, but it uses <strong>absolute values instead of squares</strong> and has <strong>no square root</strong>.</p>
+<ul>
+<li>The bars <span class="tex">|\ |</span> mean "drop the minus sign": <span class="tex">|-4.78| = 4.78</span> and <span class="tex">|5.22| = 5.22</span>.</li>
+<li>For the example data, add the nine distances from Section 5 without their signs:</li>
+</ul>
+<p><span class="tex d">\text{MAD} = \frac{4.78 + 3.78 + 1.78 + 1.78 + 0.22 + 1.22 + 2.22 + 3.22 + 5.22}{9} = \frac{24.22}{9} \approx 2.69</span></p>
+<ul>
+<li>In words: on average, a value lies 2.69 away from the mean.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Know the four means (AM, GM, HM, RMS), their order HM ≤ GM ≤ AM ≤ RMS, and the weighted mean.</li>
+<li>Sample formulas use <span class="tex">\bar x</span>, <span class="tex">n</span>, <span class="tex">s</span> and divide variance by <span class="tex">n - 1</span>. Population formulas use <span class="tex">\mu</span>, <span class="tex">N</span>, <span class="tex">\sigma</span> and divide by <span class="tex">N</span>.</li>
+<li>CV = SD ÷ mean × 100%. MAD = average absolute distance from the mean.</li>
+</ul>
+</section>
+</template>
+<template data-k="mean_median_mode_and_range">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=A1mQ9kD-i9I">Mean, Median, Mode, and Range - How To Find It!</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="definitions">
+<h2>Definitions</h2>
+<div class="wide"><table>
+<thead><tr><th>Measure</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td><strong>Mean</strong> (arithmetic mean, average)</td><td>Sum of the values ÷ number of values</td></tr>
+<tr><td><strong>Median</strong></td><td>Middle value of the <strong>sorted</strong> data. Even <span class="tex">n</span>: average of the two middle values</td></tr>
+<tr><td><strong>Mode</strong></td><td>Value that appears most often. It can have <strong>no mode</strong> or <strong>several modes</strong></td></tr>
+<tr><td><strong>Range</strong></td><td>Highest − lowest</td></tr>
+</tbody></table></div>
+<p><strong>Finding the median by hand:</strong> sort the data, then cross off the first and last values, then the next pair, and so on, until one value (odd <span class="tex">n</span>) or two values (even <span class="tex">n</span>) are left.</p>
+</section>
+<section data-u="example-1-odd-n-7-values">
+<h2>Example 1 - odd <span class="tex">n</span> (7 values)</h2>
+<p>Data: 12, 7, 14, 5, 7, 11, 9 → sorted: 5, 7, 7, <strong>9</strong>, 11, 12, 14</p>
+<ul>
+<li>Mean: <span class="tex">\dfrac{65}{7} \approx 9.29</span>
+<ul>
+<li>The sum is <span class="tex">5 + 7 + 7 + 9 + 11 + 12 + 14 = 65</span>.</li>
+</ul></li>
+<li>Median: <strong>9</strong>
+<ul>
+<li>Three values lie before it (5, 7, 7) and three after it (11, 12, 14).</li>
+</ul></li>
+<li>Mode: <strong>7</strong> (the only value that appears twice)</li>
+<li>Range: <span class="tex">14 - 5 = 9</span></li>
+</ul>
+<p><img src="figures/mean_median_mode_examples.png" alt="Dot plots of the four examples with mean, median, mode and range" loading="lazy"></p>
+<p>All four examples on number lines.</p>
+<ul>
+<li>In Example 2 every value appears once, so there is no mode.</li>
+<li>In Example 4 the large values (36, 38, 48) pull the mean (22.9) well to the right of the median (18).</li>
+</ul>
+</section>
+<section data-u="example-2-odd-n-no-mode">
+<h2>Example 2 - odd <span class="tex">n</span>, no mode</h2>
+<p>Data: 6, 14, 8, 5, 3, 11, 9 → sorted: 3, 5, 6, <strong>8</strong>, 9, 11, 14</p>
+<ul>
+<li>Mean: <span class="tex">\dfrac{56}{7} = 8</span>
+<ul>
+<li>The sum is <span class="tex">3 + 5 + 6 + 8 + 9 + 11 + 14 = 56</span>.</li>
+</ul></li>
+<li>Median: <strong>8</strong></li>
+<li>Mode: <strong>none</strong>, since every value appears once</li>
+<li>Range: <span class="tex">14 - 3 = 11</span></li>
+</ul>
+</section>
+<section data-u="example-3-even-n-8-values">
+<h2>Example 3 - even <span class="tex">n</span> (8 values)</h2>
+<p>Data: 6, 8, 5, 5, 9, 8, 10, 8 → sorted: 5, 5, 6, <strong>8, 8</strong>, 8, 9, 10</p>
+<ul>
+<li>Mean: <span class="tex">\dfrac{59}{8} = 7.375</span>
+<ul>
+<li>The sum is <span class="tex">5 + 5 + 6 + 8 + 8 + 8 + 9 + 10 = 59</span>.</li>
+</ul></li>
+<li>Mode: <strong>8</strong> (appears three times)</li>
+<li>Median: the two middle values are both 8 → <span class="tex">\dfrac{8+8}{2} = 8</span></li>
+<li>Range: <span class="tex">10 - 5 = 5</span></li>
+</ul>
+</section>
+<section data-u="example-4-even-n-10-values">
+<h2>Example 4 - even <span class="tex">n</span> (10 values)</h2>
+<p>Data: 12, 15, 21, 4, 36, 15, 11, 48, 29, 38
+Sorted: 4, 11, 12, 15, <strong>15, 21</strong>, 29, 36, 38, 48</p>
+<ul>
+<li>Mean: <span class="tex">\dfrac{229}{10} = 22.9</span>
+<ul>
+<li>The sum is <span class="tex">4 + 11 + 12 + 15 + 15 + 21 + 29 + 36 + 38 + 48 = 229</span>.</li>
+</ul></li>
+<li>Mode: <strong>15</strong></li>
+<li>Median: <span class="tex">\dfrac{15 + 21}{2} = 18</span>, the midpoint of the two middle values</li>
+<li>Range: <span class="tex">48 - 4 = 44</span></li>
+</ul>
+</section>
+<section data-u="example-5-more-than-one-mode">
+<h2>Example 5 - more than one mode</h2>
+<p>Data (sorted): 2, 2, 4, 5, 5, 7, 9</p>
+<ul>
+<li>Both 2 and 5 appear twice, and no value appears more often. So there are two modes, <strong>2 and 5</strong> (bimodal).</li>
+<li>You do <strong>not</strong> average them. The average 3.5 is not even in the data, so it cannot be "the most frequent value".</li>
+</ul>
+</section>
+<section data-u="what-the-four-numbers-say">
+<h2>What the four numbers say</h2>
+<ul>
+<li><strong>Mean:</strong> the equal share. <span class="tex">n\,\bar x</span> gives back the total. In Example 2, <span class="tex">7 \times 8 = 56</span>.</li>
+<li><strong>Median:</strong> the halfway point. Half of the values lie on each side.</li>
+<li><strong>Mode:</strong> the value you meet most often. It is the only one that also works for words, such as the most common colour.</li>
+<li><strong>Range:</strong> how wide the data is. It uses only two values, so one extreme value changes it a lot.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>Sort first.</strong> It makes the median, mode and range easy.</li>
+<li>Odd <span class="tex">n</span>: the median is a data value. Even <span class="tex">n</span>: the median is the <strong>average of the two middle values</strong>, which may not be in the data.</li>
+<li>A data set can have <strong>no mode</strong> (all values different) or <strong>more than one</strong> mode.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_the_median_using_a_formula">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=xkDrB6LQFP0">How To Calculate The Median Using a Formula</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="the-formulas">
+<h2>The formulas</h2>
+<p>First <strong>sort the data</strong> in ascending order.</p>
+<p>Let <span class="tex">a_k</span> be the <span class="tex">k</span>-th value in the sorted list.</p>
+<p><strong>When <span class="tex">n</span> is odd:</strong></p>
+<p><span class="tex d">\text{median} = a_{\frac{n+1}{2}}</span></p>
+<p><strong>When <span class="tex">n</span> is even:</strong></p>
+<p><span class="tex d">\text{median} = \frac{a_{\frac{n}{2}} + a_{\frac{n}{2}+1}}{2}</span></p>
+<p>This is the average of the two middle terms.</p>
+<p>The formula tells you <strong>which position</strong> holds the median, which is handy when <span class="tex">n</span> is large.</p>
+<p><strong>Where the odd formula comes from.</strong> The median must have the same number of values on each side. Call its position <span class="tex">p</span> and write down that both sides are equal:</p>
+<p><span class="tex d">\text{values before} = \text{values after}</span></p>
+<p><em>Step 1. Count both sides.</em> Before position <span class="tex">p</span> there are <span class="tex">p - 1</span> values. After it there are <span class="tex">n - p</span> values:</p>
+<p><span class="tex d">p - 1 = n - p</span></p>
+<p><em>Step 2. Collect <span class="tex">p</span> on the left.</em> Add <span class="tex">p</span> and add 1 on both sides:</p>
+<p><span class="tex d">2p = n + 1</span></p>
+<p><em>Step 3. Divide by 2.</em></p>
+<p><span class="tex d">\boxed{p = \frac{n + 1}{2}}</span></p>
+<p>Check with <span class="tex">n = 7</span>: <span class="tex">p = 4</span>. There are 3 values before it and <span class="tex">7 - 4 = 3</span> after it ✓</p>
+<p><strong>Where the even formula comes from.</strong> For <span class="tex">n = 8</span> the same formula gives <span class="tex">p = 4.5</span>. No value sits there, so no single value can be the middle.</p>
+<ul>
+<li>Cut the sorted list into two equal halves with <span class="tex">\dfrac n2</span> values each.</li>
+<li>The last value of the lower half is <span class="tex">a_{\frac n2}</span>. The first value of the upper half is <span class="tex">a_{\frac n2 + 1}</span>.</li>
+<li>Any number between these two splits the data in half. By agreement we take the point halfway between them, which is their average.</li>
+</ul>
+<p><strong>With a large <span class="tex">n</span>:</strong></p>
+<ul>
+<li><span class="tex">n = 101</span> (odd): <span class="tex">\dfrac{101 + 1}{2} = 51</span>, so the median is <span class="tex">a_{51}</span>. There are 50 values on each side.</li>
+<li><span class="tex">n = 100</span> (even): <span class="tex">\dfrac{100}{2} = 50</span>, so the median is <span class="tex">\dfrac{a_{50} + a_{51}}{2}</span>.</li>
+</ul>
+<p>In a frequency table you find <span class="tex">a_{51}</span> with running totals (Lesson 2.1).</p>
+</section>
+<section data-u="example-1-odd-n">
+<h2>Example 1 - odd <span class="tex">n</span></h2>
+<p>Data: 7, 14, 5, 19, 26, 42, 13</p>
+<p>Sorted: 5, 7, 13, <strong>14</strong>, 19, 26, 42 (<span class="tex">n = 7</span>)</p>
+<p><span class="tex d">\frac{n+1}{2} = \frac{8}{2} = 4 \;\Rightarrow\; \text{median} = a_4 = 14</span></p>
+<p><img src="figures/median_position.png" alt="Sorted values in numbered boxes with the median position highlighted" loading="lazy"></p>
+<p>The formula only tells you a position in the sorted list.</p>
+<ul>
+<li>With 7 values the 4th box is the median.</li>
+<li>With 8 values there is no single middle box, so the 4th and 5th are averaged.</li>
+</ul>
+</section>
+<section data-u="example-2-even-n">
+<h2>Example 2 - even <span class="tex">n</span></h2>
+<p>Data: 8, 21, 14, 36, 17, 2, 56, 41</p>
+<p>Sorted: 2, 8, 14, <strong>17, 21</strong>, 36, 41, 56 (<span class="tex">n = 8</span>)</p>
+<p><span class="tex d">\frac{n}{2} = 4, \quad \frac{n}{2} + 1 = 5 \;\Rightarrow\; \text{median} = \frac{a_4 + a_5}{2} = \frac{17 + 21}{2} = 19</span></p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Always sort first. The formula gives a <strong>position</strong>, not a value.</li>
+<li>Odd <span class="tex">n</span>: one middle term at position <span class="tex">(n+1)/2</span>.</li>
+<li>Even <span class="tex">n</span>: average the terms at positions <span class="tex">n/2</span> and <span class="tex">n/2 + 1</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_the_range_midrange_and_coefficient_of_range">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=Ajg0Z7wXZRI">How To Calculate the Range, MidRange, and Coefficient of Range</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p>Let <span class="tex">H</span> = highest value and <span class="tex">L</span> = lowest value.</p>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Range</strong></td><td><span class="tex">H - L</span></td><td>Total spread of the data</td></tr>
+<tr><td><strong>Midrange</strong></td><td><span class="tex">\dfrac{H + L}{2}</span></td><td>Halfway point between the extremes</td></tr>
+<tr><td><strong>Coefficient of range</strong> (CR)</td><td><span class="tex">\dfrac{H - L}{H + L}</span></td><td>Range relative to the size of the values (no units)</td></tr>
+</tbody></table></div>
+<p><strong>Why the midrange has this formula.</strong> Start at <span class="tex">L</span> and walk half of the range upwards:</p>
+<p><span class="tex d">L + \frac{H - L}{2} = \frac{2L}{2} + \frac{H - L}{2} = \frac{2L + H - L}{2} = \frac{H + L}{2}</span></p>
+<p><strong>Where the coefficient of range comes from.</strong> It compares half of the range with the midrange:</p>
+<p><span class="tex d">\text{CR} = \frac{\text{half of the range}}{\text{midrange}} = \frac{\frac{H - L}{2}}{\frac{H + L}{2}} = \frac{H - L}{H + L}</span></p>
+<p>The two halves cancel. So CR says how far the extremes lie from the middle point, as a fraction of that middle point.</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>In the given data set, the lowest value is <span class="tex">L = 5</span> and the highest is <span class="tex">H = 45</span>.</p>
+<p><strong>(a) Range</strong>
+<span class="tex d">\text{range} = H - L = 45 - 5 = 40</span></p>
+<p><strong>(b) Midrange</strong>
+<span class="tex d">\text{midrange} = \frac{H + L}{2} = \frac{45 + 5}{2} = \frac{50}{2} = 25</span></p>
+<p><strong>(c) Coefficient of range</strong>
+<span class="tex d">\text{CR} = \frac{H - L}{H + L} = \frac{45 - 5}{45 + 5} = \frac{40}{50} = \frac{4}{5} = 0.8</span></p>
+<p><img src="figures/range_midrange.png" alt="Number line showing the lowest and highest values, the range and the midrange" loading="lazy"></p>
+<p>All three measures come from just the two extreme values: the range is the distance between them, the midrange is the point halfway between them, and the coefficient of range compares the range with their sum.</p>
+<p><strong>What <span class="tex">\text{CR} = 0.8</span> tells you.</strong> The extremes lie 80% of the midrange away from it: <span class="tex">0.8 \times 25 = 20</span>, and <span class="tex">25 - 20 = 5</span> and <span class="tex">25 + 20 = 45</span> ✓</p>
+<ul>
+<li>For positive data, CR lies between 0 and 1. It is 0 when all values are equal (<span class="tex">H = L</span>). It comes close to 1 when <span class="tex">L</span> is very small next to <span class="tex">H</span>.</li>
+<li><strong>No units:</strong> if you measure in other units, every value is multiplied by the same number <span class="tex">k</span>, and <span class="tex">k</span> cancels: <span class="tex">\dfrac{kH - kL}{kH + kL} = \dfrac{k(H - L)}{k(H + L)} = \dfrac{H - L}{H + L}</span>.</li>
+<li><strong>Comparing two data sets:</strong> weights from 5 to 45 kg have <span class="tex">\text{CR} = 0.8</span>. Weights from 505 to 545 kg have the same range, 40, but <span class="tex">\text{CR} = \dfrac{40}{1050} \approx 0.04</span>. A spread of 40 kg is large for light things and small for heavy things.</li>
+<li>Use CR only for data with a true zero (Lesson 1.5) and no negative values. With <span class="tex">L = -45</span> and <span class="tex">H = 45</span> you would divide by 0.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>All three use only the <strong>highest</strong> and <strong>lowest</strong> values, so they are sensitive to outliers.</li>
+<li>The midrange is a measure of center. The range and coefficient of range are measures of spread.</li>
+<li>The coefficient of range has no units, so it can compare the spread of data sets measured on different scales.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_find_the_missing_value_given_the_mean">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=l8KrAo089_U">How To Find The Missing Value Given The Mean</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<p>If you know the <strong>target mean</strong> and all values except one, you can solve for the missing value.</p>
+<p><span class="tex d">\bar x = \frac{x_1 + x_2 + \dots + x_n}{n} \quad\Longrightarrow\quad x_n = n\,\bar x - (x_1 + x_2 + \dots + x_{n-1})</span></p>
+<p>In words: <strong>missing value = (number of values × desired mean) − (sum of the known values).</strong></p>
+<ul>
+<li><span class="tex">n\bar x</span> is the <strong>total</strong> the scores must add up to.</li>
+<li>Subtract what you already have, and the remainder is the value you need.</li>
+</ul>
+<p><strong>How to get the second formula from the first.</strong> We start from the definition of the mean:</p>
+<p><span class="tex d">\bar x = \frac{x_1 + x_2 + \dots + x_n}{n}</span></p>
+<p><em>Step 1. Multiply both sides by <span class="tex">n</span>.</em> This removes the fraction:</p>
+<p><span class="tex d">n\,\bar x = x_1 + x_2 + \dots + x_n</span></p>
+<p><em>Step 2. Separate the missing value.</em> Put it alone at the end:</p>
+<p><span class="tex d">n\,\bar x = (x_1 + x_2 + \dots + x_{n-1}) + x_n</span></p>
+<p><em>Step 3. Subtract the known values on both sides.</em></p>
+<p><span class="tex d">\boxed{x_n = n\,\bar x - (x_1 + x_2 + \dots + x_{n-1})}</span></p>
+<p>The missing value does not have to be the last one. The order of adding does not matter, so you can call any missing value <span class="tex">x_n</span>.</p>
+</section>
+<section data-u="example-1-what-score-is-needed-on-exam-5">
+<h2>Example 1 - what score is needed on exam 5?</h2>
+<p>Kristen scored <strong>82, 89, 85, 96</strong> on her first four chemistry exams.</p>
+<p>What does she need on the fifth exam to average <strong>90</strong>?</p>
+<p><span class="tex d">90 = \frac{82 + 89 + 85 + 96 + x_5}{5}</span></p>
+<p>Multiply both sides by 5:</p>
+<p><span class="tex d">450 = 352 + x_5 \quad\Rightarrow\quad x_5 = 450 - 352 = 98</span></p>
+<p>She needs a <strong>98</strong>.</p>
+<p><strong>Check:</strong> <span class="tex">\dfrac{82 + 89 + 85 + 96 + 98}{5} = \dfrac{450}{5} = 90</span> ✓</p>
+<p><strong>A second way, without big numbers.</strong> Look only at how far each score lies from the target 90:</p>
+<p><span class="tex d">82 - 90 = -8, \qquad 89 - 90 = -1, \qquad 85 - 90 = -5, \qquad 96 - 90 = +6</span></p>
+<ul>
+<li>Together: <span class="tex">-8 - 1 - 5 + 6 = -8</span>. So far she is 8 points short.</li>
+<li>Distances from the mean always add up to 0 (Lesson 3.19). So the last score must be 8 above the target: <span class="tex">90 + 8 = 98</span> ✓</li>
+</ul>
+<p><img src="figures/missing_value.png" alt="Bar charts of known exam scores, the target average, and the score needed" loading="lazy"></p>
+<p>The needed score (orange) has to make up for the scores below the target line and use up the room left by the scores above it, so that the bars balance at the target average.</p>
+</section>
+<section data-u="example-2-what-score-is-needed-on-exam-7">
+<h2>Example 2 - what score is needed on exam 7?</h2>
+<p>Jim's first six exam scores are <strong>76, 83, 69, 78, 85, 84</strong>.</p>
+<p>What does he need on the seventh exam to average <strong>80</strong>?</p>
+<p><span class="tex d">x_n = n\,\bar x - (x_1 + \dots + x_{n-1}) \;\Rightarrow\; x_7 = 7(80) - (76 + 83 + 69 + 78 + 85 + 84) = 560 - 475 = 85</span></p>
+<p>He needs an <strong>85</strong>.</p>
+<p><strong>Check:</strong> <span class="tex">\dfrac{475 + 85}{7} = \dfrac{560}{7} = 80</span> ✓</p>
+<p><strong>When the target is out of reach.</strong> Jim now wants an average of 85 instead of 80:</p>
+<p><span class="tex d">x_7 = n\,\bar x - (x_1 + \dots + x_6) = 7(85) - 475 = 595 - 475 = 120</span></p>
+<p>An exam gives at most 100 points, so this is not possible. The best average he can still get is with a 100: <span class="tex">\dfrac{475 + 100}{7} = \dfrac{575}{7} \approx 82.1</span>.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Required total = <span class="tex">n \times</span> target mean.</li>
+<li>Missing value = required total − sum of the known values.</li>
+<li>If the answer is above the maximum possible score (e.g. over 100), the target average cannot be reached.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_find_the_weighted_mean">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=LdrBNhWw9AM">How To Find The Weighted Mean and Weighted Average In Statistics</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="formula">
+<h2>Formula</h2>
+<p><span class="tex d">\bar x_w = \frac{\sum w x}{\sum w} = \frac{w_1x_1 + w_2x_2 + \dots + w_nx_n}{w_1 + w_2 + \dots + w_n}</span></p>
+<ul>
+<li><span class="tex">x</span> = the values you want to average.</li>
+<li><span class="tex">w</span> = the <strong>weight</strong> of each value: a frequency, a count of people, a percentage, credit hours, a volume, ...</li>
+<li>If the weights are percentages that add to 100% (or decimals that add to 1), the denominator is 1 and you only need the numerator.</li>
+</ul>
+<blockquote>
+<p><strong>How to decide which is <span class="tex">x</span> and which is <span class="tex">w</span>:</strong> <span class="tex">x</span> is the thing you want the <em>average of</em>. <span class="tex">w</span> is <em>how much each one counts</em>.</p>
+</blockquote>
+<p><strong>Where the formula comes from.</strong> Start from the ordinary mean of 16, 16, 16, 16, 20, 20:</p>
+<p><span class="tex d">\bar x = \frac{16 + 16 + 16 + 16 + 20 + 20}{6} = \frac{4(16) + 2(20)}{4 + 2}</span></p>
+<ul>
+<li>The 16 counts 4 times and the 20 counts 2 times. These counts are the weights.</li>
+<li>The top adds "how often × value". The bottom counts how many values there are in total.</li>
+<li>Nothing in this needs whole numbers. So the weights can also be percentages, hours or litres.</li>
+</ul>
+<p><strong>Why you divide by <span class="tex">\sum w</span> and not by <span class="tex">n</span>.</strong> Divide each weight by the total weight. Then you see the share of each value:</p>
+<p><span class="tex d">\bar x_w = \frac{w_1}{\sum w}\,x_1 + \frac{w_2}{\sum w}\,x_2 + \dots</span></p>
+<ul>
+<li>Here the shares are <span class="tex">\dfrac46</span> and <span class="tex">\dfrac26</span>, and shares must add up to 1.</li>
+<li>Percentages are already shares: 20% means 0.20 of the whole. They add up to 100% = 1, and that is why there is nothing left to divide by.</li>
+<li>If all weights are equal, <span class="tex">w = 1</span>, you get the ordinary mean back: <span class="tex">\dfrac{\sum x}{n}</span>.</li>
+</ul>
+<p><img src="figures/weighted_mean_balance.png" alt="Weighted values drawn as circles sized by weight, with the balance point marked" loading="lazy"></p>
+<p>Picture each value as a weight on a beam.</p>
+<p>The weighted mean is where the beam balances, so it moves toward the heavier weights:</p>
+<ul>
+<li>84.8 instead of 86 for the class averages;</li>
+<li>40% instead of 35% for the antifreeze mixture.</li>
+</ul>
+<p><strong>Why the beam balances there.</strong> The pull of each value is its weight times its distance from the balance point. All the pulls together must be 0:</p>
+<p><span class="tex d">\sum w\,(x - \bar x_w) = \sum w x - \bar x_w \sum w = \sum w x - \frac{\sum w x}{\sum w}\sum w = 0</span></p>
+<p>Check with the antifreeze of Example 6: <span class="tex">5(20 - 40) + 10(50 - 40) = -100 + 100 = 0</span> ✓</p>
+</section>
+<section data-u="example-1-a-weighted-mean-with-frequencies-as-we">
+<h2>Example 1 - a weighted mean with frequencies as weights</h2>
+<p>Data (10 values): one 10, one 12, four 16s, three 20s, one 24.</p>
+<p>Ordinary mean: <span class="tex">\dfrac{170}{10} = 17</span></p>
+<p>Weighted mean, using frequencies as weights:</p>
+<p><span class="tex d">\bar x_w = \frac{\sum w x}{\sum w} = \frac{1(10) + 1(12) + 4(16) + 3(20) + 1(24)}{1 + 1 + 4 + 3 + 1} = \frac{170}{10} = 17</span></p>
+<p>The two give the same answer: a mean computed from a frequency table <strong>is</strong> a weighted mean.</p>
+</section>
+<section data-u="example-2-combining-group-averages">
+<h2>Example 2 - combining group averages</h2>
+<p>In a class of 20: 8 students averaged 86, 7 averaged 74, and 5 averaged 98.</p>
+<p>What is the class average?</p>
+<p><span class="tex d">\bar x_w = \frac{\sum w x}{\sum w} = \frac{8(86) + 7(74) + 5(98)}{8 + 7 + 5} = \frac{688 + 518 + 490}{20} = \frac{1696}{20} = 84.8</span></p>
+<blockquote>
+<p>Averaging 86, 74 and 98 directly gives 86, which is wrong because the groups are different sizes.</p>
+</blockquote>
+<p><strong>Why this is the true class average.</strong> An average of 86 for 8 students means that their scores add up to <span class="tex">8 \times 86 = 688</span> (mean = total ÷ count, so total = count × mean). In the same way the other groups have totals 518 and 490. So 1696 is the total of all 20 scores, and dividing by 20 gives the mean of the whole class.</p>
+</section>
+<section data-u="example-3-percentages-as-weights">
+<h2>Example 3 - percentages as weights</h2>
+<p>At a college, 20% of students average 140 lb, 35% average 160 lb, 30% average 175 lb, and 15% average 195 lb.</p>
+<p><span class="tex d">\bar x_w = \sum w x \qquad (\text{the weights add up to } 1)</span></p>
+<p><span class="tex d">\bar x_w = 0.20(140) + 0.35(160) + 0.30(175) + 0.15(195)</span></p>
+<p><span class="tex d">\bar x_w = 28 + 56 + 52.5 + 29.25 = 165.75 \text{ lb}</span></p>
+<p>(The weights add to <span class="tex">1</span>, so there is nothing to divide by.)</p>
+<p>Check: <span class="tex">0.20 + 0.35 + 0.30 + 0.15 = 1.00</span> ✓. To turn a percentage into a decimal, divide by 100: <span class="tex">35\% = \dfrac{35}{100} = 0.35</span>.</p>
+</section>
+<section data-u="example-4-final-semester-grade">
+<h2>Example 4 - final semester grade</h2>
+<div class="wide"><table>
+<thead><tr><th>Category</th><th class="right">Weight</th><th class="right">John</th><th class="right">Kelly</th></tr></thead>
+<tbody>
+<tr><td>Homework</td><td class="right">15%</td><td class="right">92</td><td class="right">100</td></tr>
+<tr><td>Quizzes</td><td class="right">10%</td><td class="right">74</td><td class="right">82</td></tr>
+<tr><td>Lab</td><td class="right">20%</td><td class="right">83</td><td class="right">95</td></tr>
+<tr><td>Tests</td><td class="right">25%</td><td class="right">76</td><td class="right">70</td></tr>
+<tr><td>Final exam</td><td class="right">30%</td><td class="right">88</td><td class="right">76</td></tr>
+</tbody></table></div>
+<p><strong>John:</strong> <span class="tex">0.15(92) + 0.10(74) + 0.20(83) + 0.25(76) + 0.30(88) = 13.8 + 7.4 + 16.6 + 19 + 26.4 = \mathbf{83.2}</span></p>
+<p><strong>Kelly:</strong> <span class="tex">0.15(100) + 0.10(82) + 0.20(95) + 0.25(70) + 0.30(76) = 15 + 8.2 + 19 + 17.5 + 22.8 = \mathbf{82.5}</span></p>
+<ul>
+<li>Kelly did better on homework, quizzes and lab, but those are only <strong>45%</strong> of the grade.</li>
+<li>John did better on tests and the final, which are <strong>55%</strong>, so his weighted grade is slightly higher.</li>
+</ul>
+</section>
+<section data-u="example-5-grade-point-average-gpa">
+<h2>Example 5 - grade point average (GPA)</h2>
+<ul>
+<li>Points: A = 4, B = 3, C = 2.</li>
+<li>Weights = credit hours.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Course</th><th class="right">Credit hours <span class="tex">w</span></th><th class="center">Grade</th><th class="right">Points <span class="tex">x</span></th><th class="right"><span class="tex">w \cdot x</span></th></tr></thead>
+<tbody>
+<tr><td>Chemistry</td><td class="right">3</td><td class="center">B</td><td class="right">3</td><td class="right">9</td></tr>
+<tr><td>Physics</td><td class="right">3</td><td class="center">C</td><td class="right">2</td><td class="right">6</td></tr>
+<tr><td>Lab</td><td class="right">1</td><td class="center">A</td><td class="right">4</td><td class="right">4</td></tr>
+<tr><td>Calculus</td><td class="right">4</td><td class="center">A</td><td class="right">4</td><td class="right">16</td></tr>
+<tr><td>English</td><td class="right">3</td><td class="center">B</td><td class="right">3</td><td class="right">9</td></tr>
+<tr><td><strong>Total</strong></td><td class="right"><strong>14</strong></td><td class="center"></td><td class="right"></td><td class="right"><strong>44</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">\text{GPA} = \frac{\sum (\text{credits} \times \text{grade points})}{\sum \text{credits}} = \frac{44}{14} \approx 3.14</span></p>
+</section>
+<section data-u="example-6-mixing-solutions">
+<h2>Example 6 - mixing solutions</h2>
+<p>Rachel mixes <strong>5 gal of 20%</strong> antifreeze with <strong>10 gal of 50%</strong> antifreeze.</p>
+<p>Is the mixture closer to 20% or 50%?</p>
+<ul>
+<li>An equal-weight average would be 35%.</li>
+<li>The 50% solution has more volume, so it carries more weight. The answer must be between 35% and 50%.</li>
+</ul>
+<p><span class="tex d">C = \frac{V_1 C_1 + V_2 C_2}{V_1 + V_2} = \frac{5(20\%) + 10(50\%)}{5 + 10} = \frac{100 + 500}{15} = \frac{600}{15} = 40\%</span></p>
+<ul>
+<li>The mixture is <strong>40%</strong>, closer to 50% as predicted.</li>
+<li>The gallons cancel, leaving a percentage.</li>
+</ul>
+<p><strong>Check by counting the antifreeze itself.</strong> The first liquid holds 20% of 5 gal, which is <span class="tex">0.20 \times 5 = 1</span> gal of pure antifreeze. The second holds <span class="tex">0.50 \times 10 = 5</span> gal. Together there are 6 gal of antifreeze in 15 gal of mixture:</p>
+<p><span class="tex d">C = \frac{\text{antifreeze}}{\text{mixture}} = \frac{1 + 5}{15} = \frac{6}{15} = 0.40 = 40\% \ ✓</span></p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Weighted mean = <span class="tex">\sum wx / \sum w</span>.</li>
+<li>Use it whenever the values <strong>don't count equally</strong>: group averages, course grades, GPA, mixtures.</li>
+<li>The weighted mean is pulled toward the values with the <strong>largest weights</strong>.</li>
+</ul>
+</section>
+</template>
+<template data-k="the_mean_formulas">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=6G6i8vSa8Zs">Arithmetic Mean, Geometric Mean, Weighted Mean, Harmonic Mean, Root Mean Square Formula</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<p>This lesson covers five kinds of "average", how each relates to a type of sequence, and when to use each.</p>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Formula (<span class="tex">n</span> values)</th><th>Two values <span class="tex">a, b</span></th></tr></thead>
+<tbody>
+<tr><td>Arithmetic</td><td><span class="tex">\dfrac{x_1 + \dots + x_n}{n}</span></td><td><span class="tex">\dfrac{a+b}{2}</span></td></tr>
+<tr><td>Geometric</td><td><span class="tex">(x_1 x_2 \cdots x_n)^{1/n}</span></td><td><span class="tex">\sqrt{ab}</span></td></tr>
+<tr><td>Weighted</td><td><span class="tex">\dfrac{\sum wx}{\sum w}</span></td><td>—</td></tr>
+<tr><td>Harmonic</td><td><span class="tex">\dfrac{n}{\frac{1}{x_1} + \dots + \frac{1}{x_n}}</span></td><td><span class="tex">\dfrac{2}{\frac1a + \frac1b} = \dfrac{2ab}{a+b}</span></td></tr>
+<tr><td>Root mean square</td><td><span class="tex">\sqrt{\dfrac{x_1^2 + \dots + x_n^2}{n}}</span></td><td><span class="tex">\sqrt{\dfrac{a^2+b^2}{2}}</span></td></tr>
+</tbody></table></div>
+<section data-u="1-arithmetic-mean-and-arithmetic-sequences">
+<h2>1. Arithmetic mean and arithmetic sequences</h2>
+<p>An <strong>arithmetic sequence</strong> adds the same <strong>common difference</strong> <span class="tex">d</span> each time.</p>
+<p>Example: 2, 5, 8, 11, 14, 17, 20 (<span class="tex">d = 3</span>)</p>
+<ul>
+<li>Mean of all seven terms: <span class="tex">\dfrac{77}{7} = 11</span>, which is the <strong>middle term</strong> <span class="tex">a_4</span>.</li>
+<li>The arithmetic mean of two terms equidistant from a middle term gives that middle term:
+<ul>
+<li><span class="tex">\dfrac{a_1 + a_3}{2} = \dfrac{2 + 8}{2} = 5 = a_2</span></li>
+<li><span class="tex">\dfrac{a_1 + a_5}{2} = \dfrac{2 + 14}{2} = 8 = a_3</span></li>
+<li><span class="tex">\dfrac{a_3 + a_7}{2} = \dfrac{8 + 20}{2} = 14 = a_5</span></li>
+</ul></li>
+</ul>
+<p><strong>Why the middle term comes out.</strong> Call the middle term <span class="tex">m</span>. The neighbours are <span class="tex">m - d</span> and <span class="tex">m + d</span>, and the <span class="tex">d</span> cancels:</p>
+<p><span class="tex d">\frac{(m - d) + (m + d)}{2} = \frac{2m}{2} = m</span></p>
+<ul>
+<li>Two terms that are <span class="tex">k</span> places away are <span class="tex">m - kd</span> and <span class="tex">m + kd</span>. The <span class="tex">kd</span> cancels in the same way.</li>
+<li>All seven terms are three such pairs plus <span class="tex">m</span> itself. Each pair adds up to <span class="tex">2m</span>, so the total is <span class="tex">3 \times 2m + m = 7m</span> and the mean is <span class="tex">m</span>. Here <span class="tex">7 \times 11 = 77</span> ✓</li>
+</ul>
+</section>
+<section data-u="2-geometric-mean-and-geometric-sequences">
+<h2>2. Geometric mean and geometric sequences</h2>
+<p>A <strong>geometric sequence</strong> multiplies by the same <strong>common ratio</strong> <span class="tex">r</span> each time.</p>
+<p>Example: 3, 6, 12, 24, 48, 96, 192 (<span class="tex">r = 2</span>)</p>
+<ul>
+<li><span class="tex">\sqrt{a_1 a_3} = \sqrt{3 \cdot 12} = \sqrt{36} = 6 = a_2</span></li>
+<li><span class="tex">\sqrt{a_1 a_5} = \sqrt{3 \cdot 48} = \sqrt{144} = 12 = a_3</span></li>
+<li>Geometric mean of all seven terms:
+<span class="tex d">(3 \cdot 6 \cdot 12 \cdot 24 \cdot 48 \cdot 96 \cdot 192)^{1/7} = (4{,}586{,}471{,}424)^{1/7} = 24 = a_4</span>
+This is the middle term again.</li>
+</ul>
+<p>With <span class="tex">n = 2</span>, <span class="tex">(x_1x_2)^{1/2}</span> is just <span class="tex">\sqrt{ab}</span>.</p>
+<p><strong>Reminder:</strong> the power <span class="tex">\frac1n</span> means "the <span class="tex">n</span>-th root". <span class="tex">24^7 = 4{,}586{,}471{,}424</span>, so <span class="tex">(4{,}586{,}471{,}424)^{1/7} = 24</span>.</p>
+<p><strong>Why the middle term comes out.</strong> The neighbours of the middle term <span class="tex">m</span> are <span class="tex">\dfrac mr</span> and <span class="tex">m\,r</span>. Now the <span class="tex">r</span> cancels in the product:</p>
+<p><span class="tex d">\sqrt{\frac{m}{r} \cdot m\,r} = \sqrt{m^2} = m</span></p>
+<p>In the product of all seven terms, every pair gives <span class="tex">m^2</span>, so the product is <span class="tex">m^2 \cdot m^2 \cdot m^2 \cdot m = m^7</span>. The 7th root is <span class="tex">m</span>.</p>
+<h3>Application - average growth</h3>
+<p>Use the geometric mean when numbers are <strong>multiplied</strong> one after the other, such as yearly growth.</p>
+<p>A town of 1,000 people grows by 60% in the first year and shrinks by 10% in the second year. What is the average change per year?</p>
+<p><strong>Average growth factor.</strong> A growth of 60% means "times 1.6". A loss of 10% means "times 0.9". We look for one factor <span class="tex">g</span> that gives the same end result when it is used twice:</p>
+<p><span class="tex d">1000 \cdot g \cdot g = 1000 \cdot 1.6 \cdot 0.9</span></p>
+<p><em>Step 1. Divide both sides by 1000.</em></p>
+<p><span class="tex d">g^2 = 1.6 \times 0.9 = 1.44</span></p>
+<p><em>Step 2. Take the square root.</em> This is exactly the geometric mean of 1.6 and 0.9:</p>
+<p><span class="tex d">g = \sqrt{1.6 \times 0.9} = \sqrt{1.44} = 1.2</span></p>
+<p><em>Step 3. Turn the factor back into a percentage.</em></p>
+<p><span class="tex d">\boxed{g - 1 = 0.2 = 20\% \text{ per year}}</span></p>
+<ul>
+<li>Check: the real path is <span class="tex">1000 \to 1600 \to 1440</span>. With 20% each year it is <span class="tex">1000 \to 1200 \to 1440</span> ✓</li>
+<li>The arithmetic mean of <span class="tex">+60\%</span> and <span class="tex">-10\%</span> is <span class="tex">25\%</span>. That would give <span class="tex">1000 \times 1.25^2 = 1562.5</span> people, which is too many.</li>
+</ul>
+</section>
+<section data-u="3-weighted-mean">
+<h2>3. Weighted mean</h2>
+<p><span class="tex d">\bar x_w = \frac{w_1x_1 + w_2x_2 + \dots + w_nx_n}{w_1 + w_2 + \dots + w_n}</span></p>
+<p>Use it when the data points are <strong>not equally important</strong>: center of mass, average atomic mass, concentration of a mixture.</p>
+<p><strong>Example - mixing salt solutions.</strong></p>
+<p>150 mL of 20% NaCl is mixed with 50 mL of 40% NaCl.</p>
+<p>Here <span class="tex">x</span> is the concentration and <span class="tex">w</span> is the volume:</p>
+<p><span class="tex d">C = \frac{C_1V_1 + C_2V_2}{V_1 + V_2} = \frac{20(150) + 40(50)}{150 + 50} = \frac{3000 + 2000}{200} = 25\%</span></p>
+<ul>
+<li>An equal-weight average would give 30%.</li>
+<li>There is more of the 20% solution, so the result is pulled toward 20%.</li>
+<li>With equal volumes (100 mL each), the answer would be exactly 30%.</li>
+</ul>
+</section>
+<section data-u="4-harmonic-mean-and-harmonic-sequences">
+<h2>4. Harmonic mean and harmonic sequences</h2>
+<p>The harmonic mean is the <strong>reciprocal of the average of the reciprocals</strong>:</p>
+<p><span class="tex d">H = \left(\frac{\frac{1}{x_1} + \dots + \frac{1}{x_n}}{n}\right)^{-1} = \frac{n}{\sum \frac{1}{x}}</span></p>
+<div class="pt" data-u="4-harmonic-mean-and-harmonic-sequences/from-the-definition-to-the-product-form">
+<h3>From the definition to the product form</h3>
+<p>Put the reciprocals over a common denominator.</p>
+<p><strong>Two reminders:</strong></p>
+<ul>
+<li>The <strong>reciprocal</strong> of a number is 1 divided by it. The reciprocal of <span class="tex">\dfrac pq</span> is <span class="tex">\dfrac qp</span>. The power <span class="tex">-1</span> in the formula above means "take the reciprocal".</li>
+<li>Dividing by a fraction is the same as multiplying by its reciprocal: <span class="tex">\dfrac{2}{\frac{p}{q}} = 2 \times \dfrac{q}{p}</span>.</li>
+</ul>
+<p><strong>Two values <span class="tex">a, b</span></strong> (common denominator <span class="tex">ab</span>):</p>
+<p><span class="tex d">\frac1a + \frac1b = \frac{b + a}{ab} \quad\Rightarrow\quad H = \frac{2}{\frac{a+b}{ab}} = \frac{2ab}{a+b}</span></p>
+<p><strong>Three values <span class="tex">a, b, c</span></strong> (common denominator <span class="tex">abc</span>):</p>
+<p><span class="tex d">\frac1a + \frac1b + \frac1c = \frac{bc + ac + ab}{abc} \quad\Rightarrow\quad H = \frac{3abc}{ab + bc + ca}</span></p>
+<p><strong>General <span class="tex">n</span>:</strong> each <span class="tex">\frac{1}{x_j}</span> becomes the product of all the <em>other</em> values over the full product, so</p>
+<p><span class="tex d">H = \frac{n\prod_{i=1}^{n} x_i}{\displaystyle\sum_{j=1}^{n}\ \prod_{i\neq j} x_i}</span></p>
+<p>For <span class="tex">n = 2</span>, "the product of the others" is just one number (<span class="tex">b</span> or <span class="tex">a</span>), so the denominator collapses to <span class="tex">a + b</span>.</p>
+<blockquote>
+<p><strong>Warning:</strong> <span class="tex">\dfrac{n\prod x_i}{\sum x_i}</span> is <strong>only</strong> correct for <span class="tex">n = 2</span>. Check with 1, 2, 4:</p>
+<ul>
+<li>True: <span class="tex">H = \dfrac{3}{1 + 0.5 + 0.25} = \dfrac{3}{1.75} \approx 1.714</span></li>
+<li>Correct product form: <span class="tex">\dfrac{3(8)}{2 + 4 + 8} = \dfrac{24}{14} \approx 1.714</span></li>
+<li>Wrong shortcut: <span class="tex">\dfrac{3(8)}{1 + 2 + 4} = \dfrac{24}{7} \approx 3.43</span>, larger than the arithmetic mean (2.33), which a harmonic mean can never be.</li>
+</ul>
+<p>For <span class="tex">n &gt; 2</span>, just use <span class="tex">H = \dfrac{n}{\sum \frac{1}{x}}</span>.</p>
+</blockquote>
+<p>A <strong>harmonic sequence</strong> consists of the reciprocals of an arithmetic sequence:</p>
+<p><span class="tex d">\tfrac12, \tfrac15, \tfrac18, \tfrac1{11}, \tfrac1{14}, \tfrac1{17}, \tfrac1{20}</span></p>
+<p>(The denominators 2, 5, 8, ... form an arithmetic sequence.)</p>
+<ul>
+<li><span class="tex">\dfrac{2}{\frac{1}{h_1} + \frac{1}{h_3}} = \dfrac{2}{2 + 8} = \dfrac{1}{5} = h_2</span></li>
+<li><span class="tex">\dfrac{2}{\frac{1}{h_2} + \frac{1}{h_6}} = \dfrac{2}{5 + 17} = \dfrac{1}{11} = h_4</span></li>
+<li>All seven terms: <span class="tex">\dfrac{7}{2 + 5 + 8 + 11 + 14 + 17 + 20} = \dfrac{7}{77} = \dfrac{1}{11} = h_4</span></li>
+</ul>
+<p><strong>Why the middle term comes out.</strong> The harmonic mean first takes the reciprocals. That turns the harmonic sequence back into the arithmetic sequence 2, 5, 8, .... Its mean is the middle term, 11. The last reciprocal turns 11 into <span class="tex">\dfrac{1}{11}</span>.</p>
+</div>
+<div class="pt" data-u="4-harmonic-mean-and-harmonic-sequences/application-average-speed-for-equal-dist">
+<h3>Application - average speed for equal distances</h3>
+<p>A car drives <strong>400 mi</strong> from A to B at <strong>80 mph</strong>, then returns <strong>400 mi</strong> at <strong>50 mph</strong>.</p>
+<p>What is its average speed?</p>
+<p><strong>Physics method (total distance ÷ total time):</strong></p>
+<ul>
+<li>Time <span class="tex">= \dfrac{\text{distance}}{\text{speed}}</span>. Time out: <span class="tex">\dfrac{400}{80} = 5</span> h. Time back: <span class="tex">\dfrac{400}{50} = 8</span> h.</li>
+<li><span class="tex">\bar v = \dfrac{\text{total distance}}{\text{total time}} = \dfrac{800}{13} \approx 61.54</span> mph</li>
+</ul>
+<p><strong>Weighted-mean method (weights = time spent at each speed):</strong></p>
+<p><span class="tex d">\bar v = \frac{v_1 t_1 + v_2 t_2}{t_1 + t_2} = \frac{80(5) + 50(8)}{5 + 8} = \frac{800}{13} \approx 61.54 \text{ mph}</span></p>
+<p>Or using time fractions: <span class="tex">80\left(\tfrac{5}{13}\right) + 50\left(\tfrac{8}{13}\right) = 80(0.3846) + 50(0.6154) \approx 61.54</span> mph.</p>
+<p>The car spends about 38.5% of the time at 80 mph and about 61.5% at 50 mph.</p>
+<p><strong>Harmonic-mean method:</strong></p>
+<p><span class="tex d">\bar v = H = \frac{2}{\frac{1}{a} + \frac{1}{b}} = \frac{2}{\frac{1}{80} + \frac{1}{50}} = \frac{2(80)(50)}{80 + 50} = \frac{8000}{130} = \frac{800}{13} \approx 61.54 \text{ mph}</span></p>
+<ul>
+<li>The arithmetic mean (65 mph) is <strong>wrong</strong> here.</li>
+<li>The car spends <strong>more time</strong> at the slower speed, so the true average is closer to 50.</li>
+</ul>
+<blockquote>
+<p>When <strong>equal distances</strong> are covered at different speeds, the average speed is the <strong>harmonic mean</strong> of the speeds.</p>
+</blockquote>
+<p><strong>Why the distance does not matter.</strong> Take any one-way distance <span class="tex">D</span> and two speeds <span class="tex">v_1</span> and <span class="tex">v_2</span>. The average speed is</p>
+<p><span class="tex d">\bar v = \frac{\text{total distance}}{\text{total time}}.</span></p>
+<p><em>Step 1. Write both parts.</em> The distance is <span class="tex">D</span> out and <span class="tex">D</span> back. Each time is distance ÷ speed:</p>
+<p><span class="tex d">\bar v = \frac{2D}{\frac{D}{v_1} + \frac{D}{v_2}}</span></p>
+<p><em>Step 2. Take <span class="tex">D</span> out of the bottom.</em></p>
+<p><span class="tex d">\bar v = \frac{2D}{D\left(\frac{1}{v_1} + \frac{1}{v_2}\right)}</span></p>
+<p><em>Step 3. Cancel <span class="tex">D</span>.</em> What is left is the harmonic mean:</p>
+<p><span class="tex d">\boxed{\bar v = \frac{2}{\frac{1}{v_1} + \frac{1}{v_2}}}</span></p>
+<p>So the 400 mi was never needed. Any distance gives 61.54 mph.</p>
+<p><strong>If the times are equal instead,</strong> each speed counts the same, and the ordinary mean is right. Drive 5 h at 80 mph and 5 h at 50 mph: <span class="tex">\bar v = \dfrac{80(5) + 50(5)}{5 + 5} = \dfrac{650}{10} = 65</span> mph.</p>
+<p><img src="figures/four_means_and_average_speed.png" alt="The four means of 10 and 20 on a number line, and the speed-time chart for the car trip" loading="lazy"></p>
+<ul>
+<li>Left: for 10 and 20 the four means always come in the order H, G, A, R.</li>
+<li>Right: on the round trip the car spends 8 hours at 50 mph but only 5 hours at 80 mph, so the true average speed (61.5 mph, a harmonic mean) is below the plain average of 65.</li>
+</ul>
+</div>
+</section>
+<section data-u="5-root-mean-square-rms">
+<h2>5. Root mean square (RMS)</h2>
+<p>"Root" = square root, "square" = square the values:</p>
+<p><span class="tex d">x_{\text{RMS}} = \sqrt{\frac{x_1^2 + x_2^2 + \dots + x_n^2}{n}}</span></p>
+<p><strong>Example.</strong> 5, 8, 12, 16, 21</p>
+<p><span class="tex d">x_{\text{RMS}} = \sqrt{\frac{\sum x^2}{n}} = \sqrt{\frac{25 + 64 + 144 + 256 + 441}{5}} = \sqrt{\frac{930}{5}} = \sqrt{186} \approx 13.64</span></p>
+<ul>
+<li>The ordinary mean of these numbers is <span class="tex">\dfrac{62}{5} = 12.4</span>. The RMS is larger, because squaring gives the large values more weight.</li>
+<li><strong>When to use it:</strong> when the sign does not matter but the size does. The values <span class="tex">-3, 3, -3, 3</span> have mean 0, but <span class="tex">x_{\text{RMS}} = \sqrt{\dfrac{9 + 9 + 9 + 9}{4}} = 3</span>.</li>
+<li>You will meet it again: the population standard deviation is the RMS of the deviations from the mean (Lesson 3.11).</li>
+</ul>
+</section>
+<section data-u="6-comparing-the-four-means">
+<h2>6. Comparing the four means</h2>
+<p><strong>Example.</strong> <span class="tex">a = 10</span>, <span class="tex">b = 20</span></p>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Calculation</th><th class="right">Value</th></tr></thead>
+<tbody>
+<tr><td>Harmonic <span class="tex">H</span></td><td><span class="tex">\dfrac{2(10)(20)}{30} = \dfrac{40}{3}</span></td><td class="right">13.33</td></tr>
+<tr><td>Geometric <span class="tex">G</span></td><td><span class="tex">\sqrt{200} = 10\sqrt2</span></td><td class="right">14.14</td></tr>
+<tr><td>Arithmetic <span class="tex">A</span></td><td><span class="tex">\dfrac{30}{2}</span></td><td class="right">15</td></tr>
+<tr><td>RMS <span class="tex">R</span></td><td><span class="tex">\sqrt{\dfrac{100 + 400}{2}} = \sqrt{250} = 5\sqrt{10}</span></td><td class="right">15.81</td></tr>
+</tbody></table></div>
+<p><span class="tex d">H \le G \le A \le R</span></p>
+<p><strong>Why the order is always the same.</strong> Take two positive numbers <span class="tex">a</span> and <span class="tex">b</span>. A square is never negative, so we start from</p>
+<p><span class="tex d">\left(\sqrt a - \sqrt b\right)^2 \ge 0.</span></p>
+<p><em>Step 1. Multiply out.</em> Use <span class="tex">(p - q)^2 = p^2 - 2pq + q^2</span>:</p>
+<p><span class="tex d">a - 2\sqrt{ab} + b \ge 0</span></p>
+<p><em>Step 2. Move the root to the other side and divide by 2.</em> This is <span class="tex">A \ge G</span>:</p>
+<p><span class="tex d">\frac{a + b}{2} \ge \sqrt{ab}</span></p>
+<p><em>Step 3. Multiply <span class="tex">A</span> and <span class="tex">H</span>.</em> The factors <span class="tex">a + b</span> and 2 cancel:</p>
+<p><span class="tex d">A \cdot H = \frac{a + b}{2} \cdot \frac{2ab}{a + b} = ab = G^2</span></p>
+<p><em>Step 4. Use this to compare <span class="tex">H</span> and <span class="tex">G</span>.</em> Since <span class="tex">G \le A</span>, the fraction <span class="tex">\dfrac GA</span> is at most 1:</p>
+<p><span class="tex d">H = \frac{G^2}{A} = G \cdot \frac{G}{A} \le G</span></p>
+<p><em>Step 5. Compare <span class="tex">R</span> and <span class="tex">A</span>.</em> Subtract the squares, with the common denominator 4:</p>
+<p><span class="tex d">R^2 - A^2 = \frac{a^2 + b^2}{2} - \frac{(a + b)^2}{4} = \frac{2a^2 + 2b^2 - a^2 - 2ab - b^2}{4} = \frac{(a - b)^2}{4} \ge 0</span></p>
+<p>So <span class="tex">R \ge A</span>, and all four are in order:</p>
+<p><span class="tex d">\boxed{H \le G \le A \le R}</span></p>
+<ul>
+<li>The four means are equal only when <span class="tex">a = b</span>. The further apart <span class="tex">a</span> and <span class="tex">b</span> are, the further apart the means are.</li>
+<li>The same order holds for any number of positive values. The full proof is beyond this lesson, but you can check it on the list of Section 5 (5, 8, 12, 16, 21): <span class="tex">H \approx 9.64</span>, <span class="tex">G \approx 11.00</span>, <span class="tex">A = 12.4</span>, <span class="tex">R \approx 13.64</span> ✓</li>
+</ul>
+<p><strong>Relationships between the three classical means:</strong></p>
+<p><span class="tex d">G = \sqrt{A \cdot H}, \qquad H = \frac{G^2}{A}, \qquad A = \frac{G^2}{H}</span></p>
+<p>Check: <span class="tex">\sqrt{15 \cdot \tfrac{40}{3}} = \sqrt{200} = 10\sqrt2 = G</span> ✓</p>
+<p>If you know any two of <span class="tex">A</span>, <span class="tex">G</span>, <span class="tex">H</span>, you can find the third.</p>
+<ul>
+<li>The first relation is Step 3 above, <span class="tex">A \cdot H = G^2</span>, with a square root on both sides. Divide it by <span class="tex">A</span> to get <span class="tex">H</span>, or by <span class="tex">H</span> to get <span class="tex">A</span>.</li>
+<li><strong>Only for two values.</strong> For three or more values it is wrong in general. Check with 1, 2, 3: <span class="tex">A = 2</span>, <span class="tex">H = \dfrac{3}{1 + \frac12 + \frac13} = \dfrac{18}{11} \approx 1.636</span>, so <span class="tex">A \cdot H \approx 3.27</span>. But <span class="tex">G^2 = (1 \cdot 2 \cdot 3)^{2/3} \approx 3.30</span>.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>Arithmetic mean:</strong> equal weights. It gives the middle term of an arithmetic sequence.</li>
+<li><strong>Geometric mean:</strong> multiply, then take the <span class="tex">n</span>-th root. It gives the middle term of a geometric sequence.</li>
+<li><strong>Weighted mean:</strong> use when the values carry different importance (volume, time, credits).</li>
+<li><strong>Harmonic mean:</strong> average of rates over <strong>equal distances</strong> (or equal amounts). It gives the middle term of a harmonic sequence.</li>
+<li><strong>RMS:</strong> square, average, then square root. It is the largest of the four.</li>
+<li><span class="tex">H \le G \le A \le R</span> and <span class="tex">G^2 = A \cdot H</span> (this last one only for two values).</li>
+</ul>
+</section>
+</template>
+<template data-k="formulas_of_statistics_in_excel">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=aRR86imVsxM">Statistics - Excel</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<p>The video applies Excel's built-in functions to a column of <strong>19 test scores</strong> in cells <code>A2:A20</code>, ranging from 52 to 99.</p>
+<p>Every function has the same pattern: type <code>=</code>, the function name, then select the data range.</p>
+<section data-u="basic-summary-functions">
+<h2>Basic summary functions</h2>
+<div class="wide"><table>
+<thead><tr><th>What you want</th><th>Excel formula</th><th>Result in the video</th></tr></thead>
+<tbody>
+<tr><td>Sum</td><td><code>=SUM(A2:A20)</code></td><td>—</td></tr>
+<tr><td>Number of values <span class="tex">n</span></td><td><code>=COUNT(A2:A20)</code></td><td>19</td></tr>
+<tr><td>Mean</td><td><code>=AVERAGE(A2:A20)</code>, or <code>=SUM(...)/COUNT(...)</code></td><td>—</td></tr>
+<tr><td>Median</td><td><code>=MEDIAN(A2:A20)</code></td><td>84</td></tr>
+<tr><td>Mode</td><td><code>=MODE(A2:A20)</code> (or <code>=MODE.SNGL</code>)</td><td>86 (the only score that appears twice)</td></tr>
+<tr><td>Minimum</td><td><code>=MIN(A2:A20)</code></td><td>52</td></tr>
+<tr><td>Maximum</td><td><code>=MAX(A2:A20)</code></td><td>99</td></tr>
+<tr><td>Range</td><td><code>=MAX(A2:A20)-MIN(A2:A20)</code></td><td>47</td></tr>
+</tbody></table></div>
+<p><code>MIN</code> and <code>MAX</code> are especially useful with large data sets (thousands of rows) where you can't spot the extremes by eye.</p>
+<ul>
+<li><code>A2:A20</code> means "all cells from A2 down to A20". That is <span class="tex">20 - 2 + 1 = 19</span> cells.</li>
+<li>If two values are tied for the mode, <code>MODE</code> shows only one of them. <code>MODE.MULT</code> lists all of them.</li>
+<li>What each number means is explained in Lesson 3.2.</li>
+</ul>
+</section>
+<section data-u="spread-standard-deviation-and-variance">
+<h2>Spread: standard deviation and variance</h2>
+<div class="wide"><table>
+<thead><tr><th>What you want</th><th>Sample (usual choice)</th><th>Population</th></tr></thead>
+<tbody>
+<tr><td>Standard deviation</td><td><code>=STDEV.S(A2:A20)</code> → 12.46</td><td><code>=STDEV.P(A2:A20)</code></td></tr>
+<tr><td>Variance</td><td><code>=VAR.S(A2:A20)</code></td><td><code>=VAR.P(A2:A20)</code></td></tr>
+</tbody></table></div>
+<p>Variance = SD², so if the SD is in cell <code>E10</code>, then <code>=E10^2</code> gives the same value as <code>VAR.S</code>.</p>
+<ul>
+<li>With the result above: <span class="tex">12.46^2 \approx 155.3</span>, so the sample variance is about 155.</li>
+<li><code>.S</code> divides by <span class="tex">n - 1 = 18</span> and <code>.P</code> divides by <span class="tex">n = 19</span>. So <code>.P</code> is always a little smaller: <span class="tex">12.46 \times \sqrt{\dfrac{18}{19}} \approx 12.13</span>. Lesson 3.11 explains the difference.</li>
+</ul>
+</section>
+<section data-u="quartiles">
+<h2>Quartiles</h2>
+<p><code>=QUARTILE(A2:A20, k)</code>, where <code>k</code> is 0-4.</p>
+<p>Newer versions also have <code>QUARTILE.INC</code> (same as <code>QUARTILE</code>) and <code>QUARTILE.EXC</code>, which give slightly different answers.</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><code>k</code></th><th>Meaning</th><th>Equivalent</th><th>Video result</th></tr></thead>
+<tbody>
+<tr><td class="right">0</td><td>0th percentile</td><td>minimum</td><td>52</td></tr>
+<tr><td class="right">1</td><td><span class="tex">Q_1</span>, 25th percentile</td><td></td><td>75</td></tr>
+<tr><td class="right">2</td><td><span class="tex">Q_2</span>, 50th percentile</td><td>median</td><td>84</td></tr>
+<tr><td class="right">3</td><td><span class="tex">Q_3</span>, 75th percentile</td><td></td><td>88.5</td></tr>
+<tr><td class="right">4</td><td>100th percentile</td><td>maximum</td><td>99</td></tr>
+</tbody></table></div>
+<p><strong>How Excel finds a quartile.</strong> <code>QUARTILE</code> and <code>PERCENTILE</code> sort the data, go to one position in the list, and read the value there. For the decimal <span class="tex">p</span> (0.25 for <span class="tex">Q_1</span>) the position is</p>
+<p><span class="tex d">\text{position} = 1 + (n - 1)\,p.</span></p>
+<p>Why: <span class="tex">p = 0</span> must give position 1 (the minimum) and <span class="tex">p = 1</span> must give position <span class="tex">n</span> (the maximum). There are <span class="tex">n - 1</span> steps between them, and you walk the part <span class="tex">p</span> of these steps.</p>
+<p><em>Step 1. Use it on a small list.</em> Take 2, 3, 5, 5, 7, 8, 9, 10, 12 from Lesson 3.1, with <span class="tex">n = 9</span>, and look for <span class="tex">Q_1</span>:</p>
+<p><span class="tex d">\text{position} = 1 + (9 - 1)(0.25) = 1 + 2 = 3</span></p>
+<p>The 3rd value is 5, so <span class="tex">Q_1 = 5</span>.</p>
+<p><em>Step 2. A position between two values.</em> Now look for the 90th percentile:</p>
+<p><span class="tex d">\text{position} = 1 + (9 - 1)(0.9) = 1 + 7.2 = 8.2</span></p>
+<p><em>Step 3. Go 0.2 of the way.</em> The 8th value is 10 and the 9th value is 12:</p>
+<p><span class="tex d">\boxed{10 + 0.2 \times (12 - 10) = 10.4}</span></p>
+<ul>
+<li><code>QUARTILE.EXC</code> uses the position <span class="tex">(n + 1)\,p</span> instead. For <span class="tex">Q_1</span> this is <span class="tex">10 \times 0.25 = 2.5</span>, halfway between 3 and 5, so <span class="tex">Q_1 = 4</span>.</li>
+<li>For this list, the two answers 5 and 4 are the two conventions of Lesson 3.1: the median 7 counted in both halves, or left out of both.</li>
+<li>In the video, <span class="tex">n = 19</span>. <span class="tex">Q_3</span> is at position <span class="tex">1 + 18(0.75) = 14.5</span>, halfway between the 14th and the 15th score. That is why it can be 88.5 although all the scores are whole numbers.</li>
+</ul>
+</section>
+<section data-u="percentiles">
+<h2>Percentiles</h2>
+<p><code>=PERCENTILE(A2:A20, p)</code> (or <code>PERCENTILE.INC</code>).</p>
+<p>Enter <span class="tex">p</span> as a <strong>decimal</strong>: the 25th percentile is <code>0.25</code>, <strong>not</strong> <code>25</code>.</p>
+<div class="wide"><table>
+<thead><tr><th>Percentile</th><th>Formula</th><th>Same as</th></tr></thead>
+<tbody>
+<tr><td>0th</td><td><code>=PERCENTILE(A2:A20, 0)</code></td><td>minimum, <code>QUARTILE(...,0)</code></td></tr>
+<tr><td>25th</td><td><code>=PERCENTILE(A2:A20, 0.25)</code></td><td><span class="tex">Q_1</span></td></tr>
+<tr><td>40th</td><td><code>=PERCENTILE(A2:A20, 0.40)</code></td><td></td></tr>
+<tr><td>50th</td><td><code>=PERCENTILE(A2:A20, 0.5)</code></td><td>median, <span class="tex">Q_2</span></td></tr>
+<tr><td>75th</td><td><code>=PERCENTILE(A2:A20, 0.75)</code></td><td><span class="tex">Q_3</span></td></tr>
+<tr><td>90th</td><td><code>=PERCENTILE(A2:A20, 0.9)</code></td><td>(94.4 in the video)</td></tr>
+<tr><td>100th</td><td><code>=PERCENTILE(A2:A20, 1)</code></td><td>maximum</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="deciles">
+<h2>Deciles</h2>
+<p><strong>Deciles</strong> split the data into <strong>10</strong> equal parts ("deci" = one tenth), just as quartiles split it into 4. Excel has no decile function, so use <code>PERCENTILE</code>:</p>
+<div class="wide"><table>
+<thead><tr><th>Decile</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">D_0</span></td><td><code>=PERCENTILE(A2:A20, 0)</code> (minimum)</td></tr>
+<tr><td><span class="tex">D_1</span></td><td><code>=PERCENTILE(A2:A20, 0.1)</code></td></tr>
+<tr><td><span class="tex">D_5</span></td><td><code>=PERCENTILE(A2:A20, 0.5)</code> (median)</td></tr>
+<tr><td><span class="tex">D_7</span></td><td><code>=PERCENTILE(A2:A20, 0.7)</code></td></tr>
+<tr><td><span class="tex">D_{10}</span></td><td><code>=PERCENTILE(A2:A20, 1)</code> (maximum)</td></tr>
+</tbody></table></div>
+<p>In general, decile <span class="tex">k</span> is <code>PERCENTILE(range, k/10)</code>.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><code>SUM</code>, <code>COUNT</code>, <code>AVERAGE</code>, <code>MEDIAN</code>, <code>MODE</code>, <code>MIN</code>, <code>MAX</code> cover the basics.</li>
+<li>Use <code>STDEV.S</code> / <code>VAR.S</code> for <strong>samples</strong> and <code>STDEV.P</code> / <code>VAR.P</code> for <strong>populations</strong>.</li>
+<li><code>QUARTILE(range, 0…4)</code>, <code>PERCENTILE(range, decimal)</code>. Deciles = <code>PERCENTILE(range, k/10)</code>.</li>
+<li>Excel's quartile and percentile rules can differ slightly from hand methods, because there are several conventions.</li>
+</ul>
+</section>
+</template>
+<template data-k="sample_mean_and_population_mean">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=cmtBUWCC-6A">Sample Mean and Population Mean</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="population-vs-sample">
+<h2>Population vs sample</h2>
+<ul>
+<li><strong>Population</strong> (size <span class="tex">N</span>): everyone of interest. Example: all <strong>100,000</strong> people in city XYZ.</li>
+<li><strong>Sample</strong> (size <span class="tex">n</span>): the part we actually measure. Example: <strong>100</strong> people chosen from the city.</li>
+</ul>
+<p>Weighing all 100,000 residents is impractical, so we weigh a sample of 100 and use its average to <strong>estimate</strong> the average weight of the whole city.</p>
+<p><img src="figures/population_and_sample.png" alt="A large population of dots with a small sample highlighted" loading="lazy"></p>
+<ul>
+<li>The population is everyone (grey dots); the sample is the small group actually measured (orange).</li>
+<li>The sample mean x-bar is used to estimate the population mean mu.</li>
+</ul>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><strong>Sample mean</strong> (a <strong>statistic</strong>):</p>
+<p><span class="tex d">\bar x = \frac{\sum_{i=1}^{n} x_i}{n} = \frac{x_1 + x_2 + \dots + x_n}{n}</span></p>
+<p><strong>Population mean</strong> (a <strong>parameter</strong>):</p>
+<p><span class="tex d">\mu = \frac{\sum_{i=1}^{N} x_i}{N} = \frac{x_1 + x_2 + \dots + x_N}{N}</span></p>
+<p><strong>How to read <span class="tex">\sum_{i=1}^{n} x_i</span>.</strong> The letter <span class="tex">i</span> is a counter. Start at <span class="tex">i = 1</span> (below the sign), add <span class="tex">x_1</span>, go to <span class="tex">i = 2</span>, add <span class="tex">x_2</span>, and stop after <span class="tex">i = n</span> (above the sign). For the three values <span class="tex">x_1 = 4</span>, <span class="tex">x_2 = 6</span>, <span class="tex">x_3 = 8</span>:</p>
+<p><span class="tex d">\bar x = \frac{\sum_{i=1}^{3} x_i}{3} = \frac{4 + 6 + 8}{3} = \frac{18}{3} = 6</span></p>
+<p>When it is clear that all the values are added, we write only <span class="tex">\sum x</span>.</p>
+<ul>
+<li>The formulas look the same.</li>
+<li>The only difference is <strong>lowercase <span class="tex">n</span></strong> (sample size) versus <strong>capital <span class="tex">N</span></strong> (population size).</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th></th><th class="center">Symbol</th><th class="center">Size</th><th>Called a</th></tr></thead>
+<tbody>
+<tr><td>Sample mean</td><td class="center"><span class="tex">\bar x</span></td><td class="center"><span class="tex">n</span></td><td><strong>statistic</strong></td></tr>
+<tr><td>Population mean</td><td class="center"><span class="tex">\mu</span></td><td class="center"><span class="tex">N</span></td><td><strong>parameter</strong></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="bigger-samples-give-better-estimates">
+<h2>Bigger samples give better estimates</h2>
+<ul>
+<li>We want <span class="tex">\bar x</span> to be as close as possible to <span class="tex">\mu</span>.</li>
+<li><strong>Increasing the sample size</strong> makes <span class="tex">\bar x</span> a better estimate of <span class="tex">\mu</span>.</li>
+<li>Going from <span class="tex">n = 100</span> to <span class="tex">n = 1{,}000</span> gives a more accurate estimate, but it is ten times as much work.</li>
+</ul>
+<p><strong>See it on a tiny population.</strong> Take only <span class="tex">N = 4</span> values, 2, 4, 6, 8. Here we know the true mean:</p>
+<p><span class="tex d">\mu = \frac{\sum x}{N} = \frac{2 + 4 + 6 + 8}{4} = \frac{20}{4} = 5</span></p>
+<p>Now pretend that you can see only a sample. This table lists <strong>every</strong> possible sample of each size and its mean:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">n</span></th><th>All possible sample means <span class="tex">\bar x</span></th><th>Distances from 5</th><th class="right">Average distance</th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td>2, 4, 6, 8</td><td>3, 1, 1, 3</td><td class="right">2</td></tr>
+<tr><td class="right">2</td><td>3, 4, 5, 5, 6, 7</td><td>2, 1, 0, 0, 1, 2</td><td class="right">1</td></tr>
+<tr><td class="right">3</td><td>4, 4.67, 5.33, 6</td><td>1, 0.33, 0.33, 1</td><td class="right">0.67</td></tr>
+<tr><td class="right">4</td><td>5</td><td>0</td><td class="right">0</td></tr>
+</tbody></table></div>
+<ul>
+<li>For <span class="tex">n = 2</span> the six samples are (2, 4), (2, 6), (2, 8), (4, 6), (4, 8), (6, 8). For example, (2, 8) gives <span class="tex">\dfrac{2 + 8}{2} = 5</span>.</li>
+<li>The larger the sample, the closer <span class="tex">\bar x</span> is to <span class="tex">\mu</span> on average. A single small sample can still be lucky, such as (2, 8).</li>
+<li>The average of all the sample means in each row is 5, exactly <span class="tex">\mu</span>. So <span class="tex">\bar x</span> is not too high or too low on average.</li>
+</ul>
+<p><strong>Why it happens.</strong> In a large sample, some values are too high and others too low, and they cancel. In a small sample there is less to cancel. Lesson 18.3 proves the rule: the typical error of <span class="tex">\bar x</span> is <span class="tex">\dfrac{\sigma}{\sqrt n}</span>, where <span class="tex">\sigma</span> is the standard deviation of the population (Lesson 3.11).</p>
+<ul>
+<li>So going from <span class="tex">n = 100</span> to <span class="tex">n = 1{,}000</span> makes the error <span class="tex">\sqrt{10} \approx 3.2</span> times smaller, not ten times.</li>
+</ul>
+<p><strong>One warning.</strong> Size does not repair a bad choice of people. If you weigh only basketball players, 1,000 of them still give a wrong mean for the city. The sample should be chosen at random.</p>
+<blockquote>
+<p><strong>Trade-off:</strong> more accuracy requires more data, and more data requires more effort.</p>
+</blockquote>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">\bar x</span> (sample, <span class="tex">n</span>) is a <strong>statistic</strong>. <span class="tex">\mu</span> (population, <span class="tex">N</span>) is a <strong>parameter</strong>.</li>
+<li>Both are "sum ÷ count". Only the group being averaged differs.</li>
+<li>Larger samples make <span class="tex">\bar x</span> a more reliable estimate of <span class="tex">\mu</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="averages_and_uncertainty_calculations">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=CSJewgNUZKw">Averages and Uncertainty Calculations</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<p>Report a set of measurements as <strong>mean ± uncertainty</strong>, where the uncertainty here is <strong>half the range</strong>:</p>
+<p><span class="tex d">u = \frac{\text{max} - \text{min}}{2}, \qquad \text{result} = \bar x \pm u</span></p>
+<ul>
+<li>On a number line, the mean sits in the middle.</li>
+<li>Going up by <span class="tex">u</span> reaches roughly the top of the data, and going down by <span class="tex">u</span> reaches roughly the bottom.</li>
+<li>So <span class="tex">\bar x \pm u</span> spans about the whole range.</li>
+</ul>
+<p><strong>Why half of the range.</strong> The data runs from min to max, so its length is <span class="tex">\text{max} - \text{min}</span>. An interval <span class="tex">\bar x \pm u</span> reaches <span class="tex">u</span> down and <span class="tex">u</span> up, so its length is <span class="tex">2u</span>. Set the two lengths equal:</p>
+<p><span class="tex d">2u = \text{max} - \text{min} \quad\Rightarrow\quad u = \frac{\text{max} - \text{min}}{2}</span></p>
+<ul>
+<li>The fit is exact only when the mean lies exactly halfway between min and max. That point is the midrange (Lesson 3.4).</li>
+<li>When the mean lies a little higher or lower, the interval shifts, and one end of the data can stick out.</li>
+</ul>
+<p>The uncertainty is usually <strong>rounded to one significant figure</strong>.</p>
+<ul>
+<li><strong>Significant figures</strong> are the digits that carry information. You start counting at the first digit that is not 0.</li>
+<li>One significant figure: <span class="tex">9.5 \to 10</span>, <span class="tex">\ 4.5 \to 5</span>, <span class="tex">\ 0.237 \to 0.2</span>, <span class="tex">\ 1340 \to 1000</span>. A digit 5 or higher after the kept digit rounds up.</li>
+<li>Why only one: <span class="tex">u</span> is a rough guess of the error. A second digit would pretend that you know the error better than you do.</li>
+</ul>
+<blockquote>
+<p>This "half the range" rule is a quick estimate common in lab courses. Later chapters use the standard deviation and the standard error as more formal measures of uncertainty.</p>
+</blockquote>
+</section>
+<section data-u="example-1-test-scores">
+<h2>Example 1 - test scores</h2>
+<p>Scores: 79, 84, 91, 86, 95, 77, 88, 96</p>
+<ul>
+<li>Mean: <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{696}{8} = 87</span></li>
+<li>Uncertainty: <span class="tex">u = \dfrac{\text{max} - \text{min}}{2} = \dfrac{96 - 77}{2} = \dfrac{19}{2} = 9.5 \approx 10</span> (1 significant figure)</li>
+</ul>
+<p><span class="tex d">\text{score} = \bar x \pm u = 87 \pm 10</span></p>
+<p>Check:</p>
+<ul>
+<li><span class="tex">87 - 10 = 77</span></li>
+<li><span class="tex">87 + 10 = 97</span></li>
+<li>So every score lies inside this interval.</li>
+</ul>
+<p>Without rounding, the interval would be <span class="tex">87 \pm 9.5</span>, from 77.5 to 96.5. The lowest score, 77, would be just outside, because the mean 87 lies a little above the midrange <span class="tex">\dfrac{96 + 77}{2} = 86.5</span>. Here the rounding up helps.</p>
+<p><img src="figures/mean_plus_minus_uncertainty.png" alt="Data with the mean plus-or-minus uncertainty interval shaded" loading="lazy"></p>
+<ul>
+<li>The interval mean +- (half the range) covers nearly all of the data.</li>
+<li>For the velocities, rounding the uncertainty to 5 leaves the largest value, 55, just outside the interval.</li>
+</ul>
+</section>
+<section data-u="example-2-velocity-measured-once-per-second">
+<h2>Example 2 - velocity measured once per second</h2>
+<p>Velocities: 46, 48, 47, 48, 51, 53, 55, 52, 50, 46</p>
+<ul>
+<li>Mean: <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{496}{10} = 49.6</span></li>
+<li>Uncertainty: <span class="tex">u = \dfrac{\text{max} - \text{min}}{2} = \dfrac{55 - 46}{2} = 4.5 \approx 5</span></li>
+</ul>
+<p><span class="tex d">v = \bar x \pm u = 49.6 \pm 5</span></p>
+<ul>
+<li>This gives the interval 44.6 to 54.6.</li>
+<li>The maximum 55 sits just outside it, so the summary is close but not perfect.</li>
+</ul>
+<blockquote>
+<p><strong>Significant-figure note:</strong> many lab manuals also round the mean to the same decimal place as the uncertainty, giving <span class="tex">50 \pm 5</span>.</p>
+</blockquote>
+<p><strong>How to round to the same place.</strong> The uncertainty 5 has its last digit in the ones place. So the mean is rounded to the ones place too: <span class="tex">49.6 \to 50</span>. If <span class="tex">u</span> were 0.2, the mean would keep one decimal. The reason: when the value is unsure by 5, the ".6" means nothing.</p>
+<p><strong>When this method fails.</strong> One extreme value makes <span class="tex">u</span> very large. For 1, 1, 1, 1, 11 we get <span class="tex">\bar x = \dfrac{15}{5} = 3</span> and <span class="tex">u = \dfrac{11 - 1}{2} = 5</span>. The interval <span class="tex">3 \pm 5</span> goes from <span class="tex">-2</span> to <span class="tex">8</span>. It includes negative values that never occurred and misses the 11. For such data use the standard deviation (Lesson 3.11) or the quartiles (Chapter 4).</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Mean = sum ÷ count. Uncertainty (quick method) = range ÷ 2.</li>
+<li>Round the uncertainty to <strong>one significant figure</strong>.</li>
+<li>Write the result as <span class="tex">\bar x \pm u</span>. The interval should cover nearly all the data.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_the_standard_deviation">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=IaTFpp-uzp0">How To Calculate The Standard Deviation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="formula-sample-standard-deviation">
+<h2>Formula (sample standard deviation)</h2>
+<p><span class="tex d">s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}}</span></p>
+</section>
+<section data-u="steps">
+<h2>Steps</h2>
+<ol>
+<li>Find the <strong>mean</strong> <span class="tex">\bar x</span>.</li>
+<li>For each value, find the <strong>deviation</strong> <span class="tex">x - \bar x</span>.</li>
+<li><strong>Square</strong> each deviation. The sign stops mattering, so you can use the distance from the mean.</li>
+<li><strong>Add</strong> the squared deviations.</li>
+<li><strong>Divide</strong> by <span class="tex">n - 1</span>.</li>
+<li>Take the <strong>square root</strong>.</li>
+</ol>
+<p><strong>Why square, and why the root at the end?</strong></p>
+<ul>
+<li>The deviations have signs, and they always add up to 0 (Lesson 3.19). So their plain average tells you nothing.</li>
+<li>Squaring removes the signs. It also gives large deviations more weight: a distance of 4 counts 16, a distance of 2 counts only 4.</li>
+<li>Squaring also changes the unit. Points become "points squared". The square root brings the unit back to points.</li>
+</ul>
+<p>The step "divide by <span class="tex">n - 1</span>" is explained at the end of this lesson.</p>
+</section>
+<section data-u="example-1-five-values">
+<h2>Example 1 - five values</h2>
+<p>Data: 82, 93, 98, 89, 88</p>
+<p><strong>Mean:</strong> <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{450}{5} = 90</span></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">x - \bar x</span></th><th class="right"><span class="tex">(x - \bar x)^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">82</td><td class="right">−8</td><td class="right">64</td></tr>
+<tr><td class="right">93</td><td class="right">3</td><td class="right">9</td></tr>
+<tr><td class="right">98</td><td class="right">8</td><td class="right">64</td></tr>
+<tr><td class="right">89</td><td class="right">−1</td><td class="right">1</td></tr>
+<tr><td class="right">88</td><td class="right">−2</td><td class="right">4</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right">0</td><td class="right"><strong>142</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}} = \sqrt{\frac{142}{5 - 1}} = \sqrt{35.5} \approx 5.958</span></p>
+<p><img src="figures/standard_deviation_deviations.png" alt="Deviations from the mean drawn as arrows, with the mean plus-or-minus one standard deviation band" loading="lazy"></p>
+<ul>
+<li>Each arrow is one deviation from the mean of 90.</li>
+<li>Squaring them (64, 9, 64, 1, 4) and adding gives 142.</li>
+<li>Dividing by n - 1 = 4 and taking the square root gives s = 5.96.</li>
+<li>The green band shows mean +- s.</li>
+</ul>
+<p><strong>The same steps, line by line.</strong> We start from the formula:</p>
+<p><span class="tex d">s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}}</span></p>
+<p><em>Step 1. Put in the deviations.</em></p>
+<p><span class="tex d">s = \sqrt{\frac{(-8)^2 + 3^2 + 8^2 + (-1)^2 + (-2)^2}{5 - 1}}</span></p>
+<p><em>Step 2. Square them.</em> A negative number squared is positive, <span class="tex">(-8)^2 = 64</span>:</p>
+<p><span class="tex d">s = \sqrt{\frac{64 + 9 + 64 + 1 + 4}{4}}</span></p>
+<p><em>Step 3. Add and divide.</em> This number is the variance (Lesson 3.13):</p>
+<p><span class="tex d">s = \sqrt{\frac{142}{4}} = \sqrt{35.5}</span></p>
+<p><em>Step 4. Take the root.</em></p>
+<p><span class="tex d">\boxed{s \approx 5.96}</span></p>
+<p><strong>What 5.96 means.</strong> A typical score lies about 6 points away from the mean of 90. The band <span class="tex">90 \pm 5.96</span> runs from 84.0 to 96.0. It contains 93, 89 and 88, but not 82 and 98.</p>
+</section>
+<section data-u="example-2-ten-values">
+<h2>Example 2 - ten values</h2>
+<p>Data: 76, 84, 69, 92, 58, 89, 73, 97, 85, 77</p>
+<p><strong>Mean:</strong> <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{800}{10} = 80</span></p>
+<p><strong>Shortcut:</strong> squaring removes the sign, so just write how far each value is from 80.</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right">Distance from 80</th><th class="right">Squared</th></tr></thead>
+<tbody>
+<tr><td class="right">76</td><td class="right">4</td><td class="right">16</td></tr>
+<tr><td class="right">84</td><td class="right">4</td><td class="right">16</td></tr>
+<tr><td class="right">69</td><td class="right">11</td><td class="right">121</td></tr>
+<tr><td class="right">92</td><td class="right">12</td><td class="right">144</td></tr>
+<tr><td class="right">58</td><td class="right">22</td><td class="right">484</td></tr>
+<tr><td class="right">89</td><td class="right">9</td><td class="right">81</td></tr>
+<tr><td class="right">73</td><td class="right">7</td><td class="right">49</td></tr>
+<tr><td class="right">97</td><td class="right">17</td><td class="right">289</td></tr>
+<tr><td class="right">85</td><td class="right">5</td><td class="right">25</td></tr>
+<tr><td class="right">77</td><td class="right">3</td><td class="right">9</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"></td><td class="right"><strong>1234</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}} = \sqrt{\frac{1234}{10 - 1}} = \sqrt{137.11} \approx 11.709</span></p>
+</section>
+<section data-u="why-a-sample-divides-by-n-1">
+<h2>Why a sample divides by <span class="tex">n - 1</span></h2>
+<p><strong>The problem.</strong> We want the spread around the true mean <span class="tex">\mu</span> of the population. But we do not know <span class="tex">\mu</span>, so we measure the distances from <span class="tex">\bar x</span> instead. And <span class="tex">\bar x</span> always lies in the middle of <strong>our</strong> values. So these distances are a little too small.</p>
+<p>See it in Example 1. Around its own mean 90, the sum of squares is 142. Around any other number it is larger. Take 91:</p>
+<p><span class="tex d">(82 - 91)^2 + (93 - 91)^2 + (98 - 91)^2 + (89 - 91)^2 + (88 - 91)^2 = 81 + 4 + 49 + 4 + 9 = 147</span></p>
+<p>If the true mean is 91, the correct sum is 147, and we only found 142. To repair the sum that is too small, we divide by a smaller number: <span class="tex">n - 1</span> instead of <span class="tex">n</span>.</p>
+<p><strong>Is <span class="tex">n - 1</span> exactly right?</strong> We test it on a population that we know completely: 2, 4, 6. Its mean is <span class="tex">\mu = 4</span> and its variance is</p>
+<p><span class="tex d">\sigma^2 = \frac{\sum (x - \mu)^2}{N} = \frac{4 + 0 + 4}{3} = \frac83 \approx 2.67.</span></p>
+<p>Draw two values, putting the first one back before you draw again. There are <span class="tex">3 \times 3 = 9</span> possible samples:</p>
+<div class="wide"><table>
+<thead><tr><th>Samples</th><th><span class="tex">\bar x</span></th><th class="right"><span class="tex">\sum (x - \bar x)^2</span></th><th class="right">divided by <span class="tex">n = 2</span></th><th class="right">divided by <span class="tex">n - 1 = 1</span></th></tr></thead>
+<tbody>
+<tr><td>(2, 2), (4, 4), (6, 6)</td><td>2, 4, 6</td><td class="right">0</td><td class="right">0</td><td class="right">0</td></tr>
+<tr><td>(2, 4), (4, 2), (4, 6), (6, 4)</td><td>3, 3, 5, 5</td><td class="right"><span class="tex">1 + 1 = 2</span></td><td class="right">1</td><td class="right">2</td></tr>
+<tr><td>(2, 6), (6, 2)</td><td>4, 4</td><td class="right"><span class="tex">4 + 4 = 8</span></td><td class="right">4</td><td class="right">8</td></tr>
+</tbody></table></div>
+<p>Now take the average over all nine samples:</p>
+<ul>
+<li>Dividing by <span class="tex">n</span>: <span class="tex">\dfrac{3(0) + 4(1) + 2(4)}{9} = \dfrac{12}{9} \approx 1.33</span>. That is only half of the true 2.67.</li>
+<li>Dividing by <span class="tex">n - 1</span>: <span class="tex">\dfrac{3(0) + 4(2) + 2(8)}{9} = \dfrac{24}{9} = \dfrac83 \approx 2.67</span>. That is exactly the true variance ✓</li>
+</ul>
+<p>Lesson 3.13 shows that this works for every population.</p>
+<p><strong>Another way to say it.</strong> The deviations add up to 0. If you know <span class="tex">n - 1</span> of them, the last one is fixed. So only <span class="tex">n - 1</span> deviations are free to vary. This number is called the <strong>degrees of freedom</strong>.</p>
+<p><strong>When do you divide by <span class="tex">N</span>?</strong> When your data is the <strong>whole</strong> population. Then the mean you compute is the true <span class="tex">\mu</span>, and there is nothing to repair. If the five scores of Example 1 are the complete class:</p>
+<p><span class="tex d">\sigma = \sqrt{\frac{\sum (x - \mu)^2}{N}} = \sqrt{\frac{142}{5}} = \sqrt{28.4} \approx 5.33</span></p>
+<p>For large <span class="tex">n</span> the difference is tiny: dividing by 999 or by 1,000 gives nearly the same result.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Standard deviation measures the <strong>typical distance of the data from the mean</strong>.</li>
+<li>The sample version divides by <strong><span class="tex">n - 1</span></strong>. The population version (<span class="tex">\sigma</span>) divides by <span class="tex">N</span> and uses <span class="tex">\mu</span>.</li>
+<li>Check: the deviations <span class="tex">x - \bar x</span> always add up to <strong>0</strong>.</li>
+</ul>
+</section>
+</template>
+<template data-k="standard_deviation_and_coefficient_of_variation">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=PsJ_NgDUayI">Standard Deviation and Coefficient of Variation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><strong>Coefficient of variation (CV):</strong> the standard deviation as a percentage of the mean.</p>
+<p><span class="tex d">\text{CV}_{\text{sample}} = \frac{s}{\bar x} \times 100\%, \qquad \text{CV}_{\text{population}} = \frac{\sigma}{\mu} \times 100\%</span></p>
+<p><strong>Standard deviation:</strong></p>
+<p><span class="tex d">s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}}, \qquad \sigma = \sqrt{\frac{\sum (x - \mu)^2}{N}}</span></p>
+<p>A CV of 20% means the standard deviation is 20% of the mean.</p>
+</section>
+<section data-u="why-use-the-cv">
+<h2>Why use the CV?</h2>
+<ul>
+<li>The standard deviation measures how spread out the data is around the mean.</li>
+<li>The CV does the same, but <strong>relative to the mean</strong>, and it has <strong>no units</strong>: in <span class="tex">s/\bar x</span>, feet divided by feet cancel.</li>
+<li>That makes the CV better for <strong>comparing the variability of different data sets</strong>, especially ones with different means or units.</li>
+</ul>
+<p><strong>Why the CV does not depend on the unit.</strong> Change the unit, for example from feet to inches. Every value is multiplied by the same number <span class="tex">k</span> (here <span class="tex">k = 12</span>). We start from the definition:</p>
+<p><span class="tex d">\text{CV} = \frac{s}{\bar x} \times 100\%</span></p>
+<p><em>Step 1. The mean gets the factor <span class="tex">k</span>.</em> Take <span class="tex">k</span> out of the sum:</p>
+<p><span class="tex d">\frac{\sum k x}{n} = k\,\frac{\sum x}{n} = k\,\bar x</span></p>
+<p><em>Step 2. The standard deviation gets the factor <span class="tex">k</span> too.</em> Every deviation is multiplied by <span class="tex">k</span>, so every square is multiplied by <span class="tex">k^2</span>, and the root turns <span class="tex">k^2</span> into <span class="tex">k</span>:</p>
+<p><span class="tex d">\sqrt{\frac{\sum (kx - k\bar x)^2}{n - 1}} = \sqrt{\frac{k^2 \sum (x - \bar x)^2}{n - 1}} = k\,s</span></p>
+<p><em>Step 3. Cancel <span class="tex">k</span>.</em></p>
+<p><span class="tex d">\boxed{\frac{k\,s}{k\,\bar x} \times 100\% = \frac{s}{\bar x} \times 100\%}</span></p>
+<p><strong>When you may not use the CV.</strong> It divides by the mean, so the mean must have a real meaning:</p>
+<ul>
+<li>The data needs a <strong>true zero</strong> (ratio scale, Lesson 1.5). For the temperatures 0, 5, 10 °C we get <span class="tex">\bar x = 5</span> and <span class="tex">s = 5</span>, so the CV is 100%. The same days in °F are 32, 41, 50, with <span class="tex">\bar x = 41</span> and <span class="tex">s = 9</span>, so the CV is 22%. The answer depends on the unit, so it means nothing.</li>
+<li>The mean must not be near 0. Then you divide by almost nothing, and the CV becomes huge.</li>
+</ul>
+</section>
+<section data-u="example-which-test-has-more-variation">
+<h2>Example - which test has more variation?</h2>
+<p>Ten students: five took test A and five took test B.</p>
+<ul>
+<li><strong>Test A:</strong> 79, 84, 86, 81, 89</li>
+<li><strong>Test B:</strong> 63, 72, 92, 84, 78</li>
+</ul>
+<h3>Step 1 - means</h3>
+<p><span class="tex d">\bar x = \frac{\sum x}{n}</span></p>
+<p><span class="tex d">\bar x_A = \frac{419}{5} = 83.8</span></p>
+<p><span class="tex d">\bar x_B = \frac{389}{5} = 77.8</span></p>
+<h3>Step 2 - standard deviations</h3>
+<p><strong>Test A:</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">x - 83.8</span></th><th class="right">squared</th></tr></thead>
+<tbody>
+<tr><td class="right">79</td><td class="right">−4.8</td><td class="right">23.04</td></tr>
+<tr><td class="right">84</td><td class="right">0.2</td><td class="right">0.04</td></tr>
+<tr><td class="right">86</td><td class="right">2.2</td><td class="right">4.84</td></tr>
+<tr><td class="right">81</td><td class="right">−2.8</td><td class="right">7.84</td></tr>
+<tr><td class="right">89</td><td class="right">5.2</td><td class="right">27.04</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"></td><td class="right"><strong>62.80</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">s_A = \sqrt{\frac{\sum (x - \bar x_A)^2}{n - 1}} = \sqrt{\frac{62.8}{4}} = \sqrt{15.7} \approx 3.962</span></p>
+<p><strong>Test B:</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">x - 77.8</span></th><th class="right">squared</th></tr></thead>
+<tbody>
+<tr><td class="right">63</td><td class="right">−14.8</td><td class="right">219.04</td></tr>
+<tr><td class="right">72</td><td class="right">−5.8</td><td class="right">33.64</td></tr>
+<tr><td class="right">92</td><td class="right">14.2</td><td class="right">201.64</td></tr>
+<tr><td class="right">84</td><td class="right">6.2</td><td class="right">38.44</td></tr>
+<tr><td class="right">78</td><td class="right">0.2</td><td class="right">0.04</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"></td><td class="right"><strong>492.80</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">s_B = \sqrt{\frac{\sum (x - \bar x_B)^2}{n - 1}} = \sqrt{\frac{492.8}{4}} = \sqrt{123.2} \approx 11.10</span></p>
+<h3>Step 3 - coefficients of variation</h3>
+<p><span class="tex d">\text{CV}_A = \frac{s_A}{\bar x_A} \times 100\% = \frac{3.962}{83.8} \times 100\% \approx 4.7\%</span></p>
+<p><span class="tex d">\text{CV}_B = \frac{s_B}{\bar x_B} \times 100\% = \frac{11.10}{77.8} \times 100\% \approx 14.3\%</span></p>
+<p><strong>Conclusion:</strong> test B's scores vary much more relative to their mean (14.3% vs 4.7%).</p>
+<p><img src="figures/coefficient_of_variation.png" alt="Dot plots of test A and test B with mean plus-or-minus one standard deviation bands" loading="lazy"></p>
+<ul>
+<li>Test B's scores are far more spread out.</li>
+<li>Its band (mean +- s) is almost three times as wide.</li>
+<li>Relative to its mean, its spread is 14.3% versus 4.7% for test A.</li>
+</ul>
+</section>
+<section data-u="example-2-two-different-units">
+<h2>Example 2 - two different units</h2>
+<p>Do people differ more in height or in weight? Five people:</p>
+<ul>
+<li><strong>Height (in):</strong> 64, 66, 68, 70, 72</li>
+<li><strong>Weight (lb):</strong> 130, 150, 160, 170, 190</li>
+</ul>
+<p>You cannot compare inches with pounds, but you can compare two percentages.</p>
+<p><strong>The two CVs, step by step.</strong> For both data sets we use</p>
+<p><span class="tex d">\text{CV} = \frac{s}{\bar x} \times 100\%, \qquad s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}}.</span></p>
+<p><em>Step 1. Find the means.</em></p>
+<p><span class="tex d">\bar x_H = \frac{\sum x}{n} = \frac{340}{5} = 68 \text{ in}, \qquad \bar x_W = \frac{\sum x}{n} = \frac{800}{5} = 160 \text{ lb}</span></p>
+<p><em>Step 2. Find the standard deviation of the heights.</em> The deviations are <span class="tex">-4, -2, 0, 2, 4</span>:</p>
+<p><span class="tex d">s_H = \sqrt{\frac{16 + 4 + 0 + 4 + 16}{4}} = \sqrt{10} \approx 3.16 \text{ in}</span></p>
+<p><em>Step 3. Find the standard deviation of the weights.</em> The deviations are <span class="tex">-30, -10, 0, 10, 30</span>:</p>
+<p><span class="tex d">s_W = \sqrt{\frac{900 + 100 + 0 + 100 + 900}{4}} = \sqrt{500} \approx 22.36 \text{ lb}</span></p>
+<p><em>Step 4. Divide each by its own mean.</em></p>
+<p><span class="tex d">\boxed{\text{CV}_H = \frac{3.16}{68} \times 100\% \approx 4.7\%, \qquad \text{CV}_W = \frac{22.36}{160} \times 100\% \approx 14.0\%}</span></p>
+<p>These people differ about three times as much in weight as in height, relative to the mean.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>CV = SD ÷ mean × 100%.</li>
+<li>The CV is <strong>unitless</strong>, so it is the right tool for comparing the spread of data sets with different scales.</li>
+<li>Calculate the standard deviation first, then divide by the mean.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_variance">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=deIQeQzPK08">How To Calculate Variance</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="formula-sample-variance">
+<h2>Formula (sample variance)</h2>
+<p><span class="tex d">s^2 = \frac{\sum (x - \bar x)^2}{n - 1}</span></p>
+<p>The variance is the <strong>square of the standard deviation</strong>, so it is the same calculation without the final square root.</p>
+<ul>
+<li><span class="tex">x - \bar x</span> is the <strong>deviation</strong>: how far a value lies from the mean, with its sign.</li>
+<li>We square because the plain deviations always add up to 0 (Lesson 3.19).</li>
+<li>For a whole <strong>population</strong> you use <span class="tex">\mu</span> and divide by <span class="tex">N</span>: <span class="tex">\sigma^2 = \dfrac{\sum (x - \mu)^2}{N}</span>.</li>
+</ul>
+</section>
+<section data-u="example-1">
+<h2>Example 1</h2>
+<p>Data: 6, 9, 14, 10, 5, 8, 11 → sorted: 5, 6, 8, 9, 10, 11, 14 (<span class="tex">n = 7</span>)</p>
+<p><strong>Mean:</strong> <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{63}{7} = 9</span></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">x - \bar x</span></th><th class="right"><span class="tex">(x - \bar x)^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">5</td><td class="right">−4</td><td class="right">16</td></tr>
+<tr><td class="right">6</td><td class="right">−3</td><td class="right">9</td></tr>
+<tr><td class="right">8</td><td class="right">−1</td><td class="right">1</td></tr>
+<tr><td class="right">9</td><td class="right">0</td><td class="right">0</td></tr>
+<tr><td class="right">10</td><td class="right">1</td><td class="right">1</td></tr>
+<tr><td class="right">11</td><td class="right">2</td><td class="right">4</td></tr>
+<tr><td class="right">14</td><td class="right">5</td><td class="right">25</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right">0</td><td class="right"><strong>56</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">s^2 = \frac{\sum (x - \bar x)^2}{n - 1} = \frac{56}{7 - 1} = \frac{56}{6} \approx 9.33</span></p>
+<ul>
+<li>The standard deviation of the same data is the root: <span class="tex">s = \sqrt{9.33} \approx 3.06</span>.</li>
+<li>If the data is in cm, then <span class="tex">s^2 = 9.33\ \text{cm}^2</span> and <span class="tex">s = 3.06\ \text{cm}</span>. That is why you usually <strong>report</strong> the standard deviation: it has the unit of the data. The variance is easier to <strong>calculate</strong> with, because it has no root.</li>
+</ul>
+</section>
+<section data-u="what-variance-tells-you">
+<h2>What variance tells you</h2>
+<ul>
+<li>Variance measures <strong>spread</strong>: how far the data lies from the mean.</li>
+<li>A <strong>larger variance means the data is more spread out</strong>.</li>
+</ul>
+<h3>Example 2 - same mean, different spread</h3>
+<div class="wide"><table>
+<thead><tr><th>Data set 1</th><th>Data set 2</th></tr></thead>
+<tbody>
+<tr><td>6, 7, 8, 9, 10</td><td>4, 6, 8, 10, 12</td></tr>
+<tr><td>mean = 40/5 = <strong>8</strong></td><td>mean = 40/5 = <strong>8</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li>On a number line, both sets are centered at 8.</li>
+<li>Set 1 runs from 6 to 10, while set 2 is more spread out, from 4 to 12.</li>
+</ul>
+<pre><code>Set 1:          •  •  •  •  •
+Set 2:    •     •     •     •     •
+       ---+--+--+--+--+--+--+--+--+---
+          4  5  6  7  8  9 10 11 12
+</code></pre>
+<p><strong>Set 1:</strong>
+<span class="tex d">s^2 = \frac{\sum (x - \bar x)^2}{n - 1} = \frac{2^2 + 1^2 + 0^2 + 1^2 + 2^2}{5 - 1} = \frac{10}{4} = 2.5</span></p>
+<p><strong>Set 2:</strong>
+<span class="tex d">s^2 = \frac{\sum (x - \bar x)^2}{n - 1} = \frac{4^2 + 2^2 + 0^2 + 2^2 + 4^2}{5 - 1} = \frac{40}{4} = 10</span></p>
+<p>Set 2's variance is four times larger, because its points sit farther from the mean.</p>
+<p><img src="figures/variance_as_squares.png" alt="Squared deviations drawn as squares for two data sets with the same mean" loading="lazy"></p>
+<ul>
+<li>Each squared deviation is drawn as an actual square with side |x - 8|.</li>
+<li>Doubling the distances in Set 2 makes every square four times bigger, so the variance rises from 2.5 to 10.</li>
+</ul>
+<p><strong>The general rule.</strong> Multiply every distance from the mean by a number <span class="tex">k</span>. Each square gets the factor <span class="tex">k^2</span>, because <span class="tex">(k\,d)^2 = k^2 d^2</span>. So the variance is multiplied by <span class="tex">k^2</span> and the standard deviation by <span class="tex">k</span>. Here <span class="tex">k = 2</span>: the variance goes from 2.5 to <span class="tex">4 \times 2.5 = 10</span> ✓, and the standard deviation doubles from 1.58 to 3.16.</p>
+</section>
+<section data-u="where-the-n-1-comes-from">
+<h2>Where the <span class="tex">n - 1</span> comes from</h2>
+<p>Lesson 3.11 shows the idea and tests it on a small example. Here is the reason in general. You can skip it at first reading. It uses two facts from Lesson 18.3:</p>
+<ul>
+<li>On average, <span class="tex">(x - \mu)^2</span> is <span class="tex">\sigma^2</span>. That is the definition of the population variance.</li>
+<li>On average, <span class="tex">(\bar x - \mu)^2</span> is <span class="tex">\dfrac{\sigma^2}{n}</span>, when the values are drawn independently.</li>
+</ul>
+<p><strong>Why divide by n - 1.</strong> Compare each value with <span class="tex">\mu</span> by going through <span class="tex">\bar x</span>:</p>
+<p><span class="tex d">x - \mu = (x - \bar x) + (\bar x - \mu)</span></p>
+<p><em>Step 1. Square both sides.</em> Use <span class="tex">(p + q)^2 = p^2 + 2pq + q^2</span>:</p>
+<p><span class="tex d">(x - \mu)^2 = (x - \bar x)^2 + 2(x - \bar x)(\bar x - \mu) + (\bar x - \mu)^2</span></p>
+<p><em>Step 2. Add over all <span class="tex">n</span> values.</em> The factor <span class="tex">(\bar x - \mu)</span> is the same for every value, so it comes out of the sum:</p>
+<p><span class="tex d">\sum (x - \mu)^2 = \sum (x - \bar x)^2 + 2(\bar x - \mu)\sum (x - \bar x) + n(\bar x - \mu)^2</span></p>
+<p><em>Step 3. Drop the middle term.</em> The deviations add up to 0, <span class="tex">\sum (x - \bar x) = 0</span>:</p>
+<p><span class="tex d">\sum (x - \mu)^2 = \sum (x - \bar x)^2 + n(\bar x - \mu)^2</span></p>
+<p><em>Step 4. Leave the sum around <span class="tex">\bar x</span> alone.</em> You see that it is always smaller than the sum around <span class="tex">\mu</span>, or equal to it:</p>
+<p><span class="tex d">\sum (x - \bar x)^2 = \sum (x - \mu)^2 - n(\bar x - \mu)^2</span></p>
+<p><em>Step 5. Take the average over many samples.</em> The first sum has <span class="tex">n</span> terms that are <span class="tex">\sigma^2</span> on average. The last term is <span class="tex">n \times \dfrac{\sigma^2}{n} = \sigma^2</span> on average:</p>
+<p><span class="tex d">\text{average of } \sum (x - \bar x)^2 = n\sigma^2 - \sigma^2 = (n - 1)\,\sigma^2</span></p>
+<p><em>Step 6. Divide by <span class="tex">n - 1</span>.</em></p>
+<p><span class="tex d">\boxed{\text{average of } \frac{\sum (x - \bar x)^2}{n - 1} = \sigma^2}</span></p>
+<p>So with <span class="tex">n - 1</span> the sample variance is right on average. With <span class="tex">n</span> it would be too small by the factor <span class="tex">\dfrac{n - 1}{n}</span>, which is 0.8 for <span class="tex">n = 5</span>.</p>
+<p>Check Step 3 with Example 2, Set 1 (6, 7, 8, 9, 10), and suppose <span class="tex">\mu = 9</span>. Left side: <span class="tex">9 + 4 + 1 + 0 + 1 = 15</span>. Right side: <span class="tex">10 + 5(8 - 9)^2 = 15</span> ✓</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Sample variance: square each deviation, add them, divide by <span class="tex">n - 1</span>.</li>
+<li>Variance = SD². Its units are the <strong>square</strong> of the data's units.</li>
+<li>Two data sets can have the <strong>same mean</strong> but <strong>very different variances</strong>.</li>
+</ul>
+</section>
+</template>
+<template data-k="mean_median_and_mode_of_grouped_data">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=zjHfAhcU6kE">Mean, Median, and Mode of Grouped Data &amp; Frequency Distribution Tables</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<ul>
+<li>With <strong>grouped data</strong> you only know how many values fall in each <strong>class interval</strong>, not the individual values.</li>
+<li>The mean can only be <strong>estimated</strong>.</li>
+</ul>
+<p>Each class is represented by its <strong>midpoint</strong>:</p>
+<p><span class="tex d">\text{midpoint } m = \frac{\text{lower limit} + \text{upper limit}}{2}</span></p>
+<p><span class="tex d">\bar x \approx \frac{\sum f\,m}{\sum f}</span></p>
+<p><strong>Why the midpoint?</strong> You do not know the real values in a class, so you pretend that each one sits in the middle. Some are really lower and some higher, and these errors mostly cancel.</p>
+<ul>
+<li><p>A class with frequency <span class="tex">f</span> then adds <span class="tex">m + m + \dots = f\,m</span> to the total. That is a weighted mean with the frequencies as weights (Lesson 3.6).</p></li>
+<li><p><strong>How good is the estimate?</strong> In Lesson 2.9, the class 20k to 40k held the incomes 32, 25, 39, 26 and 25 (thousand dollars). Their true sum is 147. With the midpoint we use <span class="tex">5 \times 30 = 150</span>. That is close.</p></li>
+<li><p>No value can be further from its midpoint than half of the class. So the estimated mean cannot be wrong by more than that either.</p></li>
+<li><p><strong>Modal class:</strong> the interval with the highest frequency.</p></li>
+<li><p><strong>Median class:</strong> the interval containing the middle value, at position <span class="tex">n/2</span>. Find it with a <strong>cumulative frequency</strong> column.</p></li>
+</ul>
+<p><strong>Cumulative frequency</strong> is a running total: it says how many values lie in this class and all the classes before it.</p>
+<p><strong>Why <span class="tex">n/2</span> here, and <span class="tex">(n + 1)/2</span> in Lesson 3.3?</strong> In a list you look for one exact value, so you need its exact place. With grouped data the exact values are lost anyway. You look for the point that has half of the data, <span class="tex">n/2</span>, on each side. For finding the class, both rules nearly always give the same answer. In Example 1 below, 19 and 19.5 both lie in the class 70-79.</p>
+</section>
+<section data-u="example-1-test-grades">
+<h2>Example 1 - test grades</h2>
+<div class="wide"><table>
+<thead><tr><th>Grade</th><th class="right"><span class="tex">f</span></th><th class="right">Midpoint <span class="tex">m</span></th><th class="right"><span class="tex">f \cdot m</span></th><th class="right">Cumulative <span class="tex">f</span></th></tr></thead>
+<tbody>
+<tr><td>40-49</td><td class="right">3</td><td class="right">44.5</td><td class="right">133.5</td><td class="right">3</td></tr>
+<tr><td>50-59</td><td class="right">5</td><td class="right">54.5</td><td class="right">272.5</td><td class="right">8</td></tr>
+<tr><td>60-69 (D)</td><td class="right">6</td><td class="right">64.5</td><td class="right">387.0</td><td class="right">14</td></tr>
+<tr><td>70-79 (C)</td><td class="right">9</td><td class="right">74.5</td><td class="right">670.5</td><td class="right">23</td></tr>
+<tr><td>80-89 (B)</td><td class="right">8</td><td class="right">84.5</td><td class="right">676.0</td><td class="right">31</td></tr>
+<tr><td>90-100 (A)</td><td class="right">7</td><td class="right">95.0</td><td class="right">665.0</td><td class="right">38</td></tr>
+<tr><td><strong>Total</strong></td><td class="right"><strong>38</strong></td><td class="right"></td><td class="right"><strong>2804.5</strong></td><td class="right"></td></tr>
+</tbody></table></div>
+<ul>
+<li><p>Midpoint example: <span class="tex">(40 + 49)/2 = 44.5</span>.</p></li>
+<li><p>The last class is <span class="tex">(90 + 100)/2 = 95</span>.</p></li>
+<li><p>First row: <span class="tex">f \cdot m = 3 \times 44.5 = 133.5</span>.</p></li>
+<li><p>Cumulative column: <span class="tex">3</span>, then <span class="tex">3 + 5 = 8</span>, then <span class="tex">8 + 6 = 14</span>, and so on. The last number must be <span class="tex">n = 38</span> ✓</p></li>
+</ul>
+<p><strong>Mean:</strong>
+<span class="tex d">\bar x \approx \frac{\sum f m}{\sum f} = \frac{2804.5}{38} \approx 73.8</span></p>
+<p>This is reasonable: the most common class is 70-79, and the estimate lands there.</p>
+<p>The classes are at most 10 points wide from lowest to highest score, so no score is more than 5 points from its midpoint. The true mean therefore lies between about 69 and 79.</p>
+<p><strong>Mode:</strong> the highest frequency is 9, so the modal class is <strong>70-79</strong>.</p>
+<p><strong>Median:</strong></p>
+<ul>
+<li>Half of 38 is 19.</li>
+<li>The cumulative counts reach 14 by the end of 60-69 and 23 by the end of 70-79.</li>
+<li>The 70-79 class holds students 15-23, which includes 19.</li>
+<li>So the median class is <strong>70-79</strong>.</li>
+</ul>
+<p><img src="figures/grouped_mean_median_mode.png" alt="Histograms of the grouped examples with the estimated mean, modal class and median class marked" loading="lazy"></p>
+<ul>
+<li>The estimated mean (red triangle) is computed from class midpoints.</li>
+<li>In both examples the class with the highest bar (the modal class) also contains the middle value (the median class).</li>
+</ul>
+</section>
+<section data-u="example-2-student-weights-lb">
+<h2>Example 2 - student weights (lb)</h2>
+<div class="wide"><table>
+<thead><tr><th>Weight</th><th class="right"><span class="tex">f</span></th><th class="right">Midpoint <span class="tex">m</span></th><th class="right"><span class="tex">f \cdot m</span></th><th class="right">Cumulative <span class="tex">f</span></th></tr></thead>
+<tbody>
+<tr><td>120-139</td><td class="right">6</td><td class="right">129.5</td><td class="right">777.0</td><td class="right">6</td></tr>
+<tr><td>140-159</td><td class="right">8</td><td class="right">149.5</td><td class="right">1196.0</td><td class="right">14</td></tr>
+<tr><td>160-179</td><td class="right">12</td><td class="right">169.5</td><td class="right">2034.0</td><td class="right">26</td></tr>
+<tr><td>180-199</td><td class="right">7</td><td class="right">189.5</td><td class="right">1326.5</td><td class="right">33</td></tr>
+<tr><td>200-220</td><td class="right">3</td><td class="right">210.0</td><td class="right">630.0</td><td class="right">36</td></tr>
+<tr><td><strong>Total</strong></td><td class="right"><strong>36</strong></td><td class="right"></td><td class="right"><strong>5963.5</strong></td><td class="right"></td></tr>
+</tbody></table></div>
+<p><strong>Mean:</strong>
+<span class="tex d">\bar x \approx \frac{\sum f m}{\sum f} = \frac{5963.5}{36} \approx 165.7 \text{ lb}</span></p>
+<p>The mean is in the 160-179 class but nearer 160, because more of the data lies on the lower (left) side.</p>
+<p><strong>Mode:</strong> the highest frequency is 12, so the modal class is <strong>160-179</strong>.</p>
+<p><strong>Median:</strong></p>
+<ul>
+<li>Half of 36 is 18.</li>
+<li>The classes cover students 1-6, 7-14, then <strong>15-26</strong>.</li>
+<li>So the 18th student is in <strong>160-179</strong>.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Grouped data → <strong>estimated</strong> mean: <span class="tex">\sum fm / \sum f</span>, using class midpoints.</li>
+<li><strong>Modal class</strong> = highest frequency.</li>
+<li><strong>Median class</strong> = the class whose cumulative frequency first reaches <span class="tex">n/2</span>.</li>
+<li>To find the exact median or mode <em>within</em> a class, see Lessons 3.16 and 3.17.</li>
+</ul>
+</section>
+</template>
+<template data-k="standard_deviation_of_grouped_data">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=x6Pnf57wRAs">How To Calculate The Standard Deviation of Grouped Data</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p>For grouped data, each class is represented by its <strong>midpoint</strong> <span class="tex">m</span> and counted <span class="tex">f</span> times:</p>
+<p><span class="tex d">\bar x \approx \frac{\sum f\,m}{\sum f}, \qquad s \approx \sqrt{\frac{\sum f\,(m - \bar x)^2}{n - 1}}, \qquad n = \sum f</span></p>
+<p>This is the ordinary sample SD formula, with each midpoint repeated <span class="tex">f</span> times.</p>
+<p><strong>Why the <span class="tex">f</span> is there.</strong> Three students in the class 50-59 are all replaced by 54.5. In the ordinary formula you would add the same square three times:</p>
+<p><span class="tex d">(54.5 - \bar x)^2 + (54.5 - \bar x)^2 + (54.5 - \bar x)^2 = 3\,(54.5 - \bar x)^2 = f\,(m - \bar x)^2</span></p>
+<ul>
+<li>The <span class="tex">f</span> stands <strong>outside</strong> the square. You square first and then multiply by <span class="tex">f</span>.</li>
+<li><span class="tex">n</span> is the number of <strong>students</strong>, <span class="tex">\sum f</span>, and not the number of classes. In the example below <span class="tex">n - 1 = 36</span>, not 4.</li>
+<li>Why <span class="tex">n - 1</span> and not <span class="tex">n</span>: see Lesson 3.11.</li>
+</ul>
+</section>
+<section data-u="steps">
+<h2>Steps</h2>
+<ol>
+<li>Midpoint of each class: <span class="tex">m = (\text{lower} + \text{upper})/2</span>.</li>
+<li>Multiply <span class="tex">f \cdot m</span>, then compute <span class="tex">\bar x = \sum fm / \sum f</span>.</li>
+<li>For each class: the deviation <span class="tex">m - \bar x</span>, its square, then <span class="tex">f \cdot (m - \bar x)^2</span>.</li>
+<li>Add the last column, divide by <span class="tex">n - 1</span>, and take the square root.</li>
+</ol>
+</section>
+<section data-u="example-exam-scores-whole-numbers">
+<h2>Example - exam scores (whole numbers)</h2>
+<p>The scores are whole numbers, so a value like 69.5 can't occur and the classes don't overlap.</p>
+<div class="wide"><table>
+<thead><tr><th>Score</th><th class="right"><span class="tex">f</span></th><th class="right"><span class="tex">m</span></th><th class="right"><span class="tex">f\,m</span></th><th class="right"><span class="tex">m - \bar x</span></th><th class="right"><span class="tex">(m - \bar x)^2</span></th><th class="right"><span class="tex">f\,(m - \bar x)^2</span></th></tr></thead>
+<tbody>
+<tr><td>50-59 (F)</td><td class="right">3</td><td class="right">54.5</td><td class="right">163.5</td><td class="right">−24.7</td><td class="right">610.09</td><td class="right">1830.27</td></tr>
+<tr><td>60-69 (D)</td><td class="right">5</td><td class="right">64.5</td><td class="right">322.5</td><td class="right">−14.7</td><td class="right">216.09</td><td class="right">1080.45</td></tr>
+<tr><td>70-79 (C)</td><td class="right">9</td><td class="right">74.5</td><td class="right">670.5</td><td class="right">−4.7</td><td class="right">22.09</td><td class="right">198.81</td></tr>
+<tr><td>80-89 (B)</td><td class="right">12</td><td class="right">84.5</td><td class="right">1014.0</td><td class="right">5.3</td><td class="right">28.09</td><td class="right">337.08</td></tr>
+<tr><td>90-100 (A)</td><td class="right">8</td><td class="right">95.0</td><td class="right">760.0</td><td class="right">15.8</td><td class="right">249.64</td><td class="right">1997.12</td></tr>
+<tr><td><strong>Total</strong></td><td class="right"><strong>37</strong></td><td class="right"></td><td class="right"><strong>2930.5</strong></td><td class="right"></td><td class="right"></td><td class="right"><strong>5443.73</strong></td></tr>
+</tbody></table></div>
+<p>How the first row is filled in, from left to right:</p>
+<ul>
+<li><span class="tex">m = \dfrac{50 + 59}{2} = 54.5</span></li>
+<li><span class="tex">f\,m = 3 \times 54.5 = 163.5</span></li>
+<li><span class="tex">m - \bar x = 54.5 - 79.2 = -24.7</span>. You need <span class="tex">\bar x</span> for this, so finish the <span class="tex">f\,m</span> column and the mean below first.</li>
+<li><span class="tex">(m - \bar x)^2 = (-24.7)^2 = 610.09</span></li>
+<li><span class="tex">f\,(m - \bar x)^2 = 3 \times 610.09 = 1830.27</span></li>
+</ul>
+<p><strong>Mean:</strong>
+<span class="tex d">\bar x = \frac{\sum f m}{\sum f} = \frac{2930.5}{37} \approx 79.2</span></p>
+<p>This makes sense, since most students scored between 70 and 89.</p>
+<p><strong>Standard deviation:</strong>
+<span class="tex d">s = \sqrt{\frac{\sum f (m - \bar x)^2}{n - 1}} = \sqrt{\frac{5443.73}{37 - 1}} = \sqrt{151.21} \approx 12.3</span></p>
+<p>(The deviations above use the rounded mean 79.2. Using the unrounded mean changes the answer only in later decimals.)</p>
+<p><strong>What 12.3 means.</strong> A typical score lies about 12 points away from the mean. The band <span class="tex">\bar x \pm s</span> runs from <span class="tex">79.2 - 12.3 = 66.9</span> to <span class="tex">79.2 + 12.3 = 91.5</span>. The variance is the number under the root, <span class="tex">s^2 \approx 151.2</span>.</p>
+<p><img src="figures/grouped_standard_deviation.png" alt="Histogram of grouped exam scores with the mean and a one-standard-deviation band" loading="lazy"></p>
+<ul>
+<li>Each class is represented by its midpoint (black dots) when computing the mean and standard deviation.</li>
+<li>The shaded band from 66.9 to 91.5 is the mean +- 1 standard deviation.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Replace each class by its <strong>midpoint</strong>, weighted by its <strong>frequency</strong>.</li>
+<li><span class="tex">s \approx \sqrt{\sum f(m - \bar x)^2 / (n - 1)}</span> with <span class="tex">n = \sum f</span>.</li>
+<li>The result is an <strong>estimate</strong>, because the actual values inside each class are unknown.</li>
+<li>A spreadsheet or calculator makes the columns much faster to fill in.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_the_median_of_grouped_data">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=8tPXYlvbRxA">How To Calculate the Median of Grouped Data</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="formula">
+<h2>Formula</h2>
+<p><span class="tex d">\text{median} = L + \left(\frac{\frac{n}{2} - C}{f}\right) h</span></p>
+<div class="wide"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">L</span></td><td><strong>Lower boundary</strong> of the median class</td></tr>
+<tr><td><span class="tex">n</span></td><td>Total frequency, <span class="tex">\sum f</span></td></tr>
+<tr><td><span class="tex">C</span></td><td><strong>Cumulative frequency of the class before</strong> the median class</td></tr>
+<tr><td><span class="tex">f</span></td><td>Frequency of the median class</td></tr>
+<tr><td><span class="tex">h</span></td><td>Class width, <strong>upper boundary − lower boundary</strong></td></tr>
+</tbody></table></div>
+<div class="pt" data-u="formula/class-boundaries-vs-class-limits">
+<h3>Class boundaries vs class limits</h3>
+<p>If the classes are written 60-69, 70-79, ..., there is a gap between 69 and 70. The <strong>boundaries</strong> sit halfway across each gap:</p>
+<ul>
+<li>lower boundary of 70-79 = <span class="tex">\dfrac{69 + 70}{2} = 69.5</span></li>
+<li>upper boundary of 70-79 = <span class="tex">\dfrac{79 + 80}{2} = 79.5</span></li>
+<li>width <span class="tex">h = 79.5 - 69.5 = 10</span>, <strong>not</strong> <span class="tex">79 - 70 = 9</span></li>
+</ul>
+<p>The class 70-79 contains the <strong>ten</strong> scores 70, 71, ..., 79, so a width of 10 is right. If the classes already touch (20k to 40k, 40k to 60k), limits and boundaries are the same, and there is nothing to correct.</p>
+</div>
+<div class="pt" data-u="formula/where-the-formula-comes-from">
+<h3>Where the formula comes from</h3>
+<p>The table says that 9 scores lie in 70-79, but not where. We assume that they are spread evenly over the class. Then "part of the scores" is the same as "part of the width".</p>
+<p><strong>Deriving the grouped median.</strong> Call the median <span class="tex">M</span>. Going from <span class="tex">L</span> to <span class="tex">M</span> covers the same part of the width as it covers of the scores:</p>
+<p><span class="tex d">\frac{\text{distance walked}}{\text{class width}} = \frac{\text{values passed}}{\text{values in the class}}</span></p>
+<p><em>Step 1. Write the left side.</em> We walk from <span class="tex">L</span> to <span class="tex">M</span>, and the class is <span class="tex">h</span> wide:</p>
+<p><span class="tex d">\frac{M - L}{h} = \frac{\text{values passed}}{\text{values in the class}}</span></p>
+<p><em>Step 2. Write the right side.</em> The median has <span class="tex">\dfrac n2</span> values below it. Before the class there are already <span class="tex">C</span> values. So in the class we still pass <span class="tex">\dfrac n2 - C</span> of its <span class="tex">f</span> values:</p>
+<p><span class="tex d">\frac{M - L}{h} = \frac{\frac n2 - C}{f}</span></p>
+<p><em>Step 3. Multiply both sides by <span class="tex">h</span>.</em></p>
+<p><span class="tex d">M - L = \left(\frac{\frac n2 - C}{f}\right) h</span></p>
+<p><em>Step 4. Add <span class="tex">L</span> on both sides.</em></p>
+<p><span class="tex d">\boxed{M = L + \left(\frac{\frac n2 - C}{f}\right) h}</span></p>
+<ul>
+<li>In words: start at the lower boundary and walk the missing part of the way through the class.</li>
+<li>This method, a straight line between two known points, is called <strong>linear interpolation</strong>.</li>
+<li>The answer is an estimate, because the scores are not really spread evenly.</li>
+</ul>
+</div>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<div class="wide"><table>
+<thead><tr><th>Grade</th><th class="right"><span class="tex">f</span></th><th class="right">Cumulative <span class="tex">f</span></th></tr></thead>
+<tbody>
+<tr><td>40-49</td><td class="right">3</td><td class="right">3</td></tr>
+<tr><td>50-59</td><td class="right">5</td><td class="right">8</td></tr>
+<tr><td>60-69</td><td class="right">6</td><td class="right"><strong>14</strong> ← <span class="tex">C</span></td></tr>
+<tr><td><strong>70-79</strong></td><td class="right"><strong>9</strong></td><td class="right">23 ← median class</td></tr>
+<tr><td>80-89</td><td class="right">8</td><td class="right">31</td></tr>
+<tr><td>90-100</td><td class="right">7</td><td class="right">38</td></tr>
+</tbody></table></div>
+<p><strong>Step 1 - find the median class.</strong></p>
+<ul>
+<li><span class="tex">n = 38</span> and <span class="tex">n/2 = 19</span>.</li>
+<li>The classes hold the scores in positions 1-3, 4-8, 9-14 and <strong>15-23</strong>, ...</li>
+<li>The 19th value is in the <strong>70-79</strong> class.</li>
+</ul>
+<p><strong>Step 2 - collect the values.</strong></p>
+<ul>
+<li><span class="tex">L = 69.5</span></li>
+<li><span class="tex">C = 14</span></li>
+<li><span class="tex">f = 9</span></li>
+<li><span class="tex">h = 10</span></li>
+</ul>
+<p><strong>Step 3 - substitute.</strong></p>
+<p><span class="tex d">\text{median} = L + \left(\frac{\frac{n}{2} - C}{f}\right) h = 69.5 + \left(\frac{19 - 14}{9}\right)(10) = 69.5 + \frac{50}{9} \approx 69.5 + 5.56 = 75.06</span></p>
+<p>The median is about <strong>75.1</strong>, which is inside the median class 70-79 as it should be.</p>
+<blockquote>
+<p><strong>Correction to the video:</strong> the video gives 75.5 (repeating) as the result. But <span class="tex">50/9 \approx 5.56</span> and <span class="tex">69.5 + 5.56 \approx 75.06</span>, so the correct median is about <strong>75.06</strong>.</p>
+</blockquote>
+<p><img src="figures/grouped_median_ogive.png" alt="Cumulative frequency curve with the median found at n/2 = 19" loading="lazy"></p>
+<p>The formula is the same as reading the cumulative frequency curve.</p>
+<ul>
+<li>Go across from n/2 = 19 to the curve, then straight down.</li>
+<li>The median lands about 5/9 of the way through the 69.5-79.5 class.</li>
+</ul>
+</section>
+<section data-u="example-2-student-weights">
+<h2>Example 2 - student weights</h2>
+<p>The table of Lesson 3.14, Example 2:</p>
+<div class="wide"><table>
+<thead><tr><th>Weight (lb)</th><th class="right"><span class="tex">f</span></th><th class="right">Cumulative <span class="tex">f</span></th></tr></thead>
+<tbody>
+<tr><td>120-139</td><td class="right">6</td><td class="right">6</td></tr>
+<tr><td>140-159</td><td class="right">8</td><td class="right"><strong>14</strong> ← <span class="tex">C</span></td></tr>
+<tr><td><strong>160-179</strong></td><td class="right"><strong>12</strong></td><td class="right">26 ← median class</td></tr>
+<tr><td>180-199</td><td class="right">7</td><td class="right">33</td></tr>
+<tr><td>200-220</td><td class="right">3</td><td class="right">36</td></tr>
+</tbody></table></div>
+<p><strong>Median weight.</strong> We start from the formula:</p>
+<p><span class="tex d">\text{median} = L + \left(\frac{\frac n2 - C}{f}\right) h</span></p>
+<p><em>Step 1. Find the median class.</em> <span class="tex">\dfrac n2 = \dfrac{36}{2} = 18</span>. The class 160-179 holds positions 15 to 26, so it is this one.</p>
+<p><em>Step 2. Find the boundaries and the width.</em></p>
+<p><span class="tex d">L = \frac{159 + 160}{2} = 159.5, \qquad \text{upper} = \frac{179 + 180}{2} = 179.5, \qquad h = 179.5 - 159.5 = 20</span></p>
+<p><em>Step 3. Put in the numbers.</em> <span class="tex">C = 14</span> and <span class="tex">f = 12</span>:</p>
+<p><span class="tex d">\text{median} = 159.5 + \left(\frac{18 - 14}{12}\right)(20)</span></p>
+<p><em>Step 4. Calculate.</em></p>
+<p><span class="tex d">\boxed{\text{median} = 159.5 + \frac{80}{12} \approx 159.5 + 6.67 = 166.2 \text{ lb}}</span></p>
+<p>Check: we need 4 of the 12 values, one third of the class. One third of 20 lb is 6.67 lb ✓</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Find the <strong>median class</strong> first, using the cumulative frequency to locate position <span class="tex">n/2</span>.</li>
+<li>Use class <strong>boundaries</strong> (69.5, 79.5) for <span class="tex">L</span> and <span class="tex">h</span> when there are gaps between class limits.</li>
+<li><span class="tex">C</span> is the cumulative frequency <strong>before</strong> the median class, not including it.</li>
+<li>Check that the answer lies inside the median class.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_the_mode_of_grouped_data">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=Sqkhzdn1eOU">How To Calculate the Mode of Grouped Data</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="formula">
+<h2>Formula</h2>
+<p><span class="tex d">\text{mode} = L + h\left(\frac{f_m - f_1}{2f_m - f_1 - f_2}\right)</span></p>
+<div class="wide"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">L</span></td><td><strong>Lower boundary</strong> of the modal class</td></tr>
+<tr><td><span class="tex">h</span></td><td>Class width (upper boundary − lower boundary)</td></tr>
+<tr><td><span class="tex">f_m</span></td><td>Frequency of the <strong>modal class</strong> (the highest frequency)</td></tr>
+<tr><td><span class="tex">f_1</span></td><td>Frequency of the class <strong>before</strong> the modal class</td></tr>
+<tr><td><span class="tex">f_2</span></td><td>Frequency of the class <strong>after</strong> the modal class</td></tr>
+</tbody></table></div>
+<h3>Where the formula comes from</h3>
+<p>The formula is a rule for a good guess, not a law. The idea: the mode lies in the tallest class, and nearer to the taller neighbour. The figure below draws two straight lines inside the modal bar. The mode is where they cross.</p>
+<p><strong>Deriving the grouped mode.</strong> Let <span class="tex">t</span> be the distance from the left edge <span class="tex">L</span>, so <span class="tex">t</span> runs from 0 to <span class="tex">h</span>. The two lines have the heights</p>
+<p><span class="tex d">y_1 = f_1 + (f_m - f_1)\frac{t}{h}, \qquad y_2 = f_m - (f_m - f_2)\frac{t}{h}.</span></p>
+<p><em>Step 1. Check the two lines at the edges.</em> Line 1 starts at the height of the left neighbour and ends at the top of the bar. Line 2 starts at the top and ends at the height of the right neighbour:</p>
+<p><span class="tex d">t = 0:\ y_1 = f_1,\ y_2 = f_m, \qquad t = h:\ y_1 = f_m,\ y_2 = f_2</span></p>
+<p><em>Step 2. Set the heights equal.</em> That is where the lines cross:</p>
+<p><span class="tex d">f_1 + (f_m - f_1)\frac th = f_m - (f_m - f_2)\frac th</span></p>
+<p><em>Step 3. Bring the terms with <span class="tex">t</span> to the left and the rest to the right.</em></p>
+<p><span class="tex d">\big[(f_m - f_1) + (f_m - f_2)\big]\frac th = f_m - f_1</span></p>
+<p><em>Step 4. Add up the bracket.</em></p>
+<p><span class="tex d">(2f_m - f_1 - f_2)\,\frac th = f_m - f_1</span></p>
+<p><em>Step 5. Solve for <span class="tex">t</span>.</em> Multiply by <span class="tex">h</span> and divide by the bracket:</p>
+<p><span class="tex d">t = h\left(\frac{f_m - f_1}{2f_m - f_1 - f_2}\right)</span></p>
+<p><em>Step 6. Add the starting point.</em> The mode is at <span class="tex">L + t</span>:</p>
+<p><span class="tex d">\boxed{\text{mode} = L + h\left(\frac{f_m - f_1}{2f_m - f_1 - f_2}\right)}</span></p>
+<p><strong>What the fraction says:</strong></p>
+<ul>
+<li>The top, <span class="tex">f_m - f_1</span>, is the step up from the left neighbour. The bottom is this step plus the step down to the right neighbour, <span class="tex">f_m - f_2</span>.</li>
+<li>Equal neighbours, <span class="tex">f_1 = f_2</span>: the fraction is <span class="tex">\frac12</span>, and the mode is the middle of the class.</li>
+<li>If the left neighbour is almost as tall as the modal bar, the fraction is near 0, and the mode is near the left edge.</li>
+<li>If the modal class is the first or the last one, the missing neighbour has frequency 0.</li>
+</ul>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<div class="wide"><table>
+<thead><tr><th>Grade</th><th class="right"><span class="tex">f</span></th></tr></thead>
+<tbody>
+<tr><td>40-49</td><td class="right">3</td></tr>
+<tr><td>50-59</td><td class="right">5</td></tr>
+<tr><td>60-69</td><td class="right">6 ← <span class="tex">f_1</span></td></tr>
+<tr><td><strong>70-79</strong></td><td class="right"><strong>9</strong> ← <span class="tex">f_m</span> (modal class)</td></tr>
+<tr><td>80-89</td><td class="right">8 ← <span class="tex">f_2</span></td></tr>
+<tr><td>90-100</td><td class="right">7</td></tr>
+</tbody></table></div>
+<p><strong>Values.</strong></p>
+<ul>
+<li><span class="tex">L = 69.5</span> (halfway between 69 and 70)</li>
+<li><span class="tex">h = 79.5 - 69.5 = 10</span></li>
+<li><span class="tex">f_m = 9</span></li>
+<li><span class="tex">f_1 = 6</span></li>
+<li><span class="tex">f_2 = 8</span></li>
+</ul>
+<p><span class="tex d">\text{mode} = L + h\left(\frac{f_m - f_1}{2f_m - f_1 - f_2}\right) = 69.5 + 10\left(\frac{9 - 6}{2(9) - 6 - 8}\right) = 69.5 + 10\left(\frac{3}{4}\right) = 69.5 + 7.5 = 77</span></p>
+<p><strong>Does it make sense?</strong></p>
+<ul>
+<li>77 lies in the modal class 70-79, and it is nearer 79 than 70.</li>
+<li>The class after the modal class has a higher frequency (8) than the class before it (6), so the mode is pulled toward the upper end.</li>
+</ul>
+<p><img src="figures/grouped_mode_construction.png" alt="Histogram with the crossing-lines construction for the grouped mode" loading="lazy"></p>
+<p>A graphical version of the formula.</p>
+<ul>
+<li>The two lines joining the modal bar to its neighbours cross at grade 77.</li>
+<li>The mode leans toward 79.5 because the next class (8) is taller than the previous one (6).</li>
+</ul>
+</section>
+<section data-u="example-2-student-weights">
+<h2>Example 2 - student weights</h2>
+<p>The frequencies of Lesson 3.14, Example 2: 6, <strong>8</strong>, <strong>12</strong>, <strong>7</strong>, 3 for the classes 120-139, 140-159, 160-179, 180-199, 200-220.</p>
+<p><strong>Mode of the weights.</strong> We start from the formula:</p>
+<p><span class="tex d">\text{mode} = L + h\left(\frac{f_m - f_1}{2f_m - f_1 - f_2}\right)</span></p>
+<p><em>Step 1. Find the modal class.</em> The highest frequency is 12, in the class 160-179. So <span class="tex">f_m = 12</span>, and the neighbours are <span class="tex">f_1 = 8</span> and <span class="tex">f_2 = 7</span>.</p>
+<p><em>Step 2. Find the lower boundary and the width.</em></p>
+<p><span class="tex d">L = \frac{159 + 160}{2} = 159.5, \qquad h = 179.5 - 159.5 = 20</span></p>
+<p><em>Step 3. Put in the numbers.</em></p>
+<p><span class="tex d">\text{mode} = 159.5 + 20\left(\frac{12 - 8}{2(12) - 8 - 7}\right)</span></p>
+<p><em>Step 4. Calculate.</em></p>
+<p><span class="tex d">\boxed{\text{mode} = 159.5 + 20 \times \frac49 \approx 159.5 + 8.89 = 168.4 \text{ lb}}</span></p>
+<p>The left neighbour (8) is a little taller than the right one (7), so the mode lies a little left of the middle, 169.5 ✓</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>The modal class is the one with the <strong>highest frequency</strong>.</li>
+<li>Use <strong>boundaries</strong> for <span class="tex">L</span> and <span class="tex">h</span>: 69.5 and a width of 10, not 70 and 9.</li>
+<li>The formula shifts the mode toward whichever neighboring class has the larger frequency.</li>
+</ul>
+</section>
+</template>
+<template data-k="mean_absolute_deviation">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=K4heM9mSrw0">Mean Absolute Deviation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<p>The <strong>mean absolute deviation (MAD)</strong> is the <strong>average distance</strong> of the data values from the mean.</p>
+<p><span class="tex d">\text{MAD} = \frac{\sum |x - \bar x|}{n}</span></p>
+</section>
+<section data-u="steps">
+<h2>Steps</h2>
+<ol>
+<li>Find the mean <span class="tex">\bar x</span>.</li>
+<li>Find each deviation <span class="tex">x - \bar x</span>.</li>
+<li>Take <strong>absolute values</strong>, so all distances are positive.</li>
+<li>Add them and divide by <span class="tex">n</span>.</li>
+</ol>
+<p><strong>Reminder:</strong> the absolute value <span class="tex">|\ |</span> is the size of a number without its sign. <span class="tex">|-10| = 10</span> and <span class="tex">|12| = 12</span>. On the number line, <span class="tex">|x - \bar x|</span> is the distance between <span class="tex">x</span> and <span class="tex">\bar x</span>.</p>
+</section>
+<section data-u="example-1-with-a-table">
+<h2>Example 1 - with a table</h2>
+<p>Data: 7, 11, 14, 19, 22, 29</p>
+<p><strong>Mean:</strong> <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{102}{6} = 17</span></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">x - \bar x</span></th><th class="right"><span class="tex">\lvert x - \bar x \rvert</span></th></tr></thead>
+<tbody>
+<tr><td class="right">7</td><td class="right">−10</td><td class="right">10</td></tr>
+<tr><td class="right">11</td><td class="right">−6</td><td class="right">6</td></tr>
+<tr><td class="right">14</td><td class="right">−3</td><td class="right">3</td></tr>
+<tr><td class="right">19</td><td class="right">2</td><td class="right">2</td></tr>
+<tr><td class="right">22</td><td class="right">5</td><td class="right">5</td></tr>
+<tr><td class="right">29</td><td class="right">12</td><td class="right">12</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right">0</td><td class="right"><strong>38</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">\text{MAD} = \frac{\sum |x - \bar x|}{n} = \frac{38}{6} = 6\tfrac{1}{3} \approx 6.33</span></p>
+</section>
+<section data-u="example-2-directly-with-the-formula">
+<h2>Example 2 - directly with the formula</h2>
+<p>Data: 5, 9, 12, 16, 18</p>
+<p><strong>Mean:</strong> <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{60}{5} = 12</span></p>
+<p><span class="tex d">\text{MAD} = \frac{\sum |x - \bar x|}{n} = \frac{|5-12| + |9-12| + |12-12| + |16-12| + |18-12|}{5}</span></p>
+<p><span class="tex d">\text{MAD} = \frac{7 + 3 + 0 + 4 + 6}{5} = \frac{20}{5} = 4</span></p>
+<p><img src="figures/mean_absolute_deviation.png" alt="Distances of each value from the mean drawn as bars" loading="lazy"></p>
+<ul>
+<li>Each bar is the distance of one value from the mean of 12.</li>
+<li>The mean absolute deviation is the average bar length, (7 + 3 + 0 + 4 + 6)/5 = 4.</li>
+</ul>
+<h3>What it means</h3>
+<p>Each absolute deviation is a distance from the mean 12 on the number line:</p>
+<div class="wide"><table>
+<thead><tr><th>Value</th><th class="right">5</th><th class="right">9</th><th class="right">12</th><th class="right">16</th><th class="right">18</th></tr></thead>
+<tbody>
+<tr><td>Distance from 12</td><td class="right">7</td><td class="right">3</td><td class="right">0</td><td class="right">4</td><td class="right">6</td></tr>
+</tbody></table></div>
+<ul>
+<li>The MAD is the average of these five distances: <span class="tex">(7 + 3 + 0 + 4 + 6)/5 = 4</span>.</li>
+<li>On average, each value is <strong>4 units</strong> from the mean.</li>
+</ul>
+</section>
+<section data-u="mad-and-standard-deviation-side-by-side">
+<h2>MAD and standard deviation side by side</h2>
+<p>Both measure a typical distance from the mean. For the data of Example 2 the distances are 7, 3, 0, 4, 6. The MAD takes their ordinary average. The standard deviation squares first and takes the root at the end:</p>
+<p><span class="tex d">\text{MAD} = \frac{7 + 3 + 0 + 4 + 6}{5} = \frac{20}{5} = 4</span></p>
+<p><span class="tex d">\text{SD} = \sqrt{\frac{\sum (x - \bar x)^2}{n}} = \sqrt{\frac{49 + 9 + 0 + 16 + 36}{5}} = \sqrt{\frac{110}{5}} = \sqrt{22} \approx 4.69</span></p>
+<ul>
+<li>We divide by <span class="tex">n</span> in both, so that the comparison is fair. As a sample, <span class="tex">s = \sqrt{\dfrac{110}{4}} \approx 5.24</span> (Lesson 3.11).</li>
+<li>The standard deviation is never smaller than the MAD. Reason: it is the root mean square of the distances and the MAD is their arithmetic mean, and <span class="tex">A \le R</span> for all lists of numbers (Lesson 3.7).</li>
+<li>Squaring gives the large distances, 7 and 6, more weight. So one extreme value raises the standard deviation more than the MAD.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>MAD = average of the <strong>absolute</strong> deviations from the mean.</li>
+<li>Absolute values are needed because the plain deviations always add up to <strong>zero</strong> (see Lesson 3.19).</li>
+<li>MAD is easier to interpret than the standard deviation (no squaring), but the SD is used more often in later statistics.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_the_average_deviation">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=VoZYDR8GFpk">How To Calculate the Average Deviation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/central-tendency-and-variation.html">3 - Central Tendency</a></p>
+</blockquote>
+<section data-u="formula">
+<h2>Formula</h2>
+<p>The <strong>average deviation</strong> (signed, with <strong>no</strong> absolute value) is</p>
+<p><span class="tex d">A = \frac{\sum (x - \bar x)}{n}</span></p>
+<p>Compare it with the <strong>mean absolute deviation</strong> (Lesson 3.18), which uses <span class="tex">|x - \bar x|</span>.</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Data: 8, 12, 15, 18, 19, 23, 31</p>
+<p><strong>Mean:</strong> <span class="tex">\bar x = \dfrac{\sum x}{n} = \dfrac{126}{7} = 18</span></p>
+<p><strong>Deviations:</strong></p>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">x</span></th><th class="right">8</th><th class="right">12</th><th class="right">15</th><th class="right">18</th><th class="right">19</th><th class="right">23</th><th class="right">31</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">x - 18</span></td><td class="right">−10</td><td class="right">−6</td><td class="right">−3</td><td class="right">0</td><td class="right">1</td><td class="right">5</td><td class="right">13</td></tr>
+</tbody></table></div>
+<p><span class="tex d">A = \frac{\sum (x - \bar x)}{n} = \frac{-10 - 6 - 3 + 0 + 1 + 5 + 13}{7} = \frac{0}{7} = 0</span></p>
+<p>The positives and negatives cancel:</p>
+<ul>
+<li><span class="tex">-6</span> with <span class="tex">1 + 5</span></li>
+<li><span class="tex">-10 - 3 = -13</span> with <span class="tex">+13</span></li>
+</ul>
+</section>
+<section data-u="why-is-it-always-zero">
+<h2>Why is it always zero?</h2>
+<p><span class="tex d">\sum (x - \bar x) = \sum x - n\bar x = \sum x - \sum x = 0</span></p>
+<p><strong>The same line, slowly.</strong> We start from the sum of all the deviations:</p>
+<p><span class="tex d">\sum (x - \bar x) = (x_1 - \bar x) + (x_2 - \bar x) + \dots + (x_n - \bar x)</span></p>
+<p><em>Step 1. Sort the terms.</em> Put all the <span class="tex">x</span> values together and all the <span class="tex">\bar x</span> together:</p>
+<p><span class="tex d">\sum (x - \bar x) = (x_1 + x_2 + \dots + x_n) - (\bar x + \bar x + \dots + \bar x)</span></p>
+<p><em>Step 2. Count the <span class="tex">\bar x</span>.</em> There are <span class="tex">n</span> of them, one for each value:</p>
+<p><span class="tex d">\sum (x - \bar x) = \sum x - n\,\bar x</span></p>
+<p><em>Step 3. Use the definition of the mean.</em> From <span class="tex">\bar x = \dfrac{\sum x}{n}</span> we get <span class="tex">n\,\bar x = \sum x</span>:</p>
+<p><span class="tex d">\boxed{\sum (x - \bar x) = \sum x - \sum x = 0}</span></p>
+<p><strong>Only the mean does this.</strong> Measure from another number <span class="tex">c</span>, and the sum is <span class="tex">\sum x - n\,c = n(\bar x - c)</span>. In the example with <span class="tex">c = 15</span>: <span class="tex">126 - 7(15) = 21</span>, which is <span class="tex">7(18 - 15)</span> and not 0 ✓</p>
+<p><strong>With a rounded mean</strong> the sum is not exactly 0. For 1, 2, 2 the mean is <span class="tex">\dfrac53 \approx 1.67</span>. The deviations <span class="tex">-0.67 + 0.33 + 0.33</span> add to <span class="tex">-0.01</span>. That is rounding, not a mistake.</p>
+<p>This holds for <strong>every</strong> data set: the mean is exactly the balance point of the data. So the signed average deviation <strong>cannot</strong> measure spread, which is why statistics uses:</p>
+<ul>
+<li>the <strong>mean absolute deviation</strong>, which uses absolute values, and</li>
+<li>the <strong>variance / standard deviation</strong>, which square the deviations.</li>
+</ul>
+<p><img src="figures/deviations_cancel.png" alt="Signed deviations as arrows to the left and right of the mean, balancing on a beam" loading="lazy"></p>
+<ul>
+<li>The leftward pulls (-10, -6, -3) add to -19 and the rightward pulls (+1, +5, +13) add to +19.</li>
+<li>So the signed deviations always total zero.</li>
+<li>The mean is the point where the data balance.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Average (signed) deviation = <span class="tex">\sum (x - \bar x)/n</span>, and it is <strong>always 0</strong>.</li>
+<li>It is a useful check: if your deviations don't add to 0, the mean is wrong.</li>
+<li>To measure spread, use the MAD or the standard deviation instead.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":3,"dir":"03_central_tendency","t":"Central Tendency","play":true,"short":[{"k":"s/central_tendency","no":"0.3","t":"Central Tendency and Spread","f":"0-3-central_tendency","s":[{"i":"the-one-idea","t":"The one idea","h":"e7d82459"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Mean, median, mode and range","h":"cef866b0"},{"i":"the-fundamental-concepts/p2","t":"2. Using the mean: missing values and weights","h":"1ca7cb54"},{"i":"the-fundamental-concepts/p3","t":"3. The four means","h":"25ce8d00"},{"i":"the-fundamental-concepts/p4","t":"4. Variance and standard deviation","h":"ff00c2c3"},{"i":"the-fundamental-concepts/p5","t":"5. Grouped data","h":"7fed6867"},{"i":"the-fundamental-concepts/p6","t":"6. Deviations always sum to zero","h":"82f11b0d"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"a8625eeb"},{"i":"quick-check","t":"Quick check","h":"24b6e393"},{"i":"where-it-leads","t":"Where it leads","h":"d2e985a6"}]}],"detailed":[{"k":"statistics_formulas_and_equations","no":"3.1","t":"Statistics Formulas and Equations","f":"3-1-statistics_formulas_and_equations","s":[{"i":"1-median-mode-range-quartiles","t":"1. Median, mode, range, quartiles","h":"5e92cace"},{"i":"2-arithmetic-sample-mean","t":"2. Arithmetic (sample) mean","h":"f0c7578a"},{"i":"3-four-kinds-of-mean","t":"3. Four kinds of mean","p":[{"i":"3-four-kinds-of-mean/for-two-numbers-a-and-b","t":"For two numbers <span class=\"tex\">a<\/span> and <span class=\"tex\">b<\/span>","h":"12d5d51a"},{"i":"3-four-kinds-of-mean/for-n-numbers","t":"For <span class=\"tex\">n<\/span> numbers","h":"c16fd93b"}]},{"i":"4-sample-vs-population-symbols","t":"4. Sample vs population symbols","h":"eda3d2c9"},{"i":"5-standard-deviation-and-variance","t":"5. Standard deviation and variance","h":"10132705"},{"i":"6-coefficient-of-variation-cv","t":"6. Coefficient of variation (CV)","h":"7e407cc9"},{"i":"7-mean-absolute-deviation-mad","t":"7. Mean absolute deviation (MAD)","h":"abda9e52"},{"i":"key-takeaways","t":"Key takeaways","h":"019a84e6"}]},{"k":"mean_median_mode_and_range","no":"3.2","t":"Mean, Median, Mode, and Range","f":"3-2-mean_median_mode_and_range","s":[{"i":"definitions","t":"Definitions","h":"4da99a6f"},{"i":"example-1-odd-n-7-values","t":"Example 1 - odd <span class=\"tex\">n<\/span> (7 values)","h":"4b6e2cf6"},{"i":"example-2-odd-n-no-mode","t":"Example 2 - odd <span class=\"tex\">n<\/span>, no mode","h":"142cd209"},{"i":"example-3-even-n-8-values","t":"Example 3 - even <span class=\"tex\">n<\/span> (8 values)","h":"799dc5c1"},{"i":"example-4-even-n-10-values","t":"Example 4 - even <span class=\"tex\">n<\/span> (10 values)","h":"7beeae05"},{"i":"example-5-more-than-one-mode","t":"Example 5 - more than one mode","h":"bcf6f04d"},{"i":"what-the-four-numbers-say","t":"What the four numbers say","h":"a00a062d"},{"i":"key-takeaways","t":"Key takeaways","h":"85581ca6"}]},{"k":"how_to_calculate_the_median_using_a_formula","no":"3.3","t":"How to Calculate the Median Using a Formula","f":"3-3-how_to_calculate_the_median_using_a_formula","s":[{"i":"the-formulas","t":"The formulas","h":"426539f5"},{"i":"example-1-odd-n","t":"Example 1 - odd <span class=\"tex\">n<\/span>","h":"14021fb5"},{"i":"example-2-even-n","t":"Example 2 - even <span class=\"tex\">n<\/span>","h":"45219c7c"},{"i":"key-takeaways","t":"Key takeaways","h":"d4cc829a"}]},{"k":"how_to_calculate_the_range_midrange_and_coefficient_of_range","no":"3.4","t":"How to Calculate the Range, Midrange, and Coefficient of Range","f":"3-4-how_to_calculate_the_range_midrange_and_coefficient_of_range","s":[{"i":"formulas","t":"Formulas","h":"ee9f59ad"},{"i":"example","t":"Example","h":"d9a7acae"},{"i":"key-takeaways","t":"Key takeaways","h":"201ac6a9"}]},{"k":"how_to_find_the_missing_value_given_the_mean","no":"3.5","t":"How to Find the Missing Value Given the Mean","f":"3-5-how_to_find_the_missing_value_given_the_mean","s":[{"i":"idea","t":"Idea","h":"474e7e1f"},{"i":"example-1-what-score-is-needed-on-exam-5","t":"Example 1 - what score is needed on exam 5?","h":"6482c531"},{"i":"example-2-what-score-is-needed-on-exam-7","t":"Example 2 - what score is needed on exam 7?","h":"e6739545"},{"i":"key-takeaways","t":"Key takeaways","h":"f4fb657c"}]},{"k":"how_to_find_the_weighted_mean","no":"3.6","t":"How to Find the Weighted Mean","f":"3-6-how_to_find_the_weighted_mean","s":[{"i":"formula","t":"Formula","h":"a2bbecee"},{"i":"example-1-a-weighted-mean-with-frequencies-as-we","t":"Example 1 - a weighted mean with frequencies as weights","h":"0d5a7beb"},{"i":"example-2-combining-group-averages","t":"Example 2 - combining group averages","h":"891a527c"},{"i":"example-3-percentages-as-weights","t":"Example 3 - percentages as weights","h":"bac87e61"},{"i":"example-4-final-semester-grade","t":"Example 4 - final semester grade","h":"19636300"},{"i":"example-5-grade-point-average-gpa","t":"Example 5 - grade point average (GPA)","h":"d5ac2759"},{"i":"example-6-mixing-solutions","t":"Example 6 - mixing solutions","h":"62938607"},{"i":"key-takeaways","t":"Key takeaways","h":"0353e435"}]},{"k":"the_mean_formulas","no":"3.7","t":"The Mean Formulas","f":"3-7-the_mean_formulas","s":[{"i":"1-arithmetic-mean-and-arithmetic-sequences","t":"1. Arithmetic mean and arithmetic sequences","h":"68bcd7c5"},{"i":"2-geometric-mean-and-geometric-sequences","t":"2. Geometric mean and geometric sequences","h":"1b38df81"},{"i":"3-weighted-mean","t":"3. Weighted mean","h":"ecc94da7"},{"i":"4-harmonic-mean-and-harmonic-sequences","t":"4. Harmonic mean and harmonic sequences","p":[{"i":"4-harmonic-mean-and-harmonic-sequences/from-the-definition-to-the-product-form","t":"From the definition to the product form","h":"a3f4cbf9"},{"i":"4-harmonic-mean-and-harmonic-sequences/application-average-speed-for-equal-dist","t":"Application - average speed for equal distances","h":"ffd59510"}]},{"i":"5-root-mean-square-rms","t":"5. Root mean square (RMS)","h":"aa64d661"},{"i":"6-comparing-the-four-means","t":"6. Comparing the four means","h":"8bd0e1f3"},{"i":"key-takeaways","t":"Key takeaways","h":"5d8afd34"}]},{"k":"formulas_of_statistics_in_excel","no":"3.8","t":"Formulas of Statistics in Excel","f":"3-8-formulas_of_statistics_in_excel","s":[{"i":"basic-summary-functions","t":"Basic summary functions","h":"705886a6"},{"i":"spread-standard-deviation-and-variance","t":"Spread: standard deviation and variance","h":"8a2cd0a7"},{"i":"quartiles","t":"Quartiles","h":"8aa63a0f"},{"i":"percentiles","t":"Percentiles","h":"c693f8d6"},{"i":"deciles","t":"Deciles","h":"1fa1f909"},{"i":"key-takeaways","t":"Key takeaways","h":"198c2aec"}]},{"k":"sample_mean_and_population_mean","no":"3.9","t":"Sample Mean and Population Mean","f":"3-9-sample_mean_and_population_mean","s":[{"i":"population-vs-sample","t":"Population vs sample","h":"d2d9f231"},{"i":"formulas","t":"Formulas","h":"de3e0b6e"},{"i":"bigger-samples-give-better-estimates","t":"Bigger samples give better estimates","h":"9cc1f86a"},{"i":"key-takeaways","t":"Key takeaways","h":"0817453d"}]},{"k":"averages_and_uncertainty_calculations","no":"3.10","t":"Averages and Uncertainty Calculations","f":"3-10-averages_and_uncertainty_calculations","s":[{"i":"idea","t":"Idea","h":"baa63e35"},{"i":"example-1-test-scores","t":"Example 1 - test scores","h":"620f58df"},{"i":"example-2-velocity-measured-once-per-second","t":"Example 2 - velocity measured once per second","h":"eecea775"},{"i":"key-takeaways","t":"Key takeaways","h":"e713a5bf"}]},{"k":"how_to_calculate_the_standard_deviation","no":"3.11","t":"How to Calculate the Standard Deviation","f":"3-11-how_to_calculate_the_standard_deviation","s":[{"i":"formula-sample-standard-deviation","t":"Formula (sample standard deviation)","h":"5a04a6f8"},{"i":"steps","t":"Steps","h":"63a7db8f"},{"i":"example-1-five-values","t":"Example 1 - five values","h":"3adc594c"},{"i":"example-2-ten-values","t":"Example 2 - ten values","h":"6792f124"},{"i":"why-a-sample-divides-by-n-1","t":"Why a sample divides by <span class=\"tex\">n - 1<\/span>","h":"ad4baeae"},{"i":"key-takeaways","t":"Key takeaways","h":"de06b2c8"}]},{"k":"standard_deviation_and_coefficient_of_variation","no":"3.12","t":"Standard Deviation and Coefficient of Variation","f":"3-12-standard_deviation_and_coefficient_of_variation","s":[{"i":"formulas","t":"Formulas","h":"1d66ce60"},{"i":"why-use-the-cv","t":"Why use the CV?","h":"e65d5f0b"},{"i":"example-which-test-has-more-variation","t":"Example - which test has more variation?","h":"e19c61eb"},{"i":"example-2-two-different-units","t":"Example 2 - two different units","h":"02c0fbc9"},{"i":"key-takeaways","t":"Key takeaways","h":"1f1fca7c"}]},{"k":"how_to_calculate_variance","no":"3.13","t":"How to Calculate Variance","f":"3-13-how_to_calculate_variance","s":[{"i":"formula-sample-variance","t":"Formula (sample variance)","h":"82d0ed21"},{"i":"example-1","t":"Example 1","h":"40ff5b6d"},{"i":"what-variance-tells-you","t":"What variance tells you","h":"bf0a8435"},{"i":"where-the-n-1-comes-from","t":"Where the <span class=\"tex\">n - 1<\/span> comes from","h":"0782a157"},{"i":"key-takeaways","t":"Key takeaways","h":"5f851de0"}]},{"k":"mean_median_and_mode_of_grouped_data","no":"3.14","t":"Mean, Median, and Mode of Grouped Data","f":"3-14-mean_median_and_mode_of_grouped_data","s":[{"i":"idea","t":"Idea","h":"ffec5a31"},{"i":"example-1-test-grades","t":"Example 1 - test grades","h":"0689adbf"},{"i":"example-2-student-weights-lb","t":"Example 2 - student weights (lb)","h":"2ca9b892"},{"i":"key-takeaways","t":"Key takeaways","h":"8771729b"}]},{"k":"standard_deviation_of_grouped_data","no":"3.15","t":"Standard Deviation of Grouped Data","f":"3-15-standard_deviation_of_grouped_data","s":[{"i":"formulas","t":"Formulas","h":"f3c2590a"},{"i":"steps","t":"Steps","h":"ee9117e8"},{"i":"example-exam-scores-whole-numbers","t":"Example - exam scores (whole numbers)","h":"8642f86a"},{"i":"key-takeaways","t":"Key takeaways","h":"07fa6f64"}]},{"k":"how_to_calculate_the_median_of_grouped_data","no":"3.16","t":"How to Calculate the Median of Grouped Data","f":"3-16-how_to_calculate_the_median_of_grouped_data","s":[{"i":"formula","t":"Formula","p":[{"i":"formula/class-boundaries-vs-class-limits","t":"Class boundaries vs class limits","h":"ae1ae247"},{"i":"formula/where-the-formula-comes-from","t":"Where the formula comes from","h":"3196a1e8"}]},{"i":"example","t":"Example","h":"492c4dcc"},{"i":"example-2-student-weights","t":"Example 2 - student weights","h":"ad952612"},{"i":"key-takeaways","t":"Key takeaways","h":"c860e2d7"}]},{"k":"how_to_calculate_the_mode_of_grouped_data","no":"3.17","t":"How to Calculate the Mode of Grouped Data","f":"3-17-how_to_calculate_the_mode_of_grouped_data","s":[{"i":"formula","t":"Formula","h":"dd83c82a"},{"i":"example","t":"Example","h":"db137d3e"},{"i":"example-2-student-weights","t":"Example 2 - student weights","h":"43a8bb2e"},{"i":"key-takeaways","t":"Key takeaways","h":"07ec0fc1"}]},{"k":"mean_absolute_deviation","no":"3.18","t":"Mean Absolute Deviation","f":"3-18-mean_absolute_deviation","s":[{"i":"idea","t":"Idea","h":"3bccf6fb"},{"i":"steps","t":"Steps","h":"8be48d60"},{"i":"example-1-with-a-table","t":"Example 1 - with a table","h":"12d3fe11"},{"i":"example-2-directly-with-the-formula","t":"Example 2 - directly with the formula","h":"09f13316"},{"i":"mad-and-standard-deviation-side-by-side","t":"MAD and standard deviation side by side","h":"2e8ed4cb"},{"i":"key-takeaways","t":"Key takeaways","h":"20433278"}]},{"k":"how_to_calculate_the_average_deviation","no":"3.19","t":"How to Calculate the Average Deviation","f":"3-19-how_to_calculate_the_average_deviation","s":[{"i":"formula","t":"Formula","h":"272b14fc"},{"i":"example","t":"Example","h":"51a039cf"},{"i":"why-is-it-always-zero","t":"Why is it always zero?","h":"6b285709"},{"i":"key-takeaways","t":"Key takeaways","h":"e897e46b"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

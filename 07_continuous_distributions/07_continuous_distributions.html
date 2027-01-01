@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Continuous Distributions | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/continuous_distributions">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 7 - Continuous Distributions</a> (Lessons 7.1-7.4) · <strong>Previous:</strong> <a href="../06_discrete_probability_distributions/06_discrete_probability_distributions.html#0.6">Short course 6</a> · <strong>Next:</strong> <a href="../08_normal_probability_distributions/08_normal_probability_distributions.html#0.8">Short course 8</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>For a measured quantity, a single exact value has probability zero.</li>
+<li>Probability lives in intervals, as <strong>area under a density curve</strong>.</li>
+<li>The CDF accumulates that area from the left, so every question becomes a left area, a right area or the difference of two.</li>
+</ul>
+<p><img src="figures/probability_is_area.png" alt="One density curve shaded for a left area, an area between two values, a right area, and a single value" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Continuous probability distributions.</strong></p>
+<ul>
+<li>A PDF <span class="tex">f(x) \ge 0</span> has total area 1.</li>
+<li><span class="tex">P(a &lt; X &lt; b)</span> is the area between <span class="tex">a</span> and <span class="tex">b</span>.</li>
+<li>Since <span class="tex">P(X = c) = 0</span>, "&lt;" and "≤" are interchangeable.</li>
+</ul>
+<p><em>(Lesson 7.1)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. PDF and CDF.</strong></p>
+<ul>
+<li>The PDF gives the shape.</li>
+<li>The CDF <span class="tex">F(x) = P(X \le x)</span> gives the area to the left.</li>
+<li>Right area <span class="tex">= 1 - F(x)</span>.</li>
+<li>Area between <span class="tex">= F(b) - F(a)</span>.</li>
+</ul>
+<p><em>(Lesson 7.2)</em></p>
+<p><img src="figures/pdf_vs_cdf.png" alt="Uniform and exponential PDFs with shaded areas next to their CDF curves" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. The uniform distribution.</strong></p>
+<ul>
+<li>A flat rectangle of height <span class="tex">1/(b - a)</span> on <span class="tex">[a, b]</span>.</li>
+<li>Probability = interval width ÷ total width.</li>
+<li>Mean <span class="tex">(a + b)/2</span> and <span class="tex">\sigma = (b - a)/\sqrt{12}</span>.</li>
+</ul>
+<p><em>(Lesson 7.3)</em></p>
+<p><img src="figures/uniform_probabilities.png" alt="Uniform rectangles for the train and test examples with shaded probability regions" loading="lazy"></p>
+<ul>
+<li>Each probability is the width of the shaded strip divided by the total width.</li>
+<li>Strips of equal width (26 to 35 and 36 to 45) have equal probability.</li>
+<li>For the conditional question, the given part (X &gt; 30) becomes the new total width.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. The exponential distribution.</strong> Waiting times and lifetimes, with rate <span class="tex">\lambda = 1/\mu</span>:</p>
+<p><span class="tex d">P(X \le x) = 1 - e^{-\lambda x}, \qquad P(X &gt; x) = e^{-\lambda x}</span></p>
+<p>Short times are most likely. <em>(Lesson 7.4)</em></p>
+<p><img src="figures/exponential_laptops.png" alt="Exponential curve with λ = 0.2 shaded for less than 3, more than 10, and between 4 and 7 years" loading="lazy"></p>
+<ul>
+<li>The three laptop questions as areas under f(x) = 0.2e^(−0.2x).</li>
+<li>The curve starts at λ = 0.2, and the mean lifetime is 5 years.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>probability</td><td>area under <span class="tex">f(x)</span></td></tr>
+<tr><td>CDF</td><td><span class="tex">F(x) = P(X \le x)</span>; between <span class="tex">= F(b) - F(a)</span></td></tr>
+<tr><td>uniform</td><td><span class="tex">f = 1/(b - a)</span>, mean <span class="tex">(a + b)/2</span>, <span class="tex">\sigma = (b - a)/\sqrt{12}</span></td></tr>
+<tr><td>exponential</td><td><span class="tex">\lambda = 1/\mu</span>, <span class="tex">F(x) = 1 - e^{-\lambda x}</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<ol>
+<li><span class="tex">X</span> is uniform on <span class="tex">[0, 20]</span>. Find <span class="tex">P(5 &lt; X &lt; 12)</span> and <span class="tex">\sigma</span>.</li>
+<li>Laptops last 4 years on average (exponential). What is <span class="tex">P(\text{lasting more than 6 years})</span>?</li>
+</ol>
+<p><strong>Answers:</strong></p>
+<p><strong>(1)</strong></p>
+<ul>
+<li><span class="tex">7/20 = 0.35</span></li>
+<li><span class="tex">\sigma = 20/\sqrt{12} = 5.77</span></li>
+</ul>
+<p><strong>(2)</strong></p>
+<ul>
+<li><span class="tex">e^{-6/4} = e^{-1.5} = 0.223</span></li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 8 studies the most important continuous distribution: the normal.</p>
+</section>
+</template>
+<template data-k="continuous_probability_distributions">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=QxqxdQ_g2uw">Continuous Probability Distributions - Basic Introduction</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/continuous-probability-distributions.html">7 - Continuous Distributions</a></p>
+</blockquote>
+<section data-u="continuous-random-variables">
+<h2>Continuous random variables</h2>
+<ul>
+<li>A <strong>continuous</strong> random variable <span class="tex">X</span> can take <strong>any</strong> value in a range, such as 2, 3.5 or 4.68.</li>
+<li>A <strong>discrete</strong> one is restricted to specific values, such as 1, 2, 3, ...</li>
+</ul>
+<p>The curve of a continuous distribution is its <strong>probability density function (PDF)</strong>, <span class="tex">f(x)</span>.</p>
+<p>Its height above the x-axis at <span class="tex">x</span> is <span class="tex">f(x)</span>.</p>
+<p><strong>The height is not a probability.</strong> It is a <strong>density</strong>: probability per unit of <span class="tex">x</span>.</p>
+<ul>
+<li>Take a strip of width <span class="tex">w</span> that is so narrow that the curve is almost flat there. Its probability is about height × width, <span class="tex">f(x) \cdot w</span>.</li>
+<li>So a height can be larger than 1. A variable that is uniform between 0 and 0.5 has the height 2, because the area must be <span class="tex">0.5 \times 2 = 1</span>.</li>
+</ul>
+</section>
+<section data-u="the-key-rules">
+<h2>The key rules</h2>
+<ol>
+<li><strong><span class="tex">f(x) \ge 0</span></strong> everywhere: the curve never dips below the x-axis.</li>
+<li><strong>Total area under the curve = 1.</strong></li>
+<li><strong>Probability = area under the curve</strong> over the interval you want:
+<ul>
+<li><span class="tex">P(X &lt; a)</span> = area to the <strong>left</strong> of <span class="tex">a</span></li>
+<li><span class="tex">P(b &lt; X &lt; c)</span> = area <strong>between</strong> <span class="tex">b</span> and <span class="tex">c</span></li>
+<li><span class="tex">P(X &gt; d)</span> = area to the <strong>right</strong> of <span class="tex">d</span></li>
+</ul></li>
+<li><strong>A single value has zero probability:</strong> <span class="tex">P(X = b) = 0</span>. A vertical line has height but no width, so its area is 0.</li>
+<li>Therefore <span class="tex">&lt;</span> and <span class="tex">\le</span> give the <strong>same</strong> probability:
+<span class="tex d">P(X &lt; a) = P(X \le a), \qquad P(b &lt; X &lt; c) = P(b \le X \le c)</span></li>
+</ol>
+<p><strong>The area as an integral.</strong> Calculus writes the area under <span class="tex">f</span> between <span class="tex">b</span> and <span class="tex">c</span> as</p>
+<p><span class="tex d">P(b &lt; X &lt; c) = \int_b^c f(x)\,dx.</span></p>
+<p>Read it like this: cut the area into thin strips with height <span class="tex">f(x)</span> and width <span class="tex">dx</span>, and add them all. The sign <span class="tex">\int</span> is a long S for "sum". For a flat curve you do not need calculus: the area is a rectangle.</p>
+<p><strong>Rule 4 with numbers.</strong> Take the uniform distribution from 2 to 6 below, with height <span class="tex">\tfrac14</span>. How likely is a value between 3 and <span class="tex">3 + w</span>? The strip has the area <span class="tex">\tfrac14 w</span>:</p>
+<div class="wide"><table>
+<thead><tr><th>Width <span class="tex">w</span></th><th>1</th><th>0.1</th><th>0.001</th><th>0</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">P(3 \le X \le 3 + w)</span></td><td>0.25</td><td>0.025</td><td>0.00025</td><td>0</td></tr>
+</tbody></table></div>
+<p>The thinner the strip, the smaller the probability. For exactly 3.000... nothing is left. This does not mean that 3 is impossible. It means that one exact point is only one of endlessly many.</p>
+<p>The <strong>normal distribution</strong> (bell curve) is the most important example.</p>
+<p>It is covered in Chapter 8.</p>
+<p><img src="figures/probability_is_area.png" alt="One density curve shaded for a left area, an area between two values, a right area, and a single value" loading="lazy"></p>
+<ul>
+<li>Every probability question about a continuous variable is a shaded area under the density curve.</li>
+<li>A single value is a vertical line with no width, so its probability is 0.</li>
+</ul>
+</section>
+<section data-u="uniform-distribution">
+<h2>Uniform distribution</h2>
+<p><span class="tex">f(x)</span> is <strong>constant</strong> between <span class="tex">a</span> and <span class="tex">b</span>, so the graph is a rectangle with area 1.</p>
+<p><strong>Example:</strong> a uniform distribution from <span class="tex">a = 2</span> to <span class="tex">b = 6</span> has base <span class="tex">= 4</span>, so the height must be <span class="tex">\tfrac14</span> for the area to equal <span class="tex">4 \times \tfrac14 = 1</span>.</p>
+<div class="wide"><table>
+<thead><tr><th>PDF</th><th>Mean</th><th>Standard deviation</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">f(x) = \dfrac{1}{b - a}</span> for <span class="tex">a \le x \le b</span></td><td><span class="tex">\mu = \dfrac{a + b}{2}</span></td><td><span class="tex">\sigma = \dfrac{b - a}{\sqrt{12}}</span></td></tr>
+</tbody></table></div>
+<p><strong>The example in numbers</strong> (<span class="tex">a = 2</span>, <span class="tex">b = 6</span>):</p>
+<ul>
+<li>Between 3 and 4.5: <span class="tex">P(3 &lt; X &lt; 4.5) = \text{base} \times \text{height} = (4.5 - 3) \times \tfrac14 = \tfrac{1.5}{4} = 0.375</span>.</li>
+<li>Mean: <span class="tex">\mu = \dfrac{2 + 6}{2} = 4</span>, the middle of the rectangle.</li>
+<li>Standard deviation: <span class="tex">\sigma = \dfrac{6 - 2}{\sqrt{12}} = \dfrac{4}{3.464} \approx 1.15</span>.</li>
+</ul>
+<p>Lesson 7.3 shows where the mean and the <span class="tex">\sqrt{12}</span> come from.</p>
+</section>
+<section data-u="exponential-distribution">
+<h2>Exponential distribution</h2>
+<p>The curve starts at height <span class="tex">\lambda</span> on the y-axis and <strong>decays</strong> as <span class="tex">x</span> increases.</p>
+<div class="wide"><table>
+<thead><tr><th>PDF</th><th>Rate</th><th>Left area</th><th>Right area</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">f(x) = \lambda e^{-\lambda x}</span></td><td><span class="tex">\lambda = \dfrac1\mu</span></td><td><span class="tex">P(X &lt; x) = 1 - e^{-\lambda x}</span></td><td><span class="tex">P(X &gt; x) = e^{-\lambda x}</span></td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tex">\lambda</span> (lambda) is the <strong>rate</strong>: the average number of events per unit of time. <span class="tex">\mu</span> is the average waiting time for one event. With <span class="tex">\lambda = 0.5</span> events per minute you wait <span class="tex">\mu = \dfrac{1}{0.5} = 2</span> minutes on average.</li>
+<li><span class="tex">e \approx 2.718</span> is the base of the natural logarithm.</li>
+<li>The left area and the right area add up to 1, because together they are the whole area.</li>
+</ul>
+<p><strong>An example in numbers.</strong> The mean wait is <span class="tex">\mu = 2</span> minutes, so <span class="tex">\lambda = \tfrac12 = 0.5</span> per minute.</p>
+<ul>
+<li>Height at the start: <span class="tex">f(0) = 0.5\,e^0 = 0.5</span>.</li>
+<li>Less than 2 minutes: <span class="tex">P(X &lt; 2) = 1 - e^{-0.5(2)} = 1 - e^{-1} \approx 1 - 0.368 = 0.632</span>.</li>
+<li>More than 2 minutes: <span class="tex">P(X &gt; 2) = e^{-1} \approx 0.368</span>.</li>
+</ul>
+<p>Lesson 7.2 derives the two areas with an integral. Lesson 7.4 shows why waiting times have this curve and why <span class="tex">\mu = \dfrac1\lambda</span>.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Continuous distributions are described by a PDF <span class="tex">f(x) \ge 0</span> with a total area of 1.</li>
+<li><strong>Probability = area under the curve.</strong></li>
+<li><span class="tex">P(X = \text{one exact value}) = 0</span>, so "<span class="tex">&lt;</span>" and "<span class="tex">\le</span>" are interchangeable.</li>
+<li>Uniform: a flat rectangle at height <span class="tex">1/(b-a)</span>. Exponential: a decaying curve with <span class="tex">\lambda = 1/\mu</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="cumulative_distribution_functions_and_probability_density_functions">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=3xAIWiTJCvE">Cumulative Distribution Functions and Probability Density Functions</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/continuous-probability-distributions.html">7 - Continuous Distributions</a></p>
+</blockquote>
+<section data-u="pdf-vs-cdf">
+<h2>PDF vs CDF</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th><strong>PDF</strong>, probability density function</th><th><strong>CDF</strong>, cumulative distribution function</th></tr></thead>
+<tbody>
+<tr><td>Notation</td><td><span class="tex">f(x)</span></td><td><span class="tex">F(x) = P(X \le x)</span></td></tr>
+<tr><td>Tells you</td><td>The <strong>shape</strong> of the distribution and the curve's <strong>height</strong> at <span class="tex">x</span></td><td>The <strong>area to the left</strong> of <span class="tex">x</span>, the probability accumulated up to <span class="tex">x</span></td></tr>
+<tr><td>Range</td><td><span class="tex">f(x) \ge 0</span></td><td><span class="tex">0 \le F(x) \le 1</span></td></tr>
+</tbody></table></div>
+<p>The total area under any PDF is 1.</p>
+<p><strong>How the two are connected.</strong> The CDF is the area under the PDF from far left up to <span class="tex">x</span>:</p>
+<p><span class="tex d">F(x) = \int_{-\infty}^{x} f(t)\,dt</span></p>
+<ul>
+<li>Inside the integral the variable is called <span class="tex">t</span>, because <span class="tex">x</span> is already the name of the right end.</li>
+<li>The other way round, the PDF is the <strong>slope</strong> of the CDF, <span class="tex">f(x) = F'(x)</span>. Why: move <span class="tex">x</span> to the right by a small step <span class="tex">w</span>. The area grows by a thin strip of height <span class="tex">f(x)</span> and width <span class="tex">w</span>. So <span class="tex">F</span> rises by <span class="tex">f(x)\,w</span> over a step <span class="tex">w</span>, which is the slope <span class="tex">f(x)</span>.</li>
+<li>So <span class="tex">F</span> never goes down. It climbs from 0 to 1, fast where the PDF is high.</li>
+</ul>
+</section>
+<section data-u="uniform-distribution-on-a-b">
+<h2>Uniform distribution on <span class="tex">[a, b]</span></h2>
+<p><strong>PDF</strong> (a constant height; no <span class="tex">x</span> in it):
+<span class="tex d">f(x) = \frac{1}{b - a}</span></p>
+<p><strong>CDF</strong> (the area of the rectangle from <span class="tex">a</span> to <span class="tex">x</span> = base × height):
+<span class="tex d">F(x) = P(X \le x) = (x - a) \cdot \frac{1}{b - a} = \frac{x - a}{b - a}</span></p>
+<p>This holds for <span class="tex">a \le x \le b</span>. Left of <span class="tex">a</span> there is no area yet, so <span class="tex">F(x) = 0</span>. Right of <span class="tex">b</span> the whole rectangle is included, so <span class="tex">F(x) = 1</span>.</p>
+<p><strong>Example</strong> with <span class="tex">a = 2</span> and <span class="tex">b = 6</span>:</p>
+<ul>
+<li><span class="tex">F(3) = \dfrac{3 - 2}{6 - 2} = \dfrac14 = 0.25</span> and <span class="tex">F(5) = \dfrac{5 - 2}{6 - 2} = \dfrac34 = 0.75</span>.</li>
+<li><span class="tex">P(3 \le X \le 5) = F(5) - F(3) = 0.75 - 0.25 = 0.50</span>. Check: base × height <span class="tex">= 2 \times \tfrac14 = 0.50</span> ✓.</li>
+<li>Going from 3 to 5, <span class="tex">F</span> rises by 0.50 over a step of 2. The slope is <span class="tex">\tfrac{0.50}{2} = \tfrac14</span>, which is the height of the PDF ✓.</li>
+</ul>
+</section>
+<section data-u="exponential-distribution">
+<h2>Exponential distribution</h2>
+<p><strong>PDF</strong> (it starts at height <span class="tex">\lambda</span> and decays, with <span class="tex">\lambda = 1/\mu</span>):
+<span class="tex d">f(x) = \lambda e^{-\lambda x}</span></p>
+<p><strong>CDF</strong> (area to the left):
+<span class="tex d">F(x) = P(X \le x) = 1 - e^{-\lambda x}</span></p>
+<p><strong>The exponential CDF, step by step.</strong> The curve starts at 0, so add up the area from 0 to <span class="tex">x</span>:</p>
+<p><span class="tex d">F(x) = \int_0^x \lambda e^{-\lambda t}\,dt</span></p>
+<p><em>Step 1. Find the antiderivative.</em> It is a function whose slope is <span class="tex">\lambda e^{-\lambda t}</span>. The slope of <span class="tex">e^{-\lambda t}</span> is <span class="tex">-\lambda e^{-\lambda t}</span> (chain rule, Lesson 18.5), so only the sign is wrong. Put a minus in front:</p>
+<p><span class="tex d">\frac{d}{dt}\left(-e^{-\lambda t}\right) = \lambda e^{-\lambda t}.</span></p>
+<p><em>Step 2. Put in the two ends.</em> An integral is the antiderivative at the upper end minus the antiderivative at the lower end:</p>
+<p><span class="tex d">F(x) = \left[-e^{-\lambda t}\right]_0^x = -e^{-\lambda x} - \left(-e^{0}\right).</span></p>
+<p><em>Step 3. Use <span class="tex">e^0 = 1</span>.</em></p>
+<p><span class="tex d">\boxed{F(x) = 1 - e^{-\lambda x}, \qquad x \ge 0}</span></p>
+<p><strong>Check both ends.</strong> <span class="tex">F(0) = 1 - 1 = 0</span>: no area yet. For very large <span class="tex">x</span>, <span class="tex">e^{-\lambda x}</span> goes to 0, so <span class="tex">F(x)</span> goes to 1: the total area is 1 ✓.</p>
+<p><strong>Area to the right</strong> (not a CDF, because the CDF is always the left area):
+<span class="tex d">P(X \ge x) = 1 - F(x) = 1 - (1 - e^{-\lambda x}) = e^{-\lambda x}</span></p>
+<p><strong>Area between <span class="tex">a</span> and <span class="tex">b</span>:</strong> subtract two left areas.
+<span class="tex d">P(a \le X \le b) = F(b) - F(a) = (1 - e^{-\lambda b}) - (1 - e^{-\lambda a}) = e^{-\lambda a} - e^{-\lambda b}</span></p>
+<p>Picture: the region left of <span class="tex">b</span> minus the region left of <span class="tex">a</span> leaves the region between <span class="tex">a</span> and <span class="tex">b</span>.</p>
+<p><strong>Example</strong> with <span class="tex">\lambda = 0.2</span>, <span class="tex">a = 4</span> and <span class="tex">b = 7</span>:</p>
+<ul>
+<li><span class="tex">F(4) = 1 - e^{-0.2(4)} = 1 - e^{-0.8} \approx 1 - 0.4493 = 0.5507</span></li>
+<li><span class="tex">F(7) = 1 - e^{-0.2(7)} = 1 - e^{-1.4} \approx 1 - 0.2466 = 0.7534</span></li>
+<li><span class="tex">P(4 \le X \le 7) = F(7) - F(4) \approx 0.7534 - 0.5507 = 0.2027</span></li>
+</ul>
+<p><img src="figures/pdf_vs_cdf.png" alt="Uniform and exponential PDFs with shaded areas next to their CDF curves" loading="lazy"></p>
+<ul>
+<li>Left column: the PDF, whose shaded area is a probability.</li>
+<li>Right column: the CDF, whose height at x is the area to the left of x.</li>
+<li>The area between 4 and 7 under the exponential PDF (0.2027) equals the jump F(7) − F(4) on its CDF.</li>
+</ul>
+</section>
+<section data-u="reminders-for-continuous-distributions">
+<h2>Reminders for continuous distributions</h2>
+<ul>
+<li><span class="tex">P(a \le X \le b) = P(a &lt; X &lt; b)</span>, because the endpoints don't change the area.</li>
+<li><span class="tex">P(X = a) = 0</span>: a single line has height but no width.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>PDF <span class="tex">f(x)</span></strong> gives the <strong>shape and height</strong>. <strong>CDF <span class="tex">F(x)</span></strong> gives the <strong>area to the left</strong> (cumulative probability).</li>
+<li>Right area = <span class="tex">1 - F(x)</span>. Area between = <span class="tex">F(b) - F(a)</span>.</li>
+<li>Uniform: <span class="tex">F(x) = \dfrac{x-a}{b-a}</span>. Exponential: <span class="tex">F(x) = 1 - e^{-\lambda x}</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="probability_of_a_uniform_distribution">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=KfunVw-0AH0">Continuous Probability Uniform Distribution Problems</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/continuous-probability-distributions.html">7 - Continuous Distributions</a></p>
+</blockquote>
+<section data-u="formulas-uniform-on-a-b">
+<h2>Formulas (uniform on <span class="tex">[a, b]</span>)</h2>
+<p>The graph is a <strong>rectangle</strong> with total area 1:</p>
+<p><span class="tex d">\text{area} = \text{base} \times \text{height} = (b - a)\,f(x) = 1 \;\Rightarrow\; f(x) = \frac{1}{b - a}, \quad a \le x \le b</span></p>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Probability of an interval</td><td><strong>base × height</strong> <span class="tex">= \dfrac{\text{interval width}}{b - a}</span></td></tr>
+<tr><td>Mean = median</td><td><span class="tex">\dfrac{a + b}{2}</span></td></tr>
+<tr><td>Variance</td><td><span class="tex">\dfrac{(b - a)^2}{12}</span></td></tr>
+<tr><td>Standard deviation</td><td><span class="tex">\dfrac{b - a}{\sqrt{12}}</span></td></tr>
+<tr><td><span class="tex">k</span>-th percentile value <span class="tex">K</span></td><td><span class="tex">\dfrac{k}{100} = \dfrac{K - a}{b - a} \;\Rightarrow\; K = a + \dfrac{k}{100}(b - a)</span></td></tr>
+</tbody></table></div>
+<p><strong>Special cases:</strong></p>
+<ul>
+<li><span class="tex">P(X = c) = 0</span> for any single value (a line has no width).</li>
+<li><span class="tex">P(X &gt; b) = P(X &lt; a) = 0</span> (the height is zero outside <span class="tex">[a, b]</span>).</li>
+</ul>
+</section>
+<section data-u="where-the-formulas-come-from">
+<h2>Where the formulas come from</h2>
+<p><strong>The mean, step by step.</strong> The mean of a continuous variable is <span class="tex">\int x f(x)\,dx</span> (Lesson 6.1). Here <span class="tex">f(x) = \dfrac{1}{b - a}</span> is a constant, so it can stand in front:</p>
+<p><span class="tex d">\mu = \frac{1}{b - a}\int_a^b x\,dx</span></p>
+<p><em>Step 1. Integrate.</em> The antiderivative of <span class="tex">x</span> is <span class="tex">\tfrac{x^2}{2}</span>, because the slope of <span class="tex">x^2</span> is <span class="tex">2x</span>:</p>
+<p><span class="tex d">\mu = \frac{1}{b - a}\left[\frac{x^2}{2}\right]_a^b = \frac{1}{b - a} \cdot \frac{b^2 - a^2}{2}.</span></p>
+<p><em>Step 2. Split the difference of squares.</em> Use <span class="tex">b^2 - a^2 = (b - a)(b + a)</span>:</p>
+<p><span class="tex d">\mu = \frac{(b - a)(b + a)}{2(b - a)}.</span></p>
+<p><em>Step 3. Cancel <span class="tex">b - a</span>.</em></p>
+<p><span class="tex d">\boxed{\mu = \frac{a + b}{2}}</span></p>
+<p><strong>Why is it also the median?</strong> The rectangle is the same on both sides of its middle. So half of the area lies to the left of <span class="tex">\tfrac{a + b}{2}</span>.</p>
+<p><strong>The variance, step by step.</strong> The variance is the average squared distance from the mean:</p>
+<p><span class="tex d">\sigma^2 = \frac{1}{b - a}\int_a^b (x - \mu)^2\,dx</span></p>
+<p><em>Step 1. Measure from the middle.</em> Put <span class="tex">u = x - \mu</span>, so <span class="tex">dx = du</span>. Call the width <span class="tex">w = b - a</span>. Then <span class="tex">u</span> runs from <span class="tex">-\tfrac w2</span> to <span class="tex">\tfrac w2</span>:</p>
+<p><span class="tex d">\sigma^2 = \frac1w\int_{-w/2}^{w/2} u^2\,du.</span></p>
+<p><em>Step 2. Integrate.</em> The antiderivative of <span class="tex">u^2</span> is <span class="tex">\tfrac{u^3}{3}</span>:</p>
+<p><span class="tex d">\sigma^2 = \frac1w\left[\frac{u^3}{3}\right]_{-w/2}^{w/2}.</span></p>
+<p><em>Step 3. Put in the two ends.</em> <span class="tex">\left(\tfrac w2\right)^3 = \tfrac{w^3}{8}</span>, and divided by 3 this is <span class="tex">\tfrac{w^3}{24}</span>. The lower end has a minus sign, and minus a minus is plus:</p>
+<p><span class="tex d">\sigma^2 = \frac1w\left(\frac{w^3}{24} + \frac{w^3}{24}\right) = \frac1w \cdot \frac{w^3}{12}.</span></p>
+<p><em>Step 4. Cancel one <span class="tex">w</span> and put <span class="tex">b - a</span> back.</em></p>
+<p><span class="tex d">\boxed{\sigma^2 = \frac{(b - a)^2}{12}}</span></p>
+<p><em>Step 5. Take the square root.</em> <span class="tex">\sqrt{12} \approx 3.464</span>:</p>
+<p><span class="tex d">\sigma = \frac{b - a}{\sqrt{12}} \approx 0.289\,(b - a).</span></p>
+<p>So the standard deviation of a uniform distribution is always about 29% of its width.</p>
+<p><strong>The percentile formula, step by step.</strong> The area to the left of <span class="tex">K</span> is <span class="tex">k</span> percent, and this area is width × height:</p>
+<p><span class="tex d">\frac{k}{100} = (K - a) \cdot \frac{1}{b - a}</span></p>
+<p><em>Step 1. Multiply both sides by <span class="tex">b - a</span>.</em></p>
+<p><span class="tex d">\frac{k}{100}(b - a) = K - a.</span></p>
+<p><em>Step 2. Add <span class="tex">a</span> on both sides.</em></p>
+<p><span class="tex d">\boxed{K = a + \frac{k}{100}(b - a)}</span></p>
+<p>In words: start at <span class="tex">a</span> and go <span class="tex">k</span> percent of the width to the right.</p>
+</section>
+<section data-u="example-1-waiting-for-a-train-0-to-40-minutes">
+<h2>Example 1 - waiting for a train (0 to 40 minutes)</h2>
+<p>The wait time is uniformly distributed on <span class="tex">[0, 40]</span>.</p>
+<p><strong>(a) PDF</strong>
+<span class="tex d">f(x) = \frac{1}{b - a} = \frac{1}{40 - 0} = \frac{1}{40}, \qquad 0 \le x \le 40</span></p>
+<p><strong>(b) Graph:</strong> a flat line at height <span class="tex">\tfrac{1}{40}</span> from <span class="tex">x = 0</span> to <span class="tex">x = 40</span>, which forms a rectangle.</p>
+<p><strong>(c) Wait less than 8 minutes</strong>
+<span class="tex d">P(X &lt; 8) = \text{width} \times \text{height} = (8 - 0) \times \frac{1}{40} = \frac{8}{40} = \frac15 = 0.20 = 20\%</span></p>
+<p><strong>(d) Wait more than 30 minutes</strong>
+<span class="tex d">P(X &gt; 30) = \text{width} \times \text{height} = (40 - 30) \times \frac{1}{40} = \frac{10}{40} = 0.25 = 25\%</span></p>
+<p><strong>(e) Assorted probabilities</strong></p>
+<ul>
+<li>Wait between 10 and 26 minutes:
+<span class="tex d">P(10 &lt; X &lt; 26) = \frac{26 - 10}{40} = \frac{16}{40} = \frac25 = 0.40 = 40\%</span></li>
+<li><span class="tex">P(X = 20) = 0</span>, a single value.</li>
+<li><span class="tex">P(X &gt; 45) = 0</span>, outside the range.</li>
+</ul>
+<p><strong>(f) Mean and standard deviation</strong>
+<span class="tex d">\mu = \frac{a + b}{2} = \frac{0 + 40}{2} = 20</span></p>
+<p><span class="tex d">\sigma = \frac{b - a}{\sqrt{12}} = \frac{40}{\sqrt{12}} \approx 11.55</span></p>
+<p><strong>What this says:</strong> a typical wait is about 11.55 minutes away from 20. One standard deviation around the mean runs from 8.45 to 31.55 minutes. The width is 23.1 of 40 minutes, so it holds <span class="tex">\tfrac{23.1}{40} \approx 58\%</span> of the waits.</p>
+<p><strong>(g) 85th percentile</strong></p>
+<p>The area to the left of <span class="tex">K</span> must be 0.85:
+<span class="tex d">0.85 = (K - 0) \cdot \frac{1}{40} \;\Rightarrow\; K = 0.85 \times 40 = 34 \text{ minutes}</span></p>
+<p>This is reasonable: the 75th percentile is 30, so the 85th must lie between 30 and 40.</p>
+<p>(The 75th percentile from the same formula: <span class="tex">K = 0.75 \times 40 = 30</span>.)</p>
+<p><img src="figures/uniform_probabilities.png" alt="Uniform rectangles for the train and test examples with shaded probability regions" loading="lazy"></p>
+<ul>
+<li>Each probability is the width of the shaded strip divided by the total width.</li>
+<li>Strips of equal width (26 to 35 and 36 to 45) have equal probability.</li>
+<li>For the conditional question, the given part (X &gt; 30) becomes the new total width.</li>
+</ul>
+</section>
+<section data-u="example-2-time-to-finish-a-chemistry-test-20-to">
+<h2>Example 2 - time to finish a chemistry test (20 to 45 minutes)</h2>
+<p><strong>(a) PDF</strong>
+<span class="tex d">f(x) = \frac{1}{b - a} = \frac{1}{45 - 20} = \frac{1}{25}, \qquad 20 \le x \le 45</span></p>
+<p><strong>(b) Graph:</strong> a rectangle of height <span class="tex">\tfrac{1}{25}</span> from 20 to 45.</p>
+<p><strong>(c) More than 36 minutes</strong>
+<span class="tex d">P(X &gt; 36) = \frac{b - 36}{b - a} = \frac{45 - 36}{25} = \frac{9}{25} = 0.36 = 36\%</span></p>
+<p><strong>(d) Between 26 and 35 minutes</strong>
+<span class="tex d">P(26 &lt; X &lt; 35) = \frac{\text{width}}{b - a} = \frac{35 - 26}{25} = \frac{9}{25} = 0.36</span>
+The width is the same as in (c), so the probability is the same.</p>
+<p><strong>(e) Mean (= median), variance, standard deviation</strong>
+<span class="tex d">\mu = \frac{a + b}{2} = \frac{20 + 45}{2} = 32.5</span></p>
+<p><span class="tex d">\sigma^2 = \frac{(b - a)^2}{12} = \frac{25^2}{12} = \frac{625}{12} \approx 52.08</span></p>
+<p><span class="tex d">\sigma = \sqrt{\sigma^2} \approx 7.217</span></p>
+<p><strong>(f) Third quartile (<span class="tex">Q_3</span> = 75th percentile)</strong>
+<span class="tex d">0.75 = (K - 20)\cdot\frac{1}{25} \;\Rightarrow\; K - 20 = 18.75 \;\Rightarrow\; K = 38.75 \text{ minutes}</span>
+Check: halfway between the median 32.5 and the maximum 45 is <span class="tex">(32.5 + 45)/2 = 38.75</span> ✓</p>
+<p><strong>(g) Conditional: more than 40 minutes, given more than 30 minutes</strong></p>
+<p><span class="tex d">P(X &gt; 40 \mid X &gt; 30) = \frac{P(X &gt; 40 \text{ and } X &gt; 30)}{P(X &gt; 30)} = \frac{P(X &gt; 40)}{P(X &gt; 30)}</span></p>
+<p>If <span class="tex">X &gt; 40</span>, then <span class="tex">X &gt; 30</span> is automatically true, so the intersection is just <span class="tex">X &gt; 40</span>.</p>
+<p><span class="tex d">= \frac{(45 - 40)\cdot\frac{1}{25}}{(45 - 30)\cdot\frac{1}{25}} = \frac{5}{15} = \frac13 \approx 33.3\%</span></p>
+<p>The heights cancel, so a conditional uniform probability is just a <strong>ratio of widths</strong>.</p>
+<ul>
+<li>The first line is the definition of conditional probability (Lesson 5.4).</li>
+<li>The news "more than 30" cuts off the part from 20 to 30. What is left is again a uniform distribution, now from 30 to 45, with width 15.</li>
+<li>The news matters: without it, <span class="tex">P(X &gt; 40) = \tfrac{5}{25} = 0.20</span>. With it, the probability is <span class="tex">\tfrac{5}{15} \approx 0.33</span>.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Uniform probability = <strong>width of the interval ÷ total width</strong>.</li>
+<li>A single point, or anything outside <span class="tex">[a, b]</span>, has probability 0.</li>
+<li>Percentile: solve <span class="tex">\dfrac{k}{100} = \dfrac{K - a}{b - a}</span> for <span class="tex">K</span>.</li>
+<li>Mean = median = <span class="tex">(a + b)/2</span>, and <span class="tex">\sigma = (b - a)/\sqrt{12}</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="probability_of_an_exponential_distribution">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=J3KSjZFVbis">Probability Exponential Distribution Problems</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/continuous-probability-distributions.html">7 - Continuous Distributions</a></p>
+</blockquote>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Rate parameter</td><td><span class="tex">\lambda = \dfrac{1}{\mu}</span></td></tr>
+<tr><td>PDF</td><td><span class="tex">f(x) = \lambda e^{-\lambda x}</span>, <span class="tex">\;x \ge 0</span></td></tr>
+<tr><td>Area to the <strong>left</strong></td><td><span class="tex">P(X &lt; x) = 1 - e^{-\lambda x}</span></td></tr>
+<tr><td>Area to the <strong>right</strong></td><td><span class="tex">P(X &gt; x) = e^{-\lambda x}</span></td></tr>
+<tr><td>Area <strong>between</strong> <span class="tex">a</span> and <span class="tex">b</span></td><td><span class="tex">P(a &lt; X &lt; b) = P(X &lt; b) - P(X &lt; a) = e^{-\lambda a} - e^{-\lambda b}</span></td></tr>
+<tr><td>Mean, standard deviation</td><td><span class="tex">\mu = \dfrac1\lambda</span>, <span class="tex">\;\sigma = \dfrac1\lambda</span></td></tr>
+<tr><td>Median</td><td><span class="tex">\dfrac{\ln 2}{\lambda}</span></td></tr>
+<tr><td><span class="tex">k</span>-th percentile value <span class="tex">K</span></td><td><span class="tex">K = -\dfrac{1}{\lambda}\ln\left(1 - \dfrac{k}{100}\right)</span></td></tr>
+<tr><td>No memory</td><td><span class="tex">P(X &gt; s + t \mid X &gt; s) = P(X &gt; t)</span></td></tr>
+</tbody></table></div>
+<p>(<span class="tex">e \approx 2.71828</span>.)</p>
+<p>(The video once says "rate parameter = 1/λ"; it means <span class="tex">\lambda = 1/\mu</span>.)</p>
+</section>
+<section data-u="where-the-formulas-come-from">
+<h2>Where the formulas come from</h2>
+
+<div class="pt" data-u="where-the-formulas-come-from/from-poisson-to-the-waiting-time">
+<p><strong>From Poisson to the waiting time.</strong> Events happen at a constant rate of <span class="tex">\lambda</span> per unit of time, as in Lesson 6.4. <span class="tex">X</span> is the time until the next event. You wait longer than <span class="tex">x</span> exactly when <strong>no</strong> event happens during the time <span class="tex">x</span>:</p>
+<p><span class="tex d">P(X &gt; x) = P(\text{0 events in the time } x)</span></p>
+<p><em>Step 1. Use the Poisson formula with 0 events.</em> In the time <span class="tex">x</span> the mean number of events is <span class="tex">\lambda x</span>:</p>
+<p><span class="tex d">P(X &gt; x) = \frac{(\lambda x)^0\,e^{-\lambda x}}{0!}.</span></p>
+<p><em>Step 2. Simplify.</em> A number to the power 0 is 1, and <span class="tex">0! = 1</span>. This is the right area:</p>
+<p><span class="tex d">\boxed{P(X &gt; x) = e^{-\lambda x}}</span></p>
+<p><em>Step 3. Take the complement.</em> This is the left area, the CDF of Lesson 7.2:</p>
+<p><span class="tex d">P(X &lt; x) = 1 - e^{-\lambda x}.</span></p>
+<p><em>Step 4. Take the slope to get the PDF.</em> The slope of 1 is 0, and the slope of <span class="tex">-e^{-\lambda x}</span> is <span class="tex">+\lambda e^{-\lambda x}</span>:</p>
+<p><span class="tex d">f(x) = \lambda e^{-\lambda x}.</span></p>
+</div>
+<div class="pt" data-u="where-the-formulas-come-from/the-mean-step-by-step">
+<p><strong>The mean, step by step.</strong> We want to see that the average waiting time is <span class="tex">\dfrac1\lambda</span>. Start from the definition of the mean:</p>
+<p><span class="tex d">\mu = \int_0^\infty x\,\lambda e^{-\lambda x}\,dx</span></p>
+<p><em>Step 1. Choose the two parts for integration by parts.</em> The rule is <span class="tex">\int u\,dv = uv - \int v\,du</span>. Take <span class="tex">u = x</span>, because its slope is only 1, and let <span class="tex">dv</span> be the rest:</p>
+<p><span class="tex d">u = x, \quad du = dx, \qquad dv = \lambda e^{-\lambda x}\,dx, \quad v = -e^{-\lambda x}.</span></p>
+<p><em>Step 2. Put them into the rule.</em> The two minus signs in front of the last integral make a plus:</p>
+<p><span class="tex d">\mu = \left[-x\,e^{-\lambda x}\right]_0^\infty + \int_0^\infty e^{-\lambda x}\,dx.</span></p>
+<p><em>Step 3. The bracket is zero.</em> At <span class="tex">x = 0</span> the factor <span class="tex">x</span> is 0. For large <span class="tex">x</span> the exponential falls much faster than <span class="tex">x</span> grows, for example <span class="tex">10\,e^{-10} \approx 0.0005</span>:</p>
+<p><span class="tex d">\mu = 0 + \int_0^\infty e^{-\lambda x}\,dx.</span></p>
+<p><em>Step 4. Do the last integral.</em> The antiderivative of <span class="tex">e^{-\lambda x}</span> is <span class="tex">-\tfrac1\lambda e^{-\lambda x}</span>:</p>
+<p><span class="tex d">\mu = \left[-\frac1\lambda e^{-\lambda x}\right]_0^\infty = 0 - \left(-\frac1\lambda\right) = \boxed{\frac1\lambda}</span></p>
+<p>Turned around, this is <span class="tex">\lambda = \dfrac1\mu</span>. With 0.2 failures per year, the average wait for a failure is 5 years.</p>
+</div>
+<div class="pt" data-u="where-the-formulas-come-from/the-standard-deviation-step-by-step">
+<p><strong>The standard deviation, step by step.</strong> Use the short formula of Lesson 6.1:</p>
+<p><span class="tex d">\sigma^2 = \int_0^\infty x^2\,\lambda e^{-\lambda x}\,dx - \mu^2</span></p>
+<p><em>Step 1. Integrate by parts once.</em> Now <span class="tex">u = x^2</span>, so <span class="tex">du = 2x\,dx</span>, and <span class="tex">v = -e^{-\lambda x}</span> again. The bracket is zero for the same reason as before:</p>
+<p><span class="tex d">\int_0^\infty x^2\,\lambda e^{-\lambda x}\,dx = \int_0^\infty 2x\,e^{-\lambda x}\,dx.</span></p>
+<p><em>Step 2. Find the mean inside it.</em> Multiply and divide by <span class="tex">\lambda</span>. The integral that appears is <span class="tex">\mu = \tfrac1\lambda</span>:</p>
+<p><span class="tex d">\int_0^\infty 2x\,e^{-\lambda x}\,dx = \frac2\lambda\int_0^\infty x\,\lambda e^{-\lambda x}\,dx = \frac2\lambda \cdot \frac1\lambda = \frac{2}{\lambda^2}.</span></p>
+<p><em>Step 3. Subtract <span class="tex">\mu^2</span>.</em></p>
+<p><span class="tex d">\sigma^2 = \frac{2}{\lambda^2} - \frac{1}{\lambda^2} = \frac{1}{\lambda^2}.</span></p>
+<p><em>Step 4. Take the square root.</em></p>
+<p><span class="tex d">\boxed{\sigma = \frac1\lambda = \mu}</span></p>
+<p>The standard deviation is as large as the mean, so waiting times vary a lot.</p>
+</div>
+</section>
+<section data-u="example-laptop-lifespan">
+<h2>Example - laptop lifespan</h2>
+<p>Laptops from company XYZ last <strong>5 years</strong> on average, and the lifespan follows an exponential distribution.</p>
+<p><strong>(a) Rate parameter</strong>
+<span class="tex d">\lambda = \frac{1}{\mu} = \frac{1}{5} = 0.20 \text{ per year}</span></p>
+<p><strong>(b) PDF and graph</strong>
+<span class="tex d">f(x) = \lambda e^{-\lambda x} = 0.20\,e^{-0.20x}</span></p>
+<p>The graph starts at the <strong>y-intercept <span class="tex">f(0) = 0.20 = \lambda</span></strong> (since <span class="tex">e^0 = 1</span>) and decays toward 0 as <span class="tex">x</span> grows.</p>
+<p><strong>(c) Lasts less than 3 years</strong> (left area)
+<span class="tex d">P(X &lt; 3) = 1 - e^{-\lambda x} = 1 - e^{-0.20(3)} = 1 - e^{-0.6} \approx 0.4512 = 45.12\%</span></p>
+<p><strong>(d) Lasts more than 10 years</strong> (right area)
+<span class="tex d">P(X &gt; 10) = e^{-\lambda x} = e^{-0.20(10)} = e^{-2} \approx 0.1353 = 13.53\%</span></p>
+<p><strong>(e) Lasts between 4 and 7 years</strong></p>
+<p>The area left of 7 minus the area left of 4 leaves the region between them:</p>
+<p><span class="tex d">P(4 &lt; X &lt; 7) = P(X &lt; 7) - P(X &lt; 4) = \left(1 - e^{-1.4}\right) - \left(1 - e^{-0.8}\right)</span></p>
+<p><span class="tex d">P(4 &lt; X &lt; 7) \approx 0.75340 - 0.55067 = 0.20273 \approx 20.3\%</span></p>
+<p>(Equivalently, <span class="tex">e^{-0.8} - e^{-1.4} \approx 0.4493 - 0.2466 = 0.2027</span>.)</p>
+<p><strong>(f) The median lifespan <span class="tex">K</span>.</strong> After how many years have half of the laptops failed?</p>
+<p>The left area must be 0.5:</p>
+<p><span class="tex d">1 - e^{-\lambda K} = 0.5</span></p>
+<p><em>Step 1. Leave only the exponential on the left.</em> Subtract 1 and change all signs:</p>
+<p><span class="tex d">e^{-0.20K} = 0.5.</span></p>
+<p><em>Step 2. Take the natural logarithm on both sides.</em> It undoes <span class="tex">e</span> to a power: <span class="tex">\ln(e^{y}) = y</span>.</p>
+<p><span class="tex d">-0.20K = \ln 0.5 \approx -0.6931.</span></p>
+<p><em>Step 3. Divide by <span class="tex">-0.20</span>.</em></p>
+<p><span class="tex d">K = \frac{0.6931}{0.20} \approx \boxed{3.47 \text{ years}}</span></p>
+<ul>
+<li>The median (3.47) is smaller than the mean (5). A few laptops that last very long pull the mean up (Lesson 4.5).</li>
+<li>In general <span class="tex">\ln 0.5 = -\ln 2</span>, so the median is <span class="tex">\dfrac{\ln 2}{\lambda}</span>. For another percentile, put <span class="tex">1 - \dfrac{k}{100}</span> in the place of 0.5.</li>
+<li>Less than the mean: <span class="tex">P(X &lt; 5) = 1 - e^{-0.20(5)} = 1 - e^{-1} \approx 0.632</span>. So 63% of the laptops fail before the average age.</li>
+</ul>
+<p><strong>(g) Three more years for an old laptop.</strong> A laptop is already 5 years old. What is the chance that it lasts 3 more years?</p>
+<p>It must last more than 8 years, and we know that it lasted more than 5:</p>
+<p><span class="tex d">P(X &gt; 8 \mid X &gt; 5) = \frac{P(X &gt; 8 \text{ and } X &gt; 5)}{P(X &gt; 5)}</span></p>
+<p><em>Step 1. Simplify the top.</em> More than 8 years is automatically more than 5 years:</p>
+<p><span class="tex d">P(X &gt; 8 \mid X &gt; 5) = \frac{P(X &gt; 8)}{P(X &gt; 5)}.</span></p>
+<p><em>Step 2. Put in the right areas.</em></p>
+<p><span class="tex d">\frac{P(X &gt; 8)}{P(X &gt; 5)} = \frac{e^{-0.20(8)}}{e^{-0.20(5)}} = \frac{e^{-1.6}}{e^{-1.0}}.</span></p>
+<p><em>Step 3. Subtract the exponents.</em> Dividing powers of <span class="tex">e</span> means subtracting the exponents, <span class="tex">-1.6 - (-1.0) = -0.6</span>:</p>
+<p><span class="tex d">P(X &gt; 8 \mid X &gt; 5) = e^{-0.6} \approx \boxed{0.549}</span></p>
+<ul>
+<li>A new laptop lasts more than 3 years with the same probability, <span class="tex">e^{-0.20(3)} = e^{-0.6}</span>. The age does not matter. This is called <strong>memoryless</strong>.</li>
+<li>It follows from the constant rate. Real laptops wear out, so for old ones the model is too kind.</li>
+</ul>
+<p><img src="figures/exponential_laptops.png" alt="Exponential curve with λ = 0.2 shaded for less than 3, more than 10, and between 4 and 7 years" loading="lazy"></p>
+<ul>
+<li>The three laptop questions as areas under f(x) = 0.2e^(−0.2x).</li>
+<li>The curve starts at λ = 0.2, and the mean lifetime is 5 years.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Find <span class="tex">\lambda = 1/\mu</span> first. The PDF's y-intercept equals <span class="tex">\lambda</span>.</li>
+<li>Left area <span class="tex">1 - e^{-\lambda x}</span>; right area <span class="tex">e^{-\lambda x}</span>; between = difference of the left areas.</li>
+<li>The exponential distribution models <strong>waiting times and lifetimes</strong>. Short times are most likely, and long times become less and less likely.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions","play":true,"short":[{"k":"s/continuous_distributions","no":"0.7","t":"Continuous Distributions","f":"0-7-continuous_distributions","s":[{"i":"the-one-idea","t":"The one idea","h":"c0461bd0"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Continuous probability distributions","h":"7a54fc85"},{"i":"the-fundamental-concepts/p2","t":"2. PDF and CDF","h":"aef33626"},{"i":"the-fundamental-concepts/p3","t":"3. The uniform distribution","h":"b725ad5c"},{"i":"the-fundamental-concepts/p4","t":"4. The exponential distribution","h":"2af09867"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"6a410eb5"},{"i":"quick-check","t":"Quick check","h":"38b4eb73"},{"i":"where-it-leads","t":"Where it leads","h":"227c33db"}]}],"detailed":[{"k":"continuous_probability_distributions","no":"7.1","t":"Continuous Probability Distributions","f":"7-1-continuous_probability_distributions","s":[{"i":"continuous-random-variables","t":"Continuous random variables","h":"8d184247"},{"i":"the-key-rules","t":"The key rules","h":"c2a90f7d"},{"i":"uniform-distribution","t":"Uniform distribution","h":"f2f58e6f"},{"i":"exponential-distribution","t":"Exponential distribution","h":"cf23c768"},{"i":"key-takeaways","t":"Key takeaways","h":"345f76c1"}]},{"k":"cumulative_distribution_functions_and_probability_density_functions","no":"7.2","t":"Cumulative Distribution Functions and Probability Density Functions","f":"7-2-cumulative_distribution_functions_and_probability_density_functions","s":[{"i":"pdf-vs-cdf","t":"PDF vs CDF","h":"e06ca27d"},{"i":"uniform-distribution-on-a-b","t":"Uniform distribution on <span class=\"tex\">[a, b]<\/span>","h":"c839f765"},{"i":"exponential-distribution","t":"Exponential distribution","h":"d866a50e"},{"i":"reminders-for-continuous-distributions","t":"Reminders for continuous distributions","h":"39963de5"},{"i":"key-takeaways","t":"Key takeaways","h":"52fcf821"}]},{"k":"probability_of_a_uniform_distribution","no":"7.3","t":"Probability of a Uniform Distribution","f":"7-3-probability_of_a_uniform_distribution","s":[{"i":"formulas-uniform-on-a-b","t":"Formulas (uniform on <span class=\"tex\">[a, b]<\/span>)","h":"a9e9daaa"},{"i":"where-the-formulas-come-from","t":"Where the formulas come from","h":"4d619cc0"},{"i":"example-1-waiting-for-a-train-0-to-40-minutes","t":"Example 1 - waiting for a train (0 to 40 minutes)","h":"eefb06d6"},{"i":"example-2-time-to-finish-a-chemistry-test-20-to","t":"Example 2 - time to finish a chemistry test (20 to 45 minutes)","h":"9e8d6cd1"},{"i":"key-takeaways","t":"Key takeaways","h":"e9c3ae61"}]},{"k":"probability_of_an_exponential_distribution","no":"7.4","t":"Probability of an Exponential Distribution","f":"7-4-probability_of_an_exponential_distribution","s":[{"i":"formulas","t":"Formulas","h":"ecc22b00"},{"i":"where-the-formulas-come-from","t":"Where the formulas come from","p":[{"i":"where-the-formulas-come-from/from-poisson-to-the-waiting-time","t":"From Poisson to the waiting time","h":"d62d1278"},{"i":"where-the-formulas-come-from/the-mean-step-by-step","t":"The mean, step by step","h":"db846ae9"},{"i":"where-the-formulas-come-from/the-standard-deviation-step-by-step","t":"The standard deviation, step by step","h":"09b6d6fa"}]},{"i":"example-laptop-lifespan","t":"Example - laptop lifespan","h":"1ab6f87b"},{"i":"key-takeaways","t":"Key takeaways","h":"e9d19a86"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

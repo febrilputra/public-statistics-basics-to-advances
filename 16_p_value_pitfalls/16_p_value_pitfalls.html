@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. P-Value Pitfalls and Multiple Testing | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/p_value_pitfalls">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 16 - P-Value Pitfalls and Multiple Testing</a> (Lessons 16.1-16.5) · <strong>Previous:</strong> <a href="../15_power_and_power_analysis/15_power_and_power_analysis.html#0.15">Short course 15</a> · <strong>Next:</strong> <a href="../17_anova_and_ancova/17_anova_and_ancova.html#0.17">Short course 17</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>Each test at <span class="tex">\alpha = 0.05</span> has a 5% false-alarm risk, so running many tests almost guarantees some false positives.</li>
+<li>Corrections control either the chance of <strong>any</strong> false claim (FWER: Bonferroni, Holm) or the <strong>share</strong> of false claims (FDR: Benjamini-Hochberg).</li>
+<li>Hidden choices, like peeking at the data or picking the best result, are multiple testing too.</li>
+</ul>
+<p><img src="figures/multiple_testing_problem.png" alt="Left: twenty circles, one per null test, each with its p-value; one circle, test 10 with p = 0.028, is red, the others are light blue. Right: the curve 1 − 0.95^m rising with the number of tests, with points m = 1: 0.050, m = 5: 0.226, m = 10: 0.401, m = 20: 0.642 and m = 50: 0.923" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. The multiple testing problem.</strong> With <span class="tex">m</span> independent true-null tests,</p>
+<p><span class="tex d">P(\text{at least one false positive}) = 1 - (1 - \alpha)^m</span></p>
+<ul>
+<li>0.40 for 10 tests, 0.64 for 20.</li>
+<li>The expected number of false positives is <span class="tex">m\alpha</span>.</li>
+</ul>
+<p><em>(Lesson 16.1)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. FWER and FDR.</strong></p>
+<ul>
+<li>FWER <span class="tex">= P(V \ge 1)</span>, the chance of any false claim: strict, for confirmatory work.</li>
+<li>FDR = the average share of false claims among discoveries: lenient, for screening.</li>
+</ul>
+<p><em>(Lesson 16.2)</em></p>
+<p><img src="figures/fwer_vs_fdr.png" alt="Ten rows, one per repeated study, each made of green squares for true discoveries and red squares for false ones; three rows contain a red square. For each row V/R is shown: 1/8 = 0.125, 1/9 = 0.111 and 2/9 = 0.222, and 0 for the rest. Bottom: FWER = 3/10 = 0.30 and FDR = average of the V/R values = 0.046. Right: boxes defining FWER = P(V ≥ 1) and FDR = E(V/max(R, 1))" loading="lazy"></p>
+<p>The same 10 studies scored two ways:</p>
+<ul>
+<li>3 of the 10 studies contain a false discovery, so the FWER is 0.30.</li>
+<li>But false discoveries are only a small part of each list, so the FDR is just 0.046.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Bonferroni and Holm.</strong></p>
+<ul>
+<li>Bonferroni rejects when <span class="tex">p \le \alpha/m</span>.</li>
+<li>Holm sorts the p-values and compares <span class="tex">p_{(k)}</span> with <span class="tex">\alpha/(m - k + 1)</span>, stopping at the first failure.</li>
+<li>Holm controls FWER and always rejects at least as many.</li>
+</ul>
+<p><em>(Lesson 16.3)</em></p>
+<p><img src="figures/bonferroni_vs_holm.png" alt="Left: five sorted p-values (0.001, 0.012, 0.021, 0.040, 0.200) on a log scale with Bonferroni&#x27;s flat threshold 0.01 and Holm&#x27;s rising staircase 0.01, 0.0125, 0.0167, 0.025, 0.05; the first two points are green (rejected by Holm) and an arrow marks the stop at 0.021 &gt; 0.0167. Right: bars of raw, Bonferroni and Holm adjusted p-values for each test with a dashed line at 0.05; Bonferroni rejects only the first test, Holm the first two" loading="lazy"></p>
+<ul>
+<li>Left: Bonferroni's cutoff stays at 0.01 for every test. Holm's cutoff rises step by step, so 0.012 passes (≤ 0.0125). Holm stops at 0.021, which is above 0.0167.</li>
+<li>Right: the same decisions as adjusted p-values. A test is rejected if its bar is at or below the 0.05 line.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Benjamini-Hochberg.</strong></p>
+<ul>
+<li>Compare <span class="tex">p_{(k)}</span> with the rising line <span class="tex">(k/m)q</span>.</li>
+<li>Find the largest <span class="tex">k</span> under the line and reject the <span class="tex">k</span> smallest.</li>
+<li>It controls FDR and usually finds many more effects.</li>
+</ul>
+<p><em>(Lesson 16.4)</em></p>
+<p><img src="figures/benjamini_hochberg.png" alt="Left: the five sorted example p-values on a log scale against the BH line 0.01, 0.02, 0.03, 0.04, 0.05 and the flat Bonferroni line at 0.01; the first four points are blue and on or under the BH line, and an arrow marks k = 4 as the largest k under the line. Right: a simulation of 3,000 studies with 80 true nulls and 20 real effects; estimated FWER is 0.041 for Bonferroni, 0.044 for Holm and 0.410 for BH, while estimated FDR is 0.006, 0.006 and 0.040; Bonferroni and Holm make 6.4 and 6.5 discoveries per study, BH 12.8" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. Selection, optional stopping and the winner's curse.</strong></p>
+<ul>
+<li>Choosing the analysis after seeing the data, or stopping at the first <span class="tex">p \le 0.05</span>, inflates false positives (19% instead of 5% with 10 looks).</li>
+<li>The largest estimate tends to overstate the true effect.</li>
+<li>Pre-plan, report everything, confirm on new data.</li>
+</ul>
+<p><em>(Lesson 16.5)</em></p>
+<p><img src="figures/optional_stopping_and_winners_curse.png" alt="Three panels. A: p-value paths over 10 looks (every 20 observations) for null studies; red paths cross below p = 0.05 and stop with a star, light-blue paths never cross. B: false positive rate 5.1% for one planned test at n = 200 versus 19.3% for 10 looks with stopping at the first p ≤ 0.05, from 20,000 simulated studies. C: 20 noisy estimates of the same true effect 0.2 with 95% intervals; the largest, the &quot;winner&quot;, is 0.44, more than double the truth" loading="lazy"></p>
+<ul>
+<li>A: with no real effect, some studies dip below 0.05 at some look just by chance, and peeking catches them.</li>
+<li>B: one planned test keeps the false positive rate at 5%. Peeking 10 times nearly quadruples it, to 19%.</li>
+<li>C: the "winning" estimate (0.44) is more than twice the true effect (0.2), only because it was chosen for being the largest.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>chance of any false positive</td><td><span class="tex">1 - (1 - \alpha)^m</span></td></tr>
+<tr><td>expected false positives</td><td><span class="tex">m\alpha</span></td></tr>
+<tr><td>Bonferroni</td><td>reject if <span class="tex">p \le \alpha/m</span></td></tr>
+<tr><td>Holm</td><td><span class="tex">p_{(k)} \le \alpha/(m - k + 1)</span>, step down</td></tr>
+<tr><td>Benjamini-Hochberg</td><td>largest <span class="tex">k</span> with <span class="tex">p_{(k)} \le (k/m)q</span>, step up</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>Four tests give p = 0.001, 0.012, 0.030 and 0.040.</p>
+<p>How many are rejected by Bonferroni, Holm and BH at 0.05?</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li>Bonferroni (<span class="tex">p \le 0.0125</span>): 2.</li>
+<li>Holm: 0.001 ≤ 0.0125, 0.012 ≤ 0.0167, 0.030 &gt; 0.025 → stop: 2.</li>
+<li>BH: 0.040 ≤ <span class="tex">(4/4)(0.05)</span>, so all 4.</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 17 compares several group means in one test: ANOVA, and ANCOVA with a covariate.</p>
+</section>
+</template>
+<template data-k="the_multiple_testing_problem">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 10 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 16 - P-Value Pitfalls</p>
+</blockquote>
+<section data-u="the-big-picture-a-valid-p-value-can-still-mislea">
+<h2>The big picture: a valid p-value can still mislead</h2>
+<ul>
+<li>Lesson 10.6 built the p-value method for <strong>one</strong> planned test.</li>
+<li>This chapter is about what goes wrong when there are <strong>many</strong> chances to get a small p-value, and how to fix it.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Question</th><th>Tool</th><th>Lesson</th></tr></thead>
+<tbody>
+<tr><td>Why do many tests produce false "discoveries"?</td><td><span class="tex">1 - (1 - \alpha)^m</span></td><td>16.1 (this one)</td></tr>
+<tr><td>Which error rate should I control?</td><td>FWER vs FDR</td><td>16.2</td></tr>
+<tr><td>How do I keep the chance of <strong>any</strong> false claim ≤ 5%?</td><td>Bonferroni, Holm</td><td>16.3</td></tr>
+<tr><td>How do I keep the <strong>share</strong> of false claims low?</td><td>Benjamini–Hochberg</td><td>16.4</td></tr>
+<tr><td>What about hidden multiple testing?</td><td>selection, optional stopping, winner's curse</td><td>16.5</td></tr>
+</tbody></table></div>
+<div class="pt" data-u="the-big-picture-a-valid-p-value-can-still-mislea/p1">
+<p><strong>1. Every test is a lottery ticket for a false positive.</strong></p>
+<ul>
+<li>When <span class="tex">{\color{#0072B2}H_0}</span> is true, a valid test at <span class="tex">\alpha = 0.05</span> still rejects 5% of the time (a Type I error, Lesson 10.2).</li>
+<li>One test → 5% risk.</li>
+<li>Twenty tests → twenty tickets.</li>
+</ul>
+<p><strong>Why exactly 5%?</strong> The p-value is the tail area beyond the test statistic. It is 0.05 or less exactly when the statistic lies beyond the critical value. Under <span class="tex">{\color{#0072B2}H_0}</span> the area beyond the critical value is <span class="tex">\alpha = 0.05</span>, because that is how the critical value was chosen (Lesson 10.6). So <span class="tex">P(p \le 0.05) = 0.05</span>, and in the same way <span class="tex">P(p \le 0.01) = 0.01</span>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-a-valid-p-value-can-still-mislea/p2">
+<p><strong>2. The chance of at least one false positive.</strong></p>
+<ul>
+<li>If <span class="tex">m</span> tests are <strong>independent</strong> and all their nulls are true, each one is "not rejected" with probability <span class="tex">0.95</span>.</li>
+<li>All of them are not rejected with probability <span class="tex">0.95^m</span> (multiplication rule, Lesson 5.7).</li>
+</ul>
+<p>So:</p>
+<p><span class="tex d">P(\text{at least one false positive}) = 1 - (1 - \alpha)^m</span></p>
+<ul>
+<li>For <span class="tex">m = 20</span>: <span class="tex">1 - 0.95^{20} = 0.642</span>.</li>
+<li>That is nearly a two-in-three chance that something looks "significant" when nothing is going on.</li>
+</ul>
+<p>The "1 minus" is the complement rule (Lesson 5.3): either no test gives a false positive, or at least one does. These two chances add to 1.</p>
+</div>
+<div class="pt" data-u="the-big-picture-a-valid-p-value-can-still-mislea/p3">
+<p><strong>3. The expected number of false positives</strong></p>
+<ul>
+<li>The expected number is simply <span class="tex">m \times \alpha</span>, here <span class="tex">20 \times 0.05 = 1</span>.</li>
+<li>This works even if the tests are dependent, because averages add up regardless (Lesson 18.3).</li>
+</ul>
+<p><strong>Where the expected number comes from.</strong> Give each test a number: <span class="tex">X_i = 1</span> if test <span class="tex">i</span> is a false positive, and 0 if it is not. The number of false positives is their sum, so we want</p>
+<p><span class="tex d">E(X_1 + X_2 + \dots + X_m).</span></p>
+<p><em>Step 1. Find the average of one <span class="tex">X_i</span>.</em> It is 1 with chance <span class="tex">\alpha</span> and 0 with chance <span class="tex">1 - \alpha</span>:</p>
+<p><span class="tex d">E(X_i) = 1 \times \alpha + 0 \times (1 - \alpha) = \alpha.</span></p>
+<p><em>Step 2. Add the averages.</em> The average of a sum is the sum of the averages, related or not (Lesson 18.3):</p>
+<p><span class="tex d">\boxed{E(X_1 + \dots + X_m) = \alpha + \alpha + \dots + \alpha = m\,\alpha}</span></p>
+<p><strong>Why dependence changes one formula and not the other.</strong> Take the extreme case: 20 copies of the same test.</p>
+<ul>
+<li>They are all right or all wrong together. So <span class="tex">P(\text{at least one})</span> is only 0.05, not 0.642.</li>
+<li>The count is 20 with chance 0.05 and 0 with chance 0.95. Its average is <span class="tex">20 \times 0.05 = 1</span>, the same as before.</li>
+</ul>
+<p><img src="figures/multiple_testing_problem.png" alt="Left: twenty circles, one per null test, each with its p-value; one circle, test 10 with p = 0.028, is red, the others are light blue. Right: the curve 1 − 0.95^m rising with the number of tests, with points m = 1: 0.050, m = 5: 0.226, m = 10: 0.401, m = 20: 0.642 and m = 50: 0.923" loading="lazy"></p>
+<ul>
+<li>Left: one run of 20 tests in which every null is true. Test 10 still came out "significant" (p = 0.028), purely by chance.</li>
+<li>Right: the more tests, the more likely at least one false alarm. With 50 tests it is 92%.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-a-valid-p-value-can-still-mislea/p4">
+<p><strong>4. Three different numbers, don't mix them up.</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th><span class="tex">m = 20</span>, <span class="tex">\alpha = 0.05</span></th></tr></thead>
+<tbody>
+<tr><td>P(a <strong>given</strong> test is a false positive)</td><td>0.05</td></tr>
+<tr><td>P(<strong>at least one</strong> false positive)</td><td>0.642</td></tr>
+<tr><td><strong>Expected number</strong> of false positives</td><td>1</td></tr>
+</tbody></table></div>
+</div>
+<div class="pt" data-u="the-big-picture-a-valid-p-value-can-still-mislea/p5">
+<p><strong>5. Where many tests come from.</strong></p>
+<ul>
+<li>Several outcomes.</li>
+<li>Several subgroups (men, women, under 40...).</li>
+<li>Several time points.</li>
+<li>All pairs of groups (Lesson 17.3).</li>
+<li>Several ways to analyse the data.</li>
+</ul>
+<p>The <strong>family</strong> of tests is everything that could have produced the claim, not only what ended up in the report.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Calculate the chance of at least one false positive and the expected number of false positives among <span class="tex">m</span> tests.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">P(\text{at least one false positive}) = 1 - (1 - \alpha)^m \quad \text{(independent tests, all nulls true)}</span></p>
+<p><span class="tex d">E(\text{number of false positives}) = m\,\alpha \quad \text{(any dependence, all nulls true)}</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>A sensor team tests 20 independent settings.</p>
+<ul>
+<li>None of them truly changes accuracy.</li>
+<li>Each test uses <span class="tex">\alpha = 0.05</span>.</li>
+</ul>
+<p><strong>Step 1: no false positives at all.</strong>
+<span class="tex d">P(\text{none}) = 0.95^{20} = 0.3585</span></p>
+<p>Without a power key you can square again and again: <span class="tex">0.95^2 = 0.9025</span>, <span class="tex">0.95^4 = 0.8145</span>, <span class="tex">0.95^8 = 0.6634</span>, <span class="tex">0.95^{16} = 0.4401</span>. Then <span class="tex">0.95^{20} = 0.95^{16} \times 0.95^4 = 0.4401 \times 0.8145 = 0.3585</span>.</p>
+<p><strong>Step 2: at least one.</strong>
+<span class="tex d">P(\text{at least one}) = 1 - 0.3585 = 0.6415</span></p>
+<p><strong>Step 3: expected number.</strong>
+<span class="tex d">E = 20 \times 0.05 = 1</span></p>
+<p><strong>Interpretation:</strong></p>
+<ul>
+<li>If the team reports "setting 10 significantly improves accuracy (p = 0.028)" without mentioning the other 19 tests, the claim is misleading.</li>
+<li>With 20 tries, a p-value below 0.05 is the <strong>usual</strong> result, not a surprise.</li>
+</ul>
+<p><strong>When tests are dependent</strong> (e.g. all compared with the same control group):</p>
+<ul>
+<li><span class="tex">1 - 0.95^m</span> is no longer exact;</li>
+<li>but <span class="tex">m\alpha</span> still gives the expected count;</li>
+<li>and the risk still grows with <span class="tex">m</span>.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=1-0.95^20</code> → 0.6415 · <code>=20*0.05</code> → 1</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<ul>
+<li>What is the chance of at least one false positive in 10 independent true-null tests at 0.05?</li>
+<li>What is the expected number?</li>
+</ul>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><span class="tex">1 - 0.95^{10} = 1 - 0.5987 = 0.4013</span></li>
+<li>Expected number <span class="tex">= 10 \times 0.05 = 0.5</span></li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Each true-null test has a 5% false positive risk. Many tests multiply the opportunities.</li>
+<li><span class="tex">P(\text{at least one}) = 1 - (1 - \alpha)^m</span> for independent tests: 0.401 for 10 tests, 0.642 for 20.</li>
+<li>The expected number of false positives is <span class="tex">m\alpha</span>, whether or not the tests are independent.</li>
+<li>The family of tests includes every analysis that could have produced the claim.</li>
+</ul>
+</section>
+</template>
+<template data-k="fwer_and_fdr">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 10 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 16 - P-Value Pitfalls</p>
+</blockquote>
+<section data-u="the-big-picture-what-exactly-do-we-want-to-keep">
+<h2>The big picture: what exactly do we want to keep small?</h2>
+
+<div class="pt" data-u="the-big-picture-what-exactly-do-we-want-to-keep/p1">
+<p><strong>1. Name the counts.</strong> In a family of <span class="tex">m</span> tests, after the decisions are made:</p>
+<ul>
+<li><span class="tex">R</span> = number of rejections (all <strong>discoveries</strong>)</li>
+<li><span class="tex">V</span> = number of <strong>false</strong> discoveries (rejections where <span class="tex">{\color{#0072B2}H_0}</span> was actually true)</li>
+</ul>
+<p>Every test ends in one of four boxes. Here is study 9 of the example below, if we say it had 100 tests of which 80 have a true null:</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right"><span class="tex">{\color{#0072B2}H_0}</span> true</th><th class="right"><span class="tex">{\color{#0072B2}H_0}</span> false</th><th class="right">Total</th></tr></thead>
+<tbody>
+<tr><td>Rejected</td><td class="right"><span class="tex">V = 2</span></td><td class="right">7</td><td class="right"><span class="tex">R = 9</span></td></tr>
+<tr><td>Not rejected</td><td class="right">78</td><td class="right">13</td><td class="right">91</td></tr>
+<tr><td>Total</td><td class="right">80</td><td class="right">20</td><td class="right">100</td></tr>
+</tbody></table></div>
+<p>In real data we see only the last column.</p>
+<p>We never see <span class="tex">V</span> in real data, because we don't know which nulls are true.</p>
+<p>But we can choose a procedure that keeps it under control <strong>on average over repeated studies</strong>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-what-exactly-do-we-want-to-keep/p2">
+<p><strong>2. Family-wise error rate (FWER).</strong></p>
+<p><span class="tex d">\text{FWER} = P(V \ge 1)</span></p>
+<p>the chance of making <strong>one or more</strong> false discoveries.</p>
+<ul>
+<li>Controlling FWER at 0.05 means that in at most 5% of studies does even one false claim get through.</li>
+<li>Use it when a single false claim is costly: confirming a drug, a safety claim, a short list of planned comparisons.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-what-exactly-do-we-want-to-keep/p3">
+<p><strong>3. False discovery rate (FDR).</strong></p>
+<p><span class="tex d">\text{FDR} = E\!\left(\frac{V}{\max(R, 1)}\right)</span></p>
+<p>the <strong>average fraction</strong> of discoveries that are false.</p>
+<p><span class="tex">E(\ )</span> means the average over many repeated studies (Lesson 5.9). <span class="tex">V/R</span> is the false share of one study: 2 false out of 9 discoveries gives <span class="tex">2/9 = 0.222</span>.</p>
+<ul>
+<li>(<span class="tex">\max(R, 1)</span> just avoids dividing by 0. A study with no discoveries counts as fraction 0.)</li>
+<li>Controlling FDR at 0.05 means that, on average, about 5% of the discoveries are false leads.</li>
+<li>Use it for <strong>screening</strong>: thousands of genes, hundreds of product features, where you'll check the hits again later.</li>
+</ul>
+<p><img src="figures/fwer_vs_fdr.png" alt="Ten rows, one per repeated study, each made of green squares for true discoveries and red squares for false ones; three rows contain a red square. For each row V/R is shown: 1/8 = 0.125, 1/9 = 0.111 and 2/9 = 0.222, and 0 for the rest. Bottom: FWER = 3/10 = 0.30 and FDR = average of the V/R values = 0.046. Right: boxes defining FWER = P(V ≥ 1) and FDR = E(V/max(R, 1))" loading="lazy"></p>
+<p>The same 10 studies scored two ways:</p>
+<ul>
+<li>3 of the 10 studies contain a false discovery, so the FWER is 0.30.</li>
+<li>But false discoveries are only a small part of each list, so the FDR is just 0.046.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-what-exactly-do-we-want-to-keep/p4">
+<p><strong>4. The two can be very different.</strong></p>
+<ul>
+<li>In the figure, a method with FDR ≈ 0.05 still lets at least one false claim through in 30% of studies.</li>
+<li>FDR control makes more discoveries in exchange for accepting a few false ones.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-what-exactly-do-we-want-to-keep/p5">
+<p><strong>5. When all nulls are true, they're equal.</strong></p>
+<ul>
+<li>Then every discovery is false.</li>
+<li><span class="tex">V/R</span> is 1 whenever there is a discovery and 0 otherwise, so <span class="tex">\text{FDR} = P(V \ge 1) = \text{FWER}</span>.</li>
+<li>The difference appears only when some effects are real.</li>
+</ul>
+<p>For example, 20 independent tests at 0.05 with all nulls true give <span class="tex">\text{FWER} = \text{FDR} = 1 - 0.95^{20} = 0.642</span> (Lesson 16.1).</p>
+<p><strong>The FDR is never larger than the FWER.</strong> Write <span class="tex">Q = V/\max(R, 1)</span> for the false share of one study. Give each study a mark: <span class="tex">I = 1</span> if <span class="tex">V \ge 1</span>, and <span class="tex">I = 0</span> if <span class="tex">V = 0</span>. We compare</p>
+<p><span class="tex d">\text{FDR} = E(Q) \qquad \text{with} \qquad \text{FWER} = P(V \ge 1) = E(I).</span></p>
+<p><em>Step 1. Look at a study without a false discovery.</em> Then <span class="tex">V = 0</span>, so</p>
+<p><span class="tex d">Q = 0 = I.</span></p>
+<p><em>Step 2. Look at a study with a false discovery.</em> The false ones are part of all discoveries, so <span class="tex">V \le R</span> and</p>
+<p><span class="tex d">Q = \frac{V}{R} \le 1 = I.</span></p>
+<p><em>Step 3. Take the average over all studies.</em> In every study <span class="tex">Q \le I</span>, so the same holds for the averages:</p>
+<p><span class="tex d">\boxed{\text{FDR} = E(Q) \le E(I) = \text{FWER}}</span></p>
+<p>So a method that keeps the FWER under 0.05 also keeps the FDR under 0.05. The reverse is not true.</p>
+</div>
+<div class="pt" data-u="the-big-picture-what-exactly-do-we-want-to-keep/p6">
+<p><strong>6. FDR is about the long run, not one list.</strong></p>
+<ul>
+<li>"FDR = 0.05" does <strong>not</strong> guarantee that at most 5% of <strong>this</strong> list is false.</li>
+<li>It doesn't give each discovery a 95% chance of being real.</li>
+</ul>
+<p>The table in the example shows it: the average false share is 0.046, but in study 9 it is 0.222.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Define FWER and FDR, compute them from a set of studies, and choose which one to control.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\text{FWER} = P(V \ge 1), \qquad \text{FDR} = E\!\left(\frac{V}{\max(R, 1)}\right)</span></p>
+<div class="wide"><table>
+<thead><tr><th>Situation</th><th>Control</th><th>Typical method</th></tr></thead>
+<tbody>
+<tr><td>few planned, confirmatory claims; one false claim is costly</td><td>FWER</td><td>Bonferroni, Holm (16.3)</td></tr>
+<tr><td>many exploratory tests; hits will be checked again</td><td>FDR</td><td>Benjamini–Hochberg (16.4)</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<ul>
+<li>A screening study is repeated 10 times.</li>
+<li>Each time it reports a list of discoveries.</li>
+<li>Because this is a teaching example, we know which are true:</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th class="right">Study</th><th class="right">Discoveries <span class="tex">R</span></th><th class="right">False <span class="tex">V</span></th><th>Any false?</th><th class="right"><span class="tex">V/R</span></th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">8</td><td class="right">0</td><td>no</td><td class="right">0</td></tr>
+<tr><td class="right">2</td><td class="right">8</td><td class="right">1</td><td><strong>yes</strong></td><td class="right">0.125</td></tr>
+<tr><td class="right">3</td><td class="right">9</td><td class="right">0</td><td>no</td><td class="right">0</td></tr>
+<tr><td class="right">4</td><td class="right">6</td><td class="right">0</td><td>no</td><td class="right">0</td></tr>
+<tr><td class="right">5</td><td class="right">9</td><td class="right">1</td><td><strong>yes</strong></td><td class="right">0.111</td></tr>
+<tr><td class="right">6</td><td class="right">7</td><td class="right">0</td><td>no</td><td class="right">0</td></tr>
+<tr><td class="right">7</td><td class="right">9</td><td class="right">0</td><td>no</td><td class="right">0</td></tr>
+<tr><td class="right">8</td><td class="right">8</td><td class="right">0</td><td>no</td><td class="right">0</td></tr>
+<tr><td class="right">9</td><td class="right">9</td><td class="right">2</td><td><strong>yes</strong></td><td class="right">0.222</td></tr>
+<tr><td class="right">10</td><td class="right">8</td><td class="right">0</td><td>no</td><td class="right">0</td></tr>
+</tbody></table></div>
+<p><strong>FWER estimate:</strong> 3 of 10 studies had at least one false discovery.
+<span class="tex d">\widehat{\text{FWER}} = \frac{3}{10} = 0.30</span></p>
+<p><strong>FDR estimate:</strong> average of the <span class="tex">V/R</span> column.
+<span class="tex d">\widehat{\text{FDR}} = \frac{0.125 + 0.111 + 0.222}{10} = \frac{0.458}{10} = 0.046</span></p>
+<ul>
+<li>This procedure controls FDR at about 5% but not FWER.</li>
+<li>If even one false claim would be a disaster, it is the wrong tool.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>With <span class="tex">V</span> in column B and <span class="tex">R</span> in column C: FWER <code>=COUNTIF(B2:B11,"&gt;0")/10</code>, FDR <code>=AVERAGE(D2:D11)</code> where <code>D2 = B2/MAX(C2,1)</code>.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>A Benjamini–Hochberg procedure at <span class="tex">q = 0.05</span> produces 20 discoveries.</p>
+<p>Does that guarantee at most one of them is false?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>No.</li>
+<li>FDR control is a promise about the <strong>average</strong> false fraction over many repeated studies, under the procedure's conditions.</li>
+<li>A particular list of 20 could contain 0, 1, 3 or more false discoveries.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">V</span> = false discoveries, <span class="tex">R</span> = all discoveries.</li>
+<li>FWER = <span class="tex">P(V \ge 1)</span>: the chance of any false claim. Strict, for confirmatory work.</li>
+<li>FDR = average of <span class="tex">V/R</span>: the expected share of false claims. Lenient, for screening.</li>
+<li>With all nulls true, FDR = FWER. With real effects present, FDR can be far below FWER.</li>
+<li>Neither tells you which particular discoveries are false.</li>
+</ul>
+</section>
+</template>
+<template data-k="bonferroni_and_holm_corrections">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 10 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 16 - P-Value Pitfalls</p>
+</blockquote>
+<section data-u="the-big-picture-share-the-5-among-the-tests">
+<h2>The big picture: share the 5% among the tests</h2>
+
+<div class="pt" data-u="the-big-picture-share-the-5-among-the-tests/p1">
+<p><strong>1. Bonferroni: split α equally.</strong> To keep the chance of <strong>any</strong> false positive (FWER) at most <span class="tex">\alpha</span>, test each of the <span class="tex">m</span> hypotheses at level <span class="tex">\alpha/m</span>:</p>
+<p><span class="tex d">\text{reject } H_i \text{ if } p_i \le \frac{\alpha}{m}</span></p>
+<p><strong>Why it works.</strong></p>
+<ul>
+<li>The chance that at least one of several events happens is never more than the sum of their chances (the "union bound").</li>
+<li>With <span class="tex">m</span> true nulls each tested at <span class="tex">\alpha/m</span>: <span class="tex">P(V \ge 1) \le m \times \alpha/m = \alpha</span>.</li>
+<li>This holds whatever the dependence between the tests.</li>
+</ul>
+<p><strong>The union bound, step by step.</strong> Let <span class="tex">A_i</span> be the event "test <span class="tex">i</span> is a false positive". We want a limit for</p>
+<p><span class="tex d">P(V \ge 1) = P(A_1 \text{ or } A_2 \text{ or } \dots \text{ or } A_m).</span></p>
+<p><em>Step 1. Take two events.</em> The addition rule (Lesson 5.7) subtracts the overlap. An overlap cannot be negative, so leaving it out can only make the result bigger:</p>
+<p><span class="tex d">P(A_1 \text{ or } A_2) = P(A_1) + P(A_2) - P(A_1 \text{ and } A_2) \le P(A_1) + P(A_2).</span></p>
+<p><em>Step 2. Add the other events one by one.</em> The same argument works each time:</p>
+<p><span class="tex d">P(V \ge 1) \le P(A_1) + P(A_2) + \dots + P(A_m).</span></p>
+<p><em>Step 3. Put in the level of each test.</em> Each true null is rejected with chance <span class="tex">\alpha/m</span>:</p>
+<p><span class="tex d">\boxed{P(V \ge 1) \le m \times \frac{\alpha}{m} = \alpha}</span></p>
+<ul>
+<li>If only <span class="tex">m_0</span> of the <span class="tex">m</span> nulls are true, the sum has only <span class="tex">m_0</span> terms. It is <span class="tex">m_0\alpha/m</span>, which is even smaller.</li>
+<li>Check with 5 independent tests at <span class="tex">0.05/5 = 0.01</span>: <span class="tex">1 - 0.99^5 = 0.049</span>, just under 0.05.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-share-the-5-among-the-tests/p2">
+<p><strong>2. Adjusted p-values say the same thing.</strong></p>
+<p>Instead of shrinking the cutoff, inflate the p-values and compare with the usual <span class="tex">\alpha</span>:</p>
+<p><span class="tex d">p_i^\text{Bonf} = \min(1,\; m\,p_i), \quad \text{reject if } p_i^\text{Bonf} \le \alpha</span></p>
+<p>Multiply both sides of <span class="tex">p_i \le \alpha/m</span> by <span class="tex">m</span> and you get <span class="tex">m\,p_i \le \alpha</span>. The <span class="tex">\min(1, \dots)</span> is there because a probability cannot be larger than 1: with <span class="tex">m = 5</span> and <span class="tex">p = 0.4</span>, <span class="tex">mp = 2</span> is written as 1.</p>
+<p>"<span class="tex">p \le \alpha/m</span>" and "<span class="tex">mp \le \alpha</span>" are the same rule, written two ways.</p>
+</div>
+<div class="pt" data-u="the-big-picture-share-the-5-among-the-tests/p3">
+<p><strong>3. Holm: a smarter step-down.</strong></p>
+<ul>
+<li>Bonferroni treats all tests as if all <span class="tex">m</span> were still "in play".</li>
+<li>Holm uses the fact that once a hypothesis is rejected, fewer remain:</li>
+</ul>
+<ol>
+<li>Sort the p-values: <span class="tex">p_{(1)} \le p_{(2)} \le \dots \le p_{(m)}</span>.</li>
+<li>Compare <span class="tex">p_{(1)}</span> with <span class="tex">\alpha/m</span>, <span class="tex">p_{(2)}</span> with <span class="tex">\alpha/(m - 1)</span>, <span class="tex">p_{(3)}</span> with <span class="tex">\alpha/(m - 2)</span>, ... and the last one with <span class="tex">\alpha/1</span>.</li>
+<li>Reject one by one while the comparison succeeds. <strong>Stop at the first failure.</strong> We fail to reject that hypothesis and all larger ones.</li>
+</ol>
+<ul>
+<li>Holm also controls FWER under any dependence.</li>
+<li>It always rejects <strong>at least as many</strong> hypotheses as Bonferroni.</li>
+<li>There's no reason to prefer plain Bonferroni except simplicity.</li>
+</ul>
+<p><strong>Why Holm still controls the FWER.</strong> Let <span class="tex">m_0</span> be the number of true nulls. Look at the first true null that Holm rejects, and say it is number <span class="tex">k</span> in the sorted list. Its p-value passed</p>
+<p><span class="tex d">p_{(k)} \le \frac{\alpha}{m - k + 1}.</span></p>
+<p><em>Step 1. Count what came before it.</em> All <span class="tex">k - 1</span> earlier rejections were false nulls, and there are only <span class="tex">m - m_0</span> of those:</p>
+<p><span class="tex d">k - 1 \le m - m_0 \quad\Rightarrow\quad m - k + 1 \ge m_0.</span></p>
+<p><em>Step 2. Use it in the threshold.</em> A bigger number under the fraction line makes a smaller fraction:</p>
+<p><span class="tex d">p_{(k)} \le \frac{\alpha}{m - k + 1} \le \frac{\alpha}{m_0}.</span></p>
+<p><em>Step 3. Use the union bound.</em> So a false positive can happen only if one of the <span class="tex">m_0</span> true nulls has a p-value of at most <span class="tex">\alpha/m_0</span>:</p>
+<p><span class="tex d">\boxed{P(V \ge 1) \le m_0 \times \frac{\alpha}{m_0} = \alpha}</span></p>
+<p><strong>Why Holm rejects at least as many.</strong> Holm's thresholds <span class="tex">\alpha/m,\ \alpha/(m - 1),\ \dots,\ \alpha</span> are all at least <span class="tex">\alpha/m</span>. So a p-value that passes Bonferroni also passes Holm, and all smaller ones pass too.</p>
+<p><img src="figures/bonferroni_vs_holm.png" alt="Left: five sorted p-values (0.001, 0.012, 0.021, 0.040, 0.200) on a log scale with Bonferroni&#x27;s flat threshold 0.01 and Holm&#x27;s rising staircase 0.01, 0.0125, 0.0167, 0.025, 0.05; the first two points are green (rejected by Holm) and an arrow marks the stop at 0.021 &gt; 0.0167. Right: bars of raw, Bonferroni and Holm adjusted p-values for each test with a dashed line at 0.05; Bonferroni rejects only the first test, Holm the first two" loading="lazy"></p>
+<ul>
+<li>Left: Bonferroni's cutoff stays at 0.01 for every test. Holm's cutoff rises step by step, so 0.012 passes (≤ 0.0125). Holm stops at 0.021, which is above 0.0167.</li>
+<li>Right: the same decisions as adjusted p-values. A test is rejected if its bar is at or below the 0.05 line.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-share-the-5-among-the-tests/p4">
+<p><strong>4. Holm's adjusted p-values</strong></p>
+<p>Holm's adjusted p-values need a running maximum, so the adjusted values never go down as the raw p-values go up:</p>
+<p><span class="tex d">p_{(k)}^\text{Holm} = \min\!\Big(1,\; \max_{j \le k}\, (m - j + 1)\,p_{(j)}\Big)</span></p>
+<p><strong>Where the formula comes from.</strong></p>
+<ul>
+<li>Move the threshold to the other side: <span class="tex">p_{(j)} \le \alpha/(m - j + 1)</span> is the same as <span class="tex">(m - j + 1)\,p_{(j)} \le \alpha</span>. So the factors are <span class="tex">m, m - 1, \dots, 1</span>.</li>
+<li>Number <span class="tex">k</span> is rejected only if it passes <strong>and</strong> all earlier ones pass. So all the values for <span class="tex">j = 1, 2, \dots, k</span> must be at most <span class="tex">\alpha</span>.</li>
+<li>All of them are at most <span class="tex">\alpha</span> exactly when the <strong>largest</strong> of them is. That is the <span class="tex">\max_{j \le k}</span>.</li>
+</ul>
+<p>Then put them back in the original test order.</p>
+<p>For example, tests A, B, C have <span class="tex">p = 0.030, 0.004, 0.020</span>. Sorted, that is B, C, A with adjusted values 0.012, 0.040, 0.040 (see "Your turn"). So A gets 0.040, B gets 0.012 and C gets 0.040.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Apply the Bonferroni and Holm procedures, by thresholds and by adjusted p-values.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Method</th><th>Compare</th><th>Adjusted p-value</th></tr></thead>
+<tbody>
+<tr><td>Bonferroni</td><td>every <span class="tex">p_i</span> with <span class="tex">\alpha/m</span></td><td><span class="tex">\min(1, m\,p_i)</span></td></tr>
+<tr><td>Holm</td><td><span class="tex">p_{(k)}</span> with <span class="tex">\alpha/(m - k + 1)</span>; stop at first failure</td><td><span class="tex">\min\big(1, \max_{j \le k}(m - j + 1)p_{(j)}\big)</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<ul>
+<li>Five planned comparisons give p-values 0.001, 0.012, 0.021, 0.040 and 0.200.</li>
+<li>Use <span class="tex">\alpha = 0.05</span>, so <span class="tex">m = 5</span>.</li>
+</ul>
+<p><strong>Bonferroni:</strong></p>
+<ul>
+<li>Cutoff <span class="tex">0.05/5 = 0.01</span>.</li>
+<li>Only <span class="tex">0.001 \le 0.01</span>.</li>
+<li><strong>1 rejection.</strong></li>
+</ul>
+<p><strong>Holm (thresholds):</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">k</span></th><th class="right"><span class="tex">p_{(k)}</span></th><th class="right">Threshold <span class="tex">\alpha/(m - k + 1)</span></th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">0.001</td><td class="right"><span class="tex">0.05/5 = 0.0100</span></td><td><span class="tex">0.001 \le 0.0100</span> → reject</td></tr>
+<tr><td class="right">2</td><td class="right">0.012</td><td class="right"><span class="tex">0.05/4 = 0.0125</span></td><td><span class="tex">0.012 \le 0.0125</span> → reject</td></tr>
+<tr><td class="right">3</td><td class="right">0.021</td><td class="right"><span class="tex">0.05/3 = 0.0167</span></td><td><span class="tex">0.021 &gt; 0.0167</span> → <strong>stop</strong></td></tr>
+<tr><td class="right">4</td><td class="right">0.040</td><td class="right"><span class="tex">0.05/2 = 0.0250</span></td><td>fail to reject (already stopped)</td></tr>
+<tr><td class="right">5</td><td class="right">0.200</td><td class="right"><span class="tex">0.05/1 = 0.0500</span></td><td>fail to reject</td></tr>
+</tbody></table></div>
+<p><strong>2 rejections.</strong></p>
+<p>Note that 0.040 ≤ 0.05 doesn't matter, because Holm already stopped at <span class="tex">k = 3</span>.</p>
+<p><strong>Adjusted p-values:</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right">Raw <span class="tex">p</span></th><th class="right">Bonferroni <span class="tex">5p</span></th><th class="right">Holm: <span class="tex">(m - k + 1)p</span></th><th class="right">Holm after running max</th></tr></thead>
+<tbody>
+<tr><td class="right">0.001</td><td class="right">0.005</td><td class="right"><span class="tex">5(0.001) = 0.005</span></td><td class="right"><strong>0.005</strong></td></tr>
+<tr><td class="right">0.012</td><td class="right">0.060</td><td class="right"><span class="tex">4(0.012) = 0.048</span></td><td class="right"><strong>0.048</strong></td></tr>
+<tr><td class="right">0.021</td><td class="right">0.105</td><td class="right"><span class="tex">3(0.021) = 0.063</span></td><td class="right">0.063</td></tr>
+<tr><td class="right">0.040</td><td class="right">0.200</td><td class="right"><span class="tex">2(0.040) = 0.080</span></td><td class="right">0.080</td></tr>
+<tr><td class="right">0.200</td><td class="right">1.000</td><td class="right"><span class="tex">1(0.200) = 0.200</span></td><td class="right">0.200</td></tr>
+</tbody></table></div>
+<ul>
+<li>Values ≤ 0.05 are rejected.</li>
+<li>The same answers: Bonferroni 1, Holm 2.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>With p-values sorted ascending in <code>B2:B6</code>: Bonferroni <code>=MIN(1,5*B2)</code>. Holm, raw: <code>C2 = (5-ROW()+2)*B2</code>, then running max: <code>D2 = MIN(1, MAX($C$2:C2))</code>.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<ol>
+<li>For raw p-values 0.004, 0.020 and 0.030, find the Holm-adjusted values and the rejections at 0.05.</li>
+<li>Is "multiply each p by <span class="tex">m</span>" more powerful than "compare each p with <span class="tex">\alpha/m</span>"?</li>
+</ol>
+<p><strong>Answers:</strong></p>
+<p><strong>1.</strong></p>
+<ul>
+<li>Multiply the sorted values by 3, 2, 1: 0.012, 0.040, 0.030.</li>
+<li>Running max: <strong>0.012, 0.040, 0.040</strong>.</li>
+<li>All three ≤ 0.05, so all three are rejected.</li>
+</ul>
+<p>(Forgetting the running max gives the wrong value, 0.030, for the last one.)</p>
+<p>The same in full, with <span class="tex">m = 3</span>:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">k</span></th><th class="right"><span class="tex">p_{(k)}</span></th><th class="right"><span class="tex">(m - k + 1)\,p_{(k)}</span></th><th class="right">Largest so far</th><th>Threshold check</th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">0.004</td><td class="right"><span class="tex">3(0.004) = 0.012</span></td><td class="right">0.012</td><td><span class="tex">0.004 \le 0.05/3 = 0.0167</span> ✓</td></tr>
+<tr><td class="right">2</td><td class="right">0.020</td><td class="right"><span class="tex">2(0.020) = 0.040</span></td><td class="right">0.040</td><td><span class="tex">0.020 \le 0.05/2 = 0.025</span> ✓</td></tr>
+<tr><td class="right">3</td><td class="right">0.030</td><td class="right"><span class="tex">1(0.030) = 0.030</span></td><td class="right">0.040</td><td><span class="tex">0.030 \le 0.05/1 = 0.05</span> ✓</td></tr>
+</tbody></table></div>
+<p><strong>2.</strong></p>
+<ul>
+<li>No.</li>
+<li>They are the same rule written two ways.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Bonferroni: reject if <span class="tex">p \le \alpha/m</span> (or <span class="tex">mp \le \alpha</span>). It controls FWER under any dependence.</li>
+<li>Holm: sort, compare <span class="tex">p_{(k)}</span> with <span class="tex">\alpha/(m - k + 1)</span>, stop at the first failure. It also controls FWER, and always rejects at least as many as Bonferroni.</li>
+<li>Holm adjusted p-values need a running maximum.</li>
+<li>Both are conservative with many correlated tests. That's the price of controlling the chance of <strong>any</strong> false claim.</li>
+</ul>
+</section>
+</template>
+<template data-k="benjamini_hochberg_false_discovery_rate">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 10 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 16 - P-Value Pitfalls</p>
+</blockquote>
+<section data-u="the-big-picture-accept-a-few-false-leads-to-find">
+<h2>The big picture: accept a few false leads to find many more real ones</h2>
+
+<div class="pt" data-u="the-big-picture-accept-a-few-false-leads-to-find/p1">
+<p><strong>1. A rising line instead of a flat cutoff.</strong> Benjamini–Hochberg (BH) compares the <span class="tex">k</span>-th smallest p-value with a threshold that grows with <span class="tex">k</span>:</p>
+<p><span class="tex d">p_{(k)} \le \frac{k}{m}\,q</span></p>
+<p>where <span class="tex">q</span> is the FDR you're willing to accept (e.g. 0.05).</p>
+<ul>
+<li>The smallest p-value must beat <span class="tex">q/m</span> (the Bonferroni cutoff).</li>
+<li>The largest only needs to beat <span class="tex">q</span> itself.</li>
+</ul>
+<p><strong>Where the rising line comes from.</strong> Suppose we reject every test with a p-value of at most <span class="tex">t</span>. We want to know what share of these discoveries is false:</p>
+<p><span class="tex d">\text{false share} = \frac{\text{number of false discoveries}}{\text{number of discoveries}}.</span></p>
+<p><em>Step 1. Estimate the top.</em> A true null has <span class="tex">p \le t</span> with chance <span class="tex">t</span> (Lesson 16.1). There are at most <span class="tex">m</span> true nulls, so on average at most</p>
+<p><span class="tex d">m \times t \text{ false discoveries}.</span></p>
+<p><em>Step 2. Count the bottom.</em> Put the cutoff at the <span class="tex">k</span>-th smallest p-value, <span class="tex">t = p_{(k)}</span>. Then exactly <span class="tex">k</span> tests are rejected:</p>
+<p><span class="tex d">\text{false share} \approx \frac{m\,p_{(k)}}{k}.</span></p>
+<p><em>Step 3. Ask that it is at most <span class="tex">q</span>.</em> Then multiply by <span class="tex">k</span> and divide by <span class="tex">m</span>:</p>
+<p><span class="tex d">\frac{m\,p_{(k)}}{k} \le q \quad\Rightarrow\quad \boxed{p_{(k)} \le \frac{k}{m}\,q}</span></p>
+<ul>
+<li>This is the idea, not a full proof. The proof that the average over repeated studies really stays under <span class="tex">q</span> is beyond this course.</li>
+<li>In words: the more discoveries you make, the more false ones you can have among them and still keep the same share.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-accept-a-few-false-leads-to-find/p2">
+<p><strong>2. Step-UP: look for the LARGEST <span class="tex">k</span> under the line.</strong></p>
+<ul>
+<li>Find the <strong>largest</strong> <span class="tex">k</span> for which <span class="tex">p_{(k)} \le (k/m)q</span>.</li>
+<li>Then reject the <span class="tex">k</span> smallest p-values, <strong>even if some of them were above their own threshold</strong>.</li>
+<li>This is the opposite of Holm, which steps <em>down</em> and stops at the first failure.</li>
+</ul>
+<p><strong>A case where the step-up matters.</strong> Take the p-values 0.020, 0.030, 0.045 with <span class="tex">m = 3</span> and <span class="tex">q = 0.05</span>. The rule is</p>
+<p><span class="tex d">p_{(k)} \le \frac{k}{3}(0.05).</span></p>
+<p><em>Step 1. Find the thresholds.</em></p>
+<p><span class="tex d">\tfrac13(0.05) = 0.0167, \qquad \tfrac23(0.05) = 0.0333, \qquad \tfrac33(0.05) = 0.0500.</span></p>
+<p><em>Step 2. Compare each p-value with its own threshold.</em></p>
+<p><span class="tex d">0.020 &gt; 0.0167 \ (\text{no}), \qquad 0.030 \le 0.0333 \ (\text{yes}), \qquad 0.045 \le 0.0500 \ (\text{yes}).</span></p>
+<p><em>Step 3. Take the largest <span class="tex">k</span> that passes.</em> It is <span class="tex">k = 3</span>, so</p>
+<p><span class="tex d">\boxed{\text{reject all three, also } p = 0.020}</span></p>
+<p>It would be strange to accept 0.030 as a discovery and refuse the smaller 0.020. Holm, with the same first threshold 0.0167, stops at once and rejects none.</p>
+</div>
+<div class="pt" data-u="the-big-picture-accept-a-few-false-leads-to-find/p3">
+<p><strong>3. What it guarantees.</strong></p>
+<ul>
+<li><p>BH keeps the false discovery rate (Lesson 16.2) at or below <span class="tex">q</span> when the tests are independent, or positively dependent in certain ways.</p></li>
+<li><p>Under arbitrary dependence, a more conservative variant (Benjamini–Yekutieli) is needed.</p></li>
+<li><p>"Positively dependent" means roughly that the statistics tend to be high together, for example when all treatments are compared with one control group.</p></li>
+<li><p>Benjamini–Yekutieli uses the same steps, but with <span class="tex">q</span> divided by <span class="tex">c = 1 + \tfrac12 + \tfrac13 + \dots + \tfrac1m</span>. For <span class="tex">m = 5</span>, <span class="tex">c = 2.283</span>, so the line is <span class="tex">\tfrac{k}{5} \times \tfrac{0.05}{2.283} = 0.0044\,k</span>. In the example below only <span class="tex">0.001 \le 0.0044</span> passes, so it rejects 1 instead of 4.</p></li>
+</ul>
+<p><img src="figures/benjamini_hochberg.png" alt="Left: the five sorted example p-values on a log scale against the BH line 0.01, 0.02, 0.03, 0.04, 0.05 and the flat Bonferroni line at 0.01; the first four points are blue and on or under the BH line, and an arrow marks k = 4 as the largest k under the line. Right: a simulation of 3,000 studies with 80 true nulls and 20 real effects; estimated FWER is 0.041 for Bonferroni, 0.044 for Holm and 0.410 for BH, while estimated FDR is 0.006, 0.006 and 0.040; Bonferroni and Holm make 6.4 and 6.5 discoveries per study, BH 12.8" loading="lazy"></p>
+<ul>
+<li>Left: four p-values are at or below the BH line, so BH rejects 4. Holm rejected 2 and Bonferroni 1.</li>
+<li>Right: over 3,000 simulated screening studies, BH keeps its false discovery rate at 0.040 (just under <span class="tex">q = 0.05</span>) and finds about twice as many effects. In exchange, 41% of its studies contain at least one false discovery.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-accept-a-few-false-leads-to-find/p4">
+<p><strong>4. The simulation in numbers</strong> (each study: 100 tests, 80 with no effect, 20 with a real effect; 3,000 studies):</p>
+<div class="wide"><table>
+<thead><tr><th>Method</th><th class="right">FWER</th><th class="right">FDR</th><th class="right">Discoveries per study</th></tr></thead>
+<tbody>
+<tr><td>Bonferroni</td><td class="right">0.041</td><td class="right">0.006</td><td class="right">6.4</td></tr>
+<tr><td>Holm</td><td class="right">0.044</td><td class="right">0.006</td><td class="right">6.5</td></tr>
+<tr><td>BH (<span class="tex">q = 0.05</span>)</td><td class="right">0.410</td><td class="right">0.040</td><td class="right">12.8</td></tr>
+</tbody></table></div>
+<p>Each method does exactly what it promises.</p>
+<ul>
+<li>Bonferroni and Holm keep FWER under 0.05.</li>
+<li>BH keeps FDR under 0.05.</li>
+<li>BH isn't "better", it controls a different error rate.</li>
+</ul>
+<p>Why 0.040 and not 0.05? In step 1 above we counted all <span class="tex">m</span> tests as true nulls. Here only 80 of 100 are, so the false share is about <span class="tex">\tfrac{80}{100} \times 0.05 = 0.040</span>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-accept-a-few-false-leads-to-find/p5">
+<p><strong>5. BH adjusted p-values</strong></p>
+<p>BH adjusted p-values use a running minimum from the top:</p>
+<p><span class="tex d">p_{(k)}^\text{BH} = \min\!\Big(1,\; \min_{j \ge k}\, \frac{m}{j}\,p_{(j)}\Big)</span></p>
+<p><strong>Where the formula comes from.</strong></p>
+<ul>
+<li>Move <span class="tex">k/m</span> to the other side: <span class="tex">p_{(j)} \le (j/m)\,q</span> is the same as <span class="tex">\frac{m}{j}\,p_{(j)} \le q</span>.</li>
+<li>Number <span class="tex">k</span> is rejected if <strong>any</strong> <span class="tex">j \ge k</span> passes, because we reject everything up to the largest one that passes.</li>
+<li>At least one of the values is at most <span class="tex">q</span> exactly when the <strong>smallest</strong> of them is. That is the <span class="tex">\min_{j \ge k}</span>.</li>
+<li>For the case 0.020, 0.030, 0.045 the values <span class="tex">\frac{m}{j}p_{(j)}</span> are 0.060, 0.045, 0.045. The running minimum from the end gives 0.045, 0.045, 0.045. All are at most 0.05, so all three are rejected, as before.</li>
+</ul>
+<p>Reject when the adjusted value is ≤ <span class="tex">q</span>.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Apply the Benjamini–Hochberg procedure and compare its results with Bonferroni and Holm.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\text{Find the largest } k \text{ with } p_{(k)} \le \frac{k}{m}q; \text{ reject } H_{(1)}, \dots, H_{(k)}</span></p>
+<p><span class="tex d">p_{(k)}^\text{BH} = \min\!\Big(1, \min_{j \ge k} \tfrac{m}{j}p_{(j)}\Big)</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<ul>
+<li>Same five p-values as Lesson 16.3: 0.001, 0.012, 0.021, 0.040, 0.200.</li>
+<li><span class="tex">m = 5</span>, <span class="tex">q = 0.05</span>.</li>
+</ul>
+<p><strong>Step 1: BH thresholds <span class="tex">(k/5)(0.05)</span>.</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">k</span></th><th class="right"><span class="tex">p_{(k)}</span></th><th class="right">Threshold <span class="tex">k \times 0.01</span></th><th><span class="tex">p_{(k)} \le</span> threshold?</th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">0.001</td><td class="right">0.01</td><td>yes</td></tr>
+<tr><td class="right">2</td><td class="right">0.012</td><td class="right">0.02</td><td>yes</td></tr>
+<tr><td class="right">3</td><td class="right">0.021</td><td class="right">0.03</td><td>yes</td></tr>
+<tr><td class="right">4</td><td class="right">0.040</td><td class="right">0.04</td><td>yes (equal)</td></tr>
+<tr><td class="right">5</td><td class="right">0.200</td><td class="right">0.05</td><td>no</td></tr>
+</tbody></table></div>
+<p><strong>Step 2: largest <span class="tex">k</span> that passes.</strong></p>
+<ul>
+<li><span class="tex">k = 4</span></li>
+<li><strong>Reject the four smallest.</strong></li>
+</ul>
+<p><strong>Step 3: adjusted p-values.</strong></p>
+<p>Compute <span class="tex">(m/k)\,p_{(k)}</span>, then take the running minimum from the bottom up:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">p_{(k)}</span></th><th class="right"><span class="tex">(5/k)\,p_{(k)}</span></th><th class="right">Running min from bottom</th><th>Reject at 0.05?</th></tr></thead>
+<tbody>
+<tr><td class="right">0.001</td><td class="right"><span class="tex">5(0.001) = 0.005</span></td><td class="right">0.005</td><td>yes</td></tr>
+<tr><td class="right">0.012</td><td class="right"><span class="tex">2.5(0.012) = 0.030</span></td><td class="right">0.030</td><td>yes</td></tr>
+<tr><td class="right">0.021</td><td class="right"><span class="tex">1.667(0.021) = 0.035</span></td><td class="right">0.035</td><td>yes</td></tr>
+<tr><td class="right">0.040</td><td class="right"><span class="tex">1.25(0.040) = 0.050</span></td><td class="right">0.050</td><td>yes</td></tr>
+<tr><td class="right">0.200</td><td class="right"><span class="tex">1(0.200) = 0.200</span></td><td class="right">0.200</td><td>no</td></tr>
+</tbody></table></div>
+<p><strong>Comparison:</strong></p>
+<ul>
+<li>Bonferroni rejects 1, Holm 2, BH 4.</li>
+<li>BH's extra discoveries come from controlling a different, more lenient error rate.</li>
+<li>Use BH only when an average of about 5% false leads is acceptable.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>Sorted p-values in <code>B2:B6</code>, rank <span class="tex">k</span> in <code>A2:A6</code>: raw <code>C2 = MIN(1, 5/A2*B2)</code>. Running min from the bottom: <code>D6 = C6</code>, then <code>D5 = MIN(C5, D6)</code> and fill upwards.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>Apply BH at <span class="tex">q = 0.10</span> to the p-values 0.008, 0.030, 0.045, 0.300 (<span class="tex">m = 4</span>).</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>Thresholds <span class="tex">(k/4)(0.10)</span> = 0.025, 0.050, 0.075, 0.100.</li>
+<li>The checks:
+<ul>
+<li><span class="tex">0.008 \le 0.025</span> ✓</li>
+<li><span class="tex">0.030 \le 0.050</span> ✓</li>
+<li><span class="tex">0.045 \le 0.075</span> ✓</li>
+<li><span class="tex">0.300 &gt; 0.100</span> ✗</li>
+</ul></li>
+<li>The largest passing <span class="tex">k</span> is 3, so reject the three smallest.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>BH compares <span class="tex">p_{(k)}</span> with the rising line <span class="tex">(k/m)q</span>.</li>
+<li>It steps <strong>up</strong>: find the largest <span class="tex">k</span> under the line and reject the <span class="tex">k</span> smallest p-values.</li>
+<li>It controls FDR (the average share of false discoveries), not FWER.</li>
+<li>It usually finds many more effects than Bonferroni or Holm, but often includes at least one false discovery.</li>
+<li>It is valid for independent or positively dependent tests. Use Benjamini–Yekutieli for arbitrary dependence.</li>
+</ul>
+</section>
+</template>
+<template data-k="selection_optional_stopping_and_the_winners_curse">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 10 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 16 - P-Value Pitfalls</p>
+</blockquote>
+<section data-u="the-big-picture-multiple-testing-you-can-t-see-i">
+<h2>The big picture: multiple testing you can't see in the report</h2>
+<ul>
+<li>Lessons 16.1–16.4 dealt with tests you <strong>know</strong> you ran.</li>
+<li>Often the multiple testing is hidden in how the analysis was chosen.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-multiple-testing-you-can-t-see-i/p1">
+<p><strong>1. Selection: many paths, one reported.</strong></p>
+<ul>
+<li>Trying several outcomes, transformations, subgroups, covariates, exclusion rules or time windows, and then reporting only the best-looking one, is multiple testing even if only <strong>one</strong> p-value is printed.</li>
+<li>Looking at 20 plots and then formally testing the most striking one is the same thing: the data chose the test.</li>
+</ul>
+<p><strong>What to do:</strong></p>
+<ul>
+<li>Write down the main analysis <strong>before</strong> seeing the data (pre-registration).</li>
+<li>Report every analysis you tried, and label exploratory results as exploratory.</li>
+<li>Confirm a surprising finding on <strong>new data</strong>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-multiple-testing-you-can-t-see-i/p2">
+<p><strong>2. Optional stopping: peeking until <span class="tex">p &lt; 0.05</span>.</strong></p>
+<ul>
+<li>Collect 20 observations and test.</li>
+<li>Not significant? Add 20 more and test again... and stop as soon as <span class="tex">p \le 0.05</span>.</li>
+<li>Each individual test is valid, but the <strong>procedure</strong> gives you up to 10 chances to cross the line.</li>
+</ul>
+<p><strong>Two looks, worked out.</strong> Test after 20 and after 40 observations with SD 1. With <span class="tex">S_n</span> for the sum of the first <span class="tex">n</span> observations, the two test statistics are</p>
+<p><span class="tex d">z_{20} = \frac{S_{20}}{\sqrt{20}}, \qquad z_{40} = \frac{S_{40}}{\sqrt{40}}.</span></p>
+<p><em>Step 1. Find how much they share.</em> <span class="tex">S_{40}</span> is <span class="tex">S_{20}</span> plus 20 new, independent observations. The new part adds no covariance, so only the variance of <span class="tex">S_{20}</span> is left:</p>
+<p><span class="tex d">\text{Cov}(S_{20}, S_{40}) = \text{Var}(S_{20}) = 20.</span></p>
+<p><em>Step 2. Turn it into a correlation.</em> Divide by both SDs, <span class="tex">\sqrt{20}</span> and <span class="tex">\sqrt{40}</span>:</p>
+<p><span class="tex d">\rho = \frac{20}{\sqrt{20}\sqrt{40}} = \sqrt{\frac{20}{40}} = 0.707.</span></p>
+<p><em>Step 3. Find the chance that at least one passes 1.96.</em> For two normal variables with this correlation the computer gives</p>
+<p><span class="tex d">\boxed{P(\text{at least one look significant}) = 0.083}</span></p>
+<ul>
+<li>If the looks were independent it would be <span class="tex">1 - 0.95^2 = 0.0975</span>. If they were copies it would be 0.05. The truth lies between.</li>
+<li>So one extra look already lifts the 5% to 8%.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-multiple-testing-you-can-t-see-i/p3">
+<p><strong>3. Winner's curse: the biggest estimate is too big.</strong></p>
+<ul>
+<li>Among many noisy estimates of similar effects, the largest one is likely to be one where the noise happened to push it <strong>up</strong>.</li>
+<li>Selecting it by size (or by significance) then <strong>overstates</strong> the effect.</li>
+<li>This is worst when power is low (Chapter 15).</li>
+<li>Adjusting the p-value doesn't fix this bias in the estimate.</li>
+</ul>
+<p><strong>How big is the winner, typically?</strong> Twenty studies estimate the same true effect 0.2, each with SE 0.15. Write each estimate as <span class="tex">0.2 + 0.15\,Z</span>. The winner has the largest <span class="tex">Z</span>, and we look for the value <span class="tex">w</span> that it passes half of the time:</p>
+<p><span class="tex d">P(\text{all 20 values of } Z \text{ are below } w) = 0.5.</span></p>
+<p><em>Step 1. Use independence.</em> One <span class="tex">Z</span> is below <span class="tex">w</span> with chance <span class="tex">\Phi(w)</span>. All 20 are below it with chance</p>
+<p><span class="tex d">\Phi(w)^{20} = 0.5.</span></p>
+<p><em>Step 2. Take the 20th root.</em></p>
+<p><span class="tex d">\Phi(w) = 0.5^{1/20} = 0.966.</span></p>
+<p><em>Step 3. Read the z-table backwards.</em> The point with area 0.966 to its left is</p>
+<p><span class="tex d">w = 1.82.</span></p>
+<p><em>Step 4. Go back to the estimate.</em></p>
+<p><span class="tex d">\boxed{0.2 + 0.15(1.82) = 0.47}</span></p>
+<p>So a winner more than twice as large as the truth is what we should expect. The figure below shows one with 0.44.</p>
+<p><strong>Selecting by significance does the same.</strong> With SE 0.15, an estimate is significant only above <span class="tex">1.96 \times 0.15 = 0.294</span>. The truth is 0.2. So every significant positive estimate is at least 47% too big.</p>
+<p><img src="figures/optional_stopping_and_winners_curse.png" alt="Three panels. A: p-value paths over 10 looks (every 20 observations) for null studies; red paths cross below p = 0.05 and stop with a star, light-blue paths never cross. B: false positive rate 5.1% for one planned test at n = 200 versus 19.3% for 10 looks with stopping at the first p ≤ 0.05, from 20,000 simulated studies. C: 20 noisy estimates of the same true effect 0.2 with 95% intervals; the largest, the &quot;winner&quot;, is 0.44, more than double the truth" loading="lazy"></p>
+<ul>
+<li>A: with no real effect, some studies dip below 0.05 at some look just by chance, and peeking catches them.</li>
+<li>B: one planned test keeps the false positive rate at 5%. Peeking 10 times nearly quadruples it, to 19%.</li>
+<li>C: the "winning" estimate (0.44) is more than twice the true effect (0.2), only because it was chosen for being the largest.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-multiple-testing-you-can-t-see-i/p4">
+<p><strong>4. How to look at data more than once, correctly.</strong></p>
+<ul>
+<li>Interim looks are not forbidden.</li>
+<li>A <strong>group-sequential design</strong> fixes the number of looks in advance and uses stricter cutoffs at each look, so that the overall false positive rate stays at 5%.</li>
+<li>The rule must be planned before the data arrive, and then followed.</li>
+</ul>
+<p><strong>An example of stricter cutoffs.</strong> A Pocock design uses the same stricter cutoff at every look:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Planned looks</th><th class="right">Cutoff for <span class="tex">\lvert z\rvert</span></th><th class="right">Same as <span class="tex">p \le</span></th><th class="right">Overall false positive rate</th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">1.960</td><td class="right">0.050</td><td class="right">5%</td></tr>
+<tr><td class="right">2</td><td class="right">2.178</td><td class="right">0.029</td><td class="right">5%</td></tr>
+<tr><td class="right">10</td><td class="right">2.555</td><td class="right">0.011</td><td class="right">5%</td></tr>
+</tbody></table></div>
+<p>The cutoffs come from a computer search: raise the cutoff until the chance that any look passes it is 5%.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Recognise hidden multiple testing (selection and optional stopping) and the winner's curse, and know the remedies.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p>There's no new formula.</p>
+<p>The key idea is that <strong>the false positive rate belongs to the whole procedure</strong>, not to the final test:</p>
+<p><span class="tex d">P(\text{false positive}) = P(\text{the procedure ever declares } p \le \alpha \mid {\color{#0072B2}H_0})</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p><strong>Optional stopping simulation.</strong></p>
+<p>20,000 studies with <strong>no</strong> real effect (true mean 0, SD 1). Two plans:</p>
+<div class="wide"><table>
+<thead><tr><th>Plan</th><th>What happens</th><th class="right">False positive rate</th></tr></thead>
+<tbody>
+<tr><td>A: fixed</td><td>collect 200 observations, test once</td><td class="right">5.1%</td></tr>
+<tr><td>B: peek</td><td>test after 20, 40, 60, ..., 200; stop at the first <span class="tex">p \le 0.05</span></td><td class="right">19.3%</td></tr>
+</tbody></table></div>
+<p><strong>Step 1.</strong> Under plan A, the false positive rate matches <span class="tex">\alpha = 0.05</span> (5.1% is within simulation error).</p>
+<p><strong>Step 2.</strong></p>
+<ul>
+<li>Under plan B, each look is a valid z-test, but there are 10 looks.</li>
+<li>19.3% of null studies cross the line at some look.</li>
+</ul>
+<p><strong>Step 3.</strong></p>
+<ul>
+<li>If the 10 looks were independent, the rate would be <span class="tex">1 - 0.95^{10} = 40\%</span>.</li>
+<li>It's "only" 19% because successive looks share most of their data.</li>
+<li>Dependence reduces the inflation but doesn't remove it.</li>
+</ul>
+<p><strong>Conclusion:</strong></p>
+<ul>
+<li>A result from plan B reported as "p = 0.04" is far weaker evidence than it sounds.</li>
+<li>Its real false positive rate is almost 4 times the advertised 5%.</li>
+</ul>
+<p><strong>Winner's curse.</strong></p>
+<ul>
+<li>Twenty studies each estimate the same true effect, 0.2, with SE 0.15.</li>
+<li>The estimates scatter from about 0.0 to 0.44.</li>
+<li>A news story about "the study that found the biggest effect" reports 0.44, more than double the truth.</li>
+<li>The average of all 20 is close to 0.2.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>Simulate one peeking study: 200 rows of <code>=NORM.S.INV(RAND())</code>. At each look <span class="tex">n</span>, <code>z = SUM(first n)/SQRT(n)</code> and <code>p = 2*(1-NORM.S.DIST(ABS(z),TRUE))</code>. Press F9 many times and count how often any look gives <span class="tex">p \le 0.05</span>.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>An analyst checks 50 scatter plots, picks the one with the clearest pattern, and reports a single p-value of 0.01 for it.</p>
+<p>Is this a single test?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>No.</li>
+<li>The visual inspection used the same data to choose among 50 possibilities, so the selection acts like 50 tests.</li>
+<li>The p-value of 0.01 doesn't account for it.</li>
+<li>The finding needs confirmation on new data, or an analysis that accounts for the whole search.</li>
+</ul>
+<p>How often does this happen with no real pattern at all? For 50 independent plots, the chance that at least one gives <span class="tex">p \le 0.01</span> is <span class="tex">1 - 0.99^{50} = 1 - 0.605 = 0.395</span>. So about 4 in 10 such searches find a "pattern with p = 0.01".</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Choosing the analysis after seeing the data is hidden multiple testing, even if only one p-value is reported.</li>
+<li>Peeking and stopping at the first <span class="tex">p \le 0.05</span> inflates false positives: 19% instead of 5% with 10 looks.</li>
+<li>Pre-plan the analysis, report everything you tried, and confirm surprising findings on new data.</li>
+<li>Interim looks are fine with a planned group-sequential design that uses stricter cutoffs.</li>
+<li>Winner's curse: the largest or most significant estimate tends to overstate the true effect.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing","play":true,"short":[{"k":"s/p_value_pitfalls","no":"0.16","t":"P-Value Pitfalls and Multiple Testing","f":"0-16-p_value_pitfalls","s":[{"i":"the-one-idea","t":"The one idea","h":"b4ff2e9e"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. The multiple testing problem","h":"6fbcbafd"},{"i":"the-fundamental-concepts/p2","t":"2. FWER and FDR","h":"abbd42a8"},{"i":"the-fundamental-concepts/p3","t":"3. Bonferroni and Holm","h":"8a75cefc"},{"i":"the-fundamental-concepts/p4","t":"4. Benjamini-Hochberg","h":"2e541d5b"},{"i":"the-fundamental-concepts/p5","t":"5. Selection, optional stopping and the winner's curse","h":"7cfaf267"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"f0fdf08e"},{"i":"quick-check","t":"Quick check","h":"5acdc01b"},{"i":"where-it-leads","t":"Where it leads","h":"47f4aca2"}]}],"detailed":[{"k":"the_multiple_testing_problem","no":"16.1","t":"The Multiple Testing Problem","f":"16-1-the_multiple_testing_problem","s":[{"i":"the-big-picture-a-valid-p-value-can-still-mislea","t":"The big picture: a valid p-value can still mislead","p":[{"i":"the-big-picture-a-valid-p-value-can-still-mislea/p1","t":"1. Every test is a lottery ticket for a false positive","h":"667c6e42"},{"i":"the-big-picture-a-valid-p-value-can-still-mislea/p2","t":"2. The chance of at least one false positive","h":"3f18c3d9"},{"i":"the-big-picture-a-valid-p-value-can-still-mislea/p3","t":"3. The expected number of false positives","h":"9c70c8dc"},{"i":"the-big-picture-a-valid-p-value-can-still-mislea/p4","t":"4. Three different numbers, don't mix them up","h":"c5b56b14"},{"i":"the-big-picture-a-valid-p-value-can-still-mislea/p5","t":"5. Where many tests come from","h":"dc2b7759"}]},{"i":"goal","t":"Goal","h":"a04c15ed"},{"i":"formulas","t":"Formulas","h":"1d613b42"},{"i":"example","t":"Example","h":"038a67c7"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"b4892d85"},{"i":"your-turn","t":"Your turn","h":"6868f3c8"},{"i":"key-takeaways","t":"Key takeaways","h":"1ba3ed8e"}]},{"k":"fwer_and_fdr","no":"16.2","t":"FWER and FDR: Two Ways to Count Mistakes","f":"16-2-fwer_and_fdr","s":[{"i":"the-big-picture-what-exactly-do-we-want-to-keep","t":"The big picture: what exactly do we want to keep small?","p":[{"i":"the-big-picture-what-exactly-do-we-want-to-keep/p1","t":"1. Name the counts","h":"99746004"},{"i":"the-big-picture-what-exactly-do-we-want-to-keep/p2","t":"2. Family-wise error rate (FWER)","h":"88c33b58"},{"i":"the-big-picture-what-exactly-do-we-want-to-keep/p3","t":"3. False discovery rate (FDR)","h":"e5e0b8ed"},{"i":"the-big-picture-what-exactly-do-we-want-to-keep/p4","t":"4. The two can be very different","h":"e6642b38"},{"i":"the-big-picture-what-exactly-do-we-want-to-keep/p5","t":"5. When all nulls are true, they're equal","h":"ef6e2898"},{"i":"the-big-picture-what-exactly-do-we-want-to-keep/p6","t":"6. FDR is about the long run, not one list","h":"9bdab9ab"}]},{"i":"goal","t":"Goal","h":"96ebf981"},{"i":"formulas","t":"Formulas","h":"dc844c82"},{"i":"example","t":"Example","h":"e2741fbb"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"f0beff00"},{"i":"your-turn","t":"Your turn","h":"d17bd808"},{"i":"key-takeaways","t":"Key takeaways","h":"5419daab"}]},{"k":"bonferroni_and_holm_corrections","no":"16.3","t":"Bonferroni and Holm Corrections","f":"16-3-bonferroni_and_holm_corrections","s":[{"i":"the-big-picture-share-the-5-among-the-tests","t":"The big picture: share the 5% among the tests","p":[{"i":"the-big-picture-share-the-5-among-the-tests/p1","t":"1. Bonferroni: split α equally","h":"a8fbe125"},{"i":"the-big-picture-share-the-5-among-the-tests/p2","t":"2. Adjusted p-values say the same thing","h":"4662b57f"},{"i":"the-big-picture-share-the-5-among-the-tests/p3","t":"3. Holm: a smarter step-down","h":"fdabccfd"},{"i":"the-big-picture-share-the-5-among-the-tests/p4","t":"4. Holm's adjusted p-values","h":"6f4b59e4"}]},{"i":"goal","t":"Goal","h":"a8df50bf"},{"i":"formulas","t":"Formulas","h":"7033feab"},{"i":"example","t":"Example","h":"b18494be"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"088628e9"},{"i":"your-turn","t":"Your turn","h":"a0ac8661"},{"i":"key-takeaways","t":"Key takeaways","h":"03ec91ba"}]},{"k":"benjamini_hochberg_false_discovery_rate","no":"16.4","t":"The Benjamini–Hochberg Procedure (FDR)","f":"16-4-benjamini_hochberg_false_discovery_rate","s":[{"i":"the-big-picture-accept-a-few-false-leads-to-find","t":"The big picture: accept a few false leads to find many more real ones","p":[{"i":"the-big-picture-accept-a-few-false-leads-to-find/p1","t":"1. A rising line instead of a flat cutoff","h":"73f67dbc"},{"i":"the-big-picture-accept-a-few-false-leads-to-find/p2","t":"2. Step-UP: look for the LARGEST <span class=\"tex\">k<\/span> under the line","h":"16353fa3"},{"i":"the-big-picture-accept-a-few-false-leads-to-find/p3","t":"3. What it guarantees","h":"47b3a4b6"},{"i":"the-big-picture-accept-a-few-false-leads-to-find/p4","t":"4. The simulation in numbers","h":"85975ef4"},{"i":"the-big-picture-accept-a-few-false-leads-to-find/p5","t":"5. BH adjusted p-values","h":"3636f1e1"}]},{"i":"goal","t":"Goal","h":"fb4e2e04"},{"i":"formulas","t":"Formulas","h":"79258cfc"},{"i":"example","t":"Example","h":"0e579709"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"e25aa187"},{"i":"your-turn","t":"Your turn","h":"187defab"},{"i":"key-takeaways","t":"Key takeaways","h":"f1cf771a"}]},{"k":"selection_optional_stopping_and_the_winners_curse","no":"16.5","t":"Selection, Optional Stopping, and the Winner's Curse","f":"16-5-selection_optional_stopping_and_the_winners_curse","s":[{"i":"the-big-picture-multiple-testing-you-can-t-see-i","t":"The big picture: multiple testing you can't see in the report","p":[{"i":"the-big-picture-multiple-testing-you-can-t-see-i/p1","t":"1. Selection: many paths, one reported","h":"af3f59c4"},{"i":"the-big-picture-multiple-testing-you-can-t-see-i/p2","t":"2. Optional stopping: peeking until <span class=\"tex\">p &lt; 0.05<\/span>","h":"5a88834e"},{"i":"the-big-picture-multiple-testing-you-can-t-see-i/p3","t":"3. Winner's curse: the biggest estimate is too big","h":"927dcd8e"},{"i":"the-big-picture-multiple-testing-you-can-t-see-i/p4","t":"4. How to look at data more than once, correctly","h":"9b7fe1f5"}]},{"i":"goal","t":"Goal","h":"f53ca7ad"},{"i":"formulas","t":"Formulas","h":"3d9324cb"},{"i":"example","t":"Example","h":"a36f34db"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"01c8214e"},{"i":"your-turn","t":"Your turn","h":"c45d4e21"},{"i":"key-takeaways","t":"Key takeaways","h":"11be9362"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

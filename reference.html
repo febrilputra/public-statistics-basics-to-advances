@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References and reading connections | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<main class="text">
+<h1 id="references-and-reading-connections">References and reading connections</h1>
+<p>This course uses the sources below for its learning sequence, statistical definitions, inference conventions, and software APIs. It has two primary sources:</p>
+<div class="wide"><table>
+<thead><tr><th>Part</th><th>Primary source</th><th>Section below</th></tr></thead>
+<tbody>
+<tr><td>Chapters 1–13 (basics)</td><td>The Organic Chemistry Tutor, <em>Statistics</em> video course</td><td><a href="#oct-the-organic-chemistry-tutor">OCT</a></td></tr>
+<tr><td>Chapters 14–18 (advanced) and the archived chapters in <code>old_chapters/</code></td><td>Josh Starmer, <em>The StatQuest Illustrated Guide to Statistics</em></td><td><a href="#sq-statquest">SQ</a></td></tr>
+</tbody></table></div>
+<p>All prose is written in my own words. In Chapters 1–13 the worked examples follow the examples solved in each video, with every calculation re-checked. In Chapters 14–18 the examples, made-up datasets, exercises and figure code were written for this repository. Videos, source books and their artwork are not part of the course distribution. StatQuest-related website references were consulted on 4 October 2026; software is pinned separately in <a href="requirements.txt">requirements.txt</a>.</p>
+<h2 id="oct-the-organic-chemistry-tutor">OCT: The Organic Chemistry Tutor</h2>
+<p>The Organic Chemistry Tutor. <em>Statistics</em> (video course). <a href="https://www.video-tutor.net/statistic.html">video-tutor.net/statistic.html</a>; videos hosted on YouTube.</p>
+<p>Chapters 1–13 are personal study notes on this course: one Markdown note per video (87 lessons), named <code>chapter-lesson-title.md</code>. The header of every note links to its original video and to the chapter page below. The notes explain the concepts, formulas and worked examples in my own words, re-check every calculation, and say so where a video contains a slip, giving the corrected value. Figures, the PDF exports of the lessons and <code>handwritten_note/</code> PDFs were made for these notes.</p>
+<p>The videos and the website belong to The Organic Chemistry Tutor. These notes are an independent study companion and are not affiliated with or endorsed by The Organic Chemistry Tutor. Watch the original videos for the full explanations.</p>
+<div class="wide"><table>
+<thead><tr><th>Repository chapter</th><th>Course chapter page</th><th class="right">Lessons</th></tr></thead>
+<tbody>
+<tr><td>01</td><td><a href="https://www.video-tutor.net/introduction-to-statistics.html">Introduction to Statistics</a></td><td class="right">5</td></tr>
+<tr><td>02</td><td><a href="https://www.video-tutor.net/graphs-and-tables.html">Graphs and Tables</a></td><td class="right">9</td></tr>
+<tr><td>03</td><td><a href="https://www.video-tutor.net/central-tendency-and-variation.html">Central Tendency and Variation</a></td><td class="right">19</td></tr>
+<tr><td>04</td><td><a href="https://www.video-tutor.net/measures-of-position.html">Measures of Position</a></td><td class="right">5</td></tr>
+<tr><td>05</td><td><a href="https://www.video-tutor.net/introduction-to-probability.html">Introduction to Probability</a></td><td class="right">11</td></tr>
+<tr><td>06</td><td><a href="https://www.video-tutor.net/discrete-probability-distributions.html">Discrete Probability Distributions</a></td><td class="right">5</td></tr>
+<tr><td>07</td><td><a href="https://www.video-tutor.net/continuous-probability-distributions.html">Continuous Probability Distributions</a></td><td class="right">4</td></tr>
+<tr><td>08</td><td><a href="https://www.video-tutor.net/normal-probability-distributions.html">Normal Probability Distributions</a></td><td class="right">5</td></tr>
+<tr><td>09</td><td><a href="https://www.video-tutor.net/confidence-intervals.html">Confidence Intervals</a></td><td class="right">6</td></tr>
+<tr><td>10</td><td><a href="https://www.video-tutor.net/hypothesis-testing-with-one-sample.html">Hypothesis Testing with One Sample</a></td><td class="right">7</td></tr>
+<tr><td>11</td><td><a href="https://www.video-tutor.net/hypothesis-testing-with-two-samples.html">Hypothesis Testing with Two Samples</a></td><td class="right">4</td></tr>
+<tr><td>12</td><td><a href="https://www.video-tutor.net/chi-square-distributions.html">Chi-Square Distributions</a></td><td class="right">3</td></tr>
+<tr><td>13</td><td><a href="https://www.video-tutor.net/linear-regression.html">Linear Regression and Correlation</a></td><td class="right">4</td></tr>
+</tbody></table></div>
+<h2 id="sq-statquest">SQ: StatQuest</h2>
+<p>Starmer, Josh. (2026). <em>The StatQuest Illustrated Guide to Statistics</em>. StatQuest. Primary reading: the locally supplied edition, including Chapters 1–11 and Appendices A–F. <a href="https://statquest.org/statquest-store/">Official author and purchase page</a>.</p>
+<p>Chapters 14–18 and the archived chapters follow this subject order, but use their own prose, examples, illustrations, and code. They are an independent learning companion and are not affiliated with or endorsed by StatQuest or Josh Starmer. The local reading PDFs are excluded from the distributed course.</p>
+<div class="wide"><table>
+<thead><tr><th>Repository chapter</th><th>Reading connection</th><th>Additional development in these notes</th></tr></thead>
+<tbody>
+<tr><td>archived 00</td><td>Front matter and Chapter 1</td><td>Estimands, measurement design, random sampling versus assignment</td></tr>
+<tr><td>archived 01</td><td>Fundamental statistical concepts</td><td>Unbiased-variance derivation, Monte Carlo comparison, finite populations</td></tr>
+<tr><td>archived 02</td><td>Histograms and probabilities</td><td>Unequal-width density bins, ECDF, unobserved-event uncertainty</td></tr>
+<tr><td>archived 03</td><td>Distributions and models</td><td>PMF/PDF/CDF distinctions, joint log-likelihood, discrete and continuous examples</td></tr>
+<tr><td>archived 04</td><td>Hypothesis testing and null hypotheses</td><td>Exact randomization under a sharp null and exchangeability</td></tr>
+<tr><td>archived 05</td><td>P-values</td><td>Exact discrete calibration, direction selection, confidence-interval coverage</td></tr>
+<tr><td>archived 06</td><td>Linear regression</td><td>Explicit assumptions, confidence versus prediction intervals, residual diagnostics</td></tr>
+<tr><td>14</td><td>Chapter 7: Multiple regression</td><td>Dummy variables, interactions, nested F-tests, overfitting, collinearity and VIF</td></tr>
+<tr><td>archived 08</td><td>t-tests</td><td>Welch and paired designs, intervals, pooled-regression equivalence</td></tr>
+<tr><td>15</td><td>Chapter 9: Power and power analysis</td><td>Effect size, exact t-test sample size, sensitivity, simulated power</td></tr>
+<tr><td>16</td><td>Chapter 10: P-value pitfalls</td><td>FWER versus FDR, Bonferroni, Holm and BH, optional stopping, winner's curse</td></tr>
+<tr><td>17</td><td>Chapter 11: ANOVA and ANCOVA</td><td>Effect sizes, Tukey and Holm comparisons, partial model comparisons, interactions and overlap</td></tr>
+<tr><td>18</td><td>Appendices A–F</td><td>Bayes' rule, covariance, CLT, derivatives, matrix notation, reproducible Python</td></tr>
+</tbody></table></div>
+<p>The reference sequence is a study aid, not a claim that every extension appears in the book. Where simplified intuitions require qualifications, the notes state the formal conditions directly—for example, likelihood products, the interpretation of p-values, and common-variance versus Welch tests.</p>
+<h2 id="definitions-estimation-and-linear-models">Definitions, estimation, and linear models</h2>
+<p>NIST/SEMATECH. <em>e-Handbook of Statistical Methods</em>. National Institute of Standards and Technology. Relevant sections:</p>
+<ul>
+<li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm">Measures of scale</a>: variance, standard deviation, and other measures of spread; archived Chapter 01.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm">Histogram</a>: distributional exploration; archived Chapter 02.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/apr/section4/apr412.htm">Maximum likelihood</a>: likelihood construction and estimation; archived Chapter 03.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">Confidence limits for the mean</a>: t-based intervals; archived Chapters 01, 05, and 08.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm">Linear least squares regression</a>: fitting and regression interpretation; archived Chapter 06, Chapters 14 and 18.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/pri/section2/pri245.htm">Assumptions for statistical tests</a>: distributional conditions and residual checks; Chapters 14–17.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm">Two-sample t-test</a>: pooled and unequal-variance formulas; archived Chapter 08.</li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda354.htm">One-way analysis of variance</a>: sums of squares, degrees of freedom, and the F-test; Chapter 17.</li>
+</ul>
+<h2 id="p-values-and-interpretation">P-values and interpretation</h2>
+<p>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA's statement on p-values: Context, process, and purpose. <em>The American Statistician, 70</em>(2), 129–133. <a href="https://doi.org/10.1080/00031305.2016.1154108">DOI: 10.1080/00031305.2016.1154108</a>. The American Statistical Association also provides an accessible <a href="https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf">statement and summary of its principles</a>.</p>
+<p>This informs archived Chapters 04 and 05 and Chapter 16: interpretation depends on the model and analysis process; statistical significance does not measure effect magnitude; conclusions should not rest on a threshold alone.</p>
+<h2 id="multiple-testing">Multiple testing</h2>
+<p>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics, 6</em>(2), 65–70. <a href="https://www.jstor.org/stable/4615733">Original publication</a>. Lesson 16.3 works through the ordered step-down adjustment.</p>
+<p>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society: Series B (Methodological), 57</em>(1), 289–300. <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">DOI: 10.1111/j.2517-6161.1995.tb02031.x</a>. Lessons 16.2 and 16.4 develop the false discovery rate and the independent-test BH procedure, with a simulation that records the realized false-discovery proportion in each family.</p>
+<p>The notes distinguish the independence setting of the original BH result from extensions requiring specific dependence conditions. Correlation alone is not a sufficient justification for applying an independence-based guarantee.</p>
+<h2 id="software-documentation">Software documentation</h2>
+<p>These are the primary documentation pages for the functions used in the figure scripts (<code>figures/make_figures.py</code> in Chapters 14–18) and in the archived notebooks. Stable documentation can evolve independently of the pinned environment.</p>
+<div class="wide"><table>
+<thead><tr><th>Package and documentation</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://numpy.org/doc/stable/reference/generated/numpy.histogram.html">NumPy histogram</a></td><td>Bin-edge conventions and density normalization</td></tr>
+<tr><td><a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html">NumPy least squares</a></td><td>Matrix fitting, rank, and coefficient checks</td></tr>
+<tr><td><a href="https://docs.scipy.org/doc/scipy/reference/stats.html">SciPy statistical functions</a></td><td>Distributions, densities, quantiles, and survival functions</td></tr>
+<tr><td><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html">SciPy binomtest</a></td><td>Exact two-sided binomial convention</td></tr>
+<tr><td><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html">SciPy permutation_test</a></td><td>Resampling nulls and conventions</td></tr>
+<tr><td><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html">SciPy ttest_ind</a></td><td>Welch and pooled independent-sample tests</td></tr>
+<tr><td><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html">SciPy ttest_rel</a></td><td>Paired comparisons</td></tr>
+<tr><td><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.nct.html">SciPy noncentral t</a></td><td>Power under a nonzero standardized effect</td></tr>
+<tr><td><a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.power.TTestIndPower.html">statsmodels TTestIndPower</a></td><td>Sample-size and power calculations</td></tr>
+<tr><td><a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html">statsmodels multipletests</a></td><td>Bonferroni, Holm, BH, and related adjustments</td></tr>
+<tr><td><a href="https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.compare_f_test.html">statsmodels compare_f_test</a></td><td>Nested regression comparisons</td></tr>
+<tr><td><a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.anova.anova_lm.html">statsmodels ANOVA</a></td><td>Linear-model ANOVA tables</td></tr>
+<tr><td><a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.multicomp.pairwise_tukeyhsd.html">statsmodels Tukey HSD</a></td><td>All-pairs simultaneous comparisons</td></tr>
+</tbody></table></div>
+<h2 id="source-handling-and-publication">Source handling and publication</h2>
+<p>U.S. Copyright Office. <a href="https://www.copyright.gov/help/faq/faq-fairuse.html">Fair-use and permission questions</a>. This is a general reference for the distinction between attribution and permission; it does not provide clearance for this repository or determine which country's law applies. See <a href="PUBLICATION.md">Publication notes</a> for the concrete source-handling decisions in this project.</p>
+</main>
+<script src="scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"text","up":""};
+</script>
+<script src="scripts/reader/reader.js"></script>
+</body>
+</html>

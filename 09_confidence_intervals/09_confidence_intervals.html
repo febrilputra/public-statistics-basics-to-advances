@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Confidence Intervals | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/confidence_intervals">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 9 - Confidence Intervals</a> (Lessons 9.1-9.6) · <strong>Previous:</strong> <a href="../08_normal_probability_distributions/08_normal_probability_distributions.html#0.8">Short course 8</a> · <strong>Next:</strong> <a href="../10_hypothesis_testing-1_sample/10_hypothesis_testing-1_sample.html#0.10">Short course 10</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>A sample estimate is never exact, so report it with a margin of error: estimate ± (critical value × standard error).</li>
+<li>Higher confidence widens the interval and bigger samples narrow it.</li>
+<li>The same formula, solved for <span class="tex">n</span>, tells you how large a sample you need.</li>
+</ul>
+<p><img src="figures/confidence_interval.png" alt="Normal curve with the 90 percent middle area and the matching interval, and 25 simulated 95 percent intervals" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Confidence intervals for a mean.</strong> With <span class="tex">\sigma</span> known:</p>
+<p><span class="tex d">\bar x \pm z\,\frac{\sigma}{\sqrt n}</span></p>
+<p>The margin of error is <span class="tex">E = z\sigma/\sqrt n</span>. <em>(Lesson 9.1)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Critical z-values.</strong></p>
+<p>Look up the left area <span class="tex">(1 + \text{CL})/2</span>:</p>
+<ul>
+<li>90% → 1.645</li>
+<li>95% → 1.96</li>
+<li>98% → 2.33</li>
+<li>99% → 2.575</li>
+</ul>
+<p><em>(Lesson 9.2)</em></p>
+<p><img src="figures/critical_z_values.png" alt="Four normal curves showing the middle area and critical z for 90, 95, 98 and 99 percent confidence" loading="lazy"></p>
+<ul>
+<li>The confidence level is the middle area, and each tail gets half of what is left.</li>
+<li>The left area up to +z is (1 + CL)/2, which is the number to look up in the z-table.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Student's t-distribution.</strong></p>
+<ul>
+<li>When <span class="tex">\sigma</span> is unknown, use <span class="tex">s</span> and <span class="tex">t</span> with <span class="tex">n - 1</span> degrees of freedom: <span class="tex">\bar x \pm t\,s/\sqrt n</span>.</li>
+<li>For small samples <span class="tex">t &gt; z</span>, giving a wider, more cautious interval.</li>
+</ul>
+<p><em>(Lesson 9.3)</em></p>
+<p><img src="figures/t_vs_normal.png" alt="t curves with 2 and 9 degrees of freedom compared with the normal curve, and the t critical values for 19 degrees of freedom" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Intervals for a proportion.</strong> <span class="tex">\hat p = x/n</span>, <span class="tex">\hat q = 1 - \hat p</span>:</p>
+<p><span class="tex d">\hat p \pm z\sqrt{\frac{\hat p\hat q}{n}}</span></p>
+<p>Check <span class="tex">n\hat p\hat q \ge 10</span> first. <em>(Lesson 9.4)</em></p>
+<p><img src="figures/proportion_interval_anatomy.png" alt="The laptop interval on a number line: p-hat = 0.73 in the middle, with E = 0.0308 reaching out to 0.6992 on the left and 0.7608 on the right" loading="lazy"></p>
+<p>The interval is built outward from the sample result.</p>
+<ul>
+<li>The dot is p̂ = 0.73, and each arm is one margin of error.</li>
+<li>So the two ends are p̂ − E = 0.6992 and p̂ + E = 0.7608.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. Sample size.</strong></p>
+<p>Solve <span class="tex">E = z \times \text{SE}</span> for <span class="tex">n</span>:</p>
+<ul>
+<li><span class="tex">n = z^2\sigma^2/E^2</span> for a mean;</li>
+<li><span class="tex">n = z^2\hat p\hat q/E^2</span> for a proportion (use <span class="tex">\hat p = 0.5</span> if unknown).</li>
+</ul>
+<p>Always round up.</p>
+<p><em>(Lesson 9.5)</em></p>
+<p><img src="figures/sample_size.png" alt="Curve of required sample size against margin of error, and the parabola p-hat times one minus p-hat" loading="lazy"></p>
+<ul>
+<li>Left: the required n grows fast as the margin of error shrinks, and Example 1's E = 5.367 corresponds to n = 30.</li>
+<li>Right: <span class="tex">\hat p(1 - \hat p)</span> is largest at <span class="tex">\hat p = 0.5</span>, so using 0.5 when nothing is known gives the safest (largest) sample size.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p6">
+<p><strong>6. Chebyshev's theorem.</strong></p>
+<ul>
+<li>For any distribution, at least <span class="tex">1 - 1/k^2</span> of the data lie within <span class="tex">k</span> SDs of the mean.</li>
+<li>Use it when the data are not known to be normal.</li>
+</ul>
+<p><em>(Lesson 9.6)</em></p>
+<p><img src="figures/chebyshev.png" alt="Chebyshev bound and normal coverage plotted against k, and the weight example intervals" loading="lazy"></p>
+<ul>
+<li>Left: Chebyshev's guaranteed minimum (orange) is always below the exact share for normal data (blue). For example, it guarantees 75% within 2 SDs, while a normal distribution has 95%.</li>
+<li>Right: the two intervals from the weight example.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>mean, <span class="tex">\sigma</span> known</td><td><span class="tex">\bar x \pm z\sigma/\sqrt n</span></td></tr>
+<tr><td>mean, <span class="tex">\sigma</span> unknown</td><td><span class="tex">\bar x \pm t_{n-1}s/\sqrt n</span></td></tr>
+<tr><td>proportion</td><td><span class="tex">\hat p \pm z\sqrt{\hat p\hat q/n}</span></td></tr>
+<tr><td>sample size (mean)</td><td><span class="tex">n = z^2\sigma^2/E^2</span></td></tr>
+<tr><td>sample size (proportion)</td><td><span class="tex">n = z^2\hat p\hat q/E^2</span></td></tr>
+<tr><td>Chebyshev</td><td>at least <span class="tex">1 - 1/k^2</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<ol>
+<li><span class="tex">\bar x = 50</span>, <span class="tex">\sigma = 10</span>, <span class="tex">n = 25</span>. Give the 95% confidence interval.</li>
+<li>How many people must be surveyed to estimate a proportion within ±3% at 95% confidence, with no prior estimate?</li>
+</ol>
+<p><strong>Answers:</strong></p>
+<p><strong>(1)</strong></p>
+<ul>
+<li><span class="tex">50 \pm 1.96 \times 2 = (46.08, 53.92)</span></li>
+</ul>
+<p><strong>(2)</strong></p>
+<ul>
+<li><span class="tex">1.96^2 \times 0.25/0.03^2 = 1067.1</span></li>
+<li>So 1068.</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 10 uses the same ingredients to test claims: hypothesis testing.</p>
+</section>
+</template>
+<template data-k="z_scores_confidence_intervals_and_margin_of_error">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=DT-fPG0Hff8">How To Find The Z Score, Confidence Interval, and Margin of Error for a Population Mean</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/confidence-intervals.html">9 - Confidence Intervals</a></p>
+</blockquote>
+<section data-u="confidence-interval-for-when-is-known">
+<h2>Confidence interval for <span class="tex">\mu</span> (when <span class="tex">\sigma</span> is known)</h2>
+<p><span class="tex d">\bar x - z\,\frac{\sigma}{\sqrt n} \;&lt;\; \mu \;&lt;\; \bar x + z\,\frac{\sigma}{\sqrt n} \qquad\text{or}\qquad \bar x \pm \text{EBM}</span></p>
+<p><strong>Margin of error</strong>, also called the <strong>error bound for the mean (EBM)</strong>:</p>
+<p><span class="tex d">\text{EBM} = z\,\frac{\sigma}{\sqrt n}</span></p>
+<p><strong>Where the interval comes from.</strong> The sample mean follows a normal curve with mean <span class="tex">\mu</span> and standard deviation <span class="tex">\sigma/\sqrt n</span> (Lesson 8.4). So its z-score is a standard normal value:</p>
+<p><span class="tex d">Z = \frac{\bar x - \mu}{\sigma/\sqrt n}.</span></p>
+<p><em>Step 1. Mark the middle area.</em> Choose <span class="tex">z</span> so that the area between <span class="tex">-z</span> and <span class="tex">+z</span> is the confidence level CL, for example 0.95. Then with probability CL</p>
+<p><span class="tex d">-z &lt; \frac{\bar x - \mu}{\sigma/\sqrt n} &lt; z.</span></p>
+<p><em>Step 2. Multiply all three parts by <span class="tex">\sigma/\sqrt n</span>.</em> It is positive, so the signs <span class="tex">&lt;</span> stay:</p>
+<p><span class="tex d">-z\,\frac{\sigma}{\sqrt n} &lt; \bar x - \mu &lt; z\,\frac{\sigma}{\sqrt n}.</span></p>
+<p><em>Step 3. Take <span class="tex">\bar x</span> away from all three parts.</em> This leaves <span class="tex">-\mu</span> alone in the middle:</p>
+<p><span class="tex d">-\bar x - z\,\frac{\sigma}{\sqrt n} &lt; -\mu &lt; -\bar x + z\,\frac{\sigma}{\sqrt n}.</span></p>
+<p><em>Step 4. Multiply by <span class="tex">-1</span>.</em> This turns every <span class="tex">&lt;</span> into <span class="tex">&gt;</span>:</p>
+<p><span class="tex d">\bar x + z\,\frac{\sigma}{\sqrt n} &gt; \mu &gt; \bar x - z\,\frac{\sigma}{\sqrt n}.</span></p>
+<p><em>Step 5. Write it from small to large.</em></p>
+<p><span class="tex d">\boxed{\bar x - z\,\frac{\sigma}{\sqrt n} &lt; \mu &lt; \bar x + z\,\frac{\sigma}{\sqrt n}}</span></p>
+<ul>
+<li>In words: if <span class="tex">\bar x</span> is less than one EBM away from <span class="tex">\mu</span>, then <span class="tex">\mu</span> is less than one EBM away from <span class="tex">\bar x</span>. We know <span class="tex">\bar x</span>, so we draw the interval around it.</li>
+<li>The random part is <span class="tex">\bar x</span>, not <span class="tex">\mu</span>. The true mean stays where it is, and the interval moves from sample to sample.</li>
+</ul>
+</section>
+<section data-u="finding-the-critical-z-value">
+<h2>Finding the critical z-value</h2>
+<p>The area to the <strong>left</strong> of the positive critical value <span class="tex">z</span> is</p>
+<p><span class="tex d">\text{left area} = \frac{\text{CL} + 1}{2}</span></p>
+<p>where CL is the confidence level as a decimal.</p>
+<ul>
+<li>The <strong>critical value</strong> is the z-score at the edge of the middle area.</li>
+<li>Why this formula: the area left of <span class="tex">+z</span> is the middle area CL plus the left tail. Both tails together are <span class="tex">1 - \text{CL}</span>, so one tail is half of that:</li>
+</ul>
+<p><span class="tex d">\text{CL} + \frac{1 - \text{CL}}{2} = \frac{2\,\text{CL} + 1 - \text{CL}}{2} = \frac{\text{CL} + 1}{2}.</span></p>
+<p>Look this area up in a z-table that gives <strong>left</strong> areas.</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Confidence level</th><th class="right">Left area</th><th class="right"><span class="tex">z</span></th></tr></thead>
+<tbody>
+<tr><td class="right">90%</td><td class="right">0.95</td><td class="right">1.645</td></tr>
+<tr><td class="right">95%</td><td class="right">0.975</td><td class="right">1.96</td></tr>
+</tbody></table></div>
+<p>For 90%:</p>
+<ul>
+<li>The table has 0.94950 at <span class="tex">z = 1.64</span> and 0.95053 at <span class="tex">z = 1.65</span>.</li>
+<li>0.95 is about halfway between them, so average: <span class="tex">z = 1.645</span>.</li>
+</ul>
+</section>
+<section data-u="example-1-physics-test-95-ci">
+<h2>Example 1 - physics test, 95% CI</h2>
+<p><span class="tex">\sigma = 5.4</span>, <span class="tex">n = 50</span>, <span class="tex">\bar x = 79</span></p>
+<ol>
+<li><span class="tex">z</span>: left area <span class="tex">= \dfrac{\text{CL} + 1}{2} = \dfrac{0.95 + 1}{2} = 0.975</span> → <span class="tex">z = 1.96</span></li>
+<li>Standard error: <span class="tex">\dfrac{\sigma}{\sqrt n} = \dfrac{5.4}{\sqrt{50}} \approx 0.76368</span></li>
+<li><strong>(b) Margin of error:</strong> <span class="tex">\text{EBM} = z\,\dfrac{\sigma}{\sqrt n} = 1.96 \times 0.76368 \approx 1.4968</span></li>
+<li><strong>(a) Interval:</strong> <span class="tex">\bar x \pm \text{EBM} = 79 \pm 1.4968</span></li>
+</ol>
+<p><span class="tex d">77.5032 &lt; \mu &lt; 80.4968</span></p>
+<p>We are 95% confident that the mean score of the whole class lies between about <strong>77.50 and 80.50</strong>.</p>
+</section>
+<section data-u="example-2-chemistry-test-90-ci">
+<h2>Example 2 - chemistry test, 90% CI</h2>
+<p><span class="tex">\sigma = 6.5</span>, <span class="tex">n = 100</span>, <span class="tex">\bar x = 82</span></p>
+<ol>
+<li><span class="tex">z</span>: left area <span class="tex">= \dfrac{\text{CL} + 1}{2} = \dfrac{0.90 + 1}{2} = 0.95</span> → <span class="tex">z = 1.645</span></li>
+<li><strong>(b) Margin of error:</strong> <span class="tex">\text{EBM} = z\,\dfrac{\sigma}{\sqrt n} = 1.645 \times \dfrac{6.5}{\sqrt{100}} = 1.645 \times 0.65 = 1.06925</span></li>
+<li><strong>(a) Interval:</strong> <span class="tex">\bar x \pm \text{EBM} = 82 \pm 1.06925</span></li>
+</ol>
+<p><span class="tex d">80.93075 &lt; \mu &lt; 83.06925</span></p>
+</section>
+<section data-u="confidence-interval-vs-confidence-level">
+<h2>Confidence interval vs confidence level</h2>
+<div class="wide"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Confidence interval (CI)</strong></td><td>The <strong>range of values</strong> <span class="tex">(\bar x - \text{EBM},\; \bar x + \text{EBM})</span></td><td>80.93 to 83.07</td></tr>
+<tr><td><strong>Confidence level (CL)</strong></td><td>The <strong>area under the curve</strong> between <span class="tex">-z</span> and <span class="tex">+z</span></td><td>0.90</td></tr>
+<tr><td><span class="tex">\alpha</span></td><td>The area <strong>outside</strong> the interval: <span class="tex">\alpha = 1 - \text{CL}</span>, split as <span class="tex">\alpha/2</span> in each tail</td><td>0.10 → 0.05 per tail</td></tr>
+</tbody></table></div>
+<pre><code>  α/2 = 5%  |        CL = 90%         |  α/2 = 5%
+ ───────────┼─────────────────────────┼───────────
+          -z             x̄           +z
+       x̄ − EBM                     x̄ + EBM
+</code></pre>
+<h3>Interpreting "95% confidence"</h3>
+<p>If we took many samples and built a 95% interval from each one, about <strong>95% of those intervals would contain the true mean <span class="tex">\mu</span></strong>, and about 5% would miss it.</p>
+<p>The video phrases this in terms of sample means landing in the interval; this is the more precise statement.</p>
+<p><img src="figures/confidence_interval.png" alt="Normal curve with the 90 percent middle area and the matching interval, and 25 simulated 95 percent intervals" loading="lazy"></p>
+<ul>
+<li>Top: the confidence level is the middle area between <span class="tex">-z</span> and <span class="tex">+z</span>, and the interval reaches one EBM either side of <span class="tex">\bar x</span>.</li>
+<li>Bottom: 25 simulated samples give 25 different intervals. Most of them cover the true mean (dashed line), but a few miss it, which is what "95% confident" means in the long run.</li>
+</ul>
+</section>
+<section data-u="what-changes-the-margin-of-error">
+<h2>What changes the margin of error?</h2>
+<p><span class="tex d">\text{EBM} = z\,\frac{\sigma}{\sqrt n}</span></p>
+<div class="wide"><table>
+<thead><tr><th>Change</th><th>Effect on EBM</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><strong>Higher</strong> confidence level (90% → 95%)</td><td><strong>Larger</strong></td><td><span class="tex">z</span> grows, so the interval gets wider</td></tr>
+<tr><td><strong>Larger</strong> sample size <span class="tex">n</span></td><td><strong>Smaller</strong></td><td><span class="tex">\sqrt n</span> is in the denominator</td></tr>
+</tbody></table></div>
+<p>To get a smaller margin of error, <strong>lower the confidence level</strong> or <strong>increase the sample size</strong>.</p>
+<p><strong>The same with numbers.</strong> Take the physics test of Example 1, <span class="tex">\sigma = 5.4</span>, and change one thing at a time:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Confidence</th><th class="right"><span class="tex">n</span></th><th class="right"><span class="tex">\text{EBM} = z\,\sigma/\sqrt n</span></th></tr></thead>
+<tbody>
+<tr><td class="right">90%</td><td class="right">50</td><td class="right"><span class="tex">1.645 \times 0.76368 = 1.256</span></td></tr>
+<tr><td class="right"><strong>95%</strong></td><td class="right"><strong>50</strong></td><td class="right"><span class="tex">1.96 \times 0.76368 = 1.497</span></td></tr>
+<tr><td class="right">99%</td><td class="right">50</td><td class="right"><span class="tex">2.575 \times 0.76368 = 1.966</span></td></tr>
+<tr><td class="right">95%</td><td class="right">200</td><td class="right"><span class="tex">1.96 \times 0.38184 = 0.748</span></td></tr>
+</tbody></table></div>
+<ul>
+<li>Four times as many students give half the margin, because <span class="tex">\sqrt4 = 2</span>.</li>
+<li>A larger <span class="tex">\sigma</span> makes the EBM larger too, but <span class="tex">\sigma</span> belongs to the population. You cannot choose it.</li>
+</ul>
+<p>The EBM is half the width of the confidence interval.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>CI = <span class="tex">\bar x \pm z\,\sigma/\sqrt n</span>, and EBM = <span class="tex">z\,\sigma/\sqrt n</span>.</li>
+<li>Critical <span class="tex">z</span>: look up the left area <span class="tex">(\text{CL} + 1)/2</span>. 90% → 1.645, 95% → 1.96.</li>
+<li>Higher confidence gives a wider interval. A bigger sample gives a narrower one.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_find_the_z_score_given_the_confidence_intervals">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=sJyZ9vRhP7o">How To Find The Z Score Given The Confidence Level of a Normal Distribution</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/confidence-intervals.html">9 - Confidence Intervals</a></p>
+</blockquote>
+<section data-u="common-values-to-memorize">
+<h2>Common values to memorize</h2>
+<div class="wide"><table>
+<thead><tr><th class="right">Confidence level</th><th class="right"><span class="tex">z</span></th></tr></thead>
+<tbody>
+<tr><td class="right">90%</td><td class="right">1.645</td></tr>
+<tr><td class="right">95%</td><td class="right">1.96</td></tr>
+<tr><td class="right">98%</td><td class="right">2.33</td></tr>
+<tr><td class="right">99%</td><td class="right">2.575</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="method-for-any-confidence-level">
+<h2>Method for any confidence level</h2>
+<p><strong>Step 1 - area to the left of <span class="tex">+z</span>:</strong></p>
+<p><span class="tex d">\text{left area} = \frac{1 + \text{CL}}{2}</span></p>
+<p><strong>Why:</strong></p>
+<ul>
+<li>The confidence level is the area between <span class="tex">-z</span> and <span class="tex">+z</span>.</li>
+<li>The leftover <span class="tex">1 - \text{CL}</span> is split evenly between the two tails.</li>
+</ul>
+<p>For 95%:</p>
+<pre><code>  0.025  |          0.95           |  0.025
+ ────────┼─────────────────────────┼────────
+        -z           mean         +z
+ left area up to +z = 0.95 + 0.025 = 0.975
+</code></pre>
+<p><strong>The same with letters.</strong> Middle area plus one tail:</p>
+<p><span class="tex d">\text{CL} + \frac{1 - \text{CL}}{2} = \frac{2\,\text{CL}}{2} + \frac{1 - \text{CL}}{2} = \frac{1 + \text{CL}}{2}.</span></p>
+<p><strong>Step 2 - find that area inside a positive z-table</strong> (one that gives <strong>left</strong> areas).</p>
+<p>Read the row (ones and tenths digits) and the column (hundredths digit), then add them.</p>
+<p><em>Example:</em> 0.975 sits in row <strong>1.9</strong>, column <strong>0.06</strong>, so <span class="tex">z = 1.9 + 0.06 = 1.96</span>.</p>
+<p><img src="figures/critical_z_values.png" alt="Four normal curves showing the middle area and critical z for 90, 95, 98 and 99 percent confidence" loading="lazy"></p>
+<ul>
+<li>The confidence level is the middle area, and each tail gets half of what is left.</li>
+<li>The left area up to +z is (1 + CL)/2, which is the number to look up in the z-table.</li>
+</ul>
+<p><strong>All four common values, looked up:</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right">Confidence level</th><th class="right">Left area</th><th>What the table shows</th><th class="right"><span class="tex">z</span></th></tr></thead>
+<tbody>
+<tr><td class="right">90%</td><td class="right">0.95</td><td>0.94950 at 1.64 and 0.95053 at 1.65, equally close, so take the average</td><td class="right">1.645</td></tr>
+<tr><td class="right">95%</td><td class="right">0.975</td><td>0.97500 at 1.96</td><td class="right">1.96</td></tr>
+<tr><td class="right">98%</td><td class="right">0.99</td><td>0.98983 at 2.32 and 0.99010 at 2.33, the second is closer</td><td class="right">2.33</td></tr>
+<tr><td class="right">99%</td><td class="right">0.995</td><td>0.99492 at 2.57 and 0.99506 at 2.58, equally close, so take the average</td><td class="right">2.575</td></tr>
+</tbody></table></div>
+<ul>
+<li>A computer gives 2.326 for 98% and 2.576 for 99%. The small difference comes from the rounding in the table.</li>
+</ul>
+</section>
+<section data-u="practice">
+<h2>Practice</h2>
+<p><strong>97% confidence</strong>
+<span class="tex d">\text{left area} = \frac{1 + \text{CL}}{2} = \frac{1 + 0.97}{2} = 0.985 \;\Rightarrow\; \text{row } 2.1,\ \text{column } 0.07 \;\Rightarrow\; z = 2.17</span></p>
+<p><strong>92% confidence</strong>
+<span class="tex d">\text{left area} = \frac{1 + \text{CL}}{2} = \frac{1 + 0.92}{2} = 0.96</span>
+The closest table entry is 0.95994, in row <strong>1.7</strong>, column <strong>0.05</strong>, so <span class="tex">z = 1.75</span>.</p>
+<p><strong>From z back to the confidence level.</strong> Sometimes <span class="tex">z</span> is given, for example <span class="tex">z = 1.5</span>, and we want CL. Start from the same equation:</p>
+<p><span class="tex d">\text{left area} = \frac{1 + \text{CL}}{2}.</span></p>
+<p><em>Step 1. Multiply by 2.</em></p>
+<p><span class="tex d">2 \times \text{left area} = 1 + \text{CL}.</span></p>
+<p><em>Step 2. Take 1 away.</em></p>
+<p><span class="tex d">\text{CL} = 2 \times \text{left area} - 1.</span></p>
+<p><em>Step 3. Put in the table value.</em> For <span class="tex">z = 1.5</span> the left area is 0.93319:</p>
+<p><span class="tex d">\boxed{\text{CL} = 2(0.93319) - 1 = 0.86638 \approx 86.6\%}</span></p>
+<p>Quick check with a known value: <span class="tex">z = 1.96</span> gives <span class="tex">2(0.975) - 1 = 0.95</span> ✓.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Left area <span class="tex">= (1 + \text{CL})/2</span>. Look it up in the body of the z-table to read off <span class="tex">z</span>.</li>
+<li>If the exact area isn't in the table, use the closest entry, or average two entries that are equally close (e.g. 90% → 1.645).</li>
+<li>Know 1.645, 1.96, 2.33 and 2.575 by heart.</li>
+</ul>
+</section>
+</template>
+<template data-k="students_t_distribution">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=MUD390jtgQs">Student's T Distribution - Confidence Intervals &amp; Margin of Error</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/confidence-intervals.html">9 - Confidence Intervals</a></p>
+</blockquote>
+<section data-u="when-to-use-t-instead-of-z">
+<h2>When to use t instead of z</h2>
+<div class="wide"><table>
+<thead><tr><th>Use the <strong>normal (z)</strong> distribution when...</th><th>Use <strong>Student's t</strong> when...</th></tr></thead>
+<tbody>
+<tr><td>the <strong>population</strong> SD <span class="tex">\sigma</span> is known</td><td>only the <strong>sample</strong> SD <span class="tex">s</span> is known</td></tr>
+<tr><td><span class="tex">n \ge 30</span></td><td><span class="tex">n &lt; 30</span></td></tr>
+</tbody></table></div>
+<p>Having only <span class="tex">s</span> and a small <span class="tex">n</span> are both signs that you need <span class="tex">t</span>.</p>
+<p>(If <span class="tex">\sigma</span> is unknown but <span class="tex">n \ge 30</span>, <span class="tex">t</span> is still the exact choice, and <span class="tex">z</span> is a good shortcut, because the two are almost equal there. The table in Lesson 10.4 lists all four cases.)</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\bar x \pm t_{\nu,\,\alpha/2}\,\frac{s}{\sqrt n}, \qquad \text{EBM} = t_{\nu,\,\alpha/2}\,\frac{s}{\sqrt n}</span></p>
+<div class="wide"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\nu = n - 1</span></td><td><strong>Degrees of freedom</strong> (Greek "nu")</td></tr>
+<tr><td><span class="tex">\alpha = 1 - \text{CL}</span></td><td>The total area outside the interval, i.e. both tails</td></tr>
+<tr><td><span class="tex">\alpha/2 = \dfrac{1 - \text{CL}}{2}</span></td><td>The <strong>one-tail</strong> area, used to look up <span class="tex">t</span></td></tr>
+</tbody></table></div>
+<pre><code>  α/2   |          1 − α          |   α/2
+ ───────┼─────────────────────────┼───────
+       −t                        +t
+</code></pre>
+<p><strong>Reading a t-table:</strong> go to the row for <span class="tex">\nu</span> and the column for the one-tail area <span class="tex">\alpha/2</span>.</p>
+<p>A small piece of a t-table, with the two rows used below:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">\nu</span></th><th class="right">0.10</th><th class="right">0.05</th><th class="right">0.025</th><th class="right">0.01</th><th class="right">0.005</th></tr></thead>
+<tbody>
+<tr><td class="right">9</td><td class="right">1.383</td><td class="right">1.833</td><td class="right">2.262</td><td class="right">2.821</td><td class="right">3.250</td></tr>
+<tr><td class="right">19</td><td class="right">1.328</td><td class="right">1.729</td><td class="right">2.093</td><td class="right">2.539</td><td class="right">2.861</td></tr>
+<tr><td class="right">∞ (the normal curve)</td><td class="right">1.282</td><td class="right">1.645</td><td class="right">1.960</td><td class="right">2.326</td><td class="right">2.576</td></tr>
+</tbody></table></div>
+<p>Each row belongs to one curve. Going down a column, the values shrink towards <span class="tex">z</span>.</p>
+</section>
+<section data-u="why-do-we-need-a-second-distribution">
+<h2>Why do we need a second distribution?</h2>
+<p><strong>What <span class="tex">t</span> is.</strong> With <span class="tex">\sigma</span> known, the z-score has only one random part, <span class="tex">\bar x</span>. If we put <span class="tex">s</span> in the place of <span class="tex">\sigma</span>, we get a new quantity with <strong>two</strong> random parts:</p>
+<p><span class="tex d">z = \frac{\bar x - \mu}{\sigma/\sqrt n} \qquad\longrightarrow\qquad t = \frac{\bar x - \mu}{s/\sqrt n}.</span></p>
+<ul>
+<li>In some samples <span class="tex">s</span> comes out too small. Then the bottom is too small and <span class="tex">t</span> is far from 0.</li>
+<li>So large values are more common for <span class="tex">t</span> than for <span class="tex">z</span>. The curve has <strong>heavier tails</strong>, and the critical value must lie further out.</li>
+<li>With a large <span class="tex">n</span>, <span class="tex">s</span> is close to <span class="tex">\sigma</span>, and <span class="tex">t</span> becomes the same as <span class="tex">z</span>.</li>
+<li>The exact formula of the t curve is beyond this course. Its areas are in the t-table. "Student" was the pen name of W. S. Gosset, who found it.</li>
+</ul>
+<p><strong>What goes wrong with <span class="tex">z</span>?</strong> Suppose you use <span class="tex">\bar x \pm 1.96\,s/\sqrt n</span> and call it a 95% interval. This is the share of intervals that really contain <span class="tex">\mu</span>:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">n</span></th><th class="right">1.96 with <span class="tex">s</span> really covers</th><th class="right"><span class="tex">t</span> value that covers 95%</th></tr></thead>
+<tbody>
+<tr><td class="right">5</td><td class="right">87.8%</td><td class="right">2.776</td></tr>
+<tr><td class="right">10</td><td class="right">91.8%</td><td class="right">2.262</td></tr>
+<tr><td class="right">20</td><td class="right">93.5%</td><td class="right">2.093</td></tr>
+<tr><td class="right">30</td><td class="right">94.0%</td><td class="right">2.045</td></tr>
+</tbody></table></div>
+<p><strong>Degrees of freedom.</strong> <span class="tex">s</span> is built from the deviations <span class="tex">x - \bar x</span>, and these always add up to 0:</p>
+<p><span class="tex d">\sum (x - \bar x) = \sum x - n\bar x = n\bar x - n\bar x = 0.</span></p>
+<ul>
+<li>So the last deviation is never free. With three values, if two deviations are <span class="tex">-1</span> and <span class="tex">4</span>, the third must be <span class="tex">-3</span>.</li>
+<li>Only <span class="tex">n - 1</span> of them can be chosen freely. That number is the degrees of freedom, <span class="tex">\nu = n - 1</span>.</li>
+</ul>
+<p><strong>The interval</strong> follows from the same five steps as in Lesson 9.1. Only the letters change: <span class="tex">s</span> for <span class="tex">\sigma</span> and <span class="tex">t_{\nu,\,\alpha/2}</span> for <span class="tex">z</span>. For a small sample the data themselves should be roughly normal, without strong outliers.</p>
+</section>
+<section data-u="example-1-student-weights-95-ci">
+<h2>Example 1 - student weights, 95% CI</h2>
+<p>20 students: <span class="tex">\bar x = 165</span> lb, <span class="tex">s = 4.5</span> lb.</p>
+<p><span class="tex">s</span> is a <strong>sample</strong> SD (the school has far more than 20 students) and <span class="tex">n = 20 &lt; 30</span>, so use <span class="tex">t</span>.</p>
+<ul>
+<li><span class="tex">\nu = n - 1 = 20 - 1 = 19</span></li>
+<li><span class="tex">\alpha/2 = (1 - \text{CL})/2 = (1 - 0.95)/2 = 0.025</span></li>
+<li>Table: <span class="tex">t_{19,\,0.025} = 2.093</span></li>
+</ul>
+<p><strong>(b) Margin of error</strong>
+<span class="tex d">\text{EBM} = t_{\nu,\,\alpha/2}\,\frac{s}{\sqrt n} = 2.093 \times \frac{4.5}{\sqrt{20}} = \frac{9.4185}{4.4721} \approx 2.106</span></p>
+<p><strong>(a) Interval</strong>
+<span class="tex d">\bar x \pm \text{EBM} = 165 \pm 2.106 \;\Rightarrow\; 162.894 &lt; \mu &lt; 167.106</span></p>
+<p>We are 95% confident that the mean weight of all the school's students is between about <strong>162.9 and 167.1 lb</strong>.</p>
+<p>(With <span class="tex">z = 1.96</span> the margin would be <span class="tex">1.96 \times 4.5/\sqrt{20} \approx 1.972</span>. That is too narrow for a sample of 20.)</p>
+<p><img src="figures/t_vs_normal.png" alt="t curves with 2 and 9 degrees of freedom compared with the normal curve, and the t critical values for 19 degrees of freedom" loading="lazy"></p>
+<ul>
+<li>Left: t has heavier tails than the normal curve, especially with few degrees of freedom.</li>
+<li>Right: for <span class="tex">\nu = 19</span> the 95% critical value is 2.093, a bit further out than z = 1.96, so t intervals are slightly wider.</li>
+</ul>
+</section>
+<section data-u="example-2-chemistry-scores-90-ci">
+<h2>Example 2 - chemistry scores, 90% CI</h2>
+<p>The class has 500 students.</p>
+<p>10 scores were sampled: 76, 84, 69, 92, 58, 89, 73, 97, 85, 77.</p>
+<p><strong>(a) Sample mean and SD</strong></p>
+<p><span class="tex d">\bar x = \frac{\sum x}{n} = \frac{800}{10} = 80</span></p>
+<p>Distances from 80: 4, 4, 11, 12, 22, 9, 7, 17, 5, 3 (squaring removes the signs).</p>
+<p><span class="tex d">s = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}} = \sqrt{\frac{4^2 + 4^2 + 11^2 + 12^2 + 22^2 + 9^2 + 7^2 + 17^2 + 5^2 + 3^2}{10 - 1}} = \sqrt{\frac{1234}{9}} \approx 11.709</span></p>
+<p><strong>(b) Margin of error at 90%</strong></p>
+<ul>
+<li><span class="tex">\nu = n - 1 = 10 - 1 = 9</span></li>
+<li><span class="tex">\alpha/2 = (1 - \text{CL})/2 = (1 - 0.90)/2 = 0.05</span></li>
+<li>Table: <span class="tex">t_{9,\,0.05} = 1.8331</span></li>
+</ul>
+<p><span class="tex d">\text{EBM} = t_{\nu,\,\alpha/2}\,\frac{s}{\sqrt n} = 1.8331 \times \frac{11.709}{\sqrt{10}} \approx 6.787</span></p>
+<p><strong>(c) 90% confidence interval</strong>
+<span class="tex d">\bar x \pm \text{EBM} = 80 \pm 6.787 \;\Rightarrow\; 73.213 &lt; \mu &lt; 86.787</span></p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Use <span class="tex">t</span> when <span class="tex">\sigma</span> is unknown (you only have <span class="tex">s</span>), especially when <span class="tex">n &lt; 30</span>.</li>
+<li>Degrees of freedom <span class="tex">\nu = n - 1</span>. Look up the one-tail area <span class="tex">\alpha/2 = (1 - \text{CL})/2</span>.</li>
+<li>CI = <span class="tex">\bar x \pm t\,s/\sqrt n</span>. The <span class="tex">t</span> value is larger than <span class="tex">z</span> for small samples, which gives a wider and more cautious interval.</li>
+</ul>
+</section>
+</template>
+<template data-k="finding_a_confidence_interval_of_a_population_proportion">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=_aQTgv_OOSU">Finding The Confidence Interval of a Population Proportion Using The Normal Distribution</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/confidence-intervals.html">9 - Confidence Intervals</a></p>
+</blockquote>
+<section data-u="the-big-idea">
+<h2>The big idea</h2>
+<p>You want to know what <strong>fraction</strong> of a large group has some property, for example "what percent of students at this university own a laptop?"</p>
+<p>Asking everyone (maybe 10,000 people) is too much work, so you ask a <strong>sample</strong> instead.</p>
+<ul>
+<li>The sample gives you <strong>one estimate</strong>.</li>
+<li>Because it's only a sample, that estimate is probably a little off.</li>
+</ul>
+<p>A confidence interval turns the single estimate into a <strong>range</strong> and says how confident you are that the true value is inside it:</p>
+<p><span class="tex d">\underbrace{\hat p}_{\text{your estimate}} \;\pm\; \underbrace{E}_{\text{margin of error}}</span></p>
+<ul>
+<li>Earlier lessons did this for a <strong>mean</strong> (an average of numbers).</li>
+<li>This lesson does the same thing for a <strong>proportion</strong> (a percentage of yes answers).</li>
+</ul>
+</section>
+<section data-u="the-symbols">
+<h2>The symbols</h2>
+<p>The letters are the most confusing part of this lesson, so here they all are in one place:</p>
+<div class="wide"><table>
+<thead><tr><th>Symbol</th><th>Name</th><th>Meaning</th><th>Laptop example</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">n</span></td><td>sample size</td><td>how many people you asked</td><td>800</td></tr>
+<tr><td><span class="tex">x</span></td><td>number of successes</td><td>how many said <strong>yes</strong></td><td>584</td></tr>
+<tr><td><span class="tex">p</span></td><td>population proportion</td><td>the <strong>true</strong> fraction of everyone. Unknown, and it's what we're trying to estimate</td><td>?</td></tr>
+<tr><td><span class="tex">\hat p</span> ("p-hat"), also written <span class="tex">p'</span> ("p-prime")</td><td>sample proportion</td><td>the fraction of <strong>your sample</strong> that said yes: <span class="tex">\hat p = x/n</span></td><td><span class="tex">584/800 = 0.73</span></td></tr>
+<tr><td><span class="tex">\hat q</span> ("q-hat")</td><td>proportion of failures</td><td>the fraction of your sample that said <strong>no</strong>: <span class="tex">\hat q = 1 - \hat p</span></td><td><span class="tex">0.27</span></td></tr>
+<tr><td>CL</td><td>confidence level</td><td>how sure you want to be, as a decimal</td><td>95% → 0.95</td></tr>
+<tr><td><span class="tex">z</span></td><td>critical value</td><td>how many standard errors the interval reaches on each side; depends only on CL</td><td>1.96</td></tr>
+<tr><td><span class="tex">E</span> or EBP</td><td>margin of error, or "error bound for a proportion"</td><td>how far the interval reaches on each side of <span class="tex">\hat p</span></td><td>0.0308</td></tr>
+</tbody></table></div>
+<blockquote>
+<p><strong><span class="tex">p</span> vs <span class="tex">\hat p</span>:</strong> <span class="tex">p</span> (no hat) is the true answer for the whole population, which you never actually know. <span class="tex">\hat p</span> (with hat) is what your sample gave you. The confidence interval is a range of believable values for <span class="tex">p</span>, built around <span class="tex">\hat p</span>.</p>
+</blockquote>
+<p><span class="tex">\hat p</span> and <span class="tex">\hat q</span> always add up to 1.</p>
+<p>If 73% said yes, then 27% said no.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Sample proportion</td><td><span class="tex">\hat p = \dfrac{x}{n}</span></td></tr>
+<tr><td>Proportion of failures</td><td><span class="tex">\hat q = 1 - \hat p</span></td></tr>
+<tr><td>Check: is the normal distribution OK?</td><td><span class="tex">n\hat p\hat q \ge 10</span></td></tr>
+<tr><td>Area to the left of <span class="tex">z</span></td><td><span class="tex">\dfrac{1 + \text{CL}}{2}</span></td></tr>
+<tr><td>Margin of error</td><td><span class="tex">E = z\sqrt{\dfrac{\hat p\,\hat q}{n}}</span></td></tr>
+<tr><td>Confidence interval</td><td><span class="tex">\hat p - E &lt; p &lt; \hat p + E</span></td></tr>
+<tr><td>Sample size needed</td><td><span class="tex">n = \dfrac{z^2\,\hat p\,\hat q}{E^2}</span>, always rounded <strong>up</strong></td></tr>
+</tbody></table></div>
+<p>Common <span class="tex">z</span> values:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Confidence level</th><th class="right">Area to the left</th><th class="right"><span class="tex">z</span></th></tr></thead>
+<tbody>
+<tr><td class="right">90%</td><td class="right">0.95</td><td class="right">1.645</td></tr>
+<tr><td class="right">95%</td><td class="right">0.975</td><td class="right">1.96</td></tr>
+<tr><td class="right">98%</td><td class="right">0.99</td><td class="right">2.33</td></tr>
+<tr><td class="right">99%</td><td class="right">0.995</td><td class="right">2.575</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="the-recipe-do-these-steps-in-order">
+<h2>The recipe (do these steps in order)</h2>
+<ol>
+<li><strong>Write down <span class="tex">n</span> and <span class="tex">x</span></strong> from the problem.</li>
+<li><strong>Find <span class="tex">\hat p = x/n</span> and <span class="tex">\hat q = 1 - \hat p</span>.</strong></li>
+<li><strong>Check <span class="tex">n\hat p\hat q \ge 10</span>.</strong> If it is, the normal distribution is a good approximation and you can use <span class="tex">z</span>.</li>
+<li><strong>Find <span class="tex">z</span></strong> from the confidence level (see the next section).</li>
+<li><strong>Find the margin of error</strong> <span class="tex">E = z\sqrt{\hat p\hat q/n}</span>.</li>
+<li><strong>Build the interval:</strong> lower end <span class="tex">\hat p - E</span>, upper end <span class="tex">\hat p + E</span>.</li>
+<li><strong>Write a sentence</strong> saying what it means.</li>
+</ol>
+</section>
+<section data-u="step-3-in-detail-why-check-n-p-q-10">
+<h2>Step 3 in detail - why check <span class="tex">n\hat p\hat q \ge 10</span>?</h2>
+<ul>
+<li>Each person gives one of two answers (yes or no), so the number of yeses follows a <strong>binomial distribution</strong>.</li>
+<li>The confidence interval formula uses the <strong>normal</strong> (bell) curve instead, because <span class="tex">z</span> values come from the normal curve.</li>
+</ul>
+<p>That's only allowed when the binomial distribution looks enough like a bell curve.</p>
+<ul>
+<li>That happens when the sample is big enough and <span class="tex">\hat p</span> isn't too close to 0 or 1.</li>
+<li>The rule of thumb <span class="tex">n\hat p\hat q \ge 10</span> tests this.</li>
+</ul>
+<p><strong>Where does the 10 come from?</strong> The number of yeses has mean <span class="tex">np</span> and standard deviation <span class="tex">\sqrt{npq}</span> (Lesson 6.2). Almost all of a bell curve lies within 3 standard deviations of its mean. A count cannot be below 0, so the bell curve only fits if</p>
+<p><span class="tex d">np - 3\sqrt{npq} \ge 0.</span></p>
+<p><em>Step 1. Move the root to the right.</em></p>
+<p><span class="tex d">np \ge 3\sqrt{npq}.</span></p>
+<p><em>Step 2. Square both sides.</em> Both are positive, so the sign stays:</p>
+<p><span class="tex d">n^2p^2 \ge 9\,npq.</span></p>
+<p><em>Step 3. Divide by <span class="tex">np</span>.</em></p>
+<p><span class="tex d">np \ge 9q.</span></p>
+<p><em>Step 4. Make it simple.</em> <span class="tex">q</span> is at most 1, so <span class="tex">np \ge 9</span> is always enough. Rounded up to be safe:</p>
+<p><span class="tex d">\boxed{np \ge 10}</span></p>
+<ul>
+<li>A count cannot be above <span class="tex">n</span> either. The same steps with <span class="tex">p</span> and <span class="tex">q</span> swapped give <span class="tex">nq \ge 10</span>.</li>
+<li>The rule <span class="tex">npq \ge 10</span> is a little stricter. <span class="tex">q</span> is below 1, so <span class="tex">np</span> is larger than <span class="tex">npq</span>, and so is <span class="tex">nq</span>. If <span class="tex">npq \ge 10</span>, both are above 10.</li>
+</ul>
+<blockquote>
+<p>Many textbooks use a slightly different check: <span class="tex">n\hat p \ge 10</span> <strong>and</strong> <span class="tex">n\hat q \ge 10</span>, meaning at least 10 yeses and at least 10 noes. Use whichever your course uses.</p>
+</blockquote>
+</section>
+<section data-u="step-4-in-detail-finding-z-from-the-confidence-l">
+<h2>Step 4 in detail - finding <span class="tex">z</span> from the confidence level</h2>
+<p><strong>The picture.</strong></p>
+<ul>
+<li>A 95% confidence level means the middle 95% of the bell curve, between <span class="tex">-z</span> and <span class="tex">+z</span>.</li>
+<li>The other 5% is split equally between the two tails: 2.5% on the left and 2.5% on the right.</li>
+</ul>
+<p><img src="figures/proportion_z_lookup.png" alt="Three panels: the middle 95% of a bell curve with 2.5% tails, the area 0.975 to the left of +1.96, and a z-table excerpt with 0.9750 highlighted at row 1.9, column 0.06" loading="lazy"></p>
+<p>The three steps for 95%.</p>
+<ul>
+<li>Left: the confidence level is the middle area, and the leftover 5% is split into two 2.5% tails.</li>
+<li>Middle: the z-table measures from the far left, so the area it wants also includes the left tail, 0.975 in total.</li>
+<li>Right: 0.9750 sits in row 1.9 and column 0.06, so z = 1.96.</li>
+</ul>
+<p>A z-table gives the area to the <strong>left</strong> of a z-score.</p>
+<p>The area to the left of <span class="tex">+z</span> is the middle 95% plus the left tail 2.5%:</p>
+<p><span class="tex d">\text{CL} + \frac{1 - \text{CL}}{2} = 0.95 + 0.025 = 0.975</span></p>
+<p><strong>The shortcut formula</strong> gives the same answer without the picture:</p>
+<p><span class="tex d">\text{area to the left} = \frac{1 + \text{CL}}{2} = \frac{1 + 0.95}{2} = \frac{1.95}{2} = 0.975</span></p>
+<p><strong>Looking it up in the table.</strong> Find 0.975 <strong>inside</strong> the positive z-table, then read off its row and column:</p>
+<ul>
+<li>Row: 1.9</li>
+<li>Column: 0.06</li>
+<li>So <span class="tex">z = 1.9 + 0.06 = 1.96</span></li>
+</ul>
+<p><strong>If the exact area isn't in the table</strong>, take the two closest entries and average their z-scores.</p>
+<p>For example, for 90%:</p>
+<ul>
+<li>The area to the left is 0.95.</li>
+<li>The table has 0.9495 (at <span class="tex">z = 1.64</span>) and 0.9505 (at <span class="tex">z = 1.65</span>).</li>
+</ul>
+<p>0.95 is exactly halfway, so</p>
+<p><span class="tex d">z = \frac{1.64 + 1.65}{2} = 1.645</span></p>
+</section>
+<section data-u="step-5-in-detail-what-the-margin-of-error-formul">
+<h2>Step 5 in detail - what the margin of error formula means</h2>
+<p><span class="tex d">E = z \times \underbrace{\sqrt{\frac{\hat p\,\hat q}{n}}}_{\text{standard error}}</span></p>
+<ul>
+<li>The square-root part is the <strong>standard error</strong>: roughly how much <span class="tex">\hat p</span> would vary if you repeated the survey with different random people.</li>
+<li><span class="tex">z</span> sets how many standard errors you allow on each side. More confidence means a bigger <span class="tex">z</span> and a wider interval.</li>
+<li>A bigger <span class="tex">n</span> makes the standard error smaller, because larger samples are more reliable. That gives a narrower interval.</li>
+</ul>
+<p><strong>The standard error of a proportion.</strong> Write 1 for each yes and 0 for each no. Then <span class="tex">\hat p</span> is the average of <span class="tex">n</span> numbers:</p>
+<p><span class="tex d">\hat p = \frac{x}{n} = \frac{\text{sum of the 1s and 0s}}{n}.</span></p>
+<p><em>Step 1. Find the mean of one answer.</em> It is 1 with probability <span class="tex">p</span> and 0 with probability <span class="tex">q = 1 - p</span>:</p>
+<p><span class="tex d">\mu = 1 \cdot p + 0 \cdot q = p.</span></p>
+<p><em>Step 2. Find the variance of one answer.</em> Average the squared distances from <span class="tex">p</span>. A yes lies <span class="tex">1 - p = q</span> away, a no lies <span class="tex">p</span> away:</p>
+<p><span class="tex d">\sigma^2 = q^2 \cdot p + p^2 \cdot q = pq\,(q + p) = pq.</span></p>
+<p><em>Step 3. Go to the average of <span class="tex">n</span> answers.</em> The standard error of a mean is <span class="tex">\sigma/\sqrt n</span> (Lesson 8.4):</p>
+<p><span class="tex d">\text{SE} = \frac{\sigma}{\sqrt n} = \frac{\sqrt{pq}}{\sqrt n} = \sqrt{\frac{pq}{n}}.</span></p>
+<p><em>Step 4. Replace the unknown <span class="tex">p</span> by <span class="tex">\hat p</span>.</em></p>
+<p><span class="tex d">\boxed{\text{SE} \approx \sqrt{\frac{\hat p\,\hat q}{n}}}</span></p>
+<ul>
+<li>So a proportion is a mean, and the interval <span class="tex">\hat p \pm z \times \text{SE}</span> follows from the same steps as in Lesson 9.1.</li>
+</ul>
+<p>For why <span class="tex">\hat p\hat q</span> appears here, see "The logic behind the formulas" in Lesson 9.5.</p>
+</section>
+<section data-u="example-1-laptop-ownership">
+<h2>Example 1 - laptop ownership</h2>
+<p>800 randomly selected college students at university XYZ were asked if they own a laptop.</p>
+<p>584 said yes.</p>
+<h3>(a) Can the binomial distribution be approximated by a normal distribution?</h3>
+<p><strong>Write down what you know.</strong></p>
+<ul>
+<li><span class="tex">n = 800</span> and <span class="tex">x = 584</span>.</li>
+<li>The true proportion <span class="tex">p</span> (all students at the university) is unknown, so we estimate it with <span class="tex">\hat p</span>.</li>
+</ul>
+<p><strong>Find <span class="tex">\hat p</span> and <span class="tex">\hat q</span>.</strong></p>
+<p><span class="tex d">\hat p = \frac{x}{n} = \frac{584}{800} = 0.73</span></p>
+<p><span class="tex d">\hat q = 1 - \hat p = 1 - 0.73 = 0.27</span></p>
+<p>So 73% of the sample said yes and 27% said no.</p>
+<p><strong>Check the condition.</strong></p>
+<p><span class="tex d">n\hat p\hat q = 800(0.73)(0.27) = 157.68 \ge 10 \;✓</span></p>
+<p><strong>Yes</strong>, the normal distribution can be used.</p>
+<h3>(b) 95% confidence interval and margin of error</h3>
+<p><strong>Find <span class="tex">z</span>.</strong> The area to the left is <span class="tex">(1 + 0.95)/2 = 0.975</span>, which gives <span class="tex">z = 1.96</span>.</p>
+<p><strong>Find the margin of error.</strong> Work from the inside out:</p>
+<p><span class="tex d">\frac{\hat p\,\hat q}{n} = \frac{0.73 \times 0.27}{800} = \frac{0.1971}{800} = 2.46375 \times 10^{-4}</span></p>
+<p><span class="tex d">\sqrt{\frac{\hat p\,\hat q}{n}} = \sqrt{2.46375 \times 10^{-4}} = 0.015696</span></p>
+<p><span class="tex d">E = z\sqrt{\frac{\hat p\,\hat q}{n}} = 1.96 \times 0.015696 = 0.0307648 \approx 0.0308</span></p>
+<p><strong>Build the interval.</strong></p>
+<p><span class="tex d">\text{lower} = \hat p - E = 0.73 - 0.0308 = 0.6992</span>
+<span class="tex d">\text{upper} = \hat p + E = 0.73 + 0.0308 = 0.7608</span></p>
+<p><span class="tex d">\boxed{0.6992 &lt; p &lt; 0.7608}</span></p>
+<p><img src="figures/proportion_interval_anatomy.png" alt="The laptop interval on a number line: p-hat = 0.73 in the middle, with E = 0.0308 reaching out to 0.6992 on the left and 0.7608 on the right" loading="lazy"></p>
+<p>The interval is built outward from the sample result.</p>
+<ul>
+<li>The dot is p̂ = 0.73, and each arm is one margin of error.</li>
+<li>So the two ends are p̂ − E = 0.6992 and p̂ + E = 0.7608.</li>
+</ul>
+<p><strong>Interpretation.</strong> We are 95% confident that between about <strong>69.9% and 76.1%</strong> of <strong>all</strong> students at university XYZ own a laptop.</p>
+<p>The margin of error is 0.0308, about <strong>±3.1 percentage points</strong>.</p>
+<h3>(c) What sample size gives a 2% margin of error at 90% confidence?</h3>
+<p>This time we're <strong>not</strong> building an interval.</p>
+<p>We're asking how many people we would need to survey.</p>
+<p><strong>What changes.</strong></p>
+<ul>
+<li><span class="tex">\hat p = 0.73</span> and <span class="tex">\hat q = 0.27</span> stay the same.</li>
+<li>The margin of error is now <span class="tex">E = 2\% = 0.02</span>.</li>
+<li>The confidence level is 90%.</li>
+<li><span class="tex">n</span> is the unknown.</li>
+</ul>
+<p><strong>Solve the margin of error formula for <span class="tex">n</span>.</strong></p>
+<p><span class="tex d">E = z\sqrt{\frac{\hat p\hat q}{n}}</span></p>
+<p>Square both sides.</p>
+<p>The square and the square root cancel:</p>
+<p><span class="tex d">E^2 = \frac{z^2\,\hat p\hat q}{n}</span></p>
+<p>Multiply both sides by <span class="tex">n</span>:</p>
+<p><span class="tex d">nE^2 = z^2\,\hat p\hat q</span></p>
+<p>Divide both sides by <span class="tex">E^2</span>:</p>
+<p><span class="tex d">n = \frac{z^2\,\hat p\,\hat q}{E^2}</span></p>
+<p><strong>Find <span class="tex">z</span> for 90%.</strong></p>
+<ul>
+<li>The area to the left is <span class="tex">(1 + 0.90)/2 = 0.95</span>, which gives <span class="tex">z = 1.645</span>.</li>
+<li>This is the "average two table values" case from Step 4.</li>
+</ul>
+<p><strong>Plug in.</strong> Don't forget to square <strong>both</strong> <span class="tex">z</span> and <span class="tex">E</span>:</p>
+<p><span class="tex d">n = \frac{z^2\,\hat p\,\hat q}{E^2} = \frac{(1.645)^2(0.73)(0.27)}{(0.02)^2} = \frac{2.706025 \times 0.1971}{0.0004} = \frac{0.53336}{0.0004} \approx 1333.39</span></p>
+<p><strong>Round up</strong>, even though normal rounding would give 1333:</p>
+<p><span class="tex d">n = 1334 \text{ students}</span></p>
+<blockquote>
+<p><strong>Why always round up?</strong> With 1333 students the margin of error would be slightly <strong>more</strong> than 2%. We need <strong>at least</strong> enough people to reach 2%, so we go up to the next whole person.</p>
+</blockquote>
+<p><img src="figures/proportion_intervals.png" alt="Three proportion confidence intervals drawn on a number line" loading="lazy"></p>
+<p>The three intervals from the lesson.</p>
+<ul>
+<li>The dot is p̂, the midpoint, and each arm is the margin of error E.</li>
+<li>The 99% car interval is the widest, because higher confidence uses a larger z.</li>
+</ul>
+</section>
+<section data-u="example-2-car-ownership">
+<h2>Example 2 - car ownership</h2>
+<p>500 residents in town ABC were asked if they own a car.</p>
+<p>405 said yes.</p>
+<p><strong>Write down what you know and find <span class="tex">\hat p</span>, <span class="tex">\hat q</span>.</strong></p>
+<p><span class="tex d">n = 500, \quad x = 405</span></p>
+<p><span class="tex d">\hat p = \frac{x}{n} = \frac{405}{500} = 0.81</span></p>
+<p><span class="tex d">\hat q = 1 - \hat p = 1 - 0.81 = 0.19</span></p>
+<p>So 81% of the sample own a car.</p>
+<h3>(a) 99% confidence interval</h3>
+<p><strong>Find <span class="tex">z</span>.</strong></p>
+<ul>
+<li>The area to the left is <span class="tex">(1 + 0.99)/2 = 1.99/2 = 0.995</span>.</li>
+<li>In the table, 0.995 falls between <span class="tex">z = 2.57</span> and <span class="tex">z = 2.58</span>, so average them:</li>
+</ul>
+<p><span class="tex d">z = \frac{2.57 + 2.58}{2} = 2.575</span></p>
+<p><strong>Find the margin of error.</strong></p>
+<p><span class="tex d">\frac{\hat p\,\hat q}{n} = \frac{0.81 \times 0.19}{500} = \frac{0.1539}{500} = 0.0003078</span></p>
+<p><span class="tex d">\sqrt{\frac{\hat p\,\hat q}{n}} = \sqrt{0.0003078} = 0.01754</span></p>
+<p><span class="tex d">E = z\sqrt{\frac{\hat p\,\hat q}{n}} = 2.575 \times 0.01754 \approx 0.0452</span></p>
+<p><strong>Build the interval.</strong></p>
+<p><span class="tex d">\hat p - E = 0.81 - 0.0452 = 0.7648</span></p>
+<p><span class="tex d">\hat p + E = 0.81 + 0.0452 = 0.8552</span></p>
+<p><span class="tex d">\boxed{0.7648 &lt; p &lt; 0.8552}</span></p>
+<p><strong>Interpretation.</strong> We are 99% confident that between about <strong>76.5% and 85.5%</strong> of all residents of town ABC own a car.</p>
+<blockquote>
+<p>Compare with Example 1: the margin of error here (±4.5 points) is wider than the laptop one (±3.1 points). Partly that's because 99% confidence uses a bigger <span class="tex">z</span> (2.575 vs 1.96), and partly because the sample is smaller (500 vs 800).</p>
+</blockquote>
+<h3>(b) What sample size gives a 3% margin of error at 98% confidence?</h3>
+<p><strong>Find <span class="tex">z</span>.</strong></p>
+<ul>
+<li>The area to the left is <span class="tex">(1 + 0.98)/2 = 1.98/2 = 0.99</span>.</li>
+<li>The closest table entry is 0.9901, at <span class="tex">z = 2.33</span>.</li>
+</ul>
+<p><strong>Plug in</strong>, with <span class="tex">E = 3\% = 0.03</span>:</p>
+<p><span class="tex d">n = \frac{z^2\,\hat p\,\hat q}{E^2} = \frac{(2.33)^2(0.81)(0.19)}{(0.03)^2} = \frac{5.4289 \times 0.1539}{0.0009} = \frac{0.83551}{0.0009} \approx 928.34</span></p>
+<p><strong>Round up:</strong> <span class="tex">n = 929</span> residents.</p>
+</section>
+<section data-u="example-3-working-backwards-from-an-interval">
+<h2>Example 3 - working backwards from an interval</h2>
+<p>Some number of people in Texas were asked if they own a house.</p>
+<p>The 95% confidence interval for the true proportion of homeowners was <span class="tex">(0.62383,\; 0.67217)</span>.</p>
+<p>This time the interval is <strong>given</strong>, and we work back to find the pieces that built it.</p>
+<p>The key fact is that every confidence interval has the shape</p>
+<p><span class="tex d">(\hat p - E,\;\; \hat p + E)</span></p>
+<p>so <span class="tex">\hat p</span> sits <strong>exactly in the middle</strong>, and <span class="tex">E</span> is the distance from the middle to either end.</p>
+<p><img src="figures/proportion_working_backwards.png" alt="The Texas interval from 0.62383 to 0.67217, with p-hat at the midpoint, an arm of length E on each side, and the full width 0.04834 equal to 2E" loading="lazy"></p>
+<p>Only the two ends are given.</p>
+<p>Because the interval is p̂ ± E:</p>
+<ul>
+<li>p̂ is the point halfway between them (0.648);</li>
+<li>E is half of the full width (0.04834 / 2 = 0.02417).</li>
+</ul>
+<h3>(a) What is the sample proportion?</h3>
+<p><span class="tex">\hat p</span> is the <strong>midpoint</strong>, the average of the two ends:</p>
+<p><span class="tex d">\hat p = \frac{\text{lower} + \text{upper}}{2} = \frac{0.62383 + 0.67217}{2} = \frac{1.296}{2} = 0.648</span></p>
+<h3>(b) What is the error bound?</h3>
+<p><strong>Method 1: upper end minus the middle.</strong></p>
+<p><span class="tex d">E = \text{upper} - \hat p = 0.67217 - 0.648 = 0.02417</span></p>
+<p><strong>Method 2: half the width of the interval.</strong> The full width is 2E, so</p>
+<p><span class="tex d">E = \frac{\text{upper} - \text{lower}}{2} = \frac{0.67217 - 0.62383}{2} = \frac{0.04834}{2} = 0.02417</span></p>
+<p>Both methods give the same answer.</p>
+<h3>(c) How many people were surveyed?</h3>
+<ul>
+<li>That's <span class="tex">n</span>, so use the sample-size formula.</li>
+<li>At 95% confidence <span class="tex">z = 1.96</span>.</li>
+<li><span class="tex">\hat q = 1 - \hat p = 1 - 0.648 = 0.352</span></li>
+</ul>
+<p><span class="tex d">n = \frac{z^2\,\hat p\,\hat q}{E^2} = \frac{(1.96)^2(0.648)(0.352)}{(0.02417)^2} = \frac{3.8416 \times 0.228096}{0.000584189} = \frac{0.87625}{0.000584189} \approx 1499.95</span></p>
+<p>So about <strong>1500 people</strong> were surveyed.</p>
+<blockquote>
+<p>Here 1499.95 is just rounding noise in the given interval, so the real answer is 1500. Rounding up and rounding to the nearest whole number both give 1500.</p>
+</blockquote>
+<h3>(d) How many said yes?</h3>
+<p><span class="tex">\hat p</span> is the <strong>fraction</strong> who said yes, and <span class="tex">x</span> is the <strong>number</strong> who said yes.</p>
+<p>Since <span class="tex">\hat p = x/n</span>, multiply both sides by <span class="tex">n</span>:</p>
+<p><span class="tex d">x = n\,\hat p = 1500 \times 0.648 = 972</span></p>
+<p>So <strong>972 people</strong> said yes, which is 64.8% of 1500.</p>
+</section>
+<section data-u="common-mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixing up <span class="tex">p</span> and <span class="tex">\hat p</span>.</strong> <span class="tex">\hat p</span> comes from the sample, and you calculate it. <span class="tex">p</span> is the true population value, and you never know it exactly. The interval is a guess for <span class="tex">p</span>.</li>
+<li><strong>Forgetting to convert percentages.</strong> A 2% margin of error is <span class="tex">E = 0.02</span>, not 2. A 95% confidence level is 0.95.</li>
+<li><strong>Looking up the confidence level directly in the z-table.</strong> Look up the <strong>area to the left</strong>, <span class="tex">(1 + \text{CL})/2</span>. For 95%, look up 0.975, not 0.95.</li>
+<li><strong>Forgetting to square</strong> <span class="tex">z</span> or <span class="tex">E</span> in the sample-size formula.</li>
+<li><strong>Rounding <span class="tex">n</span> down.</strong> Sample sizes always round <strong>up</strong>.</li>
+<li><strong>Misreading what "95% confident" means.</strong> It does <strong>not</strong> mean there's a 95% chance that <span class="tex">p</span> is in this particular interval. <span class="tex">p</span> is a fixed number, and it either is or isn't inside. It means the <strong>method</strong> works 95% of the time: if you repeated the survey many times and built an interval each time, about 95% of those intervals would contain the true <span class="tex">p</span>.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">\hat p = x/n</span> is your estimate, and <span class="tex">\hat q = 1 - \hat p</span>. Check <span class="tex">n\hat p\hat q \ge 10</span> before using the normal curve.</li>
+<li>Find <span class="tex">z</span> by looking up the area to the left, <span class="tex">(1 + \text{CL})/2</span>, in the z-table.</li>
+<li>Confidence interval: <span class="tex">\hat p \pm z\sqrt{\hat p\hat q/n}</span>.</li>
+<li>Higher confidence means a bigger <span class="tex">z</span> and a wider interval. A bigger sample means a narrower interval.</li>
+<li>Given an interval: its midpoint is <span class="tex">\hat p</span>, and half its width is <span class="tex">E</span>.</li>
+<li>Sample size: <span class="tex">n = z^2\hat p\hat q/E^2</span>, always rounded <strong>up</strong>. Lesson 9.5 covers sample size in more depth.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_the_sample_size">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=nkkxu09K3ZA">How To Calculate The Sample Size Given The Confidence Level &amp; Margin of Error</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/confidence-intervals.html">9 - Confidence Intervals</a></p>
+</blockquote>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><strong>For a mean.</strong> Start from the margin of error:</p>
+<p><span class="tex d">E = z\,\frac{\sigma}{\sqrt n} \;\xrightarrow{\text{square both sides}}\; E^2 = \frac{z^2\sigma^2}{n} \;\Rightarrow\; \boxed{n = \frac{z^2\sigma^2}{E^2}}</span></p>
+<p><strong>For a proportion.</strong> Same algebra, starting from the proportion's margin of error (Lesson 9.4):</p>
+<p><span class="tex d">E = z\sqrt{\frac{\hat p(1-\hat p)}{n}} \;\xrightarrow{\text{square both sides}}\; E^2 = \frac{z^2\,\hat p(1-\hat p)}{n} \;\Rightarrow\; \boxed{n = \frac{z^2\,\hat p\,(1 - \hat p)}{E^2}}</span></p>
+<p>It is the mean formula with <span class="tex">\sigma^2</span> replaced by <span class="tex">\hat p(1-\hat p)</span>, as explained below.</p>
+<p><strong>Solving for n, step by step.</strong> The boxed formula for a mean again, with one move per line:</p>
+<p><span class="tex d">E = z\,\frac{\sigma}{\sqrt n}.</span></p>
+<p><em>Step 1. Multiply by <span class="tex">\sqrt n</span>.</em> This brings <span class="tex">n</span> out of the denominator:</p>
+<p><span class="tex d">E\sqrt n = z\,\sigma.</span></p>
+<p><em>Step 2. Divide by <span class="tex">E</span>.</em></p>
+<p><span class="tex d">\sqrt n = \frac{z\,\sigma}{E}.</span></p>
+<p><em>Step 3. Square both sides.</em></p>
+<p><span class="tex d">\boxed{n = \left(\frac{z\,\sigma}{E}\right)^2 = \frac{z^2\sigma^2}{E^2}}</span></p>
+<p>For a proportion, put <span class="tex">\sigma = \sqrt{\hat p(1 - \hat p)}</span> into the last line.</p>
+<p>If <span class="tex">\hat p</span> is unknown, use <strong><span class="tex">\hat p = 0.5</span></strong>.</p>
+<ul>
+<li>That makes <span class="tex">\hat p(1 - \hat p)</span> as large as possible.</li>
+<li>So the resulting <span class="tex">n</span> is big enough whatever the true proportion is.</li>
+</ul>
+<p>Always <strong>round <span class="tex">n</span> up</strong> to the next whole number.</p>
+</section>
+<section data-u="the-logic-behind-the-formulas">
+<h2>The logic behind the formulas</h2>
+
+<div class="pt" data-u="the-logic-behind-the-formulas/p1">
+<p><strong>1. Every sample gives a different answer.</strong></p>
+<ul>
+<li>Survey <span class="tex">n</span> people and you get a sample proportion <span class="tex">\hat p</span>.</li>
+<li>A different random group would give a slightly different <span class="tex">\hat p</span>.</li>
+<li>Across many samples, the <span class="tex">\hat p</span> values form a bell curve centred on the true <span class="tex">p</span>.</li>
+</ul>
+<p>The spread of that curve is the <strong>standard error</strong>:</p>
+<p><span class="tex d">SE = \sqrt{\frac{p(1-p)}{n}}</span></p>
+<p><strong>Why <span class="tex">p</span> here and not <span class="tex">\hat p</span>?</strong></p>
+<ul>
+<li>The SE describes how much <span class="tex">\hat p</span> wobbles from sample to sample.</li>
+<li>That wobble comes from the population the samples are drawn from, so the exact formula uses the true <span class="tex">p</span>.</li>
+<li>But <span class="tex">p</span> is exactly what we don't know.</li>
+<li>In practice we plug in the best stand-in available: the sample's <span class="tex">\hat p</span> when building an interval from data (Lesson 9.4), or a guess, or 0.5, when planning a survey before any data exists (point 6).</li>
+<li>That swap is why the formulas at the top are written with <span class="tex">\hat p</span>.</li>
+<li>With a decent-sized sample <span class="tex">\hat p</span> is close to <span class="tex">p</span>, so the estimated SE is close to the true one.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-logic-behind-the-formulas/p2">
+<p><strong>2. The margin of error is <span class="tex">z</span> standard errors.</strong></p>
+<ul>
+<li>On a bell curve, 95% of values lie within 1.96 standard deviations of the centre.</li>
+<li>So 95% of the time, <span class="tex">\hat p</span> lands within <span class="tex">1.96 \times SE</span> of the truth:</li>
+</ul>
+<p><span class="tex d">E = z \times SE</span></p>
+<ul>
+<li><span class="tex">E</span> is how far off you are willing to be.</li>
+<li><span class="tex">z</span> is how sure you want to be of staying within that distance.</li>
+</ul>
+<p><img src="figures/sample_size_wobble.png" alt="Simulated surveys with true p = 0.5: with n = 100 the p-hat values spread with SE = 0.05 and E = 0.098; with n = 400 the curve is twice as narrow, SE = 0.025 and E = 0.049" loading="lazy"></p>
+<ul>
+<li>Each dot is one simulated survey.</li>
+<li>Its <span class="tex">\hat p</span> misses the true <span class="tex">p = 0.5</span> by a different amount each time, but about 95% of the dots land inside <span class="tex">\pm E</span>.</li>
+<li>The bottom row previews point 4: four times as many people makes the curve half as wide.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-logic-behind-the-formulas/p3">
+<p><strong>3. Why <span class="tex">p(1-p)</span> plays the role of <span class="tex">\sigma^2</span>.</strong> Code each answer as 1 (yes) or 0 (no).</p>
+<p>Then <span class="tex">\hat p</span> is just the average of those 0s and 1s, and their variance is</p>
+<p><span class="tex d">\sigma^2 = E[X^2] - (E[X])^2 = p - p^2 = p(1-p)</span></p>
+<p>since <span class="tex">1^2 = 1</span> and <span class="tex">0^2 = 0</span>. Intuitively:</p>
+<ul>
+<li><p>Here <span class="tex">E[X]</span> is the mean of <span class="tex">X</span> (not the margin of error <span class="tex">E</span>): each value times its probability, added up.</p></li>
+<li><p><span class="tex">E[X] = 1 \cdot p + 0 \cdot (1 - p) = p</span>, and <span class="tex">E[X^2] = 1^2 \cdot p + 0^2 \cdot (1 - p) = p</span> too.</p></li>
+<li><p>The rule "variance = mean of the squares minus square of the mean" is in Lesson 18.3. Lesson 9.4 finds the same result directly from the squared distances.</p></li>
+<li><p>If everyone says yes (<span class="tex">p = 1</span>), every sample looks the same: <span class="tex">p(1-p) = 0</span>, so there is no uncertainty.</p></li>
+<li><p>If the population is split 50/50, samples can easily tilt either way, so the variation is largest: <span class="tex">p(1-p) = 0.25</span>.</p></li>
+</ul>
+<p><img src="figures/sample_size_zero_one.png" alt="Four populations of 0s and 1s with p = 1.0, 0.8, 0.5 and 0.2, their variances 0, 0.16, 0.25 and 0.16, and on a 0 to 1 axis the individual answers stacked as dots at 0 and 1 next to the sampling distribution of p-hat for n = 100: a single spike at 1, a curve with SE 0.04 around 0.8, a wider curve with SE 0.05 around 0.5, and a curve with SE 0.04 around 0.2" loading="lazy"></p>
+<ul>
+<li>A single answer can only be 0 or 1 (the dots), but the average of 100 answers clusters tightly around <span class="tex">p</span> (the curve).</li>
+<li>The more mixed the 0s and 1s, the bigger <span class="tex">p(1-p)</span>, and the wider <span class="tex">\hat p</span> spreads from survey to survey.</li>
+<li><span class="tex">p = 0.2</span> and <span class="tex">p = 0.8</span> give the same spread, since <span class="tex">0.2 \times 0.8 = 0.8 \times 0.2</span>: only how mixed the answers are matters, not which side is the majority.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-logic-behind-the-formulas/p4">
+<p><strong>4. Why divide by <span class="tex">n</span>.</strong></p>
+<ul>
+<li>In a small sample, a few unusual answers move <span class="tex">\hat p</span> a lot.</li>
+<li>In a large one they get diluted.</li>
+<li>The variance shrinks like <span class="tex">1/n</span>, so <span class="tex">SE</span> shrinks like <span class="tex">1/\sqrt n</span>.</li>
+<li>Because of the square root, <strong>halving</strong> the margin of error takes <strong>4 times</strong> as many people.</li>
+</ul>
+<p>Check it by putting <span class="tex">E/2</span> in the place of <span class="tex">E</span>:</p>
+<p><span class="tex d">\frac{z^2\sigma^2}{(E/2)^2} = \frac{z^2\sigma^2}{E^2/4} = 4 \cdot \frac{z^2\sigma^2}{E^2}.</span></p>
+</div>
+<div class="pt" data-u="the-logic-behind-the-formulas/p5">
+<p><strong>5. Turn it around.</strong></p>
+<ul>
+<li>Normally you collect data and then compute <span class="tex">E</span>.</li>
+<li>Sample-size planning runs the other way: you choose the <span class="tex">E</span> you want and solve for the <span class="tex">n</span> that achieves it.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Change</th><th>Effect on <span class="tex">n</span></th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Higher confidence (<span class="tex">z</span> ↑)</td><td><span class="tex">n</span> ↑</td><td>Being more sure needs more evidence</td></tr>
+<tr><td>Smaller margin of error (<span class="tex">E</span> ↓)</td><td><span class="tex">n</span> ↑↑ (squared)</td><td>More precision needs more data</td></tr>
+<tr><td><span class="tex">p</span> closer to 0.5</td><td><span class="tex">n</span> ↑</td><td>A more mixed population is less predictable</td></tr>
+</tbody></table></div>
+<p><img src="figures/sample_size_drivers.png" alt="Required sample size plotted against confidence level (271, 385, 664 at 90, 95, 99 percent), against margin of error (1537 at E = 0.025, 385 at E = 0.05), and against p-hat (385 at 0.5, 246 at 0.8)" loading="lazy"></p>
+<ul>
+<li>Each panel changes one ingredient and holds the others at 95%, <span class="tex">E = 0.05</span>, <span class="tex">\hat p = 0.5</span>.</li>
+<li>The middle panel is the steepest: halving <span class="tex">E</span> multiplies <span class="tex">n</span> by 4.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-logic-behind-the-formulas/p6">
+<p><strong>6. Why <span class="tex">\hat p = 0.5</span> is the safe choice.</strong></p>
+<ul>
+<li>You plan the survey before you have data, so <span class="tex">p</span> is unknown.</li>
+<li>The safe move is to use the <span class="tex">\hat p</span> that makes <span class="tex">n</span> as large as possible.</li>
+</ul>
+<p>Since <span class="tex">z</span> and <span class="tex">E</span> are fixed, that means finding the maximum of</p>
+<p><span class="tex d">f(\hat p) = \hat p(1-\hat p) = \hat p - \hat p^2, \qquad 0 \le \hat p \le 1</span></p>
+<p><em>With calculus.</em> Set the first derivative to zero:</p>
+<p><span class="tex d">f'(\hat p) = 1 - 2\hat p = 0 \;\Rightarrow\; \hat p = 0.5</span></p>
+<ul>
+<li>The second derivative is <span class="tex">f''(\hat p) = -2 &lt; 0</span>, so the curve bends downward everywhere and <span class="tex">\hat p = 0.5</span> is a maximum, not a minimum.</li>
+<li>Its value is <span class="tex">f(0.5) = 0.5 \times 0.5 = 0.25</span>.</li>
+<li>At the ends, <span class="tex">f(0) = f(1) = 0</span>, so 0.25 is the largest value on the whole range <span class="tex">0 \le \hat p \le 1</span>.</li>
+</ul>
+<p><em>Without calculus.</em> Completing the square gives the same answer:</p>
+<p><span class="tex d">\hat p(1-\hat p) = 0.25 - (\hat p - 0.5)^2</span></p>
+<p>Check it by opening the square, <span class="tex">(\hat p - 0.5)^2 = \hat p^2 - \hat p + 0.25</span>:</p>
+<p><span class="tex d">0.25 - (\hat p^2 - \hat p + 0.25) = \hat p - \hat p^2 = \hat p(1 - \hat p).</span></p>
+<p>The squared term is never negative, so the product can never exceed 0.25, which happens only at <span class="tex">\hat p = 0.5</span>.</p>
+<ul>
+<li>Planning for this worst case guarantees <span class="tex">n</span> is large enough.</li>
+<li>If the true <span class="tex">p</span> turns out to be, say, 0.8, the real margin of error simply comes out a bit smaller than planned.</li>
+</ul>
+<p><img src="figures/sample_size_worst_case.png" alt="Left: the parabola p-hat times one minus p-hat under a dashed ceiling at 0.25, with the shaded gap equal to (p-hat minus 0.5) squared, which is 0.09 at p-hat = 0.8. Right: with n = 385 the real margin of error is 0.05 at p = 0.5 and about 0.040 at p = 0.8" loading="lazy"></p>
+<ul>
+<li>Left: the shaded gap between the curve and 0.25 is <span class="tex">(\hat p - 0.5)^2</span>, which is zero only at <span class="tex">\hat p = 0.5</span>.</li>
+<li>Right: survey the planned <span class="tex">n = 385</span>, and if <span class="tex">p</span> turns out to be 0.8 the margin of error is <span class="tex">1.96\sqrt{0.16/385} \approx 0.040</span>, comfortably inside the 0.05 you asked for.</li>
+</ul>
+<blockquote>
+<p><strong>In one sentence:</strong> sample answers wobble around the truth. The wobble grows with how mixed the population is and shrinks with <span class="tex">\sqrt n</span>, so you pick <span class="tex">n</span> large enough that <span class="tex">z</span> times the wobble fits inside the error you'll accept.</p>
+</blockquote>
+</div>
+</section>
+<section data-u="example-1-working-backwards-to-the-class-size">
+<h2>Example 1 - working backwards to the class size</h2>
+<ul>
+<li>The mean test score was 84 with standard deviation <span class="tex">\sigma = 15</span>.</li>
+<li>The margin of error at 95% confidence was <span class="tex">E = 5.367</span>.</li>
+</ul>
+<p>How many students were sampled?</p>
+<p><span class="tex d">n = \frac{z^2\sigma^2}{E^2} = \frac{(1.96)^2(15)^2}{(5.367)^2} \approx 30.0 \;\Rightarrow\; n = 30 \text{ students}</span></p>
+<ul>
+<li>The mean, 84, isn't needed.</li>
+<li>The exact result is 30.008. We don't round it up to 31: we are working back to a class that already exists, and <span class="tex">E = 5.367</span> was itself rounded.</li>
+</ul>
+<p><strong>Planning a survey on a mean.</strong> Now forwards. Scores have <span class="tex">\sigma = 15</span>. How many students do we need for a margin of error of 2 points at 95% confidence?</p>
+<p><span class="tex d">n = \frac{z^2\sigma^2}{E^2}.</span></p>
+<p><em>Step 1. Collect the numbers.</em> 95% gives <span class="tex">z = 1.96</span>. Also <span class="tex">\sigma = 15</span> and <span class="tex">E = 2</span>.</p>
+<p><em>Step 2. Put them in.</em></p>
+<p><span class="tex d">n = \frac{1.96^2 \times 15^2}{2^2} = \frac{3.8416 \times 225}{4} = \frac{864.36}{4} = 216.09.</span></p>
+<p><em>Step 3. Round up.</em></p>
+<p><span class="tex d">\boxed{n = 217 \text{ students}}</span></p>
+<p><em>Step 4. Check the margin.</em> With 217 students it is just below 2. With 216 it is just above:</p>
+<p><span class="tex d">1.96 \times \frac{15}{\sqrt{217}} \approx 1.9958, \qquad 1.96 \times \frac{15}{\sqrt{216}} \approx 2.0004.</span></p>
+<ul>
+<li>Where does <span class="tex">\sigma</span> come from before there are data? From an earlier study, or from a small trial sample. If you are not sure, take the larger value: that gives a larger, safer <span class="tex">n</span>.</li>
+</ul>
+</section>
+<section data-u="example-2-planning-a-survey-on-a-proportion">
+<h2>Example 2 - planning a survey on a proportion</h2>
+<p>Sally wants to estimate the proportion of high-school students planning to go to college, with <strong>95%</strong> confidence and a <strong>5%</strong> margin of error (<span class="tex">E = 0.05</span>).</p>
+<p>She has no prior estimate of <span class="tex">\hat p</span>.</p>
+<p><strong>Which <span class="tex">\hat p</span> makes <span class="tex">\hat p(1 - \hat p)</span> largest?</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">\hat p</span></th><th class="right"><span class="tex">1 - \hat p</span></th><th class="right">Product</th></tr></thead>
+<tbody>
+<tr><td class="right">1.0</td><td class="right">0.0</td><td class="right">0.00</td></tr>
+<tr><td class="right">0.7</td><td class="right">0.3</td><td class="right">0.21</td></tr>
+<tr><td class="right">0.6</td><td class="right">0.4</td><td class="right">0.24</td></tr>
+<tr><td class="right"><strong>0.5</strong></td><td class="right"><strong>0.5</strong></td><td class="right"><strong>0.25</strong> (largest)</td></tr>
+</tbody></table></div>
+<p><span class="tex d">n = \frac{z^2\,\hat p(1 - \hat p)}{E^2} = \frac{(1.96)^2(0.5)(0.5)}{(0.05)^2} = \frac{0.9604}{0.0025} = 384.16 \;\Rightarrow\; n = 385</span></p>
+<p>Round <strong>up</strong>: 384 students would not quite reach the 5% margin.</p>
+<p><img src="figures/sample_size.png" alt="Curve of required sample size against margin of error, and the parabola p-hat times one minus p-hat" loading="lazy"></p>
+<ul>
+<li>Left: the required n grows fast as the margin of error shrinks, and Example 1's E = 5.367 corresponds to n = 30.</li>
+<li>Right: <span class="tex">\hat p(1 - \hat p)</span> is largest at <span class="tex">\hat p = 0.5</span>, so using 0.5 when nothing is known gives the safest (largest) sample size.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Mean: <span class="tex">n = z^2\sigma^2/E^2</span>. Proportion: <span class="tex">n = z^2\hat p(1-\hat p)/E^2</span>.</li>
+<li>Both come from solving <span class="tex">E = z \times SE</span> for <span class="tex">n</span>. For yes/no data the variance is <span class="tex">p(1-p)</span>, which takes the place of <span class="tex">\sigma^2</span>.</li>
+<li>With no estimate of <span class="tex">\hat p</span>, use 0.5. This gives the largest, safest <span class="tex">n</span>.</li>
+<li>Always round <strong>up</strong>.</li>
+<li>A smaller margin of error or a higher confidence level requires a larger sample.</li>
+</ul>
+</section>
+</template>
+<template data-k="chebyshevs_theorem">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=ZXq0ygaZuwg">Chebyshev's Theorem</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/confidence-intervals.html">9 - Confidence Intervals</a></p>
+</blockquote>
+<section data-u="statement">
+<h2>Statement</h2>
+<p>For <strong>any</strong> distribution, whatever its shape, the proportion of data within <span class="tex">k</span> standard deviations of the mean is <strong>at least</strong></p>
+<p><span class="tex d">1 - \frac{1}{k^2}, \qquad k &gt; 1</span></p>
+<ul>
+<li>It gives a <strong>minimum</strong>, not an exact value. The true proportion can be higher.</li>
+<li>It works for <strong>all</strong> distributions, not only normal ones.</li>
+<li>In the video the formula is spoken as "1 over 1 minus k squared". The correct form is <strong><span class="tex">1 - 1/k^2</span></strong>.</li>
+</ul>
+</section>
+<section data-u="why-it-is-true">
+<h2>Why it is true</h2>
+<p><strong>The proof.</strong> Take <span class="tex">N</span> values <span class="tex">x_1, \dots, x_N</span> with mean <span class="tex">\mu</span> and standard deviation <span class="tex">\sigma</span>. Start from the definition of the variance, the average squared distance from the mean:</p>
+<p><span class="tex d">\sigma^2 = \frac{(x_1 - \mu)^2 + (x_2 - \mu)^2 + \dots + (x_N - \mu)^2}{N}.</span></p>
+<p><em>Step 1. Keep only the far values.</em> Call a value far if its distance from <span class="tex">\mu</span> is <span class="tex">k\sigma</span> or more. No square is negative, so leaving out the near values can only make the sum smaller:</p>
+<p><span class="tex d">\sigma^2 \ge \frac{\text{sum of } (x - \mu)^2 \text{ over the far values}}{N}.</span></p>
+<p><em>Step 2. Make every far square as small as possible.</em> Each one is at least <span class="tex">(k\sigma)^2</span>. If there are <span class="tex">M</span> far values, then</p>
+<p><span class="tex d">\sigma^2 \ge \frac{M\,k^2\sigma^2}{N}.</span></p>
+<p><em>Step 3. Divide by <span class="tex">k^2\sigma^2</span>.</em> This gives the share of far values:</p>
+<p><span class="tex d">\frac{M}{N} \le \frac{1}{k^2}.</span></p>
+<p><em>Step 4. Look at the rest.</em> All other values lie within <span class="tex">k</span> standard deviations:</p>
+<p><span class="tex d">\boxed{\text{share within } k\sigma = 1 - \frac{M}{N} \ge 1 - \frac{1}{k^2}}</span></p>
+<ul>
+<li>In words: a far value adds a lot to the variance. The variance is fixed, so there can be only a few far values.</li>
+<li>The proof never uses the shape of the data. That is why it works for all distributions. For a continuous distribution the sum becomes an integral, and the steps are the same.</li>
+</ul>
+<p><strong>Why <span class="tex">k &gt; 1</span>?</strong> For <span class="tex">k = 1</span> the formula gives <span class="tex">1 - 1 = 0</span>, and for <span class="tex">k = 0.5</span> it gives <span class="tex">1 - 4 = -3</span>. "At least 0%" and "at least −300%" are true, but they tell you nothing.</p>
+<p><strong>A check on ten numbers:</strong> 1, 2, 2, 3, 3, 3, 4, 4, 5, 13.</p>
+<ul>
+<li>The mean is <span class="tex">40/10 = 4</span>. The squared distances 9, 4, 4, 1, 1, 1, 0, 0, 1, 81 add up to 102, so <span class="tex">\sigma^2 = 102/10 = 10.2</span> and <span class="tex">\sigma \approx 3.19</span>.</li>
+<li>Within 2 standard deviations means from <span class="tex">4 - 6.39 = -2.39</span> to <span class="tex">4 + 6.39 = 10.39</span>. Only the 13 is outside.</li>
+<li>So 90% lies inside, and Chebyshev promised at least 75% ✓.</li>
+</ul>
+</section>
+<section data-u="chebyshev-vs-the-empirical-rule">
+<h2>Chebyshev vs the empirical rule</h2>
+<div class="wide"><table>
+<thead><tr><th>Within</th><th class="right">Empirical rule (normal only)</th><th class="right">Chebyshev (any distribution, minimum)</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">1\sigma</span></td><td class="right">68%</td><td class="right">— (<span class="tex">k</span> must be <span class="tex">&gt; 1</span>)</td></tr>
+<tr><td><span class="tex">2\sigma</span></td><td class="right">95%</td><td class="right"><span class="tex">1 - \tfrac14 = 75\%</span></td></tr>
+<tr><td><span class="tex">3\sigma</span></td><td class="right">99.7%</td><td class="right"><span class="tex">1 - \tfrac19 \approx 88.9\%</span></td></tr>
+<tr><td><span class="tex">4\sigma</span></td><td class="right">≈ 99.99%</td><td class="right"><span class="tex">1 - \tfrac1{16} = 93.75\%</span></td></tr>
+</tbody></table></div>
+<p><img src="figures/chebyshev.png" alt="Chebyshev bound and normal coverage plotted against k, and the weight example intervals" loading="lazy"></p>
+<ul>
+<li>Left: Chebyshev's guaranteed minimum (orange) is always below the exact share for normal data (blue). For example, it guarantees 75% within 2 SDs, while a normal distribution has 95%.</li>
+<li>Right: the two intervals from the weight example.</li>
+</ul>
+</section>
+<section data-u="chebyshev-on-other-famous-distributions">
+<h2>Chebyshev on other famous distributions</h2>
+<p>"Any distribution" is a strong claim, so here it is tested on six very different shapes.</p>
+<p>Each one is rescaled to the same mean <span class="tex">\mu</span> and standard deviation <span class="tex">\sigma</span>, so the axis reads directly in SDs from the mean.</p>
+<p><img src="figures/chebyshev_distributions.png" alt="Six distributions rescaled to the same mean and SD (normal, uniform, bimodal, exponential, Student t with 3 degrees of freedom, and a three-point worst case) with the region within 2 SDs shaded and a bar comparing each share inside 2 SDs with Chebyshev&#x27;s 75 percent floor" loading="lazy"></p>
+<div class="wide"><table>
+<thead><tr><th>Share within <span class="tex">k\sigma</span> of <span class="tex">\mu</span></th><th class="right"><span class="tex">k = 1.5</span></th><th class="right"><span class="tex">k = 2</span></th><th class="right"><span class="tex">k = 3</span></th></tr></thead>
+<tbody>
+<tr><td>Normal</td><td class="right">86.6%</td><td class="right">95.4%</td><td class="right">99.7%</td></tr>
+<tr><td>Uniform</td><td class="right">86.6%</td><td class="right">100%</td><td class="right">100%</td></tr>
+<tr><td>Bimodal (two humps)</td><td class="right">91.6%</td><td class="right">99.4%</td><td class="right">≈ 100%</td></tr>
+<tr><td>Exponential (skewed)</td><td class="right">91.8%</td><td class="right">95.0%</td><td class="right">98.2%</td></tr>
+<tr><td>Student <span class="tex">t</span>, 3 df (heavy tails)</td><td class="right">91.9%</td><td class="right">95.9%</td><td class="right">98.6%</td></tr>
+<tr><td>Worst case (three points)</td><td class="right">75%</td><td class="right">75%</td><td class="right">100%</td></tr>
+<tr><td><strong>Chebyshev minimum</strong> <span class="tex">1 - 1/k^2</span></td><td class="right"><strong>55.6%</strong></td><td class="right"><strong>75%</strong></td><td class="right"><strong>88.9%</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Every row is at or above the Chebyshev row.</strong> Very different shapes all satisfy the guarantee.</li>
+<li><strong>Real shapes beat the bound by a lot.</strong> At <span class="tex">k = 2</span>, five of the six have 95% or more, far above the promised 75%.</li>
+<li><strong>The bound can't be raised, though.</strong> The worst case puts <span class="tex">\tfrac18</span> of the data at <span class="tex">\mu - 2\sigma</span>, <span class="tex">\tfrac34</span> at <span class="tex">\mu</span> and <span class="tex">\tfrac18</span> at <span class="tex">\mu + 2\sigma</span>. Its SD is exactly <span class="tex">\sigma</span>, since <span class="tex">\sqrt{\tfrac18 (2\sigma)^2 + \tfrac18 (2\sigma)^2} = \sigma</span>, yet only 75% lies strictly inside <span class="tex">\mu \pm 2\sigma</span>. Because one shape lands exactly on 75%, no rule that covers all shapes can promise more.</li>
+</ul>
+<p><img src="figures/chebyshev_coverage_by_k.png" alt="Share within k SDs plotted against k from 1 to 4 for the six distributions, all lying on or above the orange Chebyshev curve 1 minus 1 over k squared, with the three-point worst case touching it at k = 2" loading="lazy"></p>
+<ul>
+<li>The orange curve is the floor <span class="tex">1 - 1/k^2</span>.</li>
+<li>Each coloured line shows the true share within <span class="tex">k</span> SDs for one shape, and none dips below the floor.</li>
+<li>The dashed worst case touches it at <span class="tex">k = 2</span>, which is why Chebyshev's theorem is sometimes called "sharp".</li>
+</ul>
+<p><strong>What "sharp" means.</strong></p>
+<ul>
+<li>A bound is <em>sharp</em> (or <em>tight</em>) when it can't be improved.</li>
+<li>Suppose someone proposed a stronger rule, such as "at least 80% of any data lies within <span class="tex">2\sigma</span>".</li>
+<li>The worst case breaks it, because it has only 75%.</li>
+<li>So 75% is the best guarantee that holds for every possible shape.</li>
+<li>Real data usually beats it easily, but no universal rule can promise more.</li>
+</ul>
+<p><strong>A worst case for any <span class="tex">k</span>.</strong></p>
+<p>The example above touches the floor only at <span class="tex">k = 2</span> because it was built for <span class="tex">k = 2</span>.</p>
+<p>The same recipe works for any <span class="tex">k &gt; 1</span>:</p>
+<div class="wide"><table>
+<thead><tr><th>Value</th><th class="right"><span class="tex">\mu - k\sigma</span></th><th class="right"><span class="tex">\mu</span></th><th class="right"><span class="tex">\mu + k\sigma</span></th></tr></thead>
+<tbody>
+<tr><td>Share of the data</td><td class="right"><span class="tex">\dfrac{1}{2k^2}</span></td><td class="right"><span class="tex">1 - \dfrac{1}{k^2}</span></td><td class="right"><span class="tex">\dfrac{1}{2k^2}</span></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Its mean is <span class="tex">\mu</span></strong>, because the two outer points balance each other.</li>
+<li><strong>Its SD is exactly <span class="tex">\sigma</span>.</strong> Only the outer points are away from the mean, each by <span class="tex">k\sigma</span>:</li>
+</ul>
+<p><span class="tex d">\text{variance} = \frac{1}{2k^2}(k\sigma)^2 + \frac{1}{2k^2}(k\sigma)^2 = \frac{\sigma^2}{2} + \frac{\sigma^2}{2} = \sigma^2</span></p>
+<ul>
+<li><p><strong>Exactly <span class="tex">1/k^2</span> of the data sits <span class="tex">k\sigma</span> from the mean</strong>, so the share strictly inside <span class="tex">\mu \pm k\sigma</span> is exactly <span class="tex">1 - 1/k^2</span>, right on the floor.</p></li>
+<li><p>With <span class="tex">k = 2</span> this gives <span class="tex">\tfrac18</span>, <span class="tex">\tfrac34</span>, <span class="tex">\tfrac18</span>, the worst case in the figures.</p></li>
+<li><p>With <span class="tex">k = 3</span> it gives <span class="tex">\tfrac1{18}</span> at each end and <span class="tex">\tfrac89</span> at <span class="tex">\mu</span>, which touches the floor at 88.9%.</p></li>
+</ul>
+<p>So the bound is sharp at every <span class="tex">k</span>; each worst-case example just touches the curve at its own <span class="tex">k</span>.</p>
+</section>
+<section data-u="finding-k">
+<h2>Finding <span class="tex">k</span></h2>
+<p>If an interval is centered on the mean, <span class="tex">\mu \pm k\sigma</span>, then</p>
+<p><span class="tex d">k = \frac{x - \mu}{\sigma}</span></p>
+<p>using the upper end <span class="tex">x</span> (the lower end gives the same <span class="tex">k</span>).</p>
+<p>(This is <span class="tex">x = \mu + k\sigma</span> solved for <span class="tex">k</span>: take <span class="tex">\mu</span> away, then divide by <span class="tex">\sigma</span>. The lower end is <span class="tex">\mu - k\sigma</span>, so there you use the distance <span class="tex">\mu - x</span>.)</p>
+</section>
+<section data-u="example-weights-in-city-xyz">
+<h2>Example - weights in city XYZ</h2>
+<p>Mean weight <span class="tex">\mu = 170</span> lb, <span class="tex">\sigma = 10</span> lb, distribution shape unknown.</p>
+<p><strong>(a) Minimum percentage of people weighing between 145 and 195 lb</strong></p>
+<p>Both ends are 25 lb from the mean, so
+<span class="tex d">k = \frac{x - \mu}{\sigma} = \frac{195 - 170}{10} = 2.5</span>
+<span class="tex d">1 - \frac{1}{k^2} = 1 - \frac{1}{2.5^2} = 1 - \frac{1}{6.25} = 0.84</span></p>
+<p><strong>At least 84%</strong> of residents weigh between 145 and 195 lb.</p>
+<p>The real figure could be 86%, 89%, 95%, ...</p>
+<p><strong>(b) The city has 200,000 residents. What is the minimum number weighing between 140 and 200 lb?</strong></p>
+<p>Both ends are 30 lb from the mean, so
+<span class="tex d">k = \frac{x - \mu}{\sigma} = \frac{200 - 170}{10} = 3</span></p>
+<p><span class="tex d">1 - \frac{1}{k^2} = 1 - \frac19 = \frac89 \approx 0.889</span></p>
+<p><span class="tex d">\left(1 - \frac{1}{k^2}\right) \times N = \frac89 \times 200{,}000 \approx 177{,}778 \text{ people}</span></p>
+<p>(The video rounds to 0.889 first and gets 177,800.)</p>
+<p>So <span class="tex">P(140 \le X \le 200) \ge 0.889</span>, and <strong>at least about 177,800</strong> residents weigh between 140 and 200 lb.</p>
+<p><strong>From a percentage back to k.</strong> Which interval surely holds at least 90% of the people? Start from</p>
+<p><span class="tex d">1 - \frac{1}{k^2} = 0.90.</span></p>
+<p><em>Step 1. Leave the fraction alone.</em> Take 0.90 away and add <span class="tex">1/k^2</span> on both sides:</p>
+<p><span class="tex d">\frac{1}{k^2} = 1 - 0.90 = 0.10.</span></p>
+<p><em>Step 2. Turn both sides over.</em></p>
+<p><span class="tex d">k^2 = \frac{1}{0.10} = 10.</span></p>
+<p><em>Step 3. Take the square root.</em></p>
+<p><span class="tex d">k = \sqrt{10} \approx 3.16.</span></p>
+<p><em>Step 4. Build the interval.</em></p>
+<p><span class="tex d">\boxed{\mu \pm k\sigma = 170 \pm 3.16(10) = 170 \pm 31.6}</span></p>
+<p>So at least 90% of the residents weigh between 138.4 and 201.6 lb. If the weights were normal, <span class="tex">170 \pm 16.45</span> would already be enough. That is the price for not knowing the shape.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Chebyshev: at least <span class="tex">1 - 1/k^2</span> of any data set lies within <span class="tex">k</span> SDs of the mean (<span class="tex">k &gt; 1</span>).</li>
+<li>Use it when the distribution is <strong>unknown or not normal</strong>. Use the empirical rule only for normal data.</li>
+<li><span class="tex">k = (x - \mu)/\sigma</span> for an interval centered on the mean.</li>
+<li>Answers are <strong>lower bounds</strong>: say "at least".</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals","play":true,"short":[{"k":"s/confidence_intervals","no":"0.9","t":"Confidence Intervals","f":"0-9-confidence_intervals","s":[{"i":"the-one-idea","t":"The one idea","h":"4ab7fd57"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Confidence intervals for a mean","h":"9a38a97c"},{"i":"the-fundamental-concepts/p2","t":"2. Critical z-values","h":"b5e98912"},{"i":"the-fundamental-concepts/p3","t":"3. Student's t-distribution","h":"9d8ac4d0"},{"i":"the-fundamental-concepts/p4","t":"4. Intervals for a proportion","h":"29f97951"},{"i":"the-fundamental-concepts/p5","t":"5. Sample size","h":"92d13099"},{"i":"the-fundamental-concepts/p6","t":"6. Chebyshev's theorem","h":"ef2e4f79"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"2a4a976d"},{"i":"quick-check","t":"Quick check","h":"31a0573f"},{"i":"where-it-leads","t":"Where it leads","h":"577440c3"}]}],"detailed":[{"k":"z_scores_confidence_intervals_and_margin_of_error","no":"9.1","t":"Z-Scores, Confidence Intervals, and Margin of Error","f":"9-1-z_scores_confidence_intervals_and_margin_of_error","s":[{"i":"confidence-interval-for-when-is-known","t":"Confidence interval for <span class=\"tex\">\\mu<\/span> (when <span class=\"tex\">\\sigma<\/span> is known)","h":"5268b070"},{"i":"finding-the-critical-z-value","t":"Finding the critical z-value","h":"2b47bcf4"},{"i":"example-1-physics-test-95-ci","t":"Example 1 - physics test, 95% CI","h":"5abfda07"},{"i":"example-2-chemistry-test-90-ci","t":"Example 2 - chemistry test, 90% CI","h":"137060d9"},{"i":"confidence-interval-vs-confidence-level","t":"Confidence interval vs confidence level","h":"67d4f9c4"},{"i":"what-changes-the-margin-of-error","t":"What changes the margin of error?","h":"70fc887a"},{"i":"key-takeaways","t":"Key takeaways","h":"d927dbe8"}]},{"k":"how_to_find_the_z_score_given_the_confidence_intervals","no":"9.2","t":"How to Find the Z-score Given the Confidence Intervals","f":"9-2-how_to_find_the_z_score_given_the_confidence_intervals","s":[{"i":"common-values-to-memorize","t":"Common values to memorize","h":"dd40a418"},{"i":"method-for-any-confidence-level","t":"Method for any confidence level","h":"ebbf0e31"},{"i":"practice","t":"Practice","h":"d3d04b22"},{"i":"key-takeaways","t":"Key takeaways","h":"f0f6825d"}]},{"k":"students_t_distribution","no":"9.3","t":"Student's T-Distribution","f":"9-3-students_t_distribution","s":[{"i":"when-to-use-t-instead-of-z","t":"When to use t instead of z","h":"3c84da52"},{"i":"formulas","t":"Formulas","h":"a1435fa6"},{"i":"why-do-we-need-a-second-distribution","t":"Why do we need a second distribution?","h":"91996ec2"},{"i":"example-1-student-weights-95-ci","t":"Example 1 - student weights, 95% CI","h":"0dcbc0b0"},{"i":"example-2-chemistry-scores-90-ci","t":"Example 2 - chemistry scores, 90% CI","h":"de178a1d"},{"i":"key-takeaways","t":"Key takeaways","h":"2695e05f"}]},{"k":"finding_a_confidence_interval_of_a_population_proportion","no":"9.4","t":"Finding a Confidence Interval of a Population Proportion","f":"9-4-finding_a_confidence_interval_of_a_population_proportion","s":[{"i":"the-big-idea","t":"The big idea","h":"a433e737"},{"i":"the-symbols","t":"The symbols","h":"251b6686"},{"i":"formulas","t":"Formulas","h":"61b7b1bf"},{"i":"the-recipe-do-these-steps-in-order","t":"The recipe (do these steps in order)","h":"27b67795"},{"i":"step-3-in-detail-why-check-n-p-q-10","t":"Step 3 in detail - why check <span class=\"tex\">n\\hat p\\hat q \\ge 10<\/span>?","h":"0e20d685"},{"i":"step-4-in-detail-finding-z-from-the-confidence-l","t":"Step 4 in detail - finding <span class=\"tex\">z<\/span> from the confidence level","h":"7dc1a989"},{"i":"step-5-in-detail-what-the-margin-of-error-formul","t":"Step 5 in detail - what the margin of error formula means","h":"e965554e"},{"i":"example-1-laptop-ownership","t":"Example 1 - laptop ownership","h":"2a79fb19"},{"i":"example-2-car-ownership","t":"Example 2 - car ownership","h":"852585ee"},{"i":"example-3-working-backwards-from-an-interval","t":"Example 3 - working backwards from an interval","h":"02bb0f80"},{"i":"common-mistakes","t":"Common mistakes","h":"a5de2a13"},{"i":"key-takeaways","t":"Key takeaways","h":"4111dac2"}]},{"k":"how_to_calculate_the_sample_size","no":"9.5","t":"How to Calculate the Sample Size","f":"9-5-how_to_calculate_the_sample_size","s":[{"i":"formulas","t":"Formulas","h":"a9a26535"},{"i":"the-logic-behind-the-formulas","t":"The logic behind the formulas","p":[{"i":"the-logic-behind-the-formulas/p1","t":"1. Every sample gives a different answer","h":"b2e09f4a"},{"i":"the-logic-behind-the-formulas/p2","t":"2. The margin of error is <span class=\"tex\">z<\/span> standard errors","h":"b7c8e979"},{"i":"the-logic-behind-the-formulas/p3","t":"3. Why <span class=\"tex\">p(1-p)<\/span> plays the role of <span class=\"tex\">\\sigma^2<\/span>","h":"057a484f"},{"i":"the-logic-behind-the-formulas/p4","t":"4. Why divide by <span class=\"tex\">n<\/span>","h":"bf934e91"},{"i":"the-logic-behind-the-formulas/p5","t":"5. Turn it around","h":"fe4f9c93"},{"i":"the-logic-behind-the-formulas/p6","t":"6. Why <span class=\"tex\">\\hat p = 0.5<\/span> is the safe choice","h":"c128d0ea"}]},{"i":"example-1-working-backwards-to-the-class-size","t":"Example 1 - working backwards to the class size","h":"e296d0bd"},{"i":"example-2-planning-a-survey-on-a-proportion","t":"Example 2 - planning a survey on a proportion","h":"770131f1"},{"i":"key-takeaways","t":"Key takeaways","h":"1dea50e4"}]},{"k":"chebyshevs_theorem","no":"9.6","t":"Chebyshev's Theorem","f":"9-6-chebyshevs_theorem","s":[{"i":"statement","t":"Statement","h":"20f30ac9"},{"i":"why-it-is-true","t":"Why it is true","h":"bc7d357e"},{"i":"chebyshev-vs-the-empirical-rule","t":"Chebyshev vs the empirical rule","h":"226795ff"},{"i":"chebyshev-on-other-famous-distributions","t":"Chebyshev on other famous distributions","h":"48c9bad1"},{"i":"finding-k","t":"Finding <span class=\"tex\">k<\/span>","h":"3520bd9d"},{"i":"example-weights-in-city-xyz","t":"Example - weights in city XYZ","h":"dec27e79"},{"i":"key-takeaways","t":"Key takeaways","h":"93463237"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

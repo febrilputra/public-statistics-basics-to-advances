@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Graphs and Tables | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/graphs_and_tables">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 2 - Graphs and Tables</a> (Lessons 2.1-2.9) · <strong>Previous:</strong> <a href="../01_introduction_to_statistics/01_introduction_to_statistics.html#0.1">Short course 1</a> · <strong>Next:</strong> <a href="../03_central_tendency/03_central_tendency.html#0.3">Short course 3</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<p>Raw lists of numbers are hard to read.</p>
+<ul>
+<li>A frequency table counts how often each value (or class) occurs.</li>
+<li>From it come relative and cumulative frequencies and every standard graph: dot plots, line plots, stem-and-leaf plots, histograms and frequency polygons.</li>
+<li>Each shows the shape, center and spread at a glance.</li>
+</ul>
+<p><img src="figures/histogram_test_scores.png" alt="Histogram of the 17 test scores, with the three reading questions shaded below it" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Frequency tables.</strong></p>
+<ul>
+<li>List each value and its frequency <span class="tex">f</span>.</li>
+<li><span class="tex">n = \sum f</span>.</li>
+<li>The mean is <span class="tex">\sum(V \cdot f)/n</span>.</li>
+<li>The mode is the most frequent value.</li>
+<li>Running totals of <span class="tex">f</span> locate the median.</li>
+</ul>
+<p><em>(Lesson 2.1)</em></p>
+<p><img src="figures/frequency_bar_charts.png" alt="Bar charts of the two frequency tables with the mode, median and mean marked" loading="lazy"></p>
+<p>Each frequency table drawn as a bar chart.</p>
+<ul>
+<li>The tallest bar (orange) is the mode.</li>
+<li>The solid blue line is the median.</li>
+<li>The dashed red line is the mean.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Relative and cumulative relative frequency.</strong></p>
+<ul>
+<li><span class="tex">\text{RF} = f/n</span>, between 0 and 1 and summing to 1.</li>
+<li>The cumulative RF is the running sum, ending at 1.</li>
+<li>It answers "what fraction is at or below this value?" and gives percentiles.</li>
+</ul>
+<p><em>(Lessons 2.2-2.3)</em></p>
+<p><img src="figures/cumulative_relative_frequency.png" alt="Relative frequency bars with the cumulative relative frequency drawn as steps" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Dot plots and line plots.</strong></p>
+<ul>
+<li>One mark per data value, so nothing is lost.</li>
+<li>Column height is the frequency.</li>
+<li>"At least <span class="tex">k</span>" means <span class="tex">x \ge k</span> and "at most <span class="tex">k</span>" means <span class="tex">x \le k</span>.</li>
+</ul>
+<p><em>(Lessons 2.4-2.5)</em></p>
+<p><img src="figures/dot_plots.png" alt="Dot plots of the two examples" loading="lazy"></p>
+<p>The two dot plots from this lesson.</p>
+<ul>
+<li>The tallest stack (orange) is the mode.</li>
+<li>In Example 1 the 8th and 9th values are a 5 and a 6, so the median is 5.5 (dashed line).</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Stem-and-leaf plots.</strong></p>
+<ul>
+<li>Stem = leading digits, leaf = last digit, sorted, with a key.</li>
+<li>Side-by-side plots share one stem to compare two groups.</li>
+</ul>
+<p><em>(Lessons 2.6-2.7)</em></p>
+<p><img src="figures/stem_and_leaf_as_histogram.png" alt="Stem-and-leaf plot of example 1 next to a histogram of the same data" loading="lazy"></p>
+<ul>
+<li>Example 1 as a stem-and-leaf plot (each box is one leaf) next to a histogram of the same 16 values with classes 0-9, 10-19, ....</li>
+<li>Turn the stem-and-leaf plot 90 degrees counter-clockwise and the rows of leaves become the bars.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. Histograms and frequency polygons.</strong></p>
+<ul>
+<li>Build the frequency distribution first.</li>
+<li>Histogram bars touch (numeric classes); bar-graph bars don't (categories).</li>
+<li>A long tail on the right means skewed right.</li>
+<li>A frequency polygon plots frequencies at class midpoints, closed with a zero at each end.</li>
+</ul>
+<p><em>(Lessons 2.8-2.9)</em></p>
+<p><img src="figures/frequency_polygon.png" alt="Frequency polygon of the incomes drawn over the matching histogram" loading="lazy"></p>
+<ul>
+<li>Each point sits at a class <strong>midpoint</strong>, at the height of that class's bar.</li>
+<li>The two hollow points at 10k and 130k have frequency 0 and bring the polygon down to the axis at both ends.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>sample size</td><td><span class="tex">n = \sum f</span></td></tr>
+<tr><td>mean from a table</td><td><span class="tex">\sum(V \cdot f)/n</span></td></tr>
+<tr><td>relative frequency</td><td><span class="tex">\text{RF} = f/n</span>, <span class="tex">\sum\text{RF} = 1</span></td></tr>
+<tr><td>cumulative RF</td><td>running sum of RF, ends at 1</td></tr>
+<tr><td>class midpoint</td><td>(lower + upper)/2</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>Values 1, 2, 3 occur 4, 3 and 3 times.</p>
+<p>Find <span class="tex">n</span>, the mean, the median, the mode and the cumulative relative frequencies.</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li><span class="tex">n = 10</span></li>
+<li>Mean <span class="tex">(4 + 6 + 9)/10 = 1.9</span></li>
+<li>Median (5th and 6th values) 2</li>
+<li>Mode 1</li>
+<li>CRF: 0.4, 0.7, 1.0</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 3 boils a data set down to single numbers for its center and its spread.</p>
+</section>
+</template>
+<template data-k="how_to_make_a_simple_frequency_table">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=lyRbCwDDnJo">How To Make a Simple Frequency Table</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/graphs-and-tables.html">2 - Graphs and Tables</a></p>
+</blockquote>
+<section data-u="what-is-a-frequency-table">
+<h2>What is a frequency table?</h2>
+<p>A <strong>frequency table</strong> has two columns:</p>
+<div class="wide"><table>
+<thead><tr><th>V (value)</th><th>f (frequency)</th></tr></thead>
+<tbody>
+<tr><td>each different value in the data</td><td>how many times that value occurs</td></tr>
+</tbody></table></div>
+<p><strong>How to build one:</strong></p>
+<ol>
+<li>Find the <strong>lowest</strong> value and count how many times it appears.</li>
+<li>Move to the <strong>next</strong> value up and count again.</li>
+<li>Repeat until you reach the highest value. Skip values that do not appear.</li>
+</ol>
+<p><strong>From raw data to a table.</strong> The data comes unsorted, for example these 16 values:</p>
+<p>5, 8, 3, 4, 8, 5, 7, 4, 8, 5, 3, 8, 5, 4, 8, 5</p>
+<ul>
+<li>The lowest value is 3. Go through the list and cross off every 3: there are 2, so <span class="tex">f = 2</span>.</li>
+<li>The next value is 4: there are 3. Then 5: there are 5. There is no 6, so skip it. Then 7: there is 1. Then 8: there are 5.</li>
+<li>Check: the frequencies must add up to the number of values, <span class="tex">2 + 3 + 5 + 1 + 5 = 16</span> ✓. If not, you missed one.</li>
+</ul>
+<p>This gives the table of Example 1 below.</p>
+</section>
+<section data-u="using-a-frequency-table-to-find-the-mean-median">
+<h2>Using a frequency table to find the mean, median, mode, and range</h2>
+<div class="wide"><table>
+<thead><tr><th>Measure</th><th>How to read it from the table</th></tr></thead>
+<tbody>
+<tr><td><strong>Range</strong></td><td>highest value − lowest value</td></tr>
+<tr><td><strong>Mode</strong></td><td>the value with the <strong>largest frequency</strong> (two tied → <strong>bimodal</strong>)</td></tr>
+<tr><td><strong>Median</strong></td><td>the middle value; count in from both ends using the frequencies</td></tr>
+<tr><td><strong>Mean</strong></td><td><span class="tex">\bar x = \dfrac{\sum (V \cdot f)}{\sum f}</span>; multiply each value by its frequency, add, and divide by <span class="tex">n = \sum f</span></td></tr>
+</tbody></table></div>
+<p><strong>Why the mean formula works.</strong> <span class="tex">\sum</span> means "add up". The mean is the sum of all the values divided by how many there are. In the table, a value that occurs <span class="tex">f</span> times is added <span class="tex">f</span> times, and that is a multiplication:</p>
+<p><span class="tex d">4 + 4 + 4 = 3 \times 4 = f \cdot V</span></p>
+<p>So <span class="tex">\sum (V \cdot f)</span> is the sum of <strong>all</strong> the data, and <span class="tex">\sum f</span> is the count of all the data.</p>
+</section>
+<section data-u="example-1">
+<h2>Example 1</h2>
+<p>The data contains these values and counts:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">V</th><th class="right">f</th><th class="right">V · f</th></tr></thead>
+<tbody>
+<tr><td class="right">3</td><td class="right">2</td><td class="right">6</td></tr>
+<tr><td class="right">4</td><td class="right">3</td><td class="right">12</td></tr>
+<tr><td class="right">5</td><td class="right">5</td><td class="right">25</td></tr>
+<tr><td class="right">7</td><td class="right">1</td><td class="right">7</td></tr>
+<tr><td class="right">8</td><td class="right">5</td><td class="right">40</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Range:</strong> <span class="tex">8 - 3 = 5</span></li>
+<li><strong>Mode:</strong> 5 and 8 both have the highest frequency (5) → <strong>bimodal</strong>, modes 5 and 8.</li>
+</ul>
+<p><strong>Median and mean of this first table.</strong> The table has <span class="tex">n = \sum f = 16</span> values. We start with the position of the middle:</p>
+<p><span class="tex d">\text{position} = \frac{n + 1}{2} = \frac{16 + 1}{2} = 8.5</span></p>
+<p><em>Step 1. Read the position.</em> 8.5 lies between 8 and 9. For an even <span class="tex">n</span> the median is the average of the two middle values, here the 8th and the 9th.</p>
+<p><em>Step 2. Count up with running totals.</em> Add the frequencies one by one:</p>
+<p><span class="tex d">2, \quad 2 + 3 = 5, \quad 5 + 5 = 10, \quad \dots</span></p>
+<p>The 3s fill positions 1 to 2, the 4s fill 3 to 5, and the 5s fill 6 to 10. So the 8th and the 9th value are both 5.</p>
+<p><em>Step 3. Average the two values.</em></p>
+<p><span class="tex d">\text{median} = \frac{5 + 5}{2} = 5</span></p>
+<p><em>Step 4. Find the mean.</em> Add the <span class="tex">V \cdot f</span> column and divide by <span class="tex">n</span>:</p>
+<p><span class="tex d">\bar x = \frac{\sum (V \cdot f)}{\sum f} = \frac{6 + 12 + 25 + 7 + 40}{16} = \frac{90}{16} \approx 5.63</span></p>
+<p><strong>Now add one more 5.</strong> The frequency of 5 becomes <strong>6</strong>:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">V</th><th class="right">f</th><th class="right">V · f</th></tr></thead>
+<tbody>
+<tr><td class="right">3</td><td class="right">2</td><td class="right">6</td></tr>
+<tr><td class="right">4</td><td class="right">3</td><td class="right">12</td></tr>
+<tr><td class="right">5</td><td class="right"><strong>6</strong></td><td class="right"><strong>30</strong></td></tr>
+<tr><td class="right">7</td><td class="right">1</td><td class="right">7</td></tr>
+<tr><td class="right">8</td><td class="right">5</td><td class="right">40</td></tr>
+<tr><td class="right"><strong>Total</strong></td><td class="right"><strong>17</strong></td><td class="right"><strong>95</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Range:</strong> still <span class="tex">\text{max} - \text{min} = 8 - 3 = 5</span>.</li>
+<li><strong>Mode:</strong> now only <strong>5</strong> has the highest frequency → <strong>unimodal</strong>, mode = 5.</li>
+<li><strong>Median:</strong> <span class="tex">n = 17</span>, so the median is the 9th value.
+<ul>
+<li>The position is <span class="tex">\dfrac{n+1}{2} = \dfrac{18}{2} = 9</span>. There are 8 values before it and 8 after it (Lesson 3.3).</li>
+<li>Counting up: positions 1-2 are 3s, 3-5 are 4s, 6-11 are 5s.</li>
+<li>The 9th value is <strong>5</strong>.</li>
+<li>Check by writing it out: 3 3 4 4 4 5 5 5 <strong>5</strong> 5 5 7 8 8 8 8 8</li>
+</ul></li>
+<li><strong>Mean:</strong> <span class="tex">\bar x = \dfrac{\sum x f}{\sum f} = \dfrac{95}{17} \approx 5.59</span></li>
+</ul>
+<p><img src="figures/frequency_bar_charts.png" alt="Bar charts of the two frequency tables with the mode, median and mean marked" loading="lazy"></p>
+<p>Each frequency table drawn as a bar chart.</p>
+<ul>
+<li>The tallest bar (orange) is the mode.</li>
+<li>The solid blue line is the median.</li>
+<li>The dashed red line is the mean.</li>
+</ul>
+<p>In Example 1 the mode and the median are both 5.</p>
+<p>In Example 2 the mode is 9 while the median is 6, which shows that the three measures of center can disagree.</p>
+</section>
+<section data-u="example-2-practice">
+<h2>Example 2 (practice)</h2>
+<div class="wide"><table>
+<thead><tr><th class="right">V</th><th class="right">f</th><th class="right">V · f</th></tr></thead>
+<tbody>
+<tr><td class="right">2</td><td class="right">4</td><td class="right">8</td></tr>
+<tr><td class="right">4</td><td class="right">3</td><td class="right">12</td></tr>
+<tr><td class="right">5</td><td class="right">2</td><td class="right">10</td></tr>
+<tr><td class="right">6</td><td class="right">1</td><td class="right">6</td></tr>
+<tr><td class="right">8</td><td class="right">4</td><td class="right">32</td></tr>
+<tr><td class="right">9</td><td class="right">5</td><td class="right">45</td></tr>
+<tr><td class="right"><strong>Total</strong></td><td class="right"><strong>19</strong></td><td class="right"><strong>113</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Range:</strong> <span class="tex">\text{max} - \text{min} = 9 - 2 = 7</span></li>
+<li><strong>Mode:</strong> 9 (frequency 5, the largest)</li>
+<li><strong>Median:</strong> <span class="tex">n = 19</span>, so the median is the 10th value.
+<ul>
+<li>The position is <span class="tex">\dfrac{n+1}{2} = \dfrac{20}{2} = 10</span>.</li>
+<li>Running counts: 4 (2s), 7 (4s), 9 (5s), <strong>10</strong> (6).</li>
+<li>The 10th value is <strong>6</strong>.</li>
+<li>Written out: 2 2 2 2 4 4 4 5 5 <strong>6</strong> 8 8 8 8 9 9 9 9 9</li>
+</ul></li>
+<li><strong>Mean:</strong> <span class="tex">\bar x = \dfrac{\sum x f}{\sum f} = \dfrac{113}{19} \approx 5.95</span></li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>A frequency table lists each <strong>value</strong> and its <strong>frequency</strong>.</li>
+<li><span class="tex">n</span> = the <strong>sum of the frequency column</strong>.</li>
+<li>Total of all data = <span class="tex">\sum (V \cdot f)</span>, so <strong>mean</strong> = <span class="tex">\sum (V \cdot f) / n</span>.</li>
+<li><strong>Mode</strong> = value with the highest frequency. <strong>Range</strong> = highest − lowest.</li>
+<li><strong>Median</strong> = the value at position <span class="tex">(n+1)/2</span> when <span class="tex">n</span> is odd, or the average of the two middle values when <span class="tex">n</span> is even. Use running totals of <span class="tex">f</span> to find it.</li>
+</ul>
+</section>
+</template>
+<template data-k="relative_frequency_distribution_table">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=gq3FPpm2yvA">How To Make a Relative Frequency Distribution Table</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/graphs-and-tables.html">2 - Graphs and Tables</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<p><strong>Relative frequency</strong> is the <strong>fraction</strong> (or percentage) of the data taken up by each value:</p>
+<p><span class="tex d">\text{relative frequency} = \frac{f}{\sum f} = \frac{f}{n}</span></p>
+<p><strong>Why not just use <span class="tex">f</span>?</strong> A frequency has no meaning until you know <span class="tex">n</span>. "6 people said yes" is a lot if you asked 10 people, and little if you asked 600. The fraction <span class="tex">\dfrac{6}{10} = 0.60</span> against <span class="tex">\dfrac{6}{600} = 0.01</span> shows it at once. So relative frequencies let you compare groups of different sizes.</p>
+<p><strong>Why the column adds up to 1.</strong> All the fractions have the same bottom <span class="tex">n</span>, so you can add the tops:</p>
+<p><span class="tex d">\frac{f_1}{n} + \frac{f_2}{n} + \dots + \frac{f_k}{n} = \frac{f_1 + f_2 + \dots + f_k}{n} = \frac{n}{n} = 1</span></p>
+<p>Here <span class="tex">f_1, \dots, f_k</span> are the frequencies of the <span class="tex">k</span> different values.</p>
+</section>
+<section data-u="steps">
+<h2>Steps</h2>
+<ol>
+<li>Make a frequency table: <strong>V</strong> (value) and <strong>f</strong> (frequency).</li>
+<li>Add the frequency column to get <span class="tex">n</span>.</li>
+<li>Add a third column <strong>RF</strong> = <span class="tex">f / n</span>.</li>
+<li><strong>Check:</strong> the RF column must add up to <strong>1</strong> (or 100%).</li>
+</ol>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Data (20 values): 2, 5, 3, 4, 7, 2, 5, 8, 3, 2, 2, 3, 2, 5, 5, 4, 8, 5, 2, 8</p>
+<div class="wide"><table>
+<thead><tr><th class="right">V</th><th class="right">f</th><th class="right">RF = f / 20</th></tr></thead>
+<tbody>
+<tr><td class="right">2</td><td class="right">6</td><td class="right">0.30</td></tr>
+<tr><td class="right">3</td><td class="right">3</td><td class="right">0.15</td></tr>
+<tr><td class="right">4</td><td class="right">2</td><td class="right">0.10</td></tr>
+<tr><td class="right">5</td><td class="right">5</td><td class="right">0.25</td></tr>
+<tr><td class="right">7</td><td class="right">1</td><td class="right">0.05</td></tr>
+<tr><td class="right">8</td><td class="right">3</td><td class="right">0.15</td></tr>
+<tr><td class="right"><strong>Total</strong></td><td class="right"><strong>20</strong></td><td class="right"><strong>1.00</strong></td></tr>
+</tbody></table></div>
+<p>There is no 6 in the data, so 6 is left out of the table.</p>
+<p>How a row is filled in: the value 2 appears 6 times, so <span class="tex">\text{RF} = \dfrac{f}{n} = \dfrac{6}{20} = 0.30</span>. The value 3 appears 3 times, so <span class="tex">\text{RF} = \dfrac{3}{20} = 0.15</span>.</p>
+<p><strong>Reading the table:</strong></p>
+<ul>
+<li>The relative frequency of the value <strong>4</strong> is <strong>0.10</strong>, so 10% of the data are 4s.</li>
+<li>The relative frequency of the value <strong>8</strong> is <strong>0.15</strong>, so 15% of the data are 8s.</li>
+</ul>
+<p><strong>Check:</strong> <span class="tex">0.30 + 0.15 + 0.10 + 0.25 + 0.05 + 0.15 = 1.00</span> ✓</p>
+<p><strong>When the check gives 0.99 or 1.01.</strong> This can be rounding only. Take 3 values that occur once each, so <span class="tex">n = 3</span>. Each RF is <span class="tex">\dfrac13 \approx 0.33</span>, and <span class="tex">0.33 + 0.33 + 0.33 = 0.99</span>. Nothing is wrong. If the sum is further off, you counted wrong.</p>
+<p><strong>Going back to the frequency.</strong> Multiply by <span class="tex">n</span>, because <span class="tex">\text{RF} = \dfrac{f}{n}</span> gives <span class="tex">f = \text{RF} \times n</span>. For the value 5: <span class="tex">0.25 \times 20 = 5</span> values ✓</p>
+<p><strong>The mean from the RF column.</strong> Divide every term of <span class="tex">\sum V f</span> by <span class="tex">n</span> first, and then add:</p>
+<p><span class="tex d">\bar x = \frac{\sum V f}{n} = \sum V\,\frac{f}{n} = \sum V \cdot \text{RF}</span></p>
+<p><span class="tex d">\bar x = 2(0.30) + 3(0.15) + 4(0.10) + 5(0.25) + 7(0.05) + 8(0.15)</span></p>
+<p><span class="tex d">\bar x = 0.60 + 0.45 + 0.40 + 1.25 + 0.35 + 1.20 = 4.25</span></p>
+<p>Check with the frequencies: <span class="tex">\bar x = \dfrac{\sum Vf}{n} = \dfrac{12 + 9 + 8 + 25 + 7 + 24}{20} = \dfrac{85}{20} = 4.25</span> ✓</p>
+<p><img src="figures/relative_frequency.png" alt="Relative frequency bar chart" loading="lazy"></p>
+<ul>
+<li>The relative frequency chart has the same shape as a frequency chart; only the vertical scale changes.</li>
+<li>Every bar is a fraction of the 20 values, so the heights add up to exactly 1.00.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>RF = frequency ÷ total frequency.</li>
+<li>RF values are between 0 and 1 and always <strong>sum to 1</strong>. If they don't, recount.</li>
+<li>Multiply by 100 to read RF as a percentage.</li>
+<li>The next step is the <strong>cumulative relative frequency</strong> (Lesson 2.3).</li>
+</ul>
+</section>
+</template>
+<template data-k="cumulative_relative_frequency_table">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=6hJGa4Zp62M">How To Make a Cumulative Relative Frequency Table</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/graphs-and-tables.html">2 - Graphs and Tables</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<ul>
+<li><strong>Cumulative relative frequency (CRF)</strong> is a <strong>running total</strong> of the relative frequencies.</li>
+<li>For each value, it gives the fraction of the data that is <strong>less than or equal to</strong> that value.</li>
+</ul>
+<p><span class="tex d">\text{CRF}_k = \text{RF}_1 + \text{RF}_2 + \dots + \text{RF}_k</span></p>
+<ul>
+<li>The small number <span class="tex">k</span> is the row of the table. <span class="tex">\text{CRF}_3</span> is the CRF in the 3rd row, so it adds the first 3 relative frequencies.</li>
+<li><strong>Why "less than or equal to":</strong> the values are sorted from low to high. So the rows above contain exactly the smaller values, and the row itself contains the "equal".</li>
+<li><strong>Why it ends at 1:</strong> the last row adds all the relative frequencies, and all the data together is 1, or 100%.</li>
+</ul>
+</section>
+<section data-u="steps">
+<h2>Steps</h2>
+<ol>
+<li>Columns: <strong>V</strong> (value), <strong>f</strong> (frequency), <strong>RF</strong> (relative frequency), <strong>CRF</strong> (cumulative relative frequency).</li>
+<li>Fill in V and f, then find <span class="tex">n = \sum f</span>.</li>
+<li>RF = <span class="tex">f / n</span>. Check that the RF column adds to 1.</li>
+<li>CRF: start with the first RF, then keep adding the next RF.</li>
+<li><strong>Check:</strong> the last CRF must be <strong>1.00</strong>.</li>
+</ol>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>The data has 25 values with these counts (there are no 4s or 7s):</p>
+<div class="wide"><table>
+<thead><tr><th class="right">V</th><th class="right">f</th><th class="right">RF = f / 25</th><th class="right">CRF</th></tr></thead>
+<tbody>
+<tr><td class="right">2</td><td class="right">5</td><td class="right">0.20</td><td class="right">0.20</td></tr>
+<tr><td class="right">3</td><td class="right">8</td><td class="right">0.32</td><td class="right">0.20 + 0.32 = <strong>0.52</strong></td></tr>
+<tr><td class="right">5</td><td class="right">4</td><td class="right">0.16</td><td class="right">0.52 + 0.16 = <strong>0.68</strong></td></tr>
+<tr><td class="right">6</td><td class="right">3</td><td class="right">0.12</td><td class="right">0.68 + 0.12 = <strong>0.80</strong></td></tr>
+<tr><td class="right">8</td><td class="right">2</td><td class="right">0.08</td><td class="right">0.80 + 0.08 = <strong>0.88</strong></td></tr>
+<tr><td class="right">9</td><td class="right">3</td><td class="right">0.12</td><td class="right">0.88 + 0.12 = <strong>1.00</strong></td></tr>
+<tr><td class="right"><strong>Total</strong></td><td class="right"><strong>25</strong></td><td class="right"><strong>1.00</strong></td><td class="right"></td></tr>
+</tbody></table></div>
+<p><strong>Reading the CRF column:</strong></p>
+<ul>
+<li>0.52 at V = 3 → 52% of the values are 3 or less.</li>
+<li>0.80 at V = 6 → 80% of the values are 6 or less.</li>
+</ul>
+<p><strong>Other questions you can answer.</strong> Start each time from a CRF:</p>
+<ul>
+<li><em>What fraction is <strong>more than</strong> 3?</em> Everything that is not "3 or less": <span class="tex">1 - 0.52 = 0.48</span>, so 48%.</li>
+<li><em>What fraction is more than 3 but at most 8?</em> "8 or less" minus "3 or less": <span class="tex">0.88 - 0.52 = 0.36</span>. Check with the RF column: <span class="tex">0.16 + 0.12 + 0.08 = 0.36</span> ✓</li>
+<li><em>What is the RF of one value?</em> Take its CRF minus the CRF of the row above. For V = 6: <span class="tex">0.80 - 0.68 = 0.12</span> ✓</li>
+<li><em>How many values are 6 or less?</em> Multiply by <span class="tex">n</span>: <span class="tex">0.80 \times 25 = 20</span> values. Check: <span class="tex">5 + 8 + 4 + 3 = 20</span> ✓</li>
+<li><em>Where is the median?</em> It is the first value where the CRF goes above 0.50. (If a CRF is exactly 0.50, average that value and the next one, as in Lesson 1.1.) The CRF is 0.20 at 2 and 0.52 at 3, so the median is <strong>3</strong>. Check: with <span class="tex">n = 25</span> the middle is the 13th value. The 2s fill positions 1 to 5 and the 3s fill 6 to 13 ✓</li>
+</ul>
+<p><strong>A tip against rounding errors.</strong> When the RF values are rounded, the small errors add up on the way down. You can avoid this: add the frequencies first and divide at the end. For V = 6 this is <span class="tex">\dfrac{5 + 8 + 4 + 3}{25} = \dfrac{20}{25} = 0.80</span>.</p>
+<p><img src="figures/cumulative_relative_frequency.png" alt="Relative frequency bars with the cumulative relative frequency drawn as steps" loading="lazy"></p>
+<ul>
+<li>The cumulative relative frequency only changes at data values, so it is drawn as steps: flat until the next value, then a jump equal to that value's relative frequency.</li>
+<li>It never goes down and it ends at 1.00.</li>
+<li>Read it as "the fraction of the data at or below this value" (e.g. 0.80 of the values are 6 or less).</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>CRF = running sum of RF. It never decreases and always ends at <strong>1</strong>.</li>
+<li>CRF answers "what fraction of the data is <strong>at or below</strong> this value?"</li>
+<li>That makes the CRF column useful for <strong>percentiles and quartiles</strong> (see Lesson 1.1 and Chapter 4).</li>
+</ul>
+</section>
+</template>
+<template data-k="dot_plots_and_frequency_tables">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=Iu17mY1VfZU">Dot Plots and Frequency Tables</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/graphs-and-tables.html">2 - Graphs and Tables</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<p>A <strong>dot plot</strong> is a picture of a frequency table.</p>
+<ul>
+<li>Draw a number line from the lowest to the highest value.</li>
+<li>Then stack <strong>one dot per data value</strong> above it.</li>
+<li>The height of each stack equals the frequency.</li>
+</ul>
+</section>
+<section data-u="example-1">
+<h2>Example 1</h2>
+<p>Data (16 values): 5, 8, 3, 6, 8, 5, 8, 2, 3, 8, 5, 8, 3, 5, 7, 6</p>
+<p><strong>Step 1 - frequency table</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right">Value</th><th class="right">Frequency</th></tr></thead>
+<tbody>
+<tr><td class="right">2</td><td class="right">1</td></tr>
+<tr><td class="right">3</td><td class="right">3</td></tr>
+<tr><td class="right">5</td><td class="right">4</td></tr>
+<tr><td class="right">6</td><td class="right">2</td></tr>
+<tr><td class="right">7</td><td class="right">1</td></tr>
+<tr><td class="right">8</td><td class="right">5</td></tr>
+<tr><td class="right"><strong>Total</strong></td><td class="right"><strong>16</strong></td></tr>
+</tbody></table></div>
+<p>(There is no 4.)</p>
+<p><strong>Step 2 - dot plot</strong></p>
+<pre><code>                      •
+             •        •
+       •     •        •
+       •     •  •     •
+    •  •     •  •  •  •
+----+--+--+--+--+--+--+----
+    2  3  4  5  6  7  8
+</code></pre>
+<p><strong>Reading the plot:</strong></p>
+<ul>
+<li><strong>Mode</strong> = the tallest stack = <strong>8</strong>.</li>
+<li><strong>Median:</strong> with <span class="tex">n = 16</span>, the median is the average of the 8th and 9th values. Removing dots from both ends leaves a 5 and a 6, so
+<span class="tex d">\text{median} = \frac{5 + 6}{2} = 5.5</span></li>
+</ul>
+<p><img src="figures/dot_plots.png" alt="Dot plots of the two examples" loading="lazy"></p>
+<p>The two dot plots from this lesson.</p>
+<ul>
+<li>The tallest stack (orange) is the mode.</li>
+<li>In Example 1 the 8th and 9th values are a 5 and a 6, so the median is 5.5 (dashed line).</li>
+</ul>
+<p><strong>How to find the 8th and 9th dot without crossing off.</strong> Count the dots from the left, stack by stack:</p>
+<ul>
+<li>The stack at 2 is dot 1. The stack at 3 is dots 2 to 4. The stack at 5 is dots 5 to <strong>8</strong>. The stack at 6 is dots <strong>9</strong> to 10.</li>
+<li>So the 8th value is 5 and the 9th value is 6.</li>
+<li>Why these two: 16 dots split into 8 and 8. The middle lies between the last dot of the first half and the first dot of the second half.</li>
+</ul>
+<p><strong>The mean</strong> needs the dots as numbers. Each stack gives value × height:</p>
+<p><span class="tex d">\bar x = \frac{\sum x f}{\sum f} = \frac{2(1) + 3(3) + 5(4) + 6(2) + 7(1) + 8(5)}{16} = \frac{2 + 9 + 20 + 12 + 7 + 40}{16} = \frac{90}{16} \approx 5.63</span></p>
+</section>
+<section data-u="example-2-practice">
+<h2>Example 2 (practice)</h2>
+<p>Data (14 values): 7, 4, 9, 3, 9, 5, 9, 7, 3, 9, 3, 9, 5, 8</p>
+<p>Counts: 3 → 3, 4 → 1, 5 → 2, 7 → 2, 8 → 1, 9 → 5 (no 6)</p>
+<pre><code>                      •
+                      •
+    •                 •
+    •     •     •     •
+    •  •  •     •  •  •
+----+--+--+--+--+--+--+----
+    3  4  5  6  7  8  9
+</code></pre>
+<p><strong>Mode = 9</strong> (tallest stack).</p>
+<p><strong>Median of Example 2.</strong> With <span class="tex">n = 14</span> the middle position is</p>
+<p><span class="tex d">\frac{n + 1}{2} = \frac{14 + 1}{2} = 7.5.</span></p>
+<p><em>Step 1. Read the position.</em> 7.5 means: average the 7th and the 8th value.</p>
+<p><em>Step 2. Count the dots from the left.</em> The 3s are dots 1 to 3, the 4 is dot 4, the 5s are dots 5 to 6, and the 7s are dots 7 to 8. So both middle values are 7.</p>
+<p><em>Step 3. Average them.</em></p>
+<p><span class="tex d">\text{median} = \frac{7 + 7}{2} = 7</span></p>
+<p><strong>Mean:</strong> <span class="tex">\bar x = \dfrac{\sum x f}{\sum f} = \dfrac{3(3) + 4(1) + 5(2) + 7(2) + 8(1) + 9(5)}{14} = \dfrac{90}{14} \approx 6.43</span>. <strong>Range:</strong> <span class="tex">9 - 3 = 6</span>.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>A dot plot shows <strong>every</strong> data value, so no information is lost.</li>
+<li>Number of dots above a value = its <strong>frequency</strong>.</li>
+<li><strong>Mode</strong> = tallest column. For the <strong>median</strong>, cross off dots from both ends until the middle is left.</li>
+</ul>
+</section>
+</template>
+<template data-k="line_plots">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=JnoBjHz2dtw">A Beginner's Guide To Line Plots</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/graphs-and-tables.html">2 - Graphs and Tables</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<p>A <strong>line plot</strong> is the same idea as a dot plot.</p>
+<p>Draw a number line and put an <strong>X</strong> above a value each time it appears in the data.</p>
+</section>
+<section data-u="example-1-drawing-a-line-plot">
+<h2>Example 1 - drawing a line plot</h2>
+<p>The data contains: three 0s, five 1s, two 2s, one 3, four 4s, two 5s.</p>
+<ol>
+<li>Sort the values: 0 0 0 1 1 1 1 1 2 2 3 4 4 4 4 5 5</li>
+<li>Draw a number line from 0 to 5.</li>
+<li>Stack one X per value.</li>
+</ol>
+<pre><code>       X
+       X        X
+    X  X        X
+    X  X  X     X  X
+    X  X  X  X  X  X
+----+--+--+--+--+--+--
+    0  1  2  3  4  5
+</code></pre>
+<p><img src="figures/line_plots.png" alt="Line plots of example 1 and of the car-ownership survey" loading="lazy"></p>
+<ul>
+<li>Left: the line plot from Example 1.</li>
+<li>Right: the car survey from Example 2; the orange X's are the 24 people who own at least two cars.</li>
+</ul>
+</section>
+<section data-u="example-2-reading-a-line-plot">
+<h2>Example 2 - reading a line plot</h2>
+<p>A survey asked everyone in a 55-and-older community how many cars they own.</p>
+<p>The line plot shows:</p>
+<div class="wide"><table>
+<thead><tr><th>Cars owned (<span class="tex">x</span>)</th><th class="right">0</th><th class="right">1</th><th class="right">2</th><th class="right">3</th><th class="right">4</th><th class="right">5</th><th class="right">6</th><th class="right">7</th><th class="right">8</th></tr></thead>
+<tbody>
+<tr><td>Number of people (X's)</td><td class="right">7</td><td class="right">8</td><td class="right">6</td><td class="right">5</td><td class="right">3</td><td class="right">4</td><td class="right">3</td><td class="right">2</td><td class="right">1</td></tr>
+</tbody></table></div>
+<p><strong>(a) How many people own exactly one car?</strong> Count the X's above 1 → <strong>8</strong>.</p>
+<p><strong>(b) How many own <em>at least</em> two cars (<span class="tex">x \ge 2</span>)?</strong> Add everything from 2 upward:
+<span class="tex d">\#(x \ge 2) = f_2 + f_3 + \dots + f_8 = 6 + 5 + 3 + 4 + 3 + 2 + 1 = 24</span></p>
+<p><strong>(c) How many own <em>at most</em> three cars (<span class="tex">x \le 3</span>)?</strong> Add 0 through 3, including 3:
+<span class="tex d">\#(x \le 3) = f_0 + f_1 + f_2 + f_3 = 7 + 8 + 6 + 5 = 26</span></p>
+<p><strong>(d) How many own four or five cars?</strong> <span class="tex">f_4 + f_5 = 3 + 4 = 7</span></p>
+<p><strong>(e) How many people live in the community?</strong> Assuming everyone answered, add all the X's:
+<span class="tex d">n = \sum f = 7 + 8 + 6 + 5 + 3 + 4 + 3 + 2 + 1 = 39</span></p>
+<p>Here <span class="tex">f_k</span> is the number of X's above <span class="tex">k</span> cars.</p>
+<p><strong>(f) How many cars are there in total?</strong> Multiply each number of cars by how many people own that many, then add:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right">People</th><th class="right">Cars = <span class="tex">x \times</span> people</th></tr></thead>
+<tbody>
+<tr><td class="right">0</td><td class="right">7</td><td class="right">0</td></tr>
+<tr><td class="right">1</td><td class="right">8</td><td class="right">8</td></tr>
+<tr><td class="right">2</td><td class="right">6</td><td class="right">12</td></tr>
+<tr><td class="right">3</td><td class="right">5</td><td class="right">15</td></tr>
+<tr><td class="right">4</td><td class="right">3</td><td class="right">12</td></tr>
+<tr><td class="right">5</td><td class="right">4</td><td class="right">20</td></tr>
+<tr><td class="right">6</td><td class="right">3</td><td class="right">18</td></tr>
+<tr><td class="right">7</td><td class="right">2</td><td class="right">14</td></tr>
+<tr><td class="right">8</td><td class="right">1</td><td class="right">8</td></tr>
+<tr><td class="right"><strong>Total</strong></td><td class="right"><strong>39</strong></td><td class="right"><strong>107</strong></td></tr>
+</tbody></table></div>
+<p>There are <strong>107 cars</strong> in the community.</p>
+<p><strong>(g) How many cars does a person own on average?</strong> Divide all the cars by all the people:</p>
+<p><span class="tex d">\bar x = \frac{\sum x f}{\sum f} = \frac{107}{39} \approx 2.74</span></p>
+<p>Nobody owns 2.74 cars. It is the equal share: if all the cars were divided evenly, each person would have 2.74.</p>
+<p><strong>(h) What is the median?</strong> With <span class="tex">n = 39</span> the middle position is <span class="tex">\dfrac{n + 1}{2} = \dfrac{40}{2} = 20</span>. Add the X's from the left: <span class="tex">7</span>, then <span class="tex">7 + 8 = 15</span>, then <span class="tex">15 + 6 = 21</span>. The 20th X is above 2, so the median is <strong>2 cars</strong>.</p>
+<p><strong>A faster way for (b).</strong> "At least two" is everybody except those with 0 or 1 car:</p>
+<p><span class="tex d">\#(x \ge 2) = n - f_0 - f_1 = 39 - 7 - 8 = 24</span></p>
+<p>This is the same answer as before ✓</p>
+<p><strong>The four phrases side by side,</strong> with the number 3:</p>
+<div class="wide"><table>
+<thead><tr><th>Words</th><th>Symbol</th><th class="center">Is 3 counted?</th><th class="right">People</th></tr></thead>
+<tbody>
+<tr><td>at most 3</td><td><span class="tex">x \le 3</span></td><td class="center">yes</td><td class="right"><span class="tex">7 + 8 + 6 + 5 = 26</span></td></tr>
+<tr><td>fewer than 3</td><td><span class="tex">x &lt; 3</span></td><td class="center">no</td><td class="right"><span class="tex">7 + 8 + 6 = 21</span></td></tr>
+<tr><td>at least 3</td><td><span class="tex">x \ge 3</span></td><td class="center">yes</td><td class="right"><span class="tex">5 + 3 + 4 + 3 + 2 + 1 = 18</span></td></tr>
+<tr><td>more than 3</td><td><span class="tex">x &gt; 3</span></td><td class="center">no</td><td class="right"><span class="tex">3 + 4 + 3 + 2 + 1 = 13</span></td></tr>
+</tbody></table></div>
+<p>Check: "at most 3" and "more than 3" together are everybody, <span class="tex">26 + 13 = 39</span> ✓</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>One X per data value. The height of a column is the frequency.</li>
+<li><strong>"At least <span class="tex">k</span>"</strong> means <span class="tex">x \ge k</span>. <strong>"At most <span class="tex">k</span>"</strong> means <span class="tex">x \le k</span>. Both <strong>include</strong> <span class="tex">k</span>.</li>
+<li>Total number of people = total number of X's.</li>
+<li>Total amount (cars) = <span class="tex">\sum (\text{value} \times \text{frequency})</span>, the same idea as computing a mean from a frequency table.</li>
+</ul>
+</section>
+</template>
+<template data-k="stem_and_leaf_plots">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=MUCvUgGfzdo">Stem and Leaf Plots</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/graphs-and-tables.html">2 - Graphs and Tables</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<p>A <strong>stem-and-leaf plot</strong> sorts the data and shows its shape while keeping every original value.</p>
+<ul>
+<li><strong>Stem</strong> = every digit except the last (the "tens" part for two-digit numbers).</li>
+<li><strong>Leaf</strong> = the last digit.</li>
+<li>Write the leaves in <strong>increasing order</strong>, with <strong>no commas</strong>.</li>
+<li>Keep a stem even if it has <strong>no leaves</strong>, so the gap stays visible.</li>
+<li>Always give a <strong>key</strong>, such as <code>2 | 4 = 24</code>, because the same plot could mean 24, 2.4 or 240.</li>
+</ul>
+<p><strong>Tip:</strong> group the numbers by tens and sort them before you build the plot.</p>
+<p><strong>How to split a number.</strong> For whole numbers, the stem counts the tens and the leaf is what is left over:</p>
+<ul>
+<li><span class="tex">24 = 2 \times 10 + 4</span>, so stem 2 and leaf 4.</li>
+<li><span class="tex">7 = 0 \times 10 + 7</span>, so stem 0 and leaf 7.</li>
+<li><span class="tex">108 = 10 \times 10 + 8</span>, so stem 10 and leaf 8.</li>
+</ul>
+<p>For numbers with one decimal, the stem is the whole part and the leaf is the first decimal: <span class="tex">12.4</span> has stem 12 and leaf 4.</p>
+</section>
+<section data-u="example-1-two-digit-numbers">
+<h2>Example 1 - two-digit numbers</h2>
+<p>Sorted data: 7, 8, 13, 13, 15, 17, 22, 24, 25, 27, 28, 32, 32, 32, 36, 43</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Stem</th><th class="left">Leaf</th></tr></thead>
+<tbody>
+<tr><td class="right">0</td><td class="left">7 8</td></tr>
+<tr><td class="right">1</td><td class="left">3 3 5 7</td></tr>
+<tr><td class="right">2</td><td class="left">2 4 5 7 8</td></tr>
+<tr><td class="right">3</td><td class="left">2 2 2 6</td></tr>
+<tr><td class="right">4</td><td class="left">3</td></tr>
+</tbody></table></div>
+<p>Key: <code>1 | 3 = 13</code>.</p>
+<p>Single-digit numbers use a stem of 0 (<code>0 | 7 = 7</code>).</p>
+<p><img src="figures/stem_and_leaf_as_histogram.png" alt="Stem-and-leaf plot of example 1 next to a histogram of the same data" loading="lazy"></p>
+<ul>
+<li>Example 1 as a stem-and-leaf plot (each box is one leaf) next to a histogram of the same 16 values with classes 0-9, 10-19, ....</li>
+<li>Turn the stem-and-leaf plot 90 degrees counter-clockwise and the rows of leaves become the bars.</li>
+</ul>
+<p><strong>Reading the numbers off the plot.</strong> The leaves are already sorted, so you can count along the rows. In Example 1 there are <span class="tex">2 + 4 + 5 + 4 + 1 = 16</span> leaves, so <span class="tex">n = 16</span>.</p>
+<ul>
+<li><strong>Median:</strong> the average of the 8th and the 9th value. Row 0 holds values 1 to 2, row 1 holds 3 to 6, and row 2 holds 7 to 11. In row 2 the 7th value is 22, the 8th is 24 and the 9th is 25. So the median is <span class="tex">\dfrac{24 + 25}{2} = 24.5</span>.</li>
+<li><strong>Mode:</strong> the leaf that repeats most often in one row. Stem 3 has three 2s, so the mode is 32.</li>
+<li><strong>Range:</strong> last value minus first value, <span class="tex">43 - 7 = 36</span>.</li>
+<li><strong>Shape:</strong> the rows get longer up to stem 2 and then shorter. Most values are in the 20s.</li>
+</ul>
+</section>
+<section data-u="example-2-numbers-above-100">
+<h2>Example 2 - numbers above 100</h2>
+<p>Data: 72, 76, 85, 88, 89, 93, 97, 102, 108, 113, 115</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Stem</th><th class="left">Leaf</th></tr></thead>
+<tbody>
+<tr><td class="right">7</td><td class="left">2 6</td></tr>
+<tr><td class="right">8</td><td class="left">5 8 9</td></tr>
+<tr><td class="right">9</td><td class="left">3 7</td></tr>
+<tr><td class="right">10</td><td class="left">2 8</td></tr>
+<tr><td class="right">11</td><td class="left">3 5</td></tr>
+</tbody></table></div>
+<p>Key: <code>8 | 5 = 85</code>, <code>10 | 2 = 102</code>.</p>
+<p>For three-digit numbers, the stem holds the first <strong>two</strong> digits.</p>
+</section>
+<section data-u="example-3-decimals">
+<h2>Example 3 - decimals</h2>
+<p>Data: 1.2, 1.5, 1.8, 2.3, 2.4, 2.7, 2.9, 3.2, 3.6, 4.1, 4.5, 5.8, 7.6, 9.3, 10.6, 10.9, 12.4</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Stem</th><th class="left">Leaf</th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="left">2 5 8</td></tr>
+<tr><td class="right">2</td><td class="left">3 4 7 9</td></tr>
+<tr><td class="right">3</td><td class="left">2 6</td></tr>
+<tr><td class="right">4</td><td class="left">1 5</td></tr>
+<tr><td class="right">5</td><td class="left">8</td></tr>
+<tr><td class="right">6</td><td class="left"></td></tr>
+<tr><td class="right">7</td><td class="left">6</td></tr>
+<tr><td class="right">8</td><td class="left"></td></tr>
+<tr><td class="right">9</td><td class="left">3</td></tr>
+<tr><td class="right">10</td><td class="left">6 9</td></tr>
+<tr><td class="right">11</td><td class="left"></td></tr>
+<tr><td class="right">12</td><td class="left">4</td></tr>
+</tbody></table></div>
+<p>Key: <code>1 | 2 = 1.2</code>, <code>12 | 4 = 12.4</code>.</p>
+<p>The empty stems 6, 8 and 11 show there are no values in those ranges.</p>
+<p><strong>Why the empty stems matter.</strong> Without them, 5.8 and 7.6 would stand on neighbouring rows and look close together. With the empty row 6 you see the gap. The step from one stem to the next must always be the same, just as on a number line.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Stem = leading digit(s), leaf = last digit, leaves sorted and without commas.</li>
+<li>Don't skip empty stems.</li>
+<li><strong>Always include a key</strong>, because it tells the reader the place value.</li>
+</ul>
+</section>
+</template>
+<template data-k="side_by_side_stem_and_leaf_plots">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=wkAjnGmRPVo">Side by Side Stem and Leaf Plots</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/graphs-and-tables.html">2 - Graphs and Tables</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<p>A <strong>side-by-side</strong> (back-to-back) stem-and-leaf plot compares <strong>two groups</strong> that share one stem column:</p>
+<pre><code> Group A leaves | Stem | Group B leaves
+</code></pre>
+<ul>
+<li><strong>Right side:</strong> leaves increase <strong>left → right</strong>, as usual.</li>
+<li><strong>Left side:</strong> leaves increase <strong>right → left</strong>, going <em>away</em> from the stem. Read the left side backwards: <code>8 | 1</code> means <strong>18</strong>.</li>
+</ul>
+</section>
+<section data-u="example-1-ages-of-females-and-males">
+<h2>Example 1 - ages of females and males</h2>
+<div class="wide"><table>
+<thead><tr><th class="right">Females (leaves)</th><th class="center">Stem</th><th class="left">Males (leaves)</th></tr></thead>
+<tbody>
+<tr><td class="right">8</td><td class="center">1</td><td class="left">9</td></tr>
+<tr><td class="right">8 7 5</td><td class="center">2</td><td class="left">2 6 9</td></tr>
+<tr><td class="right">5 2</td><td class="center">3</td><td class="left">5 5 6</td></tr>
+<tr><td class="right">7 3</td><td class="center">4</td><td class="left">6</td></tr>
+<tr><td class="right">2</td><td class="center">5</td><td class="left">8</td></tr>
+<tr><td class="right">5</td><td class="center">6</td><td class="left">3</td></tr>
+</tbody></table></div>
+<p>Key: <code>8 | 1 |</code> = 18 (female); <code>| 1 | 9</code> = 19 (male).</p>
+<ul>
+<li><p>Males: 19, 22, 26, 29, 35, 35, 36, 46, 58, 63</p></li>
+<li><p>Females: 18, 25, 27, 28, 32, 35, 43, 47, 52, 65</p></li>
+<li><p>On the female side the smallest leaf sits <strong>next to</strong> the stem.</p></li>
+<li><p>For the 20s, the leaves read <code>8 7 5</code>, which means 25, 27, 28.</p></li>
+</ul>
+<p><img src="figures/side_by_side_stem_and_leaf.png" alt="Back-to-back bar charts of the leaf counts for both examples" loading="lazy"></p>
+<p>The number of leaves on each side of each stem, drawn as back-to-back bars.</p>
+<p>The heights example makes the comparison easy to see:</p>
+<ul>
+<li>the girls cluster in the 50s;</li>
+<li>the boys spread further into the 60s.</li>
+</ul>
+</section>
+<section data-u="example-2-heights-inches-of-girls-and-boys">
+<h2>Example 2 - heights (inches) of girls and boys</h2>
+<div class="wide"><table>
+<thead><tr><th class="right">Girls (leaves)</th><th class="center">Stem</th><th class="left">Boys (leaves)</th></tr></thead>
+<tbody>
+<tr><td class="right">9</td><td class="center">3</td><td class="left">7</td></tr>
+<tr><td class="right">8 6 5</td><td class="center">4</td><td class="left">7 8</td></tr>
+<tr><td class="right">6 4 3 2 1</td><td class="center">5</td><td class="left">1 6 7 8</td></tr>
+<tr><td class="right">0</td><td class="center">6</td><td class="left">2 3 5</td></tr>
+</tbody></table></div>
+<ul>
+<li>Girls: 39, 45, 46, 48, 51, 52, 53, 54, 56, 60</li>
+<li>Boys: 37, 47, 48, 51, 56, 57, 58, 62, 63, 65</li>
+</ul>
+<p>Comparing the two sides shows that more boys are in the 60s, while the girls are concentrated in the 50s.</p>
+<p><strong>Put numbers on the comparison.</strong> "Centre" means a typical value. "Spread" means how far apart the values are. Both groups have <span class="tex">n = 10</span>, so the median is the average of the 5th and the 6th value.</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Girls</th><th class="right">Boys</th></tr></thead>
+<tbody>
+<tr><td>5th and 6th value</td><td class="right">51 and 52</td><td class="right">56 and 57</td></tr>
+<tr><td>Median</td><td class="right"><span class="tex">\dfrac{51 + 52}{2} = 51.5</span></td><td class="right"><span class="tex">\dfrac{56 + 57}{2} = 56.5</span></td></tr>
+<tr><td>Range = max − min</td><td class="right"><span class="tex">60 - 39 = 21</span></td><td class="right"><span class="tex">65 - 37 = 28</span></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Centre:</strong> the typical boy is 5 inches taller than the typical girl.</li>
+<li><strong>Spread:</strong> the boys' heights are more spread out, 28 inches against 21.</li>
+</ul>
+<p><strong>The same for the ages of Example 1.</strong> Count from the smallest age. On the female side this means from the stem outwards, row by row.</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Females</th><th class="right">Males</th></tr></thead>
+<tbody>
+<tr><td>5th and 6th value</td><td class="right">32 and 35</td><td class="right">35 and 35</td></tr>
+<tr><td>Median</td><td class="right"><span class="tex">\dfrac{32 + 35}{2} = 33.5</span></td><td class="right"><span class="tex">\dfrac{35 + 35}{2} = 35</span></td></tr>
+<tr><td>Range = max − min</td><td class="right"><span class="tex">65 - 18 = 47</span></td><td class="right"><span class="tex">63 - 19 = 44</span></td></tr>
+</tbody></table></div>
+<p>Here the two groups are nearly the same: the medians differ by only 1.5 years and the ranges by 3.</p>
+<p><strong>If the two groups have different sizes,</strong> do not compare the lengths of the rows directly. A group of 30 has longer rows everywhere. Compare the medians, or compare fractions of each group (Lesson 2.2).</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>One shared stem column, with one group's leaves on each side.</li>
+<li>Leaves on the <strong>left</strong> are written in reverse, smallest next to the stem.</li>
+<li>Side-by-side plots make it easy to compare the <strong>center</strong> and <strong>spread</strong> of two groups.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_make_a_histogram_using_a_frequency_distribution_table">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=AndS0RLdxtk">How To Make a Histogram Using a Frequency Distribution Table</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/graphs-and-tables.html">2 - Graphs and Tables</a></p>
+</blockquote>
+<section data-u="steps">
+<h2>Steps</h2>
+<ol>
+<li><strong>Group the data into classes</strong>, ranges of equal width. For test scores, a width of 10 is natural: 40-49, 50-59, ...</li>
+<li><strong>Count the frequency</strong> of each class to make a <strong>frequency distribution table</strong>.</li>
+<li><strong>Draw the axes:</strong>
+<ul>
+<li>x-axis (independent variable): the classes, such as the scores.</li>
+<li>y-axis (dependent variable): the frequency.</li>
+</ul></li>
+<li><strong>Draw a bar for each class</strong>, with height equal to its frequency. The bars <strong>touch</strong>, which is what makes it a histogram rather than a bar graph.</li>
+</ol>
+<p><strong>How many classes, and how wide?</strong> If no width is natural, start from the range (highest − lowest) and choose about 5 to 10 classes:</p>
+<p><span class="tex d">\text{class width} \approx \frac{\text{highest} - \text{lowest}}{\text{number of classes}}</span></p>
+<ul>
+<li>Example: the lowest score is 42 and the highest is 98, and you want 6 classes. Then <span class="tex">\dfrac{98 - 42}{6} = \dfrac{56}{6} \approx 9.3</span>. Round <strong>up</strong> to an easy number, 10, so that all the data fits.</li>
+<li>Too few classes hide the shape. Too many classes leave most bars with 0 or 1 value.</li>
+</ul>
+<p><strong>How to count.</strong> Take the scores one by one and make a mark in the class of each. A score of 70 belongs to 70-79, not to 60-69. Each score goes into exactly one class. At the end the frequencies must add up to <span class="tex">n</span>. Lesson 1.1, Example 10, does this for a list of 15 scores.</p>
+<p><strong>Why equal widths?</strong> The eye compares the <strong>areas</strong> of the bars. With equal widths, twice the area is twice the height, so the picture is honest. A class that is twice as wide would collect more values only because it is wide.</p>
+</section>
+<section data-u="example-test-scores-of-a-class">
+<h2>Example - test scores of a class</h2>
+<div class="wide"><table>
+<thead><tr><th>Score range</th><th class="center">Grade</th><th class="right">Frequency</th></tr></thead>
+<tbody>
+<tr><td>40-49</td><td class="center">F</td><td class="right">1</td></tr>
+<tr><td>50-59</td><td class="center">F</td><td class="right">1</td></tr>
+<tr><td>60-69</td><td class="center">D</td><td class="right">2</td></tr>
+<tr><td>70-79</td><td class="center">C</td><td class="right">4</td></tr>
+<tr><td>80-89</td><td class="center">B</td><td class="right">5</td></tr>
+<tr><td>90-100</td><td class="center">A</td><td class="right">4</td></tr>
+<tr><td><strong>Total</strong></td><td class="center"></td><td class="right"><strong>17</strong></td></tr>
+</tbody></table></div>
+<p>The last class, 90-100, contains 11 possible scores and the others contain 10. This is the usual way to give the top score of 100 a place. The difference is small, so we still draw it as one bar like the others.</p>
+<p><img src="figures/histogram_test_scores.png" alt="Histogram of the 17 test scores, with the three reading questions shaded below it" loading="lazy"></p>
+<ul>
+<li>The top chart is the histogram.</li>
+<li>Its bars touch, and the modal class 80-89 is shown in orange.</li>
+<li>The three small charts below shade the bars used to answer each question in the next section.</li>
+</ul>
+<h3>Shape and mode</h3>
+<ul>
+<li>The bars are short on the left and tall on the right, so the <strong>long tail is on the left</strong>. The data is <strong>skewed left</strong> (negative skew).</li>
+<li>The <strong>modal class</strong> (the class with the highest frequency) is <strong>80-89</strong>.</li>
+</ul>
+<p><strong>Why is it called skewed left when most data is on the right?</strong> The name follows the <strong>tail</strong>, the long low part, and not the peak. A few low scores (one in the 40s, one in the 50s) stretch the data to the left. They also pull the mean below the median (Lesson 1.1, Section 4).</p>
+</section>
+<section data-u="answering-questions-from-a-histogram">
+<h2>Answering questions from a histogram</h2>
+<p>Let <span class="tex">S</span> be a student's score.</p>
+<p><strong>1. How many students scored <em>at most</em> 69?</strong> "At most 69" means <span class="tex">S \le 69</span>, so 69 is the maximum.
+<span class="tex d">\#(S \le 69) = \text{sum of the frequencies of every class up to } 69 = 1 + 1 + 2 = 4 \text{ students}</span></p>
+<p><strong>2. How many scored <em>at least</em> 80?</strong> "At least 80" means <span class="tex">S \ge 80</span>, so 80 is the minimum.
+<span class="tex d">\#(S \ge 80) = \text{sum of the frequencies of every class from } 80 \text{ up} = 5 + 4 = 9 \text{ students}</span></p>
+<p><strong>3. How many scored between 60 and 89, inclusive?</strong> "Inclusive" means 60 and 89 are counted.
+<span class="tex d">\#(60 \le S \le 89) = \text{sum of the frequencies of the classes from } 60 \text{ to } 89 = 2 + 4 + 5 = 11 \text{ students}</span></p>
+<blockquote>
+<p>"Between 60 and 89" <strong>exclusive</strong> would mean 61 to 88. Check whether a question says inclusive or exclusive.</p>
+</blockquote>
+<p><strong>Two checks and one limit:</strong></p>
+<ul>
+<li>"At most 69" and "at least 70" together are all the students: <span class="tex">4 + (4 + 5 + 4) = 17</span> ✓</li>
+<li>As a fraction: 9 of the 17 students scored at least 80, and <span class="tex">\dfrac{9}{17} \approx 0.53</span>, so about 53%.</li>
+<li>A histogram can only answer questions that start and end at the edge of a class. "How many scored at most 75?" cannot be answered: you know that 4 scores lie in 70-79, but not where in the class. For the same reason the exclusive question above needs the original scores.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Build the <strong>frequency distribution table first</strong>, then draw the histogram.</li>
+<li>Histogram bars <strong>touch</strong>; bar-graph bars don't.</li>
+<li>Long tail on the left → skewed left. Long tail on the right → skewed right.</li>
+<li>"At most" = <span class="tex">\le</span>, "at least" = <span class="tex">\ge</span>, "inclusive" = endpoints included.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_make_a_frequency_polygon">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=y7Wb9AjbRjo">How To Make a Frequency Polygon</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/graphs-and-tables.html">2 - Graphs and Tables</a></p>
+</blockquote>
+<section data-u="idea">
+<h2>Idea</h2>
+<p>A <strong>frequency polygon</strong> is a line graph of a frequency distribution.</p>
+<ul>
+<li>Plot the frequency of each class at the class's <strong>midpoint</strong>, then connect the points with straight lines.</li>
+<li>Add one extra point <strong>at frequency 0</strong> at each end, so the shape closes onto the x-axis.</li>
+</ul>
+</section>
+<section data-u="steps">
+<h2>Steps</h2>
+<ol>
+<li>Make a <strong>frequency distribution table</strong> with equal-width classes.</li>
+<li>Find each class <strong>midpoint</strong>: <span class="tex">\text{midpoint} = \dfrac{\text{lower bound} + \text{upper bound}}{2}</span></li>
+<li>Add one <strong>extra midpoint below</strong> the first (first − class width) and one <strong>above</strong> the last (last + class width), each with frequency <strong>0</strong>.</li>
+<li>Plot (midpoint, frequency) and connect the dots with straight lines.</li>
+</ol>
+<p><strong>Why the midpoint?</strong> The table only tells you that a value lies somewhere in the class. The middle is the fairest single number for the class, because no value can be further away from it than half a class width. It is the average of the two ends.</p>
+<p><strong>Why the next midpoint is one class width away.</strong> Moving to the next class adds the width <span class="tex">h</span> to both ends:</p>
+<p><span class="tex d">\frac{(\text{lower} + h) + (\text{upper} + h)}{2} = \frac{\text{lower} + \text{upper}}{2} + \frac{2h}{2} = \text{midpoint} + h</span></p>
+<p>So you compute only the first midpoint, and then keep adding <span class="tex">h</span>. In the example: 30, 50, 70, 90, 110.</p>
+</section>
+<section data-u="example-incomes-in-a-town-class-width-20k">
+<h2>Example - incomes in a town (class width $20k)</h2>
+<p><strong>Class boundaries.</strong> Each class includes its lower bound but <strong>not</strong> its upper bound, so an income of exactly $40k goes in the 40k-60k class:</p>
+<p><span class="tex d">20 \le I &lt; 40, \quad 40 \le I &lt; 60, \quad \dots</span></p>
+<p>No income is below $20k, and the highest is $115k, so the classes run from 20k to 120k.</p>
+<div class="wide"><table>
+<thead><tr><th>Income range (k = $1,000)</th><th class="right">Frequency</th><th class="right">Midpoint</th></tr></thead>
+<tbody>
+<tr><td>20k - &lt; 40k</td><td class="right">5</td><td class="right">30k</td></tr>
+<tr><td>40k - &lt; 60k</td><td class="right">4</td><td class="right">50k</td></tr>
+<tr><td>60k - &lt; 80k</td><td class="right">4</td><td class="right">70k</td></tr>
+<tr><td>80k - &lt; 100k</td><td class="right">5</td><td class="right">90k</td></tr>
+<tr><td>100k - &lt; 120k</td><td class="right">2</td><td class="right">110k</td></tr>
+<tr><td><strong>Total</strong></td><td class="right"><strong>20</strong></td><td class="right"></td></tr>
+</tbody></table></div>
+<p>For example, the 20k-40k class:</p>
+<ul>
+<li>It contains 32k, 25k, 39k, 26k and 25k, so its frequency is 5.</li>
+<li>Its midpoint is <span class="tex">(20 + 40)/2 = 30</span>k.</li>
+</ul>
+<p><strong>Extra end points</strong> (both with frequency 0):</p>
+<ul>
+<li><span class="tex">30 - 20 = 10</span>k</li>
+<li><span class="tex">110 + 20 = 130</span>k</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Midpoint</th><th class="right">10k</th><th class="right">30k</th><th class="right">50k</th><th class="right">70k</th><th class="right">90k</th><th class="right">110k</th><th class="right">130k</th></tr></thead>
+<tbody>
+<tr><td>Frequency</td><td class="right">0</td><td class="right">5</td><td class="right">4</td><td class="right">4</td><td class="right">5</td><td class="right">2</td><td class="right">0</td></tr>
+</tbody></table></div>
+<p><img src="figures/frequency_polygon.png" alt="Frequency polygon of the incomes drawn over the matching histogram" loading="lazy"></p>
+<ul>
+<li>Each point sits at a class <strong>midpoint</strong>, at the height of that class's bar.</li>
+<li>The two hollow points at 10k and 130k have frequency 0 and bring the polygon down to the axis at both ends.</li>
+</ul>
+<p><strong>Why add the two extra points?</strong> With them, the area under the polygon is the same as the area of the histogram. Each line cuts a small triangle off one bar and adds an equal triangle next to it. We check it on the numbers.</p>
+<ul>
+<li>Histogram: every bar is 20 wide, so the area is <span class="tex">20(5 + 4 + 4 + 5 + 2) = 20 \times 20 = 400</span>.</li>
+<li>Polygon: between two neighbouring points the shape is a trapezium with area <span class="tex">20 \times \dfrac{\text{left height} + \text{right height}}{2}</span>. Adding all six:</li>
+</ul>
+<p><span class="tex d">20 \times \left(\frac{0 + 5}{2} + \frac{5 + 4}{2} + \frac{4 + 4}{2} + \frac{4 + 5}{2} + \frac{5 + 2}{2} + \frac{2 + 0}{2}\right)</span></p>
+<p><span class="tex d">= 20 \times (2.5 + 4.5 + 4 + 4.5 + 3.5 + 1) = 20 \times 20 = 400 \ ✓</span></p>
+<p>Without the two extra points, 2.5 and 1 would be missing, and the polygon would show too little.</p>
+<p><strong>When to use a polygon instead of a histogram:</strong> when you compare two groups. Two lines on top of each other stay readable, two sets of bars do not. If the groups have different sizes, plot relative frequencies (Lesson 2.2) instead of frequencies.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Plot frequencies at <strong>class midpoints</strong>, not at class edges.</li>
+<li>Add one point with <strong>frequency 0</strong> on each side (one class width beyond the first and last midpoints) so the polygon starts and ends on the x-axis.</li>
+<li>State clearly which class a boundary value such as 40k belongs to. A common convention is <span class="tex">[\text{lower}, \text{upper})</span>.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables","play":true,"short":[{"k":"s/graphs_and_tables","no":"0.2","t":"Graphs and Tables","f":"0-2-graphs_and_tables","s":[{"i":"the-one-idea","t":"The one idea","h":"f4cb7734"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Frequency tables","h":"cb7a31d2"},{"i":"the-fundamental-concepts/p2","t":"2. Relative and cumulative relative frequency","h":"14fdd963"},{"i":"the-fundamental-concepts/p3","t":"3. Dot plots and line plots","h":"85fad5e2"},{"i":"the-fundamental-concepts/p4","t":"4. Stem-and-leaf plots","h":"7761a723"},{"i":"the-fundamental-concepts/p5","t":"5. Histograms and frequency polygons","h":"8ea6db65"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"cdc6d477"},{"i":"quick-check","t":"Quick check","h":"ba78f176"},{"i":"where-it-leads","t":"Where it leads","h":"1853b76b"}]}],"detailed":[{"k":"how_to_make_a_simple_frequency_table","no":"2.1","t":"How to Make a Simple Frequency Table","f":"2-1-how_to_make_a_simple_frequency_table","s":[{"i":"what-is-a-frequency-table","t":"What is a frequency table?","h":"46b1acff"},{"i":"using-a-frequency-table-to-find-the-mean-median","t":"Using a frequency table to find the mean, median, mode, and range","h":"f15caa5e"},{"i":"example-1","t":"Example 1","h":"3eb97054"},{"i":"example-2-practice","t":"Example 2 (practice)","h":"ab665af8"},{"i":"key-takeaways","t":"Key takeaways","h":"62504d71"}]},{"k":"relative_frequency_distribution_table","no":"2.2","t":"Relative Frequency Distribution Table","f":"2-2-relative_frequency_distribution_table","s":[{"i":"idea","t":"Idea","h":"d5b57f66"},{"i":"steps","t":"Steps","h":"5141718b"},{"i":"example","t":"Example","h":"b63ab811"},{"i":"key-takeaways","t":"Key takeaways","h":"6e18af43"}]},{"k":"cumulative_relative_frequency_table","no":"2.3","t":"Cumulative Relative Frequency Table","f":"2-3-cumulative_relative_frequency_table","s":[{"i":"idea","t":"Idea","h":"9e50fe5b"},{"i":"steps","t":"Steps","h":"51f54c30"},{"i":"example","t":"Example","h":"2ddc181b"},{"i":"key-takeaways","t":"Key takeaways","h":"3fd9eb75"}]},{"k":"dot_plots_and_frequency_tables","no":"2.4","t":"Dot Plots and Frequency Tables","f":"2-4-dot_plots_and_frequency_tables","s":[{"i":"idea","t":"Idea","h":"22aec777"},{"i":"example-1","t":"Example 1","h":"e2f405c2"},{"i":"example-2-practice","t":"Example 2 (practice)","h":"fc9ed600"},{"i":"key-takeaways","t":"Key takeaways","h":"b4958227"}]},{"k":"line_plots","no":"2.5","t":"Line Plots","f":"2-5-line_plots","s":[{"i":"idea","t":"Idea","h":"63908e9b"},{"i":"example-1-drawing-a-line-plot","t":"Example 1 - drawing a line plot","h":"47bbbc3e"},{"i":"example-2-reading-a-line-plot","t":"Example 2 - reading a line plot","h":"3ed66597"},{"i":"key-takeaways","t":"Key takeaways","h":"d116b7ff"}]},{"k":"stem_and_leaf_plots","no":"2.6","t":"Stem and Leaf Plots","f":"2-6-stem_and_leaf_plots","s":[{"i":"idea","t":"Idea","h":"386cb08c"},{"i":"example-1-two-digit-numbers","t":"Example 1 - two-digit numbers","h":"a85024ba"},{"i":"example-2-numbers-above-100","t":"Example 2 - numbers above 100","h":"7673f899"},{"i":"example-3-decimals","t":"Example 3 - decimals","h":"00e45244"},{"i":"key-takeaways","t":"Key takeaways","h":"1ba46573"}]},{"k":"side_by_side_stem_and_leaf_plots","no":"2.7","t":"Side by Side Stem and Leaf Plots","f":"2-7-side_by_side_stem_and_leaf_plots","s":[{"i":"idea","t":"Idea","h":"70047234"},{"i":"example-1-ages-of-females-and-males","t":"Example 1 - ages of females and males","h":"78800b29"},{"i":"example-2-heights-inches-of-girls-and-boys","t":"Example 2 - heights (inches) of girls and boys","h":"5e1bad46"},{"i":"key-takeaways","t":"Key takeaways","h":"e8373930"}]},{"k":"how_to_make_a_histogram_using_a_frequency_distribution_table","no":"2.8","t":"How to Make a Histogram Using a Frequency Distribution Table","f":"2-8-how_to_make_a_histogram_using_a_frequency_distribution_table","s":[{"i":"steps","t":"Steps","h":"1e3238c8"},{"i":"example-test-scores-of-a-class","t":"Example - test scores of a class","h":"ae315a69"},{"i":"answering-questions-from-a-histogram","t":"Answering questions from a histogram","h":"d5d2caa7"},{"i":"key-takeaways","t":"Key takeaways","h":"4038f77e"}]},{"k":"how_to_make_a_frequency_polygon","no":"2.9","t":"How to Make a Frequency Polygon","f":"2-9-how_to_make_a_frequency_polygon","s":[{"i":"idea","t":"Idea","h":"be59c5f9"},{"i":"steps","t":"Steps","h":"eb6f0e69"},{"i":"example-incomes-in-a-town-class-width-20k","t":"Example - incomes in a town (class width $20k)","h":"1639d1e4"},{"i":"key-takeaways","t":"Key takeaways","h":"7c4715c2"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

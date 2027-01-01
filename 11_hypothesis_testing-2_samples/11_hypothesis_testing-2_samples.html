@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Hypothesis Testing - 2 Samples | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/hypothesis_testing_2_samples">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 11 - Hypothesis Testing - 2 Samples</a> (Lessons 11.1-11.4) · <strong>Previous:</strong> <a href="../10_hypothesis_testing-1_sample/10_hypothesis_testing-1_sample.html#0.10">Short course 10</a> · <strong>Next:</strong> <a href="../12_the_chi-square_distribution/12_the_chi-square_distribution.html#0.12">Short course 12</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>Comparing two groups uses the same recipe as one sample: the difference between them divided by its standard error.</li>
+<li>Two sources of chance error make that standard error bigger, unless the data are paired.</li>
+<li>With paired data, working with the differences removes person-to-person variation.</li>
+<li>A significant difference is not necessarily a big one, so report an effect size too.</li>
+</ul>
+<p><img src="figures/difference_of_two_means.png" alt="Mean plus or minus SD bars for both pairs of groups, and the t and z test curves" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Difference of two means.</strong></p>
+<p><span class="tex">{\color{#0072B2}H_0}</span>: the means are equal.</p>
+<p>The standard error of a difference is <span class="tex">\sqrt{SE_1^2 + SE_2^2}</span>:</p>
+<p><span class="tex d">z\text{ or }t = \frac{\bar x_1 - \bar x_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}</span></p>
+<p>Small samples use <span class="tex">t</span> with Welch's degrees of freedom. <em>(Lesson 11.1)</em></p>
+<p><img src="figures/why_variances_add.png" alt="Left: sampling distributions of the two class means, 82 with SE 0.62 and 84 with SE 0.49. Right: if H0 is true, the difference wobbles around 0 with SE 0.79; the observed difference −2 gives t = −2.53, beyond −1.63, so reject H0" loading="lazy"></p>
+<ul>
+<li>Left: each class mean has its own wobble.</li>
+<li>Right: if <span class="tex">{\color{#0072B2}H_0}</span> is true, the difference <span class="tex">\bar x_1 - \bar x_2</span> wobbles around 0, and the wobble is wider than either one alone.</li>
+<li>The observed difference, <span class="tex">-2</span>, is <span class="tex">2.53</span> standard errors below 0, beyond the critical value, so we reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Effect size: Cohen's d.</strong></p>
+<ul>
+<li><span class="tex">d = |\bar x_1 - \bar x_2|/s_p</span>, the difference in pooled standard deviations: 0.2 small, 0.5 medium, 0.8 large.</li>
+<li>The test asks <em>whether</em> there is a difference; <span class="tex">d</span> asks <em>how large</em>.</li>
+</ul>
+<p><em>(Lesson 11.2)</em></p>
+<p><img src="figures/cohens_d.png" alt="Pairs of overlapping normal curves for small, medium and large effects, and for the two examples" loading="lazy"></p>
+<ul>
+<li>Cohen's d measures how far apart the two curves sit, in units of the pooled standard deviation.</li>
+<li>The more the curves overlap, the smaller the effect.</li>
+<li>Example 1 (d ≈ 0.85) is a large effect; Example 2 (d ≈ 0.56) is medium.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Two proportions.</strong> Under <span class="tex">{\color{#0072B2}H_0}: p_1 = p_2</span>, pool the data, <span class="tex">\bar p = (x_1 + x_2)/(n_1 + n_2)</span>:</p>
+<p><span class="tex d">z = \frac{\hat p_1 - \hat p_2}{\sqrt{\bar p(1 - \bar p)(1/n_1 + 1/n_2)}}</span></p>
+<p><em>(Lesson 11.3)</em></p>
+<p><img src="figures/why_pool_two_proportions.png" alt="Flow diagram: batch 1 with 32 of 800 defective (4%) and batch 2 with 30 of 500 defective (6%) are combined into a pooled rate of 62/1300 = 4.77%, which gives SE ≈ 0.0121 and z ≈ −1.65, inside ±1.96, so fail to reject H0. A side panel compares one proportion, where H0 gives p, with two proportions, where p must be pooled" loading="lazy"></p>
+<ul>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is true, the two batches are really one population, so we estimate its single defect rate from all 1300 laptops.</li>
+<li>That pooled rate goes into the standard error.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Matched or paired samples.</strong></p>
+<ul>
+<li>Work with the differences <span class="tex">x_d</span> and run a one-sample t-test on them, with <span class="tex">n - 1</span> df where <span class="tex">n</span> is the number of pairs.</li>
+<li>Pairing removes variation between individuals, so real effects are easier to detect.</li>
+</ul>
+<p><em>(Lesson 11.4)</em></p>
+<p><img src="figures/why_pairing_helps.png" alt="Left: before and after weights plotted as two separate groups overlap heavily; the independent test gives t = −1.22, fail to reject H0. Right: the ten differences cluster below 0; the paired test gives t = −3.18, reject H0" loading="lazy"></p>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>SE of a difference</td><td><span class="tex">\sqrt{s_1^2/n_1 + s_2^2/n_2}</span></td></tr>
+<tr><td>Cohen's d</td><td><span class="tex">\lvert\bar x_1 - \bar x_2\rvert/s_p</span></td></tr>
+<tr><td>pooled SD (equal <span class="tex">n</span>)</td><td><span class="tex">s_p = \sqrt{(s_1^2 + s_2^2)/2}</span></td></tr>
+<tr><td>pooled proportion</td><td><span class="tex">\bar p = (x_1 + x_2)/(n_1 + n_2)</span></td></tr>
+<tr><td>paired test</td><td><span class="tex">t = \bar x_d/(s_d/\sqrt n)</span>, df <span class="tex">n - 1</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>Two groups of 50 have means 52 and 48 and SDs 8 and 6.</p>
+<p>Is the difference significant at 5%, and how large is it?</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li>SE <span class="tex">= \sqrt{64/50 + 36/50} = \sqrt2 = 1.41</span></li>
+<li><span class="tex">z = 4/1.41 = 2.83 &gt; 1.96</span>: significant.</li>
+<li><span class="tex">s_p = \sqrt{50} = 7.07</span></li>
+<li><span class="tex">d = 0.57</span>: a medium effect.</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 12 tests counts in categories and spreads: the chi-square distribution.</p>
+</section>
+</template>
+<template data-k="hypothesis_testing_difference_of_two_means">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=UcZwyzwWU7o">Hypothesis Testing - Difference of Two Means - Student's t-Distribution &amp; Normal Distribution</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-two-samples.html">11 - Hypothesis Testing - 2 Samples</a></p>
+</blockquote>
+<section data-u="the-big-picture-from-one-sample-to-two">
+<h2>The big picture: from one sample to two</h2>
+<ul>
+<li>In Chapter 10 we compared <strong>one</strong> sample with a number that <span class="tex">{\color{#0072B2}H_0}</span> claimed (for example <span class="tex">\mu = 100</span> g).</li>
+<li>In this chapter there is no outside number.</li>
+<li>We compare <strong>two groups with each other</strong>: two teachers, two factories, two batches, before vs after.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-from-one-sample-to-two/p1">
+<p><strong>1. The question: is the gap real, or just luck?</strong></p>
+<ul>
+<li>Even if two teachers were exactly equally good, their class averages would still differ a little, because each class is a random sample of students.</li>
+<li>The test asks whether the gap we see is bigger than chance alone would usually produce.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-from-one-sample-to-two/p2">
+<p><strong>2. <span class="tex">{\color{#0072B2}H_0}</span> says "no difference".</strong></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}: \mu_1 - \mu_2 = 0</span>.</li>
+<li>This gives <span class="tex">{\color{#0072B2}H_0}</span> the one exact number it needs (Lesson 10.1): the difference is <strong>0</strong>.</li>
+<li><span class="tex">{\color{#D55E00}H_a}</span> says the difference is not 0 (or is <span class="tex">&lt;0</span>, or <span class="tex">&gt;0</span>).</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-from-one-sample-to-two/p3">
+<p><strong>3. Turn two samples into one number: the difference.</strong> Compute <span class="tex">\bar x_1 - \bar x_2</span>, then use the same recipe as Lesson 10.4:</p>
+<p><span class="tex d">\text{test statistic} = \frac{\text{what we got} - \text{what } {\color{#0072B2}H_0} \text{ claims}}{\text{standard error}} = \frac{(\bar x_1 - \bar x_2) - 0}{SE_{\text{difference}}}</span></p>
+</div>
+<div class="pt" data-u="the-big-picture-from-one-sample-to-two/p4">
+<p><strong>4. Why the standard error gets bigger.</strong></p>
+<ul>
+<li>Each sample mean has its own chance error.</li>
+<li>The difference picks up <strong>both</strong> of them, so it wobbles more than either mean alone.</li>
+</ul>
+<p>Variances add (never subtract):</p>
+<p><span class="tex d">SE_{\text{difference}} = \sqrt{SE_1^2 + SE_2^2} = \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}</span></p>
+<ul>
+<li>The SE of one mean is <span class="tex">s/\sqrt n</span> (Lesson 8.5): <span class="tex">2.4/\sqrt{15} = 0.62</span> and <span class="tex">1.7/\sqrt{12} = 0.49</span>.</li>
+<li>In Example 1 below, <span class="tex">SE_1 = 0.62</span> and <span class="tex">SE_2 = 0.49</span>, so <span class="tex">SE_{\text{difference}} = \sqrt{0.62^2 + 0.49^2} = 0.79</span>.</li>
+<li>That is bigger than either one, but smaller than simply adding them (<span class="tex">1.11</span>).</li>
+</ul>
+<p><strong>Where the formula comes from.</strong></p>
+<p>It follows from three rules about variance, where <span class="tex">\text{Var}(X) = E[(X - \mu)^2]</span> is the square of the SD.</p>
+<ul>
+<li><span class="tex">E[\dots]</span> is the <strong>expected value</strong>: the average over very many repeats (Lesson 5.9). <span class="tex">\mu = E[X]</span> is the average of <span class="tex">X</span> itself.</li>
+<li>A fixed number can be taken out of an average: <span class="tex">E[c^2 A] = c^2\,E[A]</span>. Rule 1 uses this.</li>
+</ul>
+<p><em>Rule 1: scaling a variable scales its variance by the square.</em></p>
+<p><span class="tex d">\text{Var}(cX) = E[(cX - c\mu)^2] = c^2\,E[(X - \mu)^2] = c^2\,\text{Var}(X)</span></p>
+<p>So <span class="tex">\text{Var}(-Y) = (-1)^2\,\text{Var}(Y) = \text{Var}(Y)</span>.</p>
+<p>Flipping the sign doesn't shrink the spread.</p>
+<p><em>Rule 2: for independent variables, variances add.</em> Expand the square:</p>
+<ul>
+<li>Give the two gaps short names, <span class="tex">A = X - \mu_X</span> and <span class="tex">B = Y - \mu_Y</span>. Then <span class="tex">(A + B)^2 = A^2 + 2AB + B^2</span>.</li>
+<li>Take the average of each piece: <span class="tex">E[A^2]</span> is <span class="tex">\text{Var}(X)</span>, <span class="tex">E[B^2]</span> is <span class="tex">\text{Var}(Y)</span>, and <span class="tex">E[AB]</span> is called the <strong>covariance</strong> (Lesson 13.2).</li>
+</ul>
+<p><span class="tex d">\begin{aligned}
+\text{Var}(X + Y) &amp;= E\big[\big((X - \mu_X) + (Y - \mu_Y)\big)^2\big] \\
+&amp;= \text{Var}(X) + \text{Var}(Y) + 2\,\underbrace{E[(X - \mu_X)(Y - \mu_Y)]}_{\text{Cov}(X,\,Y)}
+\end{aligned}</span></p>
+<p>If <span class="tex">X</span> and <span class="tex">Y</span> are independent, <span class="tex">\text{Cov}(X, Y) = 0</span>, so <span class="tex">\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)</span>.</p>
+<ul>
+<li>Why 0? For independent variables, the average of a product is the product of the averages: <span class="tex">E[AB] = E[A]\,E[B]</span>.</li>
+<li>Each gap averages 0, because values lie above and below the mean equally: <span class="tex">E[A] = E[X] - \mu_X = 0</span>. So <span class="tex">E[AB] = 0 \times 0 = 0</span>.</li>
+</ul>
+<p><em>Rule 3: so does the variance of a difference.</em> Write <span class="tex">X - Y = X + (-Y)</span> and use Rules 1 and 2:</p>
+<p><span class="tex d">\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(-Y) = \text{Var}(X) + \text{Var}(Y)</span></p>
+<p>Now apply the rules to sample means.</p>
+<ul>
+<li><strong>One mean.</strong> <span class="tex">\bar x = (X_1 + \dots + X_n)/n</span>, with independent <span class="tex">X_i</span> that each have variance <span class="tex">\sigma^2</span>. Rule 2 gives <span class="tex">\text{Var}(X_1 + \dots + X_n) = n\sigma^2</span>. Rule 1 with <span class="tex">c = 1/n</span> then gives <span class="tex">\text{Var}(\bar x) = \frac{1}{n^2} \cdot n\sigma^2 = \frac{\sigma^2}{n}</span>, so <span class="tex">SE = \sigma/\sqrt n</span>.</li>
+<li><strong>Two means.</strong> The samples are independent, so Rule 3 gives:</li>
+</ul>
+<p><span class="tex d">\text{Var}(\bar x_1 - \bar x_2) = \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2} \quad\Rightarrow\quad SE_{\text{difference}} = \sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}} = \sqrt{SE_1^2 + SE_2^2}</span></p>
+<p>We don't know <span class="tex">\sigma_1</span> and <span class="tex">\sigma_2</span>, so we plug in <span class="tex">s_1</span> and <span class="tex">s_2</span>.</p>
+<p>That's why the test uses t.</p>
+<p>(A small sample gives an uncertain <span class="tex">s</span>, and the fatter tails of the t curve allow for that, Lesson 10.4.)</p>
+<ul>
+<li><strong>Like a right triangle.</strong> Variances (squares) add, not SDs, so the SEs combine like the two shorter sides of a right triangle: <span class="tex">\sqrt{0.62^2 + 0.49^2} = 0.79</span> is the long side. That's why it is bigger than each SE but less than their sum.</li>
+<li><strong>When the groups are not independent</strong> (the same people measured twice), the covariance term stays: <span class="tex">\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y) - 2\,\text{Cov}(X, Y)</span>. Before and after weights move together, so the covariance is large and positive, and subtracting it removes most of the variance. That's why pairing helps (Lesson 11.4).</li>
+</ul>
+<p><img src="figures/why_variances_add.png" alt="Left: sampling distributions of the two class means, 82 with SE 0.62 and 84 with SE 0.49. Right: if H0 is true, the difference wobbles around 0 with SE 0.79; the observed difference −2 gives t = −2.53, beyond −1.63, so reject H0" loading="lazy"></p>
+<ul>
+<li>Left: each class mean has its own wobble.</li>
+<li>Right: if <span class="tex">{\color{#0072B2}H_0}</span> is true, the difference <span class="tex">\bar x_1 - \bar x_2</span> wobbles around 0, and the wobble is wider than either one alone.</li>
+<li>The observed difference, <span class="tex">-2</span>, is <span class="tex">2.53</span> standard errors below 0, beyond the critical value, so we reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>The <span class="tex">-1.63</span> in the picture is the critical value in points: <span class="tex">-2.0595 \times 0.79 = -1.63</span>. The <span class="tex">-2.0595</span> is found in Example 1.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-from-one-sample-to-two/p5">
+<p><strong>5. "Independent" matters.</strong></p>
+<ul>
+<li>This lesson assumes two separate groups of different people, with nothing linking someone in group 1 to someone in group 2.</li>
+<li>If the <strong>same</strong> people are measured twice (before and after), the groups are paired.</li>
+<li>Use Lesson 11.4 instead.</li>
+</ul>
+<p><strong>Which lesson for which question (Chapter 11 map):</strong></p>
+<div class="wide"><table>
+<thead><tr><th>What are you comparing?</th><th>Lesson</th><th>Tool</th></tr></thead>
+<tbody>
+<tr><td>Means of two <strong>independent</strong> groups</td><td>11.1 (this one)</td><td>t (Welch) or z</td></tr>
+<tr><td><strong>How big</strong> is the difference between two means?</td><td>11.2</td><td>Cohen's <span class="tex">d</span></td></tr>
+<tr><td><strong>Proportions</strong> (yes/no data) of two groups</td><td>11.3</td><td>z with a pooled <span class="tex">\bar p</span></td></tr>
+<tr><td>The <strong>same subjects twice</strong>, or matched pairs</td><td>11.4</td><td>paired t on the differences</td></tr>
+</tbody></table></div>
+<p>The 5 steps are the same as in Chapter 10.</p>
+<p>Only the formula in step 4 changes:</p>
+<ol>
+<li>Write <span class="tex">{\color{#0072B2}H_0}</span> (difference <span class="tex">= 0</span>) and <span class="tex">{\color{#D55E00}H_a}</span>.</li>
+<li>Choose <span class="tex">\alpha</span>.</li>
+<li>Use the sign in <span class="tex">{\color{#D55E00}H_a}</span> to find the critical value(s).</li>
+<li><strong>Compute the test statistic from both samples.</strong> ← this lesson</li>
+<li>Compare: beyond the critical value → reject <span class="tex">{\color{#0072B2}H_0}</span>. Otherwise → fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ol>
+</div>
+</section>
+<section data-u="setup">
+<h2>Setup</h2>
+<p>Two <strong>independent</strong> groups.</p>
+<p>Does their population mean differ?</p>
+<p><span class="tex d">{\color{#0072B2}H_0}: \mu_1 = \mu_2 \;\;(\mu_1 - \mu_2 = 0) \qquad {\color{#D55E00}H_a}: \mu_1 \ne \mu_2 \;\;(\mu_1 - \mu_2 \ne 0)</span></p>
+</section>
+<section data-u="test-statistic">
+<h2>Test statistic</h2>
+<p><span class="tex d">t \text{ (or } z) = \frac{(\bar x_1 - \bar x_2) - (\mu_1 - \mu_2)}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}</span></p>
+<ul>
+<li>Under <span class="tex">{\color{#0072B2}H_0}</span>, <span class="tex">\mu_1 - \mu_2 = 0</span>.</li>
+<li>The denominator is the <strong>standard error of the difference</strong>.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Sample sizes</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Small (<span class="tex">&lt; 30</span>)</td><td><strong>t-distribution</strong> (Welch), with the degrees of freedom below</td></tr>
+<tr><td>Large (<span class="tex">\ge 30</span>)</td><td><strong>z</strong> (normal distribution)</td></tr>
+</tbody></table></div>
+<p><strong>Degrees of freedom (Welch-Satterthwaite):</strong></p>
+<p><span class="tex d">\text{df} = \frac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{\left(s_1^2/n_1\right)^2}{n_1 - 1} + \dfrac{\left(s_2^2/n_2\right)^2}{n_2 - 1}}</span></p>
+<p><strong>Where the df formula comes from.</strong> The variance <span class="tex">s^2</span> from a sample also wobbles from sample to sample, and its df say how much. We give the denominator of <span class="tex">t</span> the df that fit its own wobble. Short names: <span class="tex">v_1 = s_1^2/n_1</span> and <span class="tex">v_2 = s_2^2/n_2</span>. We start from the wobble of one sample variance with <span class="tex">n - 1</span> degrees of freedom (derived in Lesson 12.2):</p>
+<p><span class="tex d">\text{Var}(s^2) = \frac{2\sigma^4}{n - 1}.</span></p>
+<p><em>Step 1. Apply it to <span class="tex">v_1</span>.</em> Dividing <span class="tex">s_1^2</span> by <span class="tex">n_1</span> divides its variance by <span class="tex">n_1^2</span> (Rule 1). We do not know <span class="tex">\sigma_1</span>, so we put in <span class="tex">s_1</span>:</p>
+<p><span class="tex d">\text{Var}(v_1) \approx \frac{1}{n_1^2}\cdot\frac{2s_1^4}{n_1 - 1} = \frac{2v_1^2}{n_1 - 1}, \qquad \text{Var}(v_2) \approx \frac{2v_2^2}{n_2 - 1}.</span></p>
+<p><em>Step 2. Add the two.</em> The samples are independent, so the variances add (Rule 2):</p>
+<p><span class="tex d">\text{Var}(v_1 + v_2) \approx \frac{2v_1^2}{n_1 - 1} + \frac{2v_2^2}{n_2 - 1}.</span></p>
+<p><em>Step 3. Write the same wobble with one df.</em> If <span class="tex">v_1 + v_2</span> were a single estimate with df degrees of freedom, the starting rule would give</p>
+<p><span class="tex d">\text{Var}(v_1 + v_2) \approx \frac{2(v_1 + v_2)^2}{\text{df}}.</span></p>
+<p><em>Step 4. Set the two equal and divide by 2.</em></p>
+<p><span class="tex d">\frac{(v_1 + v_2)^2}{\text{df}} = \frac{v_1^2}{n_1 - 1} + \frac{v_2^2}{n_2 - 1}.</span></p>
+<p><em>Step 5. Solve for df.</em> Turn both sides upside down and multiply by <span class="tex">(v_1 + v_2)^2</span>:</p>
+<p><span class="tex d">\boxed{\text{df} = \frac{(v_1 + v_2)^2}{\dfrac{v_1^2}{n_1 - 1} + \dfrac{v_2^2}{n_2 - 1}}}</span></p>
+<p><strong>What df tells you.</strong> It is an approximation, so it need not be a whole number.</p>
+<ul>
+<li>It always lies between the smaller of <span class="tex">n_1 - 1</span> and <span class="tex">n_2 - 1</span> and the total <span class="tex">n_1 + n_2 - 2</span>. In Example 1 that is between 11 and 25.</li>
+<li>With equal sizes and equal spreads, <span class="tex">v_1 = v_2 = v</span> and <span class="tex">\text{df} = \dfrac{4v^2}{2v^2/(n - 1)} = 2(n - 1)</span>, the full total.</li>
+</ul>
+</section>
+<section data-u="example-1-two-teachers-t-test">
+<h2>Example 1 - two teachers (t-test)</h2>
+<p>Do two teachers' classes score differently? <span class="tex">\alpha = 0.05</span>.</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Class 1</th><th class="right">Class 2</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">n</span></td><td class="right">15</td><td class="right">12</td></tr>
+<tr><td><span class="tex">\bar x</span></td><td class="right">82</td><td class="right">84</td></tr>
+<tr><td><span class="tex">s</span></td><td class="right">2.4</td><td class="right">1.7</td></tr>
+</tbody></table></div>
+<p><strong>Hypotheses:</strong></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}: \mu_1 - \mu_2 = 0</span></li>
+<li><span class="tex">{\color{#D55E00}H_a}: \mu_1 - \mu_2 \ne 0</span> (two-tailed, <span class="tex">\alpha/2 = 0.025</span>)</li>
+</ul>
+<p><strong>Both samples are small → t-test.</strong></p>
+<p><strong>Degrees of freedom:</strong></p>
+<ul>
+<li><p><span class="tex">s_1^2/n_1 = 5.76/15 = 0.384</span></p></li>
+<li><p><span class="tex">s_2^2/n_2 = 2.89/12 = 0.24083</span></p></li>
+<li><p>Numerator: <span class="tex">(0.384 + 0.24083)^2 = (0.62483)^2 = 0.390417</span></p></li>
+<li><p>Denominator: <span class="tex">\dfrac{0.384^2}{14} + \dfrac{0.24083^2}{11} = 0.010533 + 0.005273 = 0.015805</span></p></li>
+<li><p><span class="tex">\text{df} = \dfrac{\text{numerator}}{\text{denominator}} = 0.390417 / 0.015805 \approx 24.7</span></p></li>
+<li><p>The video rounds this to <strong>25</strong>, giving <span class="tex">t_{0.025,\,25} = 2.0595</span>.</p></li>
+<li><p>Many textbooks round df <strong>down</strong> to be conservative (<span class="tex">24 \to t = 2.064</span>).</p></li>
+<li><p>Both give the same decision here.</p></li>
+</ul>
+<p><strong>Test statistic:</strong>
+<span class="tex d">t = \frac{(\bar x_1 - \bar x_2) - 0}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}} = \frac{82 - 84 - 0}{\sqrt{0.384 + 0.24083}} = \frac{-2}{0.79046} \approx -2.53</span></p>
+<ul>
+<li><span class="tex">-2.53 &lt; -2.0595</span>, which is in the rejection region.</li>
+<li><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>At the 5% level there is a significant difference between the two teachers' class means.</p>
+<p><strong>The same decision with a p-value.</strong> The p-value is the area beyond <span class="tex">-2.53</span> and beyond <span class="tex">+2.53</span>. In Excel, <code>=T.DIST.2T(2.53, 25)</code> gives <span class="tex">0.018</span>. Since <span class="tex">0.018 &lt; 0.05</span>, we reject <span class="tex">{\color{#0072B2}H_0}</span> again. (<code>=T.INV.2T(0.05, 25)</code> gives the critical value 2.0595.)</p>
+<p><strong>How big is the difference? A 95% interval.</strong> A confidence interval is estimate ± critical value × SE (Lesson 10.4). Write <span class="tex">D = \mu_1 - \mu_2</span>. We start from the values of <span class="tex">D</span> that the test would not reject:</p>
+<p><span class="tex d">-2.0595 \le \frac{(\bar x_1 - \bar x_2) - D}{SE_{\text{difference}}} \le 2.0595.</span></p>
+<p><em>Step 1. Multiply by the SE.</em> The margin is <span class="tex">2.0595 \times 0.7905 = 1.63</span>:</p>
+<p><span class="tex d">-1.63 \le -2 - D \le 1.63.</span></p>
+<p><em>Step 2. Add 2.</em></p>
+<p><span class="tex d">0.37 \le -D \le 3.63.</span></p>
+<p><em>Step 3. Change the signs.</em> Multiplying by <span class="tex">-1</span> turns the inequality signs around:</p>
+<p><span class="tex d">\boxed{-3.63 \le \mu_1 - \mu_2 \le -0.37}</span></p>
+<p><strong>What it says.</strong> Class 1 is between 0.37 and 3.63 points lower. The value 0 is not inside, which matches "reject <span class="tex">{\color{#0072B2}H_0}</span>".</p>
+<p><strong>The three possible questions, on the same data.</strong> Only <span class="tex">{\color{#D55E00}H_a}</span> and the critical value change. The statistic stays <span class="tex">t = -2.53</span> and df = 25.</p>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">{\color{#D55E00}H_a}</span></th><th>Reject when</th><th>Here</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu_1 \ne \mu_2</span> (two-tailed)</td><td><span class="tex">t &lt; -2.060</span> or <span class="tex">t &gt; 2.060</span></td><td>reject</td></tr>
+<tr><td><span class="tex">\mu_1 &lt; \mu_2</span> (left-tailed)</td><td><span class="tex">t &lt; -1.708</span></td><td>reject</td></tr>
+<tr><td><span class="tex">\mu_1 &gt; \mu_2</span> (right-tailed)</td><td><span class="tex">t &gt; 1.708</span></td><td><span class="tex">-2.53</span> is on the wrong side, fail to reject</td></tr>
+</tbody></table></div>
+<ul>
+<li>A one-tailed test puts all 5% in one tail, so its critical value is closer to 0: <span class="tex">t_{0.05,\,25} = 1.708</span>.</li>
+<li>Choose <span class="tex">{\color{#D55E00}H_a}</span> from the question, before you look at the data.</li>
+</ul>
+<p><img src="figures/difference_of_two_means.png" alt="Mean plus or minus SD bars for both pairs of groups, and the t and z test curves" loading="lazy"></p>
+<ul>
+<li>Top: the two samples in each example.</li>
+<li>Bottom: the difference in means divided by its standard error.</li>
+<li>In both examples the statistic lands in the left rejection region, so the means differ significantly.</li>
+</ul>
+</section>
+<section data-u="example-2-two-oil-refineries-z-test">
+<h2>Example 2 - two oil refineries (z-test)</h2>
+<p>Is there a difference in refining rate (liters per second)? <span class="tex">\alpha = 0.10</span>.</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Old factory</th><th class="right">New factory</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">n</span></td><td class="right">40</td><td class="right">36</td></tr>
+<tr><td><span class="tex">\bar x</span></td><td class="right">3.1</td><td class="right">3.8</td></tr>
+<tr><td><span class="tex">s</span></td><td class="right">1.0</td><td class="right">1.5</td></tr>
+</tbody></table></div>
+<p><strong>Hypotheses:</strong></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}: \mu_1 = \mu_2</span></li>
+<li><span class="tex">{\color{#D55E00}H_a}: \mu_1 \ne \mu_2</span> (two-tailed)</li>
+</ul>
+<p><strong>Both samples are large → z-test.</strong></p>
+<ul>
+<li>The confidence level is 90%, so the left area for the critical value is 0.95.</li>
+<li><span class="tex">z = \pm 1.645</span></li>
+</ul>
+<p><span class="tex d">z = \frac{(\bar x_1 - \bar x_2) - 0}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}} = \frac{3.1 - 3.8}{\sqrt{\dfrac{1^2}{40} + \dfrac{1.5^2}{36}}} = \frac{-0.7}{\sqrt{0.025 + 0.0625}} = \frac{-0.7}{0.2958} \approx -2.37</span></p>
+<ul>
+<li><span class="tex">-2.37 &lt; -1.645</span> → <strong>reject <span class="tex">{\color{#0072B2}H_0}</span></strong>.</li>
+<li>p-value: <span class="tex">2 \times P(Z &lt; -2.37) = 2 \times 0.0089 = 0.018 &lt; 0.10</span>, the same decision.</li>
+</ul>
+<p>At the 10% level there is a significant difference between the factories; the new one refines faster.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span>: equal means (difference 0). Test statistic = (difference in sample means) ÷ <span class="tex">\sqrt{s_1^2/n_1 + s_2^2/n_2}</span>.</li>
+<li>The standard error of a difference is <span class="tex">\sqrt{SE_1^2 + SE_2^2}</span>: two sources of chance error, so it is bigger than either one alone.</li>
+<li>Small samples → t with Welch's df. Large samples → z.</li>
+<li>Compare with the critical value(s), or with the p-value, as in the one-sample case.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_find_cohens_d_to_determine_the_effect_size">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=GDe4M0xEghs">How to find Cohen's D to determine the Effect Size Using Pooled Standard Deviation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-two-samples.html">11 - Hypothesis Testing - 2 Samples</a></p>
+</blockquote>
+<section data-u="the-big-picture-is-the-difference-big-not-just-r">
+<h2>The big picture: is the difference big, not just real?</h2>
+<ul>
+<li>Lesson 11.1 asked <strong>whether</strong> two means differ.</li>
+<li>This lesson asks <strong>how much</strong> they differ, and why that is a separate question.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-is-the-difference-big-not-just-r/p1">
+<p><strong>1. A test answers "real or luck?", not "big or small?".</strong></p>
+<ul>
+<li>Rejecting <span class="tex">{\color{#0072B2}H_0}</span> means the gap is too large to blame on chance.</li>
+<li>It doesn't say the gap is large enough to matter.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-is-the-difference-big-not-just-r/p2">
+<p><strong>2. Significance depends on sample size.</strong></p>
+<p>Lesson 10.4 showed that the same gap gives a bigger test statistic with a bigger sample, because the standard error shrinks like <span class="tex">1/\sqrt n</span>.</p>
+<p>So:</p>
+<ul>
+<li>With <strong>huge</strong> samples, even a tiny, unimportant difference becomes "significant".</li>
+<li>With <strong>small</strong> samples, even a large, important difference can fail to reach significance.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-is-the-difference-big-not-just-r/p3">
+<p><strong>3. Cohen's <span class="tex">d</span> removes the sample size.</strong></p>
+<p>It divides by the <strong>standard deviation</strong> (how much individual people vary), not the <strong>standard error</strong> (how much sample means vary):</p>
+<div class="wide"><table>
+<thead><tr><th></th><th>Test statistic (Lesson 11.1)</th><th>Cohen's <span class="tex">d</span> (this lesson)</th></tr></thead>
+<tbody>
+<tr><td>Divides the gap by</td><td>standard <strong>error</strong>, <span class="tex">\approx s\sqrt{1/n_1 + 1/n_2}</span></td><td>standard <strong>deviation</strong>, <span class="tex">s_{\text{pooled}}</span></td></tr>
+<tr><td>Gets bigger with more data?</td><td><strong>Yes</strong>, because the SE shrinks</td><td><strong>No</strong>, because the SD stays about the same</td></tr>
+<tr><td>Answers</td><td>Is there a difference?</td><td>How big is the difference?</td></tr>
+</tbody></table></div>
+<p><img src="figures/significant_vs_big.png" alt="Two studies. Study A: n = 2000 per group, d = 0.1, the curves almost fully overlap, yet z = 3.16 is significant. Study B: n = 8 per group, d = 0.9, the curves are clearly apart, yet t = 1.80 is not significant" loading="lazy"></p>
+<ul>
+<li>Study A has a tiny effect (<span class="tex">d = 0.1</span>), but with 2000 people per group it is still significant.</li>
+<li>Study B has a large effect (<span class="tex">d = 0.9</span>), but with only 8 people per group it misses significance.</li>
+<li>The numbers in the picture follow from a short link between <span class="tex">t</span> and <span class="tex">d</span>, shown at the end of this section.</li>
+<li>The test and Cohen's <span class="tex">d</span> answer different questions.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-is-the-difference-big-not-just-r/p4">
+<p><strong>4. Why "standard deviation units"?</strong></p>
+<ul>
+<li>Raw gaps depend on the units: 3 points on a test, 4 pounds of weight.</li>
+<li>Dividing by the SD makes <span class="tex">d</span> <strong>unitless</strong>, so you can compare effects across different studies and measurements.</li>
+<li><span class="tex">d = 0.5</span> means the same thing everywhere: the averages are half a standard deviation apart.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-is-the-difference-big-not-just-r/p5">
+<p><strong>5. Why pool the standard deviations?</strong></p>
+<ul>
+<li><span class="tex">d</span> needs <strong>one</strong> SD to divide by, but each group has its own <span class="tex">s</span>.</li>
+<li>Assuming both groups vary about the same amount, we combine them into a single best estimate, giving the bigger group more weight.</li>
+</ul>
+<p><strong>The link between <span class="tex">t</span> and <span class="tex">d</span>.</strong> Two studies can have the same <span class="tex">d</span> and a very different <span class="tex">t</span>. We start from the test statistic, with the pooled SD (written <span class="tex">s_p</span>) used for both groups:</p>
+<p><span class="tex d">t = \frac{\bar x_1 - \bar x_2}{\sqrt{\dfrac{s_p^2}{n_1} + \dfrac{s_p^2}{n_2}}}.</span></p>
+<p><em>Step 1. Take <span class="tex">s_p</span> out of the root.</em></p>
+<p><span class="tex d">t = \frac{\bar x_1 - \bar x_2}{s_p\sqrt{\dfrac{1}{n_1} + \dfrac{1}{n_2}}}.</span></p>
+<p><em>Step 2. Recognise <span class="tex">d</span>.</em> The gap divided by <span class="tex">s_p</span> is <span class="tex">d</span> (up to its sign):</p>
+<p><span class="tex d">t = \frac{d}{\sqrt{\dfrac{1}{n_1} + \dfrac{1}{n_2}}}.</span></p>
+<p><em>Step 3. Take equal groups of size <span class="tex">n</span>.</em> Then <span class="tex">\dfrac1n + \dfrac1n = \dfrac2n</span>, and dividing by <span class="tex">\sqrt{2/n}</span> is multiplying by <span class="tex">\sqrt{n/2}</span>:</p>
+<p><span class="tex d">\boxed{t = d\,\sqrt{\frac n2}}</span></p>
+<p><strong>Check with the picture.</strong></p>
+<ul>
+<li>Study A: <span class="tex">0.1 \times \sqrt{2000/2} = 0.1 \times 31.6 = 3.16</span>, beyond <span class="tex">1.96</span>, so significant.</li>
+<li>Study B: <span class="tex">0.9 \times \sqrt{8/2} = 0.9 \times 2 = 1.80</span>, below <span class="tex">t_{0.025,\,14} = 2.145</span>, so not significant.</li>
+<li>So <span class="tex">t</span> mixes two things, the size of the effect and the amount of data. <span class="tex">d</span> is the size alone.</li>
+</ul>
+<blockquote>
+<p><strong>Report both.</strong> A full answer says whether the difference is real (test or p-value) <strong>and</strong> how big it is (Cohen's <span class="tex">d</span>). For example: "significant at the 5% level, with a large effect, <span class="tex">d = 0.85</span>."</p>
+</blockquote>
+</div>
+</section>
+<section data-u="what-cohen-s-d-measures">
+<h2>What Cohen's d measures</h2>
+<p>Cohen's <span class="tex">d</span> expresses the difference between two means <strong>in standard-deviation units</strong>:</p>
+<p><span class="tex d">d = \frac{|\bar x_1 - \bar x_2|}{s_{\text{pooled}}}</span></p>
+<ul>
+<li><span class="tex">d = 1</span>: the means are 1 standard deviation apart.</li>
+<li><span class="tex">d = 2</span>: 2 standard deviations apart.</li>
+<li><span class="tex">d = 0.5</span>: half a standard deviation apart.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">d</span></th><th>Effect size</th></tr></thead>
+<tbody>
+<tr><td class="right">≈ 0.2</td><td>Small</td></tr>
+<tr><td class="right">≈ 0.5</td><td>Medium</td></tr>
+<tr><td class="right">≥ 0.8</td><td>Large</td></tr>
+</tbody></table></div>
+<ul>
+<li>These borders are a habit, not a law. They were proposed by Jacob Cohen as rough guides. A small <span class="tex">d</span> can matter a lot if the outcome is serious.</li>
+<li><span class="tex">d</span> has no sign because of the <span class="tex">\lvert\;\rvert</span> bars. Always say which group is higher.</li>
+</ul>
+<p><strong>What a <span class="tex">d</span> means for people.</strong> Take two normal curves with the same SD. The higher mean sits <span class="tex">d</span> standard deviations above the lower one. So the share of the higher group that lies above the average of the lower group is the normal area to the left of <span class="tex">z = d</span> (Lesson 8.1):</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">d</span></th><th class="right">Share of the higher group above the other group's average</th></tr></thead>
+<tbody>
+<tr><td class="right">0</td><td class="right">50% (no difference)</td></tr>
+<tr><td class="right">0.2</td><td class="right">58%</td></tr>
+<tr><td class="right">0.5</td><td class="right">69%</td></tr>
+<tr><td class="right">0.8</td><td class="right">79%</td></tr>
+<tr><td class="right">2</td><td class="right">98%</td></tr>
+</tbody></table></div>
+<p><img src="figures/cohens_d.png" alt="Pairs of overlapping normal curves for small, medium and large effects, and for the two examples" loading="lazy"></p>
+<ul>
+<li>Cohen's d measures how far apart the two curves sit, in units of the pooled standard deviation.</li>
+<li>The more the curves overlap, the smaller the effect.</li>
+<li>Example 1 (d ≈ 0.85) is a large effect; Example 2 (d ≈ 0.56) is medium.</li>
+</ul>
+</section>
+<section data-u="pooled-standard-deviation">
+<h2>Pooled standard deviation</h2>
+<p><strong>General formula</strong> (use it when the sample sizes differ):
+<span class="tex d">s_{\text{pooled}} = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}</span></p>
+<p><strong>Shortcut</strong> (only when <span class="tex">n_1 = n_2</span>, or nearly so):
+<span class="tex d">s_{\text{pooled}} = \sqrt{\frac{s_1^2 + s_2^2}{2}}</span></p>
+<p><strong>Where the pooled formula comes from.</strong> "Pool" means: put the squared deviations of both groups together, then average once. We start from the variance of one group (Lesson 3.13):</p>
+<p><span class="tex d">s^2 = \frac{\sum (x - \bar x)^2}{n - 1}.</span></p>
+<p><em>Step 1. Get the sum of squares back.</em> Multiply by <span class="tex">n - 1</span>. For each group:</p>
+<p><span class="tex d">\sum (x - \bar x_1)^2 = (n_1 - 1)s_1^2, \qquad \sum (x - \bar x_2)^2 = (n_2 - 1)s_2^2.</span></p>
+<p><em>Step 2. Add the two sums of squares.</em></p>
+<p><span class="tex d">\text{total} = (n_1 - 1)s_1^2 + (n_2 - 1)s_2^2.</span></p>
+<p><em>Step 3. Add the degrees of freedom.</em> Each group uses its own mean, so each group loses one:</p>
+<p><span class="tex d">(n_1 - 1) + (n_2 - 1) = n_1 + n_2 - 2.</span></p>
+<p><em>Step 4. Divide, then take the root.</em></p>
+<p><span class="tex d">\boxed{s_{\text{pooled}} = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}}</span></p>
+<p><strong>Where the shortcut comes from.</strong> We start from the general formula with <span class="tex">n_1 = n_2 = n</span>:</p>
+<p><span class="tex d">s_{\text{pooled}} = \sqrt{\frac{(n - 1)s_1^2 + (n - 1)s_2^2}{2n - 2}}.</span></p>
+<p><em>Step 1. Take out the common factor.</em> The top is <span class="tex">(n - 1)(s_1^2 + s_2^2)</span> and the bottom is <span class="tex">2(n - 1)</span>:</p>
+<p><span class="tex d">s_{\text{pooled}} = \sqrt{\frac{(n - 1)(s_1^2 + s_2^2)}{2(n - 1)}}.</span></p>
+<p><em>Step 2. Cancel <span class="tex">n - 1</span>.</em></p>
+<p><span class="tex d">\boxed{s_{\text{pooled}} = \sqrt{\frac{s_1^2 + s_2^2}{2}}}</span></p>
+<p><strong>Careful.</strong> You average the variances, not the SDs. For <span class="tex">s_1 = 3</span> and <span class="tex">s_2 = 4</span> the average SD is 3.5, but the pooled SD is <span class="tex">\sqrt{12.5} = 3.54</span>.</p>
+</section>
+<section data-u="example-1-two-classes-equal-sample-sizes">
+<h2>Example 1 - two classes, equal sample sizes</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Class 1</th><th class="right">Class 2</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">n</span></td><td class="right">20</td><td class="right">20</td></tr>
+<tr><td><span class="tex">\bar x</span></td><td class="right">88</td><td class="right">85</td></tr>
+<tr><td><span class="tex">s</span></td><td class="right">3</td><td class="right">4</td></tr>
+</tbody></table></div>
+<p><strong>Pooled SD (general formula):</strong>
+<span class="tex d">s_p = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}} = \sqrt{\frac{19(3^2) + 19(4^2)}{20 + 20 - 2}} = \sqrt{\frac{171 + 304}{38}} = \sqrt{\frac{475}{38}} = \sqrt{12.5} \approx 3.5355</span></p>
+<p><strong>Shortcut (equal <span class="tex">n</span>):</strong> <span class="tex">\sqrt{\dfrac{s_1^2 + s_2^2}{2}} = \sqrt{\dfrac{9 + 16}{2}} = \sqrt{12.5} \approx 3.5355</span>, the same answer ✓</p>
+<p><strong>Cohen's d:</strong>
+<span class="tex d">d = \frac{|\bar x_1 - \bar x_2|}{s_{\text{pooled}}} = \frac{88 - 85}{3.5355} \approx 0.85 \;\Rightarrow\; \textbf{large effect}</span></p>
+</section>
+<section data-u="example-2-two-groups-unequal-sample-sizes">
+<h2>Example 2 - two groups, unequal sample sizes</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Group 1</th><th class="right">Group 2</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">n</span></td><td class="right">25</td><td class="right">50</td></tr>
+<tr><td><span class="tex">\bar x</span> (lb)</td><td class="right">168</td><td class="right">172</td></tr>
+<tr><td><span class="tex">s</span> (lb)</td><td class="right">5</td><td class="right">8</td></tr>
+</tbody></table></div>
+<p><strong>Pooled SD</strong> (must use the general formula, because the sizes differ):
+<span class="tex d">s_p = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}} = \sqrt{\frac{24(5^2) + 49(8^2)}{25 + 50 - 2}} = \sqrt{\frac{600 + 3136}{73}} = \sqrt{\frac{3736}{73}} \approx 7.154</span></p>
+<ul>
+<li>The shortcut would give <span class="tex">\sqrt{(25 + 64)/2} \approx 6.671</span>, which is <strong>wrong</strong> here.</li>
+<li>Group 2 is twice as large, so its SD (8) should carry more weight.</li>
+<li>The correct pooled SD (7.15) is closer to 8.</li>
+<li>You can see the weights if you split the fraction: <span class="tex">s_p^2 = \frac{24}{73}(25) + \frac{49}{73}(64) = 0.329(25) + 0.671(64) = 51.2</span>, and <span class="tex">\sqrt{51.2} = 7.15</span>. Group 2 gets 67% of the weight.</li>
+</ul>
+<p><strong>Cohen's d:</strong>
+<span class="tex d">d = \frac{|\bar x_1 - \bar x_2|}{s_{\text{pooled}}} = \frac{|168 - 172|}{7.154} = \frac{4}{7.154} \approx 0.56 \;\Rightarrow\; \textbf{medium effect}</span></p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">d</span> = |difference in means| ÷ pooled SD, a <strong>unitless</strong> measure of how big the difference is.</li>
+<li>Benchmarks: 0.2 small, 0.5 medium, 0.8+ large.</li>
+<li>Use the weighted pooled-SD formula unless the sample sizes are equal.</li>
+<li>A hypothesis test asks <em>whether</em> there is a difference. Cohen's <span class="tex">d</span> asks <em>how large</em> it is.</li>
+<li>The test divides by the SE, which shrinks as <span class="tex">n</span> grows. <span class="tex">d</span> divides by the SD, which doesn't. So "significant" doesn't mean "big", and "not significant" doesn't mean "small".</li>
+</ul>
+</section>
+</template>
+<template data-k="hypothesis_testing_with_two_proportions">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=pCbNUnZ98oE">Hypothesis Testing With Two Proportions</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-two-samples.html">11 - Hypothesis Testing - 2 Samples</a></p>
+</blockquote>
+<section data-u="the-big-picture-comparing-two-rates">
+<h2>The big picture: comparing two rates</h2>
+<ul>
+<li>Lessons 11.1 and 11.2 compared <strong>averages</strong> (scores, weights).</li>
+<li>Many questions are about <strong>yes/no</strong> data instead: defective or not, passed or failed, clicked or didn't.</li>
+<li>Each group is then summarized by a <strong>proportion</strong> (a rate), and we ask whether the two rates really differ.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-comparing-two-rates/p1">
+<p><strong>1. The question.</strong></p>
+<ul>
+<li>Batch 1 has 4% defective laptops and batch 2 has 6%.</li>
+<li>Is batch 2 really worse, or could a 2-point gap happen by chance with samples this size?</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-comparing-two-rates/p2">
+<p><strong>2. <span class="tex">{\color{#0072B2}H_0}</span> says "no difference".</strong></p>
+<p><span class="tex">{\color{#0072B2}H_0}: p_1 = p_2</span>, which is the same as <span class="tex">p_1 - p_2 = 0</span>.</p>
+<p>The recipe is the same as always:</p>
+<p><span class="tex d">z = \frac{(\hat p_1 - \hat p_2) - 0}{SE}</span></p>
+</div>
+<div class="pt" data-u="the-big-picture-comparing-two-rates/p3">
+<p><strong>3. Why pool? <span class="tex">{\color{#0072B2}H_0}</span> says "equal", but not equal to what.</strong></p>
+<p>For proportions, the spread depends on the proportion itself: <span class="tex">SE = \sqrt{p(1-p)/n}</span>.</p>
+<p>A rate near 50% wobbles more than a rate near 4%. So we need a value of <span class="tex">p</span> to compute the SE.</p>
+<p><strong>Where <span class="tex">\sqrt{p(1-p)/n}</span> comes from.</strong> Write each laptop as a number: <span class="tex">X = 1</span> if it is defective (chance <span class="tex">p</span>) and <span class="tex">X = 0</span> if not (chance <span class="tex">1 - p</span>). We start from the variance (Lesson 18.3):</p>
+<p><span class="tex d">\text{Var}(X) = E[X^2] - (E[X])^2.</span></p>
+<p><em>Step 1. Find the average of <span class="tex">X</span>.</em> Multiply each value by its chance and add:</p>
+<p><span class="tex d">E[X] = 1 \cdot p + 0 \cdot (1 - p) = p.</span></p>
+<p><em>Step 2. Find the average of <span class="tex">X^2</span>.</em> Because <span class="tex">1^2 = 1</span> and <span class="tex">0^2 = 0</span>, nothing changes:</p>
+<p><span class="tex d">E[X^2] = 1^2 \cdot p + 0^2 \cdot (1 - p) = p.</span></p>
+<p><em>Step 3. Put both in and take out <span class="tex">p</span>.</em></p>
+<p><span class="tex d">\text{Var}(X) = p - p^2 = p(1 - p).</span></p>
+<p><em>Step 4. Go to the sample proportion.</em> <span class="tex">\hat p</span> is the number of ones divided by <span class="tex">n</span>, so it is the <strong>mean</strong> of <span class="tex">n</span> such values. The variance of a mean is the variance of one value divided by <span class="tex">n</span> (Lesson 11.1):</p>
+<p><span class="tex d">\text{Var}(\hat p) = \frac{p(1 - p)}{n}.</span></p>
+<p><em>Step 5. Take the root.</em></p>
+<p><span class="tex d">\boxed{SE = \sqrt{\frac{p(1 - p)}{n}}}</span></p>
+<p><strong>Check the wobble with numbers.</strong> For one laptop, the SD is <span class="tex">\sqrt{0.5 \times 0.5} = 0.5</span> at a rate of 50%, but only <span class="tex">\sqrt{0.04 \times 0.96} = 0.196</span> at 4%. If almost all values are 0, there is little to vary.</p>
+<ul>
+<li><strong>One proportion (Lesson 10.4):</strong> <span class="tex">{\color{#0072B2}H_0}: p = 0.05</span> hands us the number. Plug it in.</li>
+<li><strong>Two proportions (this lesson):</strong> <span class="tex">{\color{#0072B2}H_0}: p_1 = p_2</span> gives no number. But if <span class="tex">{\color{#0072B2}H_0}</span> is true, both groups share <strong>one</strong> rate, and the best estimate of that rate uses <strong>all</strong> the data together:</li>
+</ul>
+<p><span class="tex d">\bar p = \frac{x_1 + x_2}{n_1 + n_2} = \frac{\text{total successes}}{\text{total sample size}}</span></p>
+<p><img src="figures/why_pool_two_proportions.png" alt="Flow diagram: batch 1 with 32 of 800 defective (4%) and batch 2 with 30 of 500 defective (6%) are combined into a pooled rate of 62/1300 = 4.77%, which gives SE ≈ 0.0121 and z ≈ −1.65, inside ±1.96, so fail to reject H0. A side panel compares one proportion, where H0 gives p, with two proportions, where p must be pooled" loading="lazy"></p>
+<ul>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is true, the two batches are really one population, so we estimate its single defect rate from all 1300 laptops.</li>
+<li>That pooled rate goes into the standard error.</li>
+<li>It is a weighted average of the two rates: <span class="tex">\dfrac{800(0.04) + 500(0.06)}{1300} = 4.77\%</span>. It is closer to 4% than to 6% because batch 1 is bigger. The plain average, 5%, would be wrong.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-comparing-two-rates/p4">
+<p><strong>4. Why no pooling for means (Lesson 11.1)?</strong></p>
+<ul>
+<li>A mean and its spread are separate numbers.</li>
+<li><span class="tex">{\color{#0072B2}H_0}: \mu_1 = \mu_2</span> says nothing about <span class="tex">s_1</span> and <span class="tex">s_2</span>, so each group keeps its own.</li>
+<li>For proportions, the spread is tied to <span class="tex">p</span>, so assuming equal <span class="tex">p</span>'s also means assuming equal spreads.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-comparing-two-rates/p5">
+<p><strong>5. Why z, not t?</strong></p>
+<ul>
+<li>There is no separate <span class="tex">s</span> to estimate, because the spread comes straight from <span class="tex">\bar p</span>.</li>
+<li>With large samples the sample proportions are approximately normal, so we use z.</li>
+<li>A common check is at least about 10 successes and 10 failures in each group.</li>
+<li>Here there are 32 and 30 defectives, so that's fine.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Sample proportions</td><td><span class="tex">\hat p_1 = \dfrac{x_1}{n_1}</span>, <span class="tex">\;\hat p_2 = \dfrac{x_2}{n_2}</span></td></tr>
+<tr><td><strong>Pooled proportion</strong></td><td><span class="tex">\bar p = \dfrac{x_1 + x_2}{n_1 + n_2}</span></td></tr>
+<tr><td>Test statistic</td><td><span class="tex">z = \dfrac{(\hat p_1 - \hat p_2) - (p_1 - p_2)}{\sqrt{\bar p\,(1 - \bar p)\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}}</span></td></tr>
+</tbody></table></div>
+<ul>
+<li>Under <span class="tex">{\color{#0072B2}H_0}: p_1 = p_2</span>, the term <span class="tex">p_1 - p_2</span> is <strong>0</strong>.</li>
+<li>The proportions are pooled because <span class="tex">{\color{#0072B2}H_0}</span> assumes both groups share one common proportion.</li>
+</ul>
+<p><strong>From one SE to the SE of the difference.</strong> Variances of independent samples add (Lesson 11.1):</p>
+<p><span class="tex d">SE^2 = \frac{p_1(1 - p_1)}{n_1} + \frac{p_2(1 - p_2)}{n_2}.</span></p>
+<p><em>Step 1. Use what <span class="tex">{\color{#0072B2}H_0}</span> says.</em> Both rates are the same, so put the pooled <span class="tex">\bar p</span> in both places:</p>
+<p><span class="tex d">SE^2 = \frac{\bar p(1 - \bar p)}{n_1} + \frac{\bar p(1 - \bar p)}{n_2}.</span></p>
+<p><em>Step 2. Take out the common factor and take the root.</em></p>
+<p><span class="tex d">\boxed{SE = \sqrt{\bar p(1 - \bar p)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}</span></p>
+<p><strong>When to use this formula.</strong></p>
+<ul>
+<li>Large samples → use the normal (<span class="tex">z</span>) distribution.</li>
+</ul>
+</section>
+<section data-u="example-defective-laptops">
+<h2>Example - defective laptops</h2>
+<ul>
+<li>Two batches of laptops were tested: 32 of 800 were defective in group 1 and 30 of 500 in group 2.</li>
+<li>Is the difference significant at <span class="tex">\alpha = 0.05</span>?</li>
+</ul>
+<p><strong>Hypotheses</strong> (the test is run because someone suspects a difference):
+<span class="tex d">{\color{#0072B2}H_0}: p_1 = p_2 \qquad {\color{#D55E00}H_a}: p_1 \ne p_2</span></p>
+<p><strong>Sample proportions:</strong>
+<span class="tex d">\hat p_1 = \frac{x_1}{n_1} = \frac{32}{800} = 0.04</span></p>
+<p><span class="tex d">\hat p_2 = \frac{x_2}{n_2} = \frac{30}{500} = 0.06</span></p>
+<p><strong>Critical values</strong> (two-tailed, <span class="tex">\alpha/2 = 0.025</span> per tail, left area 0.975): <span class="tex">z = \pm 1.96</span></p>
+<p><strong>Pooled proportion:</strong>
+<span class="tex d">\bar p = \frac{x_1 + x_2}{n_1 + n_2} = \frac{32 + 30}{800 + 500} = \frac{62}{1300} \approx 0.04769</span></p>
+<p><strong>The standard error, piece by piece.</strong> The formula is</p>
+<p><span class="tex d">SE = \sqrt{\bar p(1 - \bar p)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}.</span></p>
+<p><em>Step 1. The spread of one value.</em></p>
+<p><span class="tex d">\bar p(1 - \bar p) = 0.04769 \times 0.95231 = 0.045418.</span></p>
+<p><em>Step 2. The two sample sizes.</em></p>
+<p><span class="tex d">\frac{1}{800} + \frac{1}{500} = 0.00125 + 0.002 = 0.00325.</span></p>
+<p><em>Step 3. Multiply and take the root.</em></p>
+<p><span class="tex d">SE = \sqrt{0.045418 \times 0.00325} = \sqrt{0.00014761} = 0.012149.</span></p>
+<p><strong>Test statistic:</strong>
+<span class="tex d">z = \frac{(\hat p_1 - \hat p_2) - 0}{\sqrt{\bar p(1 - \bar p)\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}} = \frac{0.04 - 0.06 - 0}{\sqrt{0.04769(1 - 0.04769)\left(\dfrac{1}{800} + \dfrac{1}{500}\right)}} = \frac{-0.02}{0.012149} \approx -1.65</span></p>
+<ul>
+<li><span class="tex">-1.96 &lt; -1.65 &lt; 0</span>, which is in the fail-to-reject region.</li>
+<li><strong>Fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>At the 5% level the difference in defect rates (4% vs 6%) is <strong>not statistically significant</strong>.</p>
+<p>This doesn't prove the rates are equal; the data just don't show a clear difference.</p>
+<p><strong>With a p-value.</strong> Two-tailed: <span class="tex">2 \times P(Z &lt; -1.65) \approx 0.10</span>, which is greater than <span class="tex">0.05</span>, so the decision is the same. In words: if the batches were equally good, a gap of 2 points or more would still appear in about 1 test out of 10.</p>
+<p><strong>A 95% interval for the difference.</strong> Here nobody claims that the rates are equal, so do <strong>not</strong> pool. Each batch keeps its own rate:</p>
+<p><span class="tex d">SE = \sqrt{\frac{\hat p_1(1 - \hat p_1)}{n_1} + \frac{\hat p_2(1 - \hat p_2)}{n_2}}</span></p>
+<p><span class="tex d">SE = \sqrt{\frac{0.04(0.96)}{800} + \frac{0.06(0.94)}{500}} = \sqrt{0.000048 + 0.0001128} = 0.01268</span></p>
+<p><span class="tex d">(\hat p_1 - \hat p_2) \pm 1.96\,SE = -0.02 \pm 1.96(0.01268) = -0.02 \pm 0.0249 \;\Rightarrow\; (-0.045,\; 0.005)</span></p>
+<ul>
+<li>The value 0 is inside the interval. That fits with "fail to reject".</li>
+<li>The interval also says what is still possible: batch 2 could be up to 4.5 points worse, or 0.5 points better.</li>
+</ul>
+<p><img src="figures/two_proportions.png" alt="Bar chart of 4 percent and 6 percent defect rates with the pooled rate, and the z-test curve" loading="lazy"></p>
+<ul>
+<li>The two sample rates differ by 2 percentage points, but with these sample sizes that gives only z ≈ −1.65, which is inside ±1.96.</li>
+<li>The difference is not statistically significant.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>We pool because <span class="tex">{\color{#0072B2}H_0}</span> says the rates are equal without saying what they equal, and the SE of a proportion needs a value of <span class="tex">p</span>.</li>
+<li><span class="tex">{\color{#0072B2}H_0}: p_1 = p_2</span>. Use the <strong>pooled</strong> proportion <span class="tex">\bar p = (x_1 + x_2)/(n_1 + n_2)</span> in the standard error.</li>
+<li><span class="tex">z = (\hat p_1 - \hat p_2)/\sqrt{\bar p(1-\bar p)(1/n_1 + 1/n_2)}</span>.</li>
+<li>Compare with the critical value(s) or use a p-value. Fail to reject means "no significant difference found", not "proven equal".</li>
+</ul>
+</section>
+</template>
+<template data-k="matched_or_paired_samples">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=JiQR0lHLe74">Matched or Paired Samples T-Test - Hypothesis Testing</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-two-samples.html">11 - Hypothesis Testing - 2 Samples</a></p>
+</blockquote>
+<section data-u="the-big-picture-why-pairing-helps">
+<h2>The big picture: why pairing helps</h2>
+<ul>
+<li>Lesson 11.1 compared two <strong>separate</strong> groups of people.</li>
+<li>Here the two columns of numbers come from the <strong>same</strong> people, weighed before and after a program.</li>
+<li>This is a different kind of data and needs a different test.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-why-pairing-helps/p1">
+<p><strong>1. The two columns are linked.</strong></p>
+<ul>
+<li>A heavy person before the program is still heavy after it.</li>
+<li>Row 7 (256 → 228) and row 6 (168 → 171) are different people, but each row is the same person measured twice.</li>
+<li>The data come in <strong>pairs</strong>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-why-pairing-helps/p2">
+<p><strong>2. People differ much more than the program does.</strong></p>
+<ul>
+<li>Before the program, weights range from 168 to 256 lb, with an SD of about 28 lb.</li>
+<li>The program changes weight by only about 13 lb.</li>
+</ul>
+<p>If we treat before and after as two separate groups (Lesson 11.1), that 28 lb person-to-person spread goes into the standard error and hides the effect:</p>
+<p>(From the table in the example below: before has mean 206.5 and SD 28.0, after has mean 193.4 and SD 19.2. The gap is <span class="tex">193.4 - 206.5 = -13.1</span>.)</p>
+<p><span class="tex d">SE = \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}} = \sqrt{\frac{28.0^2}{10} + \frac{19.2^2}{10}} = 10.7</span></p>
+<p><span class="tex d">t = \frac{\bar x_{\text{after}} - \bar x_{\text{before}}}{SE} = \frac{-13.1}{10.7} = -1.22 \;\Rightarrow\; \text{fail to reject } {\color{#0072B2}H_0}</span></p>
+</div>
+<div class="pt" data-u="the-big-picture-why-pairing-helps/p3">
+<p><strong>3. Subtract each person from themself.</strong></p>
+<p>Taking <span class="tex">x_d = \text{after} - \text{before}</span> cancels out who is heavy and who is light, leaving only each person's <strong>change</strong>.</p>
+<p>The differences vary much less (SD ≈ 13 lb):</p>
+<p><span class="tex d">SE = \frac{s_d}{\sqrt n} = \frac{13.0}{\sqrt{10}} = 4.12, \qquad t = \frac{\bar x_d}{SE} = \frac{-13.1}{4.12} = -3.18 \;\Rightarrow\; \text{reject } {\color{#0072B2}H_0}</span></p>
+<p><img src="figures/why_pairing_helps.png" alt="Left: before and after weights plotted as two separate groups overlap heavily; the independent test gives t = −1.22, fail to reject H0. Right: the ten differences cluster below 0; the paired test gives t = −3.18, reject H0" loading="lazy"></p>
+<ul>
+<li>Same 10 people and the same average change of −13.1 lb.</li>
+<li>Only the noise in the denominator is different.</li>
+<li>Treating the data as two separate groups lets person-to-person differences drown out the effect.</li>
+<li>Pairing removes them.</li>
+</ul>
+<p><strong>Why the spread of the differences is small.</strong> We start from the rule for the variance of a difference (Lesson 11.1, now with the covariance kept):</p>
+<p><span class="tex d">s_d^2 = s_{\text{after}}^2 + s_{\text{before}}^2 - 2\,\text{cov}(\text{after}, \text{before}).</span></p>
+<p><em>Step 1. Put in the numbers.</em> The covariance of the two columns is 491.4 (Lesson 13.2 shows how to calculate it):</p>
+<p><span class="tex d">s_d^2 = 367.8 + 784.7 - 2(491.4).</span></p>
+<p><em>Step 2. Add and subtract.</em></p>
+<p><span class="tex d">s_d^2 = 1152.5 - 982.8 = 169.7.</span></p>
+<p><em>Step 3. Take the root.</em></p>
+<p><span class="tex d">s_d = \sqrt{169.7} = 13.0.</span></p>
+<p><strong>What it tells you.</strong> Heavy people stay heavy, so the two columns move together and the covariance is large. Subtracting it removes <span class="tex">982.8</span> of <span class="tex">1152.5</span>, about 85% of the variance. If the two columns were unrelated, the covariance would be near 0 and pairing would gain nothing.</p>
+</div>
+<div class="pt" data-u="the-big-picture-why-pairing-helps/p4">
+<p><strong>4. A paired test is just a one-sample test on the differences.</strong></p>
+<p>Once you have the column of differences, the original pairs are no longer needed.</p>
+<p>Run the Lesson 10.4 t-test on <span class="tex">x_d</span>:</p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span>: <span class="tex">\mu_d = 0</span> (no change on average), or <span class="tex">\mu_d \ge 0</span> for a one-sided claim.</li>
+<li>For the one-sided claim <span class="tex">\mu_d \ge 0</span>, put the border value 0 in the formula. If the data are too low for 0, they are too low for every positive value as well.</li>
+<li><span class="tex">n</span> = the number of <strong>pairs</strong>, so df <span class="tex">= n - 1</span>.</li>
+<li>The mean of the differences is the difference of the means, <span class="tex">\bar x_d = \bar x_{\text{after}} - \bar x_{\text{before}}</span>, because <span class="tex">\frac{\sum(\text{after} - \text{before})}{n} = \frac{\sum \text{after}}{n} - \frac{\sum \text{before}}{n}</span>. So the top of the fraction is the same in both tests. Only the bottom changes.</li>
+<li>With few pairs, the <strong>differences</strong> should look roughly normal, with no wild outliers. The two original columns do not have to.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-why-pairing-helps/p5">
+<p><strong>5. How to spot paired data.</strong> Ask: <em>does each value in group 1 have a specific partner in group 2?</em></p>
+<div class="wide"><table>
+<thead><tr><th>Paired (this lesson)</th><th>Independent (Lesson 11.1)</th></tr></thead>
+<tbody>
+<tr><td>Same people before and after</td><td>Two different groups of people</td></tr>
+<tr><td>Same subject under two conditions (left hand vs right hand)</td><td>Treatment group vs a separate control group</td></tr>
+<tr><td>Twins, or deliberately matched pairs</td><td>Two classes, two factories, two batches</td></tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Using the wrong test matters.</strong> Running an independent test on paired data ignores the pairing and usually misses real effects, as in step 2. Running a paired test on independent data is meaningless, because there are no real partners to subtract.</p>
+</blockquote>
+</div>
+</section>
+<section data-u="when-samples-are-paired">
+<h2>When samples are paired</h2>
+<p>A <strong>matched (paired) sample</strong> measures the <strong>same subjects twice</strong>, for example before and after a treatment.</p>
+<p>Instead of comparing two separate groups, analyze the <strong>difference</strong> for each subject:</p>
+<p><span class="tex d">x_d = \text{after} - \text{before}</span></p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Mean difference</td><td><span class="tex">\bar x_d = \dfrac{\sum x_d}{n}</span></td></tr>
+<tr><td>SD of the differences</td><td><span class="tex">s_d = \sqrt{\dfrac{\sum (x_d - \bar x_d)^2}{n - 1}}</span> (or <code>=STDEV.S(...)</code> in Excel)</td></tr>
+<tr><td>Test statistic</td><td><span class="tex">t = \dfrac{\bar x_d - \mu_d}{s_d/\sqrt n}</span>, df <span class="tex">= n - 1</span></td></tr>
+<tr><td>Confidence interval</td><td><span class="tex">\bar x_d \pm t\,\dfrac{s_d}{\sqrt n}</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="example-a-weight-loss-program">
+<h2>Example - a weight-loss program</h2>
+<p>Is the program effective at reducing weight? <span class="tex">\alpha = 0.05</span>, 10 subjects.</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Subject</th><th class="right">Before (lb)</th><th class="right">After (lb)</th><th class="right"><span class="tex">x_d</span> = after − before</th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">185</td><td class="right">169</td><td class="right">−16</td></tr>
+<tr><td class="right">2</td><td class="right">192</td><td class="right">187</td><td class="right">−5</td></tr>
+<tr><td class="right">3</td><td class="right">206</td><td class="right">193</td><td class="right">−13</td></tr>
+<tr><td class="right">4</td><td class="right">177</td><td class="right">176</td><td class="right">−1</td></tr>
+<tr><td class="right">5</td><td class="right">225</td><td class="right">194</td><td class="right">−31</td></tr>
+<tr><td class="right">6</td><td class="right">168</td><td class="right">171</td><td class="right">+3</td></tr>
+<tr><td class="right">7</td><td class="right">256</td><td class="right">228</td><td class="right">−28</td></tr>
+<tr><td class="right">8</td><td class="right">239</td><td class="right">217</td><td class="right">−22</td></tr>
+<tr><td class="right">9</td><td class="right">199</td><td class="right">204</td><td class="right">+5</td></tr>
+<tr><td class="right">10</td><td class="right">218</td><td class="right">195</td><td class="right">−23</td></tr>
+</tbody></table></div>
+<p>A negative difference means the subject lost weight.</p>
+<p><strong>Hypotheses.</strong> An effective program means the mean difference is <strong>negative</strong>:
+<span class="tex d">{\color{#0072B2}H_0}: \mu_d \ge 0 \qquad {\color{#D55E00}H_a}: \mu_d &lt; 0 \quad\text{(left-tailed)}</span></p>
+<p><strong>Sample statistics:</strong>
+<span class="tex d">\bar x_d = \frac{\sum x_d}{n} = \frac{-131}{10} = -13.1</span></p>
+<p>For <span class="tex">s_d</span>, subtract the mean from every difference and square. Subtracting <span class="tex">-13.1</span> means adding 13.1, for example <span class="tex">-16 + 13.1 = -2.9</span>:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Subject</th><th class="right"><span class="tex">x_d</span></th><th class="right"><span class="tex">x_d - \bar x_d</span></th><th class="right"><span class="tex">(x_d - \bar x_d)^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">−16</td><td class="right">−2.9</td><td class="right">8.41</td></tr>
+<tr><td class="right">2</td><td class="right">−5</td><td class="right">8.1</td><td class="right">65.61</td></tr>
+<tr><td class="right">3</td><td class="right">−13</td><td class="right">0.1</td><td class="right">0.01</td></tr>
+<tr><td class="right">4</td><td class="right">−1</td><td class="right">12.1</td><td class="right">146.41</td></tr>
+<tr><td class="right">5</td><td class="right">−31</td><td class="right">−17.9</td><td class="right">320.41</td></tr>
+<tr><td class="right">6</td><td class="right">3</td><td class="right">16.1</td><td class="right">259.21</td></tr>
+<tr><td class="right">7</td><td class="right">−28</td><td class="right">−14.9</td><td class="right">222.01</td></tr>
+<tr><td class="right">8</td><td class="right">−22</td><td class="right">−8.9</td><td class="right">79.21</td></tr>
+<tr><td class="right">9</td><td class="right">5</td><td class="right">18.1</td><td class="right">327.61</td></tr>
+<tr><td class="right">10</td><td class="right">−23</td><td class="right">−9.9</td><td class="right">98.01</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"><strong>−131</strong></td><td class="right"><strong>0</strong></td><td class="right"><strong>1526.90</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">s_d = \sqrt{\frac{\sum (x_d - \bar x_d)^2}{n - 1}} = \sqrt{\frac{1526.9}{9}} \approx 13.025</span></p>
+<p><strong>Critical value:</strong> left-tailed, df <span class="tex">= 9</span>, <span class="tex">\alpha = 0.05</span> gives <span class="tex">t = -1.833</span>.</p>
+<p><strong>Test statistic:</strong>
+<span class="tex d">t = \frac{\bar x_d - \mu_d}{s_d/\sqrt n} = \frac{-13.1 - 0}{13.025/\sqrt{10}} = \frac{-13.1}{4.119} \approx -3.18</span></p>
+<ul>
+<li><span class="tex">-3.18 &lt; -1.833</span>, which is in the rejection region.</li>
+<li><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>There is sufficient evidence at the 5% level that the program reduces weight.</p>
+<p>The p-value is the area to the left of <span class="tex">-3.18</span> under the t curve with df 9: <code>=T.DIST(-3.18, 9, TRUE)</code> gives <span class="tex">0.0056</span>, far below 0.05.</p>
+<h3>Confidence interval for <span class="tex">\mu_d</span></h3>
+<p>The interval holds every value of <span class="tex">\mu_d</span> that is at most <span class="tex">t</span> standard errors away from <span class="tex">\bar x_d</span>. So we go <span class="tex">t \times SE</span> to the left and to the right of <span class="tex">-13.1</span>, with <span class="tex">SE = 4.119</span> from above.</p>
+<p><strong>Using <span class="tex">t = 1.833</span> (as in the video):</strong>
+<span class="tex d">\bar x_d \pm t\,\frac{s_d}{\sqrt n} = -13.1 \pm 1.833\,(4.119) = -13.1 \pm 7.55 \;\Rightarrow\; (-20.65,\; -5.55)</span></p>
+<blockquote>
+<p><strong>Correction:</strong> 1.833 is the critical value with <strong>5% in one tail</strong>, so a two-sided interval built from it is a <strong>90%</strong> confidence interval, not 95%.
+For a <strong>95%</strong> interval, use <span class="tex">t_{0.025,\,9} = 2.262</span>: <span class="tex">\;\bar x_d \pm t\,\frac{s_d}{\sqrt n} = -13.1 \pm 2.262(4.119) = -13.1 \pm 9.32 \Rightarrow (-22.42,\; -3.78)</span>.</p>
+</blockquote>
+<ul>
+<li>Either way, the whole interval is <strong>below 0</strong>: there are no zero or positive values, which supports rejecting <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>The margin of error is 7.55 for the 90% interval, or 9.32 for 95%.</li>
+</ul>
+<p><img src="figures/paired_samples.png" alt="Before and after slope chart, dot plot of differences with 90 and 95 percent intervals, and the left-tailed t-test" loading="lazy"></p>
+<ul>
+<li>Top left: most subjects lost weight.</li>
+<li>Top right: the ten differences, with the 90% and 95% intervals for the mean difference; both sit entirely below 0.</li>
+<li>Bottom: t = −3.18 is beyond the critical value −1.833, so <span class="tex">{\color{#0072B2}H_0}</span> is rejected.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Paired data → work with the <strong>differences</strong> <span class="tex">x_d</span> and run a one-sample t-test on them.</li>
+<li>Pairing removes person-to-person variation, so the SE is smaller and real effects are easier to detect (here <span class="tex">t = -3.18</span> paired vs <span class="tex">-1.22</span> if wrongly treated as independent).</li>
+<li>df <span class="tex">= n - 1</span>, where <span class="tex">n</span> is the number of <strong>pairs</strong>.</li>
+<li>Choose the direction of <span class="tex">{\color{#D55E00}H_a}</span> to match the claim (e.g. "reduces" → <span class="tex">\mu_d &lt; 0</span> when <span class="tex">x_d</span> = after − before).</li>
+<li>Match the CI's <span class="tex">t</span> to its confidence level: two-sided 95% uses <span class="tex">\alpha/2 = 0.025</span>.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples","play":true,"short":[{"k":"s/hypothesis_testing_2_samples","no":"0.11","t":"Hypothesis Testing: Two Samples","f":"0-11-hypothesis_testing_2_samples","s":[{"i":"the-one-idea","t":"The one idea","h":"9e19972b"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Difference of two means","h":"60132227"},{"i":"the-fundamental-concepts/p2","t":"2. Effect size: Cohen's d","h":"b99f18fd"},{"i":"the-fundamental-concepts/p3","t":"3. Two proportions","h":"36ae8361"},{"i":"the-fundamental-concepts/p4","t":"4. Matched or paired samples","h":"fe230e19"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"b43dc821"},{"i":"quick-check","t":"Quick check","h":"619f7771"},{"i":"where-it-leads","t":"Where it leads","h":"7cf72ebe"}]}],"detailed":[{"k":"hypothesis_testing_difference_of_two_means","no":"11.1","t":"Hypothesis Testing - Difference of Two Means","f":"11-1-hypothesis_testing_difference_of_two_means","s":[{"i":"the-big-picture-from-one-sample-to-two","t":"The big picture: from one sample to two","p":[{"i":"the-big-picture-from-one-sample-to-two/p1","t":"1. The question: is the gap real, or just luck?","h":"61fe06de"},{"i":"the-big-picture-from-one-sample-to-two/p2","t":"2. <span class=\"tex\">{\\color{#0072B2}H_0}<\/span> says \"no difference\"","h":"a4f904e6"},{"i":"the-big-picture-from-one-sample-to-two/p3","t":"3. Turn two samples into one number: the difference","h":"34548c91"},{"i":"the-big-picture-from-one-sample-to-two/p4","t":"4. Why the standard error gets bigger","h":"51d19159"},{"i":"the-big-picture-from-one-sample-to-two/p5","t":"5. \"Independent\" matters","h":"0f535f4d"}]},{"i":"setup","t":"Setup","h":"631c9fc5"},{"i":"test-statistic","t":"Test statistic","h":"e0656cd0"},{"i":"example-1-two-teachers-t-test","t":"Example 1 - two teachers (t-test)","h":"7f564b7c"},{"i":"example-2-two-oil-refineries-z-test","t":"Example 2 - two oil refineries (z-test)","h":"226b166d"},{"i":"key-takeaways","t":"Key takeaways","h":"afd70c49"}]},{"k":"how_to_find_cohens_d_to_determine_the_effect_size","no":"11.2","t":"How to Find Cohen's D to Determine the Effect Size","f":"11-2-how_to_find_cohens_d_to_determine_the_effect_size","s":[{"i":"the-big-picture-is-the-difference-big-not-just-r","t":"The big picture: is the difference big, not just real?","p":[{"i":"the-big-picture-is-the-difference-big-not-just-r/p1","t":"1. A test answers \"real or luck?\", not \"big or small?\"","h":"354bf07a"},{"i":"the-big-picture-is-the-difference-big-not-just-r/p2","t":"2. Significance depends on sample size","h":"c5f895ad"},{"i":"the-big-picture-is-the-difference-big-not-just-r/p3","t":"3. Cohen's <span class=\"tex\">d<\/span> removes the sample size","h":"09977776"},{"i":"the-big-picture-is-the-difference-big-not-just-r/p4","t":"4. Why \"standard deviation units\"?","h":"40dd37b5"},{"i":"the-big-picture-is-the-difference-big-not-just-r/p5","t":"5. Why pool the standard deviations?","h":"a1b2c6b9"}]},{"i":"what-cohen-s-d-measures","t":"What Cohen's d measures","h":"7b3a942d"},{"i":"pooled-standard-deviation","t":"Pooled standard deviation","h":"2d942292"},{"i":"example-1-two-classes-equal-sample-sizes","t":"Example 1 - two classes, equal sample sizes","h":"eb589071"},{"i":"example-2-two-groups-unequal-sample-sizes","t":"Example 2 - two groups, unequal sample sizes","h":"e7318ecb"},{"i":"key-takeaways","t":"Key takeaways","h":"711d1f41"}]},{"k":"hypothesis_testing_with_two_proportions","no":"11.3","t":"Hypothesis Testing with Two Proportions","f":"11-3-hypothesis_testing_with_two_proportions","s":[{"i":"the-big-picture-comparing-two-rates","t":"The big picture: comparing two rates","p":[{"i":"the-big-picture-comparing-two-rates/p1","t":"1. The question","h":"1fed9e83"},{"i":"the-big-picture-comparing-two-rates/p2","t":"2. <span class=\"tex\">{\\color{#0072B2}H_0}<\/span> says \"no difference\"","h":"0ca5411d"},{"i":"the-big-picture-comparing-two-rates/p3","t":"3. Why pool? <span class=\"tex\">{\\color{#0072B2}H_0}<\/span> says \"equal\", but not equal to what","h":"474ca358"},{"i":"the-big-picture-comparing-two-rates/p4","t":"4. Why no pooling for means (Lesson 11.1)?","h":"413e0d9d"},{"i":"the-big-picture-comparing-two-rates/p5","t":"5. Why z, not t?","h":"16556b15"}]},{"i":"formulas","t":"Formulas","h":"ba77afcd"},{"i":"example-defective-laptops","t":"Example - defective laptops","h":"847e358a"},{"i":"key-takeaways","t":"Key takeaways","h":"e122ae52"}]},{"k":"matched_or_paired_samples","no":"11.4","t":"Matched or Paired Samples","f":"11-4-matched_or_paired_samples","s":[{"i":"the-big-picture-why-pairing-helps","t":"The big picture: why pairing helps","p":[{"i":"the-big-picture-why-pairing-helps/p1","t":"1. The two columns are linked","h":"a07603ad"},{"i":"the-big-picture-why-pairing-helps/p2","t":"2. People differ much more than the program does","h":"64730ea7"},{"i":"the-big-picture-why-pairing-helps/p3","t":"3. Subtract each person from themself","h":"9d6123a9"},{"i":"the-big-picture-why-pairing-helps/p4","t":"4. A paired test is just a one-sample test on the differences","h":"e368a1cb"},{"i":"the-big-picture-why-pairing-helps/p5","t":"5. How to spot paired data","h":"6ecf81bc"}]},{"i":"when-samples-are-paired","t":"When samples are paired","h":"0b89c59b"},{"i":"formulas","t":"Formulas","h":"e24b0a3d"},{"i":"example-a-weight-loss-program","t":"Example - a weight-loss program","h":"0a476863"},{"i":"key-takeaways","t":"Key takeaways","h":"39b2ceca"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

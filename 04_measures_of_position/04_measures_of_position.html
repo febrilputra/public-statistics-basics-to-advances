@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Measures of Position | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/measures_of_position">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 4 - Measures of Position</a> (Lessons 4.1-4.5) · <strong>Previous:</strong> <a href="../03_central_tendency/03_central_tendency.html#0.3">Short course 3</a> · <strong>Next:</strong> <a href="../05_introduction_to_probability/05_introduction_to_probability.html#0.5">Short course 5</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>Quartiles, deciles and percentiles cut sorted data into equal parts, so they tell you where a value stands.</li>
+<li>The five numbers min, <span class="tex">Q_1</span>, median, <span class="tex">Q_3</span>, max make a box plot.</li>
+<li>The box plot shows center, spread, outliers and skew in one picture.</li>
+</ul>
+<p><img src="figures/box_plot_examples.png" alt="Box plots of both worked examples with their data" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Quartiles, deciles and percentiles.</strong></p>
+<ul>
+<li>Quartiles split the data into 4 parts, deciles into 10, percentiles into 100.</li>
+<li><span class="tex">Q_2 = D_5 = P_{50}</span> = median.</li>
+<li>The location of <span class="tex">P_k</span> is <span class="tex">\frac{k}{100}(n + 1)</span>.</li>
+<li>Software uses slightly different rules, so small differences are normal.</li>
+</ul>
+<p><em>(Lesson 4.1)</em></p>
+<p><img src="figures/deciles_from_crf.png" alt="Cumulative relative frequency step graph with four deciles read off, and the sorted data split into tenths" loading="lazy"></p>
+<p>Reading deciles from the cumulative relative frequency:</p>
+<ul>
+<li>Where a decile level crosses a flat step, it lands strictly between two values, so take the higher one (D4 = 4, D7 = 9).</li>
+<li>Where it lands exactly on a step, average the two values on either side (D3 = 3.5, D6 = 8).</li>
+<li>The row of boxes below shows the same thing with the 20 sorted values.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. The interquartile range.</strong></p>
+<ul>
+<li>Find the median, then <span class="tex">Q_1</span> and <span class="tex">Q_3</span> as the medians of the two halves: <span class="tex">\text{IQR} = Q_3 - Q_1</span>.</li>
+<li>Values beyond <span class="tex">Q_1 - 1.5\,\text{IQR}</span> or <span class="tex">Q_3 + 1.5\,\text{IQR}</span> are outliers.</li>
+</ul>
+<p><em>(Lesson 4.2)</em></p>
+<p><img src="figures/iqr_and_outliers.png" alt="Box plots of both examples with the 1.5 IQR fences" loading="lazy"></p>
+<ul>
+<li>The box spans the IQR (the middle 50% of the data).</li>
+<li>The dashed fences sit 1.5 IQR beyond each end of it.</li>
+<li>In Example 1 every value, including 26, is inside the fences.</li>
+<li>In Example 2, 54 is past the upper fence of 52.5, so it is drawn as a separate outlier point.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Quartile deviation.</strong></p>
+<ul>
+<li>QD <span class="tex">= \text{IQR}/2</span> ignores the extreme quarter at each end.</li>
+<li>The coefficient of quartile deviation <span class="tex">(Q_3 - Q_1)/(Q_3 + Q_1)</span> is unitless.</li>
+</ul>
+<p><em>(Lesson 4.3)</em></p>
+<p><img src="figures/quartile_deviation.png" alt="Number line showing Q1, Q3, the IQR and the quartile deviation" loading="lazy"></p>
+<ul>
+<li>The IQR is the width of the middle half of the data (35 - 14 = 21).</li>
+<li>The quartile deviation is half of that (10.5).</li>
+<li>The coefficient of quartile deviation divides the IQR by Q3 + Q1, which removes the units.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Box-and-whisker plots.</strong></p>
+<ul>
+<li>The box runs from <span class="tex">Q_1</span> to <span class="tex">Q_3</span> with a line at the median.</li>
+<li>Whiskers reach the most extreme non-outliers.</li>
+<li>Outliers are plotted as points.</li>
+</ul>
+<p><em>(Lesson 4.4)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. Skewness and modes.</strong></p>
+<ul>
+<li>Symmetric: mean = median = mode.</li>
+<li>Right skew: mean &gt; median &gt; mode, and the longer side of the box plot points right.</li>
+<li>Distributions can be unimodal, bimodal or multimodal.</li>
+</ul>
+<p><em>(Lesson 4.5)</em></p>
+<p><img src="figures/skewness_box_plots.png" alt="Seven box plots showing symmetric, right-skewed and left-skewed shapes" loading="lazy"></p>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>location of <span class="tex">P_k</span></td><td><span class="tex">\frac{k}{100}(n + 1)</span></td></tr>
+<tr><td>percentile of a value</td><td><span class="tex">\frac{x + 0.5y}{n} \times 100</span> (<span class="tex">x</span> below, <span class="tex">y</span> equal)</td></tr>
+<tr><td>IQR</td><td><span class="tex">Q_3 - Q_1</span></td></tr>
+<tr><td>quartile deviation</td><td><span class="tex">(Q_3 - Q_1)/2</span></td></tr>
+<tr><td>coefficient of QD</td><td><span class="tex">(Q_3 - Q_1)/(Q_3 + Q_1)</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>With <span class="tex">Q_1 = 4</span> and <span class="tex">Q_3 = 9</span>, find the quartile deviation and its coefficient.</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li>QD <span class="tex">= 5/2 = 2.5</span></li>
+<li>CQD <span class="tex">= 5/13 = 0.385</span></li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 5 moves from describing data to probability: how likely an outcome is.</p>
+</section>
+</template>
+<template data-k="quartiles_deciles_and_percentiles">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=40o82o3uNfk">Quartiles, Deciles, &amp; Percentiles With Cumulative Relative Frequency</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/measures-of-position.html">4 - Measures of Position</a></p>
+</blockquote>
+<section data-u="what-they-are">
+<h2>What they are</h2>
+<div class="wide"><table>
+<thead><tr><th>Measure</th><th>Splits the sorted data into</th><th>Memory aid</th></tr></thead>
+<tbody>
+<tr><td><strong>Quartiles</strong> <span class="tex">Q_1, Q_2, Q_3</span></td><td><strong>4</strong> equal parts</td><td>4 quarters = 1 dollar</td></tr>
+<tr><td><strong>Deciles</strong> <span class="tex">D_1, \dots, D_9</span></td><td><strong>10</strong> equal parts</td><td>"deci" = one tenth (10 decimeters = 1 meter)</td></tr>
+<tr><td><strong>Percentiles</strong> <span class="tex">P_1, \dots, P_{99}</span></td><td><strong>100</strong> equal parts</td><td>per-<strong>cent</strong></td></tr>
+</tbody></table></div>
+<p>They line up with each other:</p>
+<pre><code>Percentile:  0   10   20   25   30   40   50   60   70   75   80   90  100
+Decile:      D0  D1   D2        D3   D4   D5   D6   D7        D8   D9  D10
+Quartile:    min           Q1             Q2                  Q3          max
+</code></pre>
+<ul>
+<li><span class="tex">Q_1 = P_{25}</span>, <span class="tex">\quad Q_2 = D_5 = P_{50} = \text{median}</span>, <span class="tex">\quad Q_3 = P_{75}</span></li>
+<li><span class="tex">D_k = P_{10k}</span>, so <span class="tex">D_4 = P_{40}</span> and <span class="tex">D_9 = P_{90}</span>.</li>
+</ul>
+<h3>What does a percentile mean?</h3>
+<p>The <strong>70th percentile</strong> is a value such that <strong>70%</strong> of the data is <strong>at or below</strong> it and <strong>30%</strong> is <strong>at or above</strong> it.</p>
+<p><em>Example:</em> if your SAT score is at the 70th percentile:</p>
+<ul>
+<li>you scored as well as or better than 70% of test-takers;</li>
+<li>30% scored as well as or better than you.</li>
+</ul>
+</section>
+<section data-u="method-1-quartiles-as-medians-of-halves">
+<h2>Method 1 - quartiles as medians of halves</h2>
+<ul>
+<li><span class="tex">Q_2</span> = median of the whole data set.</li>
+<li><span class="tex">Q_1</span> = median of the <strong>lower half</strong>; <span class="tex">Q_3</span> = median of the <strong>upper half</strong>. When <span class="tex">n</span> is odd, the median is left out of both halves.</li>
+</ul>
+<p><strong>Example (odd <span class="tex">n = 11</span>):</strong> 2, 3, 5, 7, 8, <strong>10</strong>, 11, 13, 15, 16, 19</p>
+<ul>
+<li><span class="tex">Q_2 = 10</span></li>
+<li>Lower half 2, 3, <strong>5</strong>, 7, 8 → <span class="tex">Q_1 = 5</span></li>
+<li>Upper half 11, 13, <strong>15</strong>, 16, 19 → <span class="tex">Q_3 = 15</span></li>
+</ul>
+</section>
+<section data-u="method-2-the-percentile-location-formula">
+<h2>Method 2 - the percentile location formula</h2>
+<p>The <strong>position</strong> of the <span class="tex">k</span>-th percentile in the sorted list is</p>
+<p><span class="tex d">L_k = \frac{k}{100}(n + 1)</span></p>
+<ul>
+<li>If <span class="tex">L_k</span> is a whole number, the percentile is the value at that position.</li>
+<li>If <span class="tex">L_k</span> falls between two positions, the video <strong>averages the two neighboring values</strong>.</li>
+</ul>
+<div class="pt" data-u="method-2-the-percentile-location-formula/same-data-n-11">
+<p><strong>Same data (<span class="tex">n = 11</span>):</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Percentile</th><th>Location</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">P_{25} = Q_1</span></td><td><span class="tex">\tfrac{25}{100}(12) = 3</span> → 3rd value</td><td>5</td></tr>
+<tr><td><span class="tex">P_{50} = Q_2</span></td><td><span class="tex">\tfrac{50}{100}(12) = 6</span> → 6th value</td><td>10</td></tr>
+<tr><td><span class="tex">P_{75} = Q_3</span></td><td><span class="tex">\tfrac{75}{100}(12) = 9</span> → 9th value</td><td>15</td></tr>
+</tbody></table></div>
+<p>Both methods agree.</p>
+<p><strong>Where the location formula comes from.</strong> We want the position <span class="tex">L_k</span> that has <span class="tex">k</span> percent of the sorted data to its left:</p>
+<p><span class="tex d">L_k = \frac{k}{100}(n + 1)</span></p>
+<p><em>Step 1. Count the gaps.</em> Put the <span class="tex">n</span> sorted values on a line. They cut the line into <span class="tex">n + 1</span> gaps: one before the first value, one between each two neighbours, and one after the last value. For <span class="tex">n = 11</span>:</p>
+<p><span class="tex d">n + 1 = 11 + 1 = 12 \text{ gaps}.</span></p>
+<p><em>Step 2. Give every gap the same share.</em> The value at position 1 has 1 gap to its left, and the value at position <span class="tex">L</span> has <span class="tex">L</span> gaps to its left. Out of <span class="tex">n + 1</span> gaps, that share must be <span class="tex">k</span> percent:</p>
+<p><span class="tex d">\frac{L_k}{n + 1} = \frac{k}{100}.</span></p>
+<p><em>Step 3. Solve for the position.</em> Multiply both sides by <span class="tex">n + 1</span>:</p>
+<p><span class="tex d">\boxed{L_k = \frac{k}{100}(n + 1)}</span></p>
+<p><em>Step 4. Check it on the median.</em> The median is the 50th percentile, so put in <span class="tex">k = 50</span>:</p>
+<p><span class="tex d">L_{50} = \frac{50}{100}(n + 1) = \frac{n + 1}{2}.</span></p>
+<p>This is the median position of Lesson 3.3 ✓. For <span class="tex">n = 11</span> it is position 6, with 5 values on each side.</p>
+<h3>Example with even <span class="tex">n = 16</span></h3>
+<p>The video uses a list of 16 numbers shown on screen.</p>
+<p>The positions that matter are:</p>
+<div class="wide"><table>
+<thead><tr><th>Position</th><th>4</th><th>5</th><th>6</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th></tr></thead>
+<tbody>
+<tr><td>Value</td><td>9</td><td>11</td><td>12</td><td>15</td><td>16</td><td>16</td><td>17</td><td>19</td><td>20</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Medians of halves:</strong> <span class="tex">Q_2 = \dfrac{15 + 16}{2} = 15.5</span>, <span class="tex">\;Q_1 = \dfrac{9 + 11}{2} = 10</span>, <span class="tex">\;Q_3 = \dfrac{19 + 20}{2} = 19.5</span></li>
+<li><strong>Formula for <span class="tex">Q_1</span>:</strong> <span class="tex">L_{25} = \tfrac{k}{100}(n + 1) = \tfrac{25}{100}(17) = 4.25</span>, between the 4th and 5th values → <span class="tex">\dfrac{9 + 11}{2} = 10</span> ✓</li>
+<li><strong>Formula for <span class="tex">Q_3</span>:</strong> <span class="tex">L_{75} = \tfrac{k}{100}(n + 1) = \tfrac{75}{100}(17) = 12.75</span>, between the 12th and 13th values → <span class="tex">\dfrac{19 + 20}{2} = 19.5</span> ✓</li>
+<li><strong>6th decile (<span class="tex">P_{60}</span>):</strong> <span class="tex">L_{60} = \tfrac{k}{100}(n + 1) = \tfrac{60}{100}(17) = 10.2</span>, between the 10th (16) and 11th (17) values → <span class="tex">\dfrac{16 + 17}{2} = 16.5</span></li>
+</ul>
+<blockquote>
+<p><strong>About <span class="tex">D_6</span>:</strong> the location 10.2 is much closer to position 10 than to 11, so the video suggests the true answer should be closer to 16. <strong>Linear interpolation</strong> makes this precise: <span class="tex">16 + 0.2(17 - 16) = 16.2</span>. With small <span class="tex">n</span> these estimates are rough, and they become more accurate as <span class="tex">n</span> grows.</p>
+</blockquote>
+</div>
+<div class="pt" data-u="method-2-the-percentile-location-formula/linear-interpolation-step-by-step">
+<p><strong>Linear interpolation, step by step.</strong> Interpolation means: go part of the way from one value to the next. The location <span class="tex">10.2</span> has the whole part 10 and the decimal part 0.2. Call the values at positions 10 and 11 <span class="tex">v_{10}</span> and <span class="tex">v_{11}</span>:</p>
+<p><span class="tex d">D_6 = v_{10} + 0.2\,(v_{11} - v_{10})</span></p>
+<p><em>Step 1. Find the distance between the two neighbours.</em></p>
+<p><span class="tex d">v_{11} - v_{10} = 17 - 16 = 1.</span></p>
+<p><em>Step 2. Take the decimal part of that distance.</em> The location is 0.2 of the way from position 10 to position 11:</p>
+<p><span class="tex d">0.2 \times 1 = 0.2.</span></p>
+<p><em>Step 3. Add it to the lower value.</em></p>
+<p><span class="tex d">D_6 = 16 + 0.2 = \boxed{16.2}</span></p>
+<p><strong>The same for <span class="tex">Q_1</span>.</strong> Its location is 4.25, so go 0.25 of the way from the 4th value (9) to the 5th value (11):</p>
+<p><span class="tex d">Q_1 = 9 + 0.25\,(11 - 9) = 9 + 0.5 = 9.5.</span></p>
+<p>Averaging gave 10. Neither answer is wrong. They are two rules for the same gap in the data, so say which rule you use.</p>
+</div>
+</section>
+<section data-u="going-backwards-which-percentile-is-a-given-valu">
+<h2>Going backwards - which percentile is a given value?</h2>
+<p><span class="tex d">\text{percentile of value } v = \frac{x + 0.5\,y}{n} \times 100</span></p>
+<ul>
+<li><span class="tex">x</span> = number of values <strong>less than</strong> <span class="tex">v</span></li>
+<li><span class="tex">y</span> = number of times <span class="tex">v</span> appears</li>
+<li><span class="tex">n</span> = total number of values</li>
+</ul>
+<p><strong>Why half of <span class="tex">y</span>?</strong> The value <span class="tex">v</span> is not below itself and not above itself. So split its <span class="tex">y</span> copies: half of them count as below, half as above.</p>
+<ul>
+<li>Check on 1, 2, 3, 4, 5. The middle value 3 has <span class="tex">x = 2</span> values below it and appears <span class="tex">y = 1</span> time:</li>
+</ul>
+<p><span class="tex d">\frac{2 + 0.5(1)}{5} \times 100 = \frac{2.5}{5} \times 100 = 50.</span></p>
+<ul>
+<li>The median comes out as the 50th percentile, as it must. Without the half you would get 40.</li>
+</ul>
+<p><strong>Using the same 16-number list:</strong></p>
+<ul>
+<li><strong>Value 12:</strong> 5 values are below it and 12 appears once.
+<span class="tex d">\frac{5 + 0.5(1)}{16} \times 100 = 34.375 \approx 34\text{th percentile}</span>
+This makes sense: 12 lies between <span class="tex">Q_1</span> (25th) and <span class="tex">Q_2</span> (50th).</li>
+<li><strong>Value 16:</strong> 8 values are below it and 16 appears twice.
+<span class="tex d">\frac{8 + 0.5(2)}{16} \times 100 = 56.25 \approx 56\text{th percentile}</span></li>
+</ul>
+</section>
+<section data-u="percentiles-from-a-cumulative-relative-frequency">
+<h2>Percentiles from a cumulative relative frequency table</h2>
+
+<div class="pt" data-u="percentiles-from-a-cumulative-relative-frequency/data-20-values">
+<p><strong>Data (20 values):</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right">Value</th><th class="right"><span class="tex">f</span></th><th class="right">RF</th><th class="right">CRF</th></tr></thead>
+<tbody>
+<tr><td class="right">2</td><td class="right">2</td><td class="right">0.10</td><td class="right">0.10</td></tr>
+<tr><td class="right">3</td><td class="right">4</td><td class="right">0.20</td><td class="right">0.30</td></tr>
+<tr><td class="right">4</td><td class="right">3</td><td class="right">0.15</td><td class="right">0.45</td></tr>
+<tr><td class="right">6</td><td class="right">2</td><td class="right">0.10</td><td class="right">0.55</td></tr>
+<tr><td class="right">7</td><td class="right">1</td><td class="right">0.05</td><td class="right">0.60</td></tr>
+<tr><td class="right">9</td><td class="right">5</td><td class="right">0.25</td><td class="right">0.85</td></tr>
+<tr><td class="right">10</td><td class="right">2</td><td class="right">0.10</td><td class="right">0.95</td></tr>
+<tr><td class="right">12</td><td class="right">1</td><td class="right">0.05</td><td class="right">1.00</td></tr>
+<tr><td class="right"><strong>Total</strong></td><td class="right"><strong>20</strong></td><td class="right"><strong>1.00</strong></td><td class="right"></td></tr>
+</tbody></table></div>
+<p><strong>How the columns are made</strong> (Lesson 2.3):</p>
+<ul>
+<li><span class="tex">f</span> is the <strong>frequency</strong>: how often the value appears.</li>
+<li>RF is the <strong>relative frequency</strong>, <span class="tex">f</span> divided by the total: <span class="tex">\tfrac{2}{20} = 0.10</span> in the first row.</li>
+<li>CRF is the <strong>cumulative relative frequency</strong>, the running total of RF: <span class="tex">0.10</span>, then <span class="tex">0.10 + 0.20 = 0.30</span>, then <span class="tex">0.30 + 0.15 = 0.45</span>.</li>
+<li>So CRF <span class="tex">= 0.45</span> in the row of 4 means: 45% of the values are 4 or less.</li>
+</ul>
+</div>
+<div class="pt" data-u="percentiles-from-a-cumulative-relative-frequency/rules">
+<p><strong>Rules:</strong></p>
+<ul>
+<li>If the percentile falls <strong>strictly between</strong> two CRF values, take the value of the <strong>higher</strong> row.</li>
+<li>If it equals a CRF value <strong>exactly</strong>, average that row's value with the next row's value.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Decile</th><th>Percentile</th><th>Where it falls</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">D_4</span></td><td>40th</td><td>between 0.30 and 0.45</td><td><strong>4</strong></td></tr>
+<tr><td><span class="tex">D_7</span></td><td>70th</td><td>between 0.60 and 0.85</td><td><strong>9</strong></td></tr>
+<tr><td><span class="tex">D_3</span></td><td>30th</td><td>exactly 0.30 → average 3 and 4</td><td><strong>3.5</strong></td></tr>
+<tr><td><span class="tex">D_6</span></td><td>60th</td><td>exactly 0.60 → average 7 and 9</td><td><strong>8</strong></td></tr>
+</tbody></table></div>
+<p><strong>Why the two rules work.</strong> Turn the percentage into a number of values.</p>
+<ul>
+<li><strong>Strictly between, <span class="tex">D_4</span>:</strong> 40% of 20 values is <span class="tex">0.40 \times 20 = 8</span> values. The row of 3 ends at the 6th value (<span class="tex">0.30 \times 20</span>). The row of 4 ends at the 9th value (<span class="tex">0.45 \times 20</span>). So the 8th value and the 9th value are both 4, and the cut between them is at 4. That is the higher row.</li>
+<li><strong>Exactly on a row, <span class="tex">D_3</span>:</strong> 30% of 20 values is <span class="tex">0.30 \times 20 = 6</span> values. The 6th value is the last 3, and the 7th value is the first 4. The cut lies between 3 and 4, so take the middle, <span class="tex">\dfrac{3 + 4}{2} = 3.5</span>.</li>
+</ul>
+<p><strong>Check by listing the data in pairs</strong> (20 values ÷ 10 deciles = 2 values per decile):</p>
+<pre><code>2 2 | 3 3 | 3 3 | 4 4 | 4 6 | 6 7 | 9 9 | 9 9 | 9 10 | 10 12
+   D1    D2    D3    D4    D5    D6    D7    D8     D9
+</code></pre>
+<ul>
+<li><span class="tex">D_3</span> sits between a 3 and a 4 → 3.5</li>
+<li><span class="tex">D_4</span> sits between two 4s → 4</li>
+<li><span class="tex">D_6</span> sits between a 7 and a 9 → 8</li>
+<li><span class="tex">D_7</span> sits between two 9s → 9</li>
+</ul>
+<p><img src="figures/deciles_from_crf.png" alt="Cumulative relative frequency step graph with four deciles read off, and the sorted data split into tenths" loading="lazy"></p>
+<p>Reading deciles from the cumulative relative frequency:</p>
+<ul>
+<li>Where a decile level meets a vertical jump, it lies strictly between two CRF values, so take the value at the jump (D4 = 4, D7 = 9).</li>
+<li>Where it lands exactly on a flat step, average the two values at the ends of that step (D3 = 3.5, D6 = 8).</li>
+<li>The row of boxes below shows the same thing with the 20 sorted values.</li>
+</ul>
+</div>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Quartiles split the data into 4 parts, deciles into 10, percentiles into 100. <span class="tex">Q_2 = D_5 = P_{50}</span> = median.</li>
+<li>Location of <span class="tex">P_k</span>: <span class="tex">\dfrac{k}{100}(n+1)</span>. If it is not a whole number, use the neighboring values (average them, or interpolate).</li>
+<li>Percentile of a value: <span class="tex">\dfrac{x + 0.5y}{n} \times 100</span>.</li>
+<li>From a CRF table: strictly between two rows → higher value; exactly on a row → average with the next value.</li>
+<li>Different textbooks and software use slightly different percentile rules. Small differences are normal.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_find_the_interquartile_range">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=STSP8gTSdT8">How To Find The Interquartile Range &amp; any Outliers</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/measures-of-position.html">4 - Measures of Position</a></p>
+</blockquote>
+<section data-u="key-ideas">
+<h2>Key ideas</h2>
+<pre><code>min          Q1           Q2           Q3          max
+ |-----------|------------|------------|-----------|
+ 0th        25th         50th         75th       100th percentile
+             &lt;------ middle 50% (IQR) -----&gt;
+</code></pre>
+<ul>
+<li><span class="tex">Q_2</span> = median of all the data (50th percentile).</li>
+<li><span class="tex">Q_1</span> = median of the <strong>lower half</strong> (25th percentile). <span class="tex">Q_3</span> = median of the <strong>upper half</strong> (75th percentile).</li>
+<li><strong>Interquartile range:</strong> <span class="tex">\text{IQR} = Q_3 - Q_1</span>. It is the spread of the <strong>middle 50%</strong> of the data.</li>
+</ul>
+<h3>Outlier test (1.5 × IQR rule)</h3>
+<p><span class="tex d">\text{lower fence} = Q_1 - 1.5\,\text{IQR}, \qquad \text{upper fence} = Q_3 + 1.5\,\text{IQR}</span></p>
+<p>Any data value <strong>outside</strong> <span class="tex">[\text{lower fence}, \text{upper fence}]</span> is an <strong>outlier</strong>.</p>
+<p><strong>Why 1.5?</strong> It is a choice, made by the statistician John Tukey, and not a result that can be proved. With a smaller number the test would mark many ordinary values. With a larger number it would miss strange ones.</p>
+<ul>
+<li>Check it on the bell curve of Chapter 8, with mean <span class="tex">\mu</span> and standard deviation <span class="tex">\sigma</span>. There <span class="tex">Q_1 = \mu - 0.674\sigma</span> and <span class="tex">Q_3 = \mu + 0.674\sigma</span>, so <span class="tex">\text{IQR} = 2(0.674\sigma) \approx 1.35\sigma</span>.</li>
+<li>The upper fence is <span class="tex">\mu + 0.674\sigma + 1.5(1.35\sigma) \approx \mu + 2.70\sigma</span>, and the lower fence is <span class="tex">\mu - 2.70\sigma</span>.</li>
+<li>Only about 0.7% of the values of a bell curve lie outside these two fences, which is 7 in 1,000. So a value out there is rare enough to look at.</li>
+</ul>
+<p><strong>What to do with an outlier.</strong> Look at it, do not delete it at once. It can be a typing mistake, but it can also be a true and rare value.</p>
+<p><strong>Why the IQR and not the range?</strong> The range uses the two most extreme values, so one strange value changes it. In Example 2 below, replace 54 by 540:</p>
+<ul>
+<li>the range jumps from <span class="tex">54 - 8 = 46</span> to <span class="tex">540 - 8 = 532</span>;</li>
+<li><span class="tex">Q_1</span> and <span class="tex">Q_3</span> do not move, so the IQR stays 15. The test is not disturbed by the value it has to find.</li>
+</ul>
+</section>
+<section data-u="example-1-odd-n-no-outlier">
+<h2>Example 1 - odd <span class="tex">n</span>, no outlier</h2>
+<p>Data: 5, 8, 15, 26, 10, 18, 3, 12, 6, 14, 11</p>
+<p>Sorted: 3, 5, <strong>6</strong>, 8, 10, <strong>11</strong>, 12, 14, <strong>15</strong>, 18, 26 (<span class="tex">n = 11</span>)</p>
+<ul>
+<li><span class="tex">Q_2 = 11</span> (the middle value, left out of both halves)</li>
+<li><span class="tex">Q_1</span> = median of 3, 5, 6, 8, 10 = <strong>6</strong></li>
+<li><span class="tex">Q_3</span> = median of 12, 14, 15, 18, 26 = <strong>15</strong></li>
+<li><span class="tex">\text{IQR} = Q_3 - Q_1 = 15 - 6 = 9</span></li>
+</ul>
+<p><strong>Fences:</strong></p>
+<ul>
+<li>Lower: <span class="tex">6 - 1.5(9) = 6 - 13.5 = -7.5</span></li>
+<li>Upper: <span class="tex">15 + 1.5(9) = 15 + 13.5 = 28.5</span></li>
+</ul>
+<p>26 looks large, but it is inside <span class="tex">[-7.5, 28.5]</span>, so it is <strong>not an outlier</strong>.</p>
+<p>A value of 29 would have been one.</p>
+<p><img src="figures/iqr_and_outliers.png" alt="Box plots of both examples with the 1.5 IQR fences" loading="lazy"></p>
+<ul>
+<li>The box spans the IQR (the middle 50% of the data).</li>
+<li>The dashed fences sit 1.5 IQR beyond each end of it.</li>
+<li>In Example 1 every value, including 26, is inside the fences.</li>
+<li>In Example 2, 54 is past the upper fence of 52.5, so it is drawn as a separate outlier point.</li>
+</ul>
+</section>
+<section data-u="example-2-even-n-one-outlier">
+<h2>Example 2 - even <span class="tex">n</span>, one outlier</h2>
+<p>Data: 11, 31, 21, 19, 8, 54, 35, 26, 23, 13, 29, 17</p>
+<p>Sorted: 8, 11, 13 | 17, 19, 21 ‖ 23, 26, 29 | 31, 35, 54 (<span class="tex">n = 12</span>)</p>
+<ul>
+<li><span class="tex">Q_2 = \dfrac{21 + 23}{2} = 22</span></li>
+<li><span class="tex">Q_1 = \dfrac{13 + 17}{2} = 15</span> (lower half: 8, 11, 13, 17, 19, 21)</li>
+<li><span class="tex">Q_3 = \dfrac{29 + 31}{2} = 30</span> (upper half: 23, 26, 29, 31, 35, 54)</li>
+<li><span class="tex">\text{IQR} = Q_3 - Q_1 = 30 - 15 = 15</span></li>
+</ul>
+<p><strong>Fences:</strong></p>
+<ul>
+<li>One step to a fence is <span class="tex">1.5\,\text{IQR} = 1.5(15) = 22.5</span>.</li>
+<li>Lower: <span class="tex">15 - 22.5 = -7.5</span></li>
+<li>Upper: <span class="tex">30 + 22.5 = 52.5</span></li>
+</ul>
+<p>54 is above 52.5, so <strong>54 is an outlier</strong> ✓.</p>
+<p>The lower fence is negative, but no data value is. That is fine: it only says that no value in this list is unusually small.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Sort the data → find <span class="tex">Q_2</span> → find <span class="tex">Q_1</span> and <span class="tex">Q_3</span> from the two halves → IQR = <span class="tex">Q_3 - Q_1</span>.</li>
+<li>With even <span class="tex">n</span> (or an even-sized half), average the two middle values.</li>
+<li>Outlier fences: <span class="tex">Q_1 - 1.5\,\text{IQR}</span> and <span class="tex">Q_3 + 1.5\,\text{IQR}</span>. Check any value that "looks" extreme against them.</li>
+</ul>
+</section>
+</template>
+<template data-k="the_coefficient_of_quartile_deviation">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=AUrzJeIEBA4">How To Calculate the Coefficient of Quartile Deviation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/measures-of-position.html">4 - Measures of Position</a></p>
+</blockquote>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><strong>Location of the <span class="tex">k</span>-th quartile</strong> in the sorted data:</p>
+<p><span class="tex d">\text{position of } Q_k = \frac{k(n + 1)}{4}</span></p>
+<p>The formula gives the <strong>position</strong>.</p>
+<p>Read the <strong>value</strong> from the data.</p>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Interquartile range</td><td><span class="tex">\text{IQR} = Q_3 - Q_1</span></td></tr>
+<tr><td><strong>Quartile deviation</strong> (semi-interquartile range)</td><td><span class="tex">\text{QD} = \dfrac{Q_3 - Q_1}{2}</span></td></tr>
+<tr><td><strong>Coefficient of quartile deviation</strong></td><td><span class="tex">\text{CQD} = \dfrac{Q_3 - Q_1}{Q_3 + Q_1}</span></td></tr>
+</tbody></table></div>
+<p><strong>Where the position formula comes from.</strong> <span class="tex">Q_k</span> is the percentile number <span class="tex">25k</span>: <span class="tex">Q_1 = P_{25}</span>, <span class="tex">Q_2 = P_{50}</span>, <span class="tex">Q_3 = P_{75}</span>. Put <span class="tex">25k</span> into the location formula of Lesson 4.1:</p>
+<p><span class="tex d">\text{position of } Q_k = \frac{25k}{100}(n + 1) = \frac{k}{4}(n + 1) = \frac{k(n + 1)}{4}.</span></p>
+<p>If the position is not a whole number, use the two neighbours. For <span class="tex">n = 12</span> the position of <span class="tex">Q_1</span> is <span class="tex">\dfrac{13}{4} = 3.25</span>, so <span class="tex">Q_1</span> lies between the 3rd and the 4th value.</p>
+<p><strong>Where the CQD comes from.</strong> The CQD compares the quartile deviation with the middle of the box, <span class="tex">M</span>:</p>
+<p><span class="tex d">\text{CQD} = \frac{\text{QD}}{M}</span></p>
+<p><em>Step 1. Find the middle of the box.</em> It is the average of the two quartiles:</p>
+<p><span class="tex d">M = \frac{Q_1 + Q_3}{2}.</span></p>
+<p><em>Step 2. Find the distance from the middle to <span class="tex">Q_3</span>.</em> Write <span class="tex">Q_3</span> as <span class="tex">\tfrac{2Q_3}{2}</span> and subtract:</p>
+<p><span class="tex d">Q_3 - M = \frac{2Q_3 - Q_1 - Q_3}{2} = \frac{Q_3 - Q_1}{2} = \text{QD}.</span></p>
+<p>The distance from <span class="tex">Q_1</span> to the middle is the same. So the quartiles are <span class="tex">M - \text{QD}</span> and <span class="tex">M + \text{QD}</span>. This is why the IQR is divided by 2.</p>
+<p><em>Step 3. Divide the two.</em></p>
+<p><span class="tex d">\frac{\text{QD}}{M} = \frac{(Q_3 - Q_1)/2}{(Q_3 + Q_1)/2}.</span></p>
+<p><em>Step 4. Cancel the two halves.</em></p>
+<p><span class="tex d">\boxed{\text{CQD} = \frac{Q_3 - Q_1}{Q_3 + Q_1}}</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>The data set has <span class="tex">n = 11</span> values (already sorted). Its 3rd value is 14 and its 9th value is 35.</p>
+<p><strong>Find the quartiles.</strong></p>
+<ul>
+<li><span class="tex">Q_1</span>: position <span class="tex">\dfrac{k(n + 1)}{4} = \dfrac{1(11 + 1)}{4} = 3</span> → 3rd value → <span class="tex">Q_1 = 14</span></li>
+<li><span class="tex">Q_3</span>: position <span class="tex">\dfrac{k(n + 1)}{4} = \dfrac{3(11 + 1)}{4} = 9</span> → 9th value → <span class="tex">Q_3 = 35</span></li>
+</ul>
+<p><strong>(a) Interquartile range</strong>
+<span class="tex d">\text{IQR} = Q_3 - Q_1 = 35 - 14 = 21</span></p>
+<p><strong>(b) Quartile deviation</strong>
+<span class="tex d">\text{QD} = \frac{Q_3 - Q_1}{2} = \frac{21}{2} = 10.5</span></p>
+<p><strong>(c) Coefficient of quartile deviation</strong>
+<span class="tex d">\text{CQD} = \frac{Q_3 - Q_1}{Q_3 + Q_1} = \frac{35 - 14}{35 + 14} = \frac{21}{49} \approx 0.429</span></p>
+<p><img src="figures/quartile_deviation.png" alt="Number line showing Q1, Q3, the IQR and the quartile deviation" loading="lazy"></p>
+<ul>
+<li>The IQR is the width of the middle half of the data (35 - 14 = 21).</li>
+<li>The quartile deviation is half of that (10.5).</li>
+<li>The coefficient of quartile deviation divides the IQR by Q3 + Q1, which removes the units.</li>
+</ul>
+<p><strong>What the three numbers say.</strong> The middle of the box is <span class="tex">M = \dfrac{14 + 35}{2} = 24.5</span>.</p>
+<ul>
+<li>The middle half of the data lies in <span class="tex">24.5 \pm 10.5</span>, which is 14 to 35 ✓.</li>
+<li><span class="tex">\dfrac{\text{QD}}{M} = \dfrac{10.5}{24.5} \approx 0.429</span> ✓. The spread is about 43% of the middle value.</li>
+</ul>
+<p><strong>Comparing two data sets.</strong> Which varies more in a class, the heights or the weights? One is in centimetres and one is in kilograms, so the IQRs cannot be compared. The CQDs can:</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right"><span class="tex">Q_1</span></th><th class="right"><span class="tex">Q_3</span></th><th class="right">IQR</th><th>CQD</th></tr></thead>
+<tbody>
+<tr><td>Height (cm)</td><td class="right">160</td><td class="right">180</td><td class="right">20</td><td><span class="tex">\dfrac{180 - 160}{180 + 160} = \dfrac{20}{340} \approx 0.059</span></td></tr>
+<tr><td>Weight (kg)</td><td class="right">55</td><td class="right">80</td><td class="right">25</td><td><span class="tex">\dfrac{80 - 55}{80 + 55} = \dfrac{25}{135} \approx 0.185</span></td></tr>
+</tbody></table></div>
+<ul>
+<li>The weights vary about three times as much, compared with their size.</li>
+<li><strong>Why the units vanish:</strong> in metres, <span class="tex">\dfrac{1.80 - 1.60}{1.80 + 1.60} = \dfrac{0.20}{3.40} \approx 0.059</span> again. The factor 100 is on the top and on the bottom, so it cancels.</li>
+<li>Use the CQD only for positive data. If <span class="tex">Q_1</span> is negative, <span class="tex">Q_3 + Q_1</span> can be near 0 and the ratio means nothing.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>QD = half the IQR. It is a spread measure that ignores the extreme 25% at each end.</li>
+<li>CQD = <span class="tex">(Q_3 - Q_1)/(Q_3 + Q_1)</span> has <strong>no units</strong>, so it can compare spread across data sets, like the coefficient of range (<span class="tex">(H-L)/(H+L)</span>, Lesson 3.4).</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_make_box_and_whisker_plots">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=mhaGAaL6Abw">How To Make Box and Whisker Plots</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/measures-of-position.html">4 - Measures of Position</a></p>
+</blockquote>
+<section data-u="the-five-number-summary">
+<h2>The five-number summary</h2>
+<p>A box-and-whisker plot (box plot) is built from five values:</p>
+<ol>
+<li><strong>Minimum</strong> (smallest value that is not an outlier)</li>
+<li><span class="tex">Q_1</span></li>
+<li><span class="tex">Q_2</span> (median)</li>
+<li><span class="tex">Q_3</span></li>
+<li><strong>Maximum</strong> (largest value that is not an outlier)</li>
+</ol>
+<p><strong>What each part holds.</strong> <span class="tex">Q_1</span>, <span class="tex">Q_2</span> and <span class="tex">Q_3</span> cut the sorted data into four parts with the same number of values. So the left whisker, the left part of the box, the right part of the box and the right whisker each stand for about 25% of the data.</p>
+<ul>
+<li>A <strong>long</strong> part does not hold more values. It holds the same 25%, spread over a wider distance.</li>
+<li>Outliers belong to the 25% on their side. They are only drawn separately.</li>
+</ul>
+</section>
+<section data-u="steps">
+<h2>Steps</h2>
+<ol>
+<li>Sort the data.</li>
+<li>Find <span class="tex">Q_2</span>, then <span class="tex">Q_1</span> and <span class="tex">Q_3</span>.</li>
+<li>Compute <span class="tex">\text{IQR} = Q_3 - Q_1</span> and the fences <span class="tex">Q_1 - 1.5\,\text{IQR}</span> and <span class="tex">Q_3 + 1.5\,\text{IQR}</span>.</li>
+<li>Values outside the fences are <strong>outliers</strong>. They are plotted as <strong>separate points</strong>, not as part of the whiskers.</li>
+<li>Draw a number line. Draw a <strong>box</strong> from <span class="tex">Q_1</span> to <span class="tex">Q_3</span> with a line at <span class="tex">Q_2</span>, and <strong>whiskers</strong> out to the minimum and maximum non-outliers.</li>
+</ol>
+</section>
+<section data-u="example-1-no-outliers">
+<h2>Example 1 - no outliers</h2>
+<p>Data: 11, 22, 20, 14, 29, 8, 35, 27, 13, 49, 10, 24, 17</p>
+<p>Sorted (<span class="tex">n = 13</span>): 8, 10, 11, 13, 14, 17, <strong>20</strong>, 22, 24, 27, 29, 35, 49</p>
+<ul>
+<li><span class="tex">Q_2 = 20</span></li>
+<li>The median is at position <span class="tex">\dfrac{n + 1}{2} = \dfrac{14}{2} = 7</span>. It is a data value, so it is left out of both halves.</li>
+<li>Lower half 8, 10, 11, 13, 14, 17 → <span class="tex">Q_1 = \dfrac{11 + 13}{2} = 12</span></li>
+<li>Upper half 22, 24, 27, 29, 35, 49 → <span class="tex">Q_3 = \dfrac{27 + 29}{2} = 28</span></li>
+<li><span class="tex">\text{IQR} = Q_3 - Q_1 = 28 - 12 = 16</span></li>
+<li>One step to a fence is <span class="tex">1.5\,\text{IQR} = 1.5(16) = 24</span>.</li>
+<li>Lower fence: <span class="tex">Q_1 - 1.5\,\text{IQR} = 12 - 1.5(16) = -12</span></li>
+<li>Upper fence: <span class="tex">Q_3 + 1.5\,\text{IQR} = 28 + 1.5(16) = 52</span></li>
+</ul>
+<p>Both 8 and 49 are inside <span class="tex">[-12, 52]</span>, so there are <strong>no outliers</strong>.</p>
+<ul>
+<li>Minimum = 8</li>
+<li>Maximum = 49</li>
+</ul>
+<p><strong>Reading this plot.</strong> The left whisker is <span class="tex">12 - 8 = 4</span> long and the right one is <span class="tex">49 - 28 = 21</span> long. Both stand for about a quarter of the values, so the large values are much more spread out than the small ones. This is called right skew (Lesson 4.5).</p>
+<pre><code>            +-------|-------+
+        |---|       |       |--------------------|
+            +-------|-------+
++---------+---------+---------+---------+---------+
+0         10        20        30        40        50
+         min=8  Q1=12  Q2=20  Q3=28              max=49
+</code></pre>
+</section>
+<section data-u="example-2-with-an-outlier">
+<h2>Example 2 - with an outlier</h2>
+<p>Data: 18, 34, 76, 29, 15, 41, 46, 25, 54, 38, 20, 32, 43, 22</p>
+<p>Sorted (<span class="tex">n = 14</span>): 15, 18, 20, <strong>22</strong>, 25, 29, 32 ‖ 34, 38, 41, <strong>43</strong>, 46, 54, 76</p>
+<ul>
+<li><span class="tex">Q_2 = \dfrac{32 + 34}{2} = 33</span></li>
+<li><span class="tex">\dfrac{n + 1}{2} = \dfrac{15}{2} = 7.5</span>, so the median is the average of the 7th and the 8th value. No data value is left out: each half has 7 values.</li>
+<li>Lower half (7 values) → middle value <span class="tex">Q_1 = 22</span></li>
+<li>Upper half (7 values) → middle value <span class="tex">Q_3 = 43</span></li>
+<li><span class="tex">\text{IQR} = Q_3 - Q_1 = 43 - 22 = 21</span></li>
+<li>One step to a fence is <span class="tex">1.5\,\text{IQR} = 1.5(21) = 31.5</span>.</li>
+<li>Lower fence: <span class="tex">Q_1 - 1.5\,\text{IQR} = 22 - 1.5(21) = -9.5</span></li>
+<li>Upper fence: <span class="tex">Q_3 + 1.5\,\text{IQR} = 43 + 1.5(21) = 74.5</span></li>
+</ul>
+<p><strong>76 &gt; 74.5, so 76 is an outlier.</strong></p>
+<ul>
+<li>The right whisker stops at the largest non-outlier, <strong>54</strong>.</li>
+<li>76 is drawn as a separate point (<code>*</code>).</li>
+</ul>
+<p><strong>Why does the whisker stop at 54 and not at the fence?</strong> The fence 74.5 is only a limit that we computed. It is not a data value. The whisker shows where the ordinary data end, and the last ordinary value is 54.</p>
+<pre><code>                      +----------|---------+
+               |------|          |         |----------|                     *
+                      +----------|---------+
++---------+---------+---------+---------+---------+---------+---------+---------+
+0         10        20        30        40        50        60        70        80
+             min=15  Q1=22    Q2=33    Q3=43     max=54              outlier=76
+</code></pre>
+<p><img src="figures/box_plot_examples.png" alt="Box plots of both worked examples with their data" loading="lazy"></p>
+<p>Both examples drawn to scale with the data above each box.</p>
+<ul>
+<li>In Example 2, 76 is beyond the upper fence of 74.5.</li>
+<li>So the right whisker stops at the largest non-outlier (54) and 76 is drawn as its own point.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Box = <span class="tex">Q_1</span> to <span class="tex">Q_3</span> (the IQR), with a line at the median <span class="tex">Q_2</span>.</li>
+<li>Whiskers reach the most extreme values that are <strong>not</strong> outliers.</li>
+<li>Outliers (beyond <span class="tex">Q_1 - 1.5\,\text{IQR}</span> or <span class="tex">Q_3 + 1.5\,\text{IQR}</span>) are shown as individual points.</li>
+</ul>
+</section>
+</template>
+<template data-k="skewness_with_box_plots">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=U0NZu6f5TMI">Skewness - Right, Left &amp; Symmetric Distribution - Mean, Median, &amp; Mode With Boxplots</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/measures-of-position.html">4 - Measures of Position</a></p>
+</blockquote>
+<section data-u="number-of-modes">
+<h2>Number of modes</h2>
+<p>The <strong>mode</strong> is the value with the highest frequency, which is the <strong>peak</strong> of the distribution.</p>
+<div class="wide"><table>
+<thead><tr><th>Shape</th><th class="right">Peaks</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td>One peak</td><td class="right">1</td><td><strong>Unimodal</strong></td></tr>
+<tr><td>Two peaks</td><td class="right">2</td><td><strong>Bimodal</strong></td></tr>
+<tr><td>Three peaks</td><td class="right">3</td><td><strong>Trimodal</strong> (or, in general, <strong>multimodal</strong>)</td></tr>
+</tbody></table></div>
+<p><img src="figures/number_of_modes.png" alt="Unimodal, bimodal and trimodal curves" loading="lazy"></p>
+<p>The number of peaks gives the number of modes.</p>
+</section>
+<section data-u="the-three-shapes-unimodal-distributions">
+<h2>The three shapes (unimodal distributions)</h2>
+<div class="wide"><table>
+<thead><tr><th>Shape</th><th>Tail</th><th>Order of mean, median, mode</th></tr></thead>
+<tbody>
+<tr><td><strong>Symmetric</strong></td><td>Left and right sides mirror each other</td><td>mean = median = mode</td></tr>
+<tr><td><strong>Skewed right</strong> (positive skew)</td><td>Long tail to the <strong>right</strong></td><td>mode &lt; median &lt; <strong>mean</strong></td></tr>
+<tr><td><strong>Skewed left</strong> (negative skew)</td><td>Long tail to the <strong>left</strong></td><td><strong>mean</strong> &lt; median &lt; mode</td></tr>
+</tbody></table></div>
+<p>Reading left to right along the x-axis:</p>
+<ul>
+<li><strong>Skewed right:</strong> peak (mode) → median → mean → long tail on the right</li>
+<li><strong>Skewed left:</strong> long tail on the left → mean → median → peak (mode)</li>
+</ul>
+<blockquote>
+<p><strong>Memory aid:</strong> the <strong>mean is pulled toward the tail</strong>. The mode stays at the peak, and the median sits between them.</p>
+</blockquote>
+<p><img src="figures/skewness.png" alt="Left-skewed, symmetric and right-skewed curves with mean, median and mode, and their box plots" loading="lazy"></p>
+<p>Where the mean, median and mode fall for each shape, with the matching box plot underneath.</p>
+<p>The mean is always pulled toward the tail.</p>
+<p><strong>One small data set for each shape.</strong> Nine sorted values each, so the median is the 5th value.</p>
+<div class="wide"><table>
+<thead><tr><th>Shape</th><th>Data</th><th class="right">Sum</th><th class="right">Mean = sum ÷ 9</th><th class="right">Median</th><th class="right">Mode</th></tr></thead>
+<tbody>
+<tr><td>Symmetric</td><td>1, 2, 2, 3, <strong>3</strong>, 3, 4, 4, 5</td><td class="right">27</td><td class="right">3</td><td class="right">3</td><td class="right">3</td></tr>
+<tr><td>Skewed right</td><td>1, 2, 2, 2, <strong>3</strong>, 4, 5, 7, 10</td><td class="right">36</td><td class="right">4</td><td class="right">3</td><td class="right">2</td></tr>
+<tr><td>Skewed left</td><td>1, 4, 6, 7, <strong>8</strong>, 9, 9, 9, 10</td><td class="right">63</td><td class="right">7</td><td class="right">8</td><td class="right">9</td></tr>
+</tbody></table></div>
+<ul>
+<li>Skewed right: <span class="tex">2 &lt; 3 &lt; 4</span>, so mode &lt; median &lt; mean ✓.</li>
+<li>Skewed left: <span class="tex">7 &lt; 8 &lt; 9</span>, so mean &lt; median &lt; mode ✓.</li>
+</ul>
+<p><strong>Why does the tail pull the mean?</strong> The mean uses the size of every value. The median uses only the order. In the right-skewed data, move the largest value from 10 to 28:</p>
+<ul>
+<li>the sum grows by 18, so the mean goes from <span class="tex">\dfrac{36}{9} = 4</span> to <span class="tex">\dfrac{54}{9} = 6</span>;</li>
+<li>the 5th value is still 3 and the most frequent value is still 2. The median and the mode do not move.</li>
+</ul>
+<p>This order is a rule of thumb for smooth curves with one peak. A small or strange data set can break it, so always look at the graph too.</p>
+</section>
+<section data-u="reading-skewness-from-a-box-plot">
+<h2>Reading skewness from a box plot</h2>
+<p>Let the left part of the box be <span class="tex">Q_2 - Q_1</span> and the right part be <span class="tex">Q_3 - Q_2</span>.</p>
+<div class="pt" data-u="reading-skewness-from-a-box-plot/symmetric">
+<h3>Symmetric</h3>
+<pre><code>|-------[=====|=====]-------|
+</code></pre>
+<ul>
+<li><span class="tex">Q_3 - Q_2 = Q_2 - Q_1</span> (equal halves of the box)</li>
+<li>Whiskers of equal length</li>
+</ul>
+</div>
+<div class="pt" data-u="reading-skewness-from-a-box-plot/skewed-right-positive">
+<h3>Skewed right (positive)</h3>
+<p>Any of these indicates right skew:</p>
+<pre><code>(a) right half of box longer:       |----[==|=======]----|
+(b) equal box halves, longer right
+    whisker:                        |--[====|====]----------|
+(c) both:                           |--[==|========]------------|
+</code></pre>
+<ul>
+<li><span class="tex">Q_3 - Q_2 &gt; Q_2 - Q_1</span>, and/or the right whisker is longer.</li>
+</ul>
+</div>
+<div class="pt" data-u="reading-skewness-from-a-box-plot/skewed-left-negative">
+<h3>Skewed left (negative)</h3>
+<pre><code>(a) left half of box longer:        |----[=======|==]----|
+(b) equal box halves, longer left
+    whisker:                        |----------[====|====]--|
+(c) both:                           |------------[========|==]--|
+</code></pre>
+<ul>
+<li><span class="tex">Q_2 - Q_1 &gt; Q_3 - Q_2</span>, and/or the left whisker is longer.</li>
+</ul>
+<p><strong>The three small data sets as box plots.</strong> The data are those of the table above, and the halves have 4 values each. None of the three has an outlier.</p>
+<div class="wide"><table>
+<thead><tr><th>Shape</th><th class="right">Min</th><th class="right"><span class="tex">Q_1</span></th><th class="right"><span class="tex">Q_2</span></th><th class="right"><span class="tex">Q_3</span></th><th class="right">Max</th><th>Whiskers left, right</th><th>Box parts left, right</th></tr></thead>
+<tbody>
+<tr><td>Symmetric</td><td class="right">1</td><td class="right">2</td><td class="right">3</td><td class="right">4</td><td class="right">5</td><td>1, 1</td><td>1, 1</td></tr>
+<tr><td>Skewed right</td><td class="right">1</td><td class="right">2</td><td class="right">3</td><td class="right">6</td><td class="right">10</td><td>1, 4</td><td>1, 3</td></tr>
+<tr><td>Skewed left</td><td class="right">1</td><td class="right">5</td><td class="right">8</td><td class="right">9</td><td class="right">10</td><td>4, 1</td><td>3, 1</td></tr>
+</tbody></table></div>
+<ul>
+<li>For example, skewed right: the upper half is 4, 5, 7, 10, so <span class="tex">Q_3 = \dfrac{5 + 7}{2} = 6</span>. The right part of the box is <span class="tex">Q_3 - Q_2 = 6 - 3 = 3</span>, and the left part is <span class="tex">Q_2 - Q_1 = 3 - 2 = 1</span>.</li>
+<li>Each part holds about 25% of the values. The side with the tail needs more room for its 25%, so it is longer.</li>
+<li>If the box and the whiskers point to different sides, the box plot does not decide it. Draw a histogram (Lesson 2.8).</li>
+</ul>
+<p><img src="figures/skewness_box_plots.png" alt="Seven box plots showing symmetric, right-skewed and left-skewed shapes" loading="lazy"></p>
+<p>The three ways a box plot can show skew:</p>
+<ul>
+<li>a longer box half;</li>
+<li>a longer whisker;</li>
+<li>or both.</li>
+</ul>
+<p>The longer side always points toward the tail.</p>
+</div>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Unimodal, bimodal, multimodal = one, two, many peaks.</li>
+<li>Symmetric: mean = median = mode.</li>
+<li>Right skew: mean &gt; median &gt; mode. Left skew: mean &lt; median &lt; mode.</li>
+<li>On a box plot, the <strong>longer side</strong> (box half and/or whisker) points in the direction of the skew.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":4,"dir":"04_measures_of_position","t":"Measures of Position","play":true,"short":[{"k":"s/measures_of_position","no":"0.4","t":"Measures of Position","f":"0-4-measures_of_position","s":[{"i":"the-one-idea","t":"The one idea","h":"a11c3f1b"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Quartiles, deciles and percentiles","h":"d74482e6"},{"i":"the-fundamental-concepts/p2","t":"2. The interquartile range","h":"9da7c52c"},{"i":"the-fundamental-concepts/p3","t":"3. Quartile deviation","h":"4f9e41b0"},{"i":"the-fundamental-concepts/p4","t":"4. Box-and-whisker plots","h":"33c6094f"},{"i":"the-fundamental-concepts/p5","t":"5. Skewness and modes","h":"ed0d4116"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"63e884b6"},{"i":"quick-check","t":"Quick check","h":"5c3e55a8"},{"i":"where-it-leads","t":"Where it leads","h":"c5ed5530"}]}],"detailed":[{"k":"quartiles_deciles_and_percentiles","no":"4.1","t":"Quartiles, Deciles, and Percentiles","f":"4-1-quartiles_deciles_and_percentiles","s":[{"i":"what-they-are","t":"What they are","h":"3c0486c3"},{"i":"method-1-quartiles-as-medians-of-halves","t":"Method 1 - quartiles as medians of halves","h":"c75bbe8d"},{"i":"method-2-the-percentile-location-formula","t":"Method 2 - the percentile location formula","p":[{"i":"method-2-the-percentile-location-formula/same-data-n-11","t":"Same data (<span class=\"tex\">n = 11<\/span>)","h":"a3bd644a"},{"i":"method-2-the-percentile-location-formula/linear-interpolation-step-by-step","t":"Linear interpolation, step by step","h":"12360596"}]},{"i":"going-backwards-which-percentile-is-a-given-valu","t":"Going backwards - which percentile is a given value?","h":"7fa5d527"},{"i":"percentiles-from-a-cumulative-relative-frequency","t":"Percentiles from a cumulative relative frequency table","p":[{"i":"percentiles-from-a-cumulative-relative-frequency/data-20-values","t":"Data (20 values)","h":"bc28bd20"},{"i":"percentiles-from-a-cumulative-relative-frequency/rules","t":"Rules","h":"76add759"}]},{"i":"key-takeaways","t":"Key takeaways","h":"45d3e5bc"}]},{"k":"how_to_find_the_interquartile_range","no":"4.2","t":"How to Find the Interquartile Range","f":"4-2-how_to_find_the_interquartile_range","s":[{"i":"key-ideas","t":"Key ideas","h":"806b8e4b"},{"i":"example-1-odd-n-no-outlier","t":"Example 1 - odd <span class=\"tex\">n<\/span>, no outlier","h":"0ef1e78e"},{"i":"example-2-even-n-one-outlier","t":"Example 2 - even <span class=\"tex\">n<\/span>, one outlier","h":"ef421b57"},{"i":"key-takeaways","t":"Key takeaways","h":"919c25a8"}]},{"k":"the_coefficient_of_quartile_deviation","no":"4.3","t":"The Coefficient of Quartile Deviation","f":"4-3-the_coefficient_of_quartile_deviation","s":[{"i":"formulas","t":"Formulas","h":"b109eb92"},{"i":"example","t":"Example","h":"cb0a6cc6"},{"i":"key-takeaways","t":"Key takeaways","h":"03168994"}]},{"k":"how_to_make_box_and_whisker_plots","no":"4.4","t":"How to Make Box and Whisker Plots","f":"4-4-how_to_make_box_and_whisker_plots","s":[{"i":"the-five-number-summary","t":"The five-number summary","h":"be8ddc86"},{"i":"steps","t":"Steps","h":"9ecc4d72"},{"i":"example-1-no-outliers","t":"Example 1 - no outliers","h":"eb3fb271"},{"i":"example-2-with-an-outlier","t":"Example 2 - with an outlier","h":"7e1003fc"},{"i":"key-takeaways","t":"Key takeaways","h":"76f567c8"}]},{"k":"skewness_with_box_plots","no":"4.5","t":"Skewness with Box Plots","f":"4-5-skewness_with_box_plots","s":[{"i":"number-of-modes","t":"Number of modes","h":"b0306c56"},{"i":"the-three-shapes-unimodal-distributions","t":"The three shapes (unimodal distributions)","h":"6c882b2c"},{"i":"reading-skewness-from-a-box-plot","t":"Reading skewness from a box plot","p":[{"i":"reading-skewness-from-a-box-plot/symmetric","t":"Symmetric","h":"958e0ef7"},{"i":"reading-skewness-from-a-box-plot/skewed-right-positive","t":"Skewed right (positive)","h":"46e9cb6b"},{"i":"reading-skewness-from-a-box-plot/skewed-left-negative","t":"Skewed left (negative)","h":"98d8c847"}]},{"i":"key-takeaways","t":"Key takeaways","h":"83ba188e"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

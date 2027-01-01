@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. Mathematical and Python Prerequisites | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/prerequisites">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 18 - Mathematical and Python Prerequisites</a> (Lessons 18.1-18.8) · <strong>Previous:</strong> <a href="../17_anova_and_ancova/17_anova_and_ancova.html#0.17">Short course 17</a> · <strong>Back to:</strong> <a href="../index.html">the short course index</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<p>A small toolbox sits behind every formula in Chapters 13-17:</p>
+<ul>
+<li>sums and logs;</li>
+<li>probability rules;</li>
+<li>how variances combine;</li>
+<li>why averages become normal;</li>
+<li>derivatives to find a minimum;</li>
+<li>the matrix form of a linear model;</li>
+<li>careful, reproducible Python.</li>
+</ul>
+<p><img src="figures/variance_rules.png" alt="Three panels. A: a scatter of 600 (X, Y) pairs with positive covariance, correlation 0.5. B: a histogram of X − Y with the correct normal curve of variance 4 + 9 − 2·3 = 7 and a wider dashed curve of variance 13 that ignores the covariance; the simulated variance is 7.03. C: points on the parabola Y = X² for X from −1 to 1, labelled Cov(X, Y) = 0 but Y is completely determined by X" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Sums, products and logarithms.</strong></p>
+<ul>
+<li><span class="tex">\sum</span> adds and <span class="tex">\prod</span> multiplies.</li>
+<li>Parentheses decide whether you square before or after adding.</li>
+<li><span class="tex">\log(ab) = \log a + \log b</span> turns likelihood products into sums, but <span class="tex">\log(a + b) \ne \log a + \log b</span>.</li>
+</ul>
+<p><em>(Lesson 18.1)</em></p>
+<p><img src="figures/sums_squares_and_logs.png" alt="Three panels. Left: three small squares of areas 1, 4 and 16 adding to Σx² = 21, next to one big 7-by-7 square for (Σx)² = 49. Middle: bars of the deviations of 1, 2, 4 from their mean 2.33: −1.33, −0.33 and +1.67, which add to 0; their squares add to 4.67. Right: a bar split into log 0.1 = −2.30, log 0.2 = −1.61 and log 0.5 = −0.69, which add to log 0.01 = −4.61" loading="lazy"></p>
+<ul>
+<li>Left: for <span class="tex">x = (1, 2, 4)</span>, squaring first gives 21, and adding first gives 49.</li>
+<li>Middle: the deviations add to exactly 0, so we square them.</li>
+<li>Right: the log of a product is the sum of the logs.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Probability rules and Bayes.</strong></p>
+<ul>
+<li><span class="tex">P(A \mid B) = P(A \cap B)/P(B)</span>, and <span class="tex">P(A \mid B) \ne P(B \mid A)</span>.</li>
+<li>A p-value is <span class="tex">P(\text{data} \mid {\color{#0072B2}H_0})</span>, not <span class="tex">P({\color{#0072B2}H_0} \mid \text{data})</span>.</li>
+</ul>
+<p><em>(Lesson 18.2)</em></p>
+<p><img src="figures/bayes_sensor.png" alt="Three panels. Left: 1,000 small squares: 90 red (flawed and flagged), 10 light red (flawed, missed), 180 orange (good but flagged), 720 light blue (good, not flagged). Middle: a tree from 1,000 to flawed 100 (0.10) and good 900 (0.90), then flag 90 / no flag 10 and flag 180 / no flag 720. Right: among flagged parts, 90 of 270 are flawed (0.333) when 10% are flawed, but only 9 of 207 (0.043) when 1% are flawed" loading="lazy"></p>
+<ul>
+<li>Left and middle: out of 1,000 parts, 270 get flagged, and only 90 of those are really flawed.</li>
+<li>Right: the rarer the flaw, the smaller the share of flags that are real. The sensor itself hasn't changed.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Expectation, variance and covariance.</strong></p>
+<p><span class="tex d">\text{Var}(aX + bY) = a^2\text{Var}X + b^2\text{Var}Y + 2ab\,\text{Cov}(X, Y)</span></p>
+<p>For <span class="tex">n</span> independent observations <span class="tex">\text{Var}(\bar X) = \sigma^2/n</span>, so SE <span class="tex">= \sigma/\sqrt n</span>. <em>(Lesson 18.3)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. The LLN and the CLT.</strong></p>
+<ul>
+<li>The sample mean settles at <span class="tex">\mu</span> and is approximately normal with SD <span class="tex">\sigma/\sqrt n</span>.</li>
+<li>Neither makes the raw data normal, and skewed data need larger <span class="tex">n</span>.</li>
+</ul>
+<p><em>(Lesson 18.4)</em></p>
+<p><img src="figures/lln_and_clt.png" alt="Four panels for exponential waiting times with mean 2. LLN: three running means that wander at first and then settle on the dashed line at 2. CLT n = 1: a histogram that is strongly right-skewed. CLT n = 5: the histogram of means is less skewed, with a normal curve of SD 0.89 overlaid. CLT n = 30: the histogram of means is close to the normal curve with SD 0.37" loading="lazy"></p>
+<ul>
+<li>Left: three running means start far apart and settle on 2 (the LLN).</li>
+<li>Right three panels: averaging 1, 5 and 30 skewed waiting times.</li>
+<li>The distribution of the <strong>mean</strong> narrows like <span class="tex">2/\sqrt n</span> and looks more normal as <span class="tex">n</span> grows (the CLT).</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. Derivatives and least squares.</strong></p>
+<p>To minimise a smooth function, set its derivative to zero.</p>
+<p>Doing that for <span class="tex">\text{SSE}(m, b)</span> gives the normal equations,</p>
+<p><span class="tex d">\hat m = \frac{S_{xy}}{S_{xx}}, \qquad \hat b = \bar y - \hat m\bar x</span></p>
+<p><em>(Lessons 18.5-18.6)</em></p>
+<p><img src="figures/least_squares_derivation.png" alt="Left: four points (0, 1), (1, 2), (2, 2), (3, 4) with the line ŷ = 0.9 + 0.9x, residuals +0.1, +0.2, −0.7, +0.4, and the point of means (1.5, 2.25) on the line. Right: contour lines of SSE over slope m and intercept b, forming nested ellipses around a star at m = 0.9, b = 0.9 where the minimum SSE is 0.7" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p6">
+<p><strong>6. Matrix notation, <span class="tex">R^2</span> and Python.</strong></p>
+<ul>
+<li>Every linear model is <span class="tex">\mathbf y = X\boldsymbol\beta + \boldsymbol\varepsilon</span>, solved by <span class="tex">\hat{\boldsymbol\beta} = (X^\mathsf TX)^{-1}X^\mathsf T\mathbf y</span>.</li>
+<li>In NumPy, check <code>.shape</code> and <code>axis</code>, use <code>ddof=1</code> for sample variances, and seed random generators.</li>
+</ul>
+<p><em>(Lessons 18.7-18.8)</em></p>
+<p><img src="figures/matrix_notation.png" alt="Left: the matrix equation for the four-point example: y = (1, 2, 2, 4) equals X with rows (1, 0), (1, 1), (1, 2), (1, 3) times β̂ = (0.9, 0.9) plus residuals e = (0.1, 0.2, −0.7, 0.4); a side note gives XᵀX = [4 6; 6 14], Xᵀy = [9; 18] and β̂ = (XᵀX)⁻¹Xᵀy. Right: two bars, R² = 1 − 0.7/4.75 = 0.853 and adjusted R² = 1 − (0.7/2)/(4.75/3) = 0.779" loading="lazy"></p>
+<ul>
+<li>Left: the whole regression of Lesson 18.6 in matrix form.</li>
+<li>Right: <span class="tex">R^2</span> and adjusted <span class="tex">R^2</span> differ only in what SSE and TSS are divided by.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>linearity of expectation</td><td><span class="tex">E(aX + bY) = aE(X) + bE(Y)</span></td></tr>
+<tr><td>variance of a combination</td><td><span class="tex">a^2\text{Var}X + b^2\text{Var}Y + 2ab\,\text{Cov}</span></td></tr>
+<tr><td>SE of a mean</td><td><span class="tex">\sigma/\sqrt n</span></td></tr>
+<tr><td>least-squares slope</td><td><span class="tex">S_{xy}/S_{xx}</span></td></tr>
+<tr><td>matrix solution</td><td><span class="tex">(X^\mathsf TX)^{-1}X^\mathsf T\mathbf y</span></td></tr>
+<tr><td>NumPy sample SD</td><td><code>np.std(x, ddof=1)</code></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p><span class="tex">X</span> and <span class="tex">Y</span> are independent with variances 4 and 9.</p>
+<p>What is the standard deviation of <span class="tex">2X - Y</span>?</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li><span class="tex">\text{Var} = 4 \times 4 + 1 \times 9 = 25</span></li>
+<li>So SD <span class="tex">= 5</span>.</li>
+</ul>
+<p>The minus sign doesn't reduce the variance.</p>
+</section>
+<section data-u="where-to-go-next">
+<h2>Where to go next</h2>
+<p>You have the whole course in outline.</p>
+<p>Pick a chapter whose short course felt unfamiliar and work through its full lessons, or use the <a href="../formula_sheet/00_febril/formula_sheet.pdf">formula sheet</a> as a reminder.</p>
+</section>
+</template>
+<template data-k="sums_products_and_logarithms">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Appendices A–F (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 18 - Mathematical and Python Prerequisites</p>
+</blockquote>
+<section data-u="the-big-picture-the-notation-behind-every-formul">
+<h2>The big picture: the notation behind every formula</h2>
+<ul>
+<li>This chapter is a toolbox.</li>
+<li>It collects the maths and Python ideas used in Chapters 13–17, so you can come back to it whenever a symbol or step looks unfamiliar.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Tool</th><th>Used in</th><th>Lesson</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\sum</span>, <span class="tex">\prod</span>, factorials, logs</td><td>every formula, likelihood</td><td>18.1 (this one)</td></tr>
+<tr><td>conditional probability, Bayes</td><td>p-values, power, screening</td><td>18.2</td></tr>
+<tr><td>expectation, variance, covariance</td><td>standard errors, paired data</td><td>18.3</td></tr>
+<tr><td>law of large numbers, CLT</td><td>sampling distributions, simulation</td><td>18.4</td></tr>
+<tr><td>derivatives, chain rule</td><td>least squares</td><td>18.5</td></tr>
+<tr><td>deriving the least squares line</td><td>Lesson 13.1, Chapter 14</td><td>18.6</td></tr>
+<tr><td>matrix notation, <span class="tex">R^2</span></td><td>multiple regression</td><td>18.7</td></tr>
+<tr><td>arrays and reproducible code</td><td>simulations</td><td>18.8</td></tr>
+</tbody></table></div>
+<div class="pt" data-u="the-big-picture-the-notation-behind-every-formul/p1">
+<p><strong>1. <span class="tex">\sum</span> means "add up", <span class="tex">\prod</span> means "multiply".</strong> For observations <span class="tex">x_1, \dots, x_n</span>:</p>
+<p><span class="tex d">\sum_{i=1}^n x_i = x_1 + x_2 + \dots + x_n, \qquad \prod_{i=1}^n x_i = x_1 \times x_2 \times \dots \times x_n</span></p>
+<p>The small <span class="tex">i</span> is a counter. It starts at the number below the sign and stops at the number above it. For <span class="tex">x = (1, 2, 4)</span>: <span class="tex">\sum x_i = 1 + 2 + 4 = 7</span> and <span class="tex">\prod x_i = 1 \times 2 \times 4 = 8</span>.</p>
+<p><strong>Three rules for sums.</strong> They are used in almost every derivation of this course:</p>
+<div class="wide"><table>
+<thead><tr><th>Rule</th><th>Why</th><th>With <span class="tex">x = (1, 2, 4)</span></th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\sum c\,x_i = c\sum x_i</span></td><td><span class="tex">c</span> is in every term, so take it out</td><td><span class="tex">3 + 6 + 12 = 21 = 3 \times 7</span></td></tr>
+<tr><td><span class="tex">\sum c = n\,c</span></td><td>the same number is added <span class="tex">n</span> times</td><td><span class="tex">5 + 5 + 5 = 15 = 3 \times 5</span></td></tr>
+<tr><td><span class="tex">\sum (x_i + y_i) = \sum x_i + \sum y_i</span></td><td>the order of adding does not matter</td><td>with <span class="tex">y = (1, 1, 2)</span>: <span class="tex">2 + 3 + 6 = 11 = 7 + 4</span></td></tr>
+</tbody></table></div>
+<p>There is no such rule for products or squares inside the sum: in general <span class="tex">\sum x_iy_i \ne \sum x_i \sum y_i</span>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-the-notation-behind-every-formul/p2">
+<p><strong>2. Where the square goes matters.</strong></p>
+<ul>
+<li><span class="tex">\sum x_i^2</span> squares <strong>each</strong> value and then adds.</li>
+<li><span class="tex">\left(\sum x_i\right)^2</span> adds first and then squares.</li>
+<li>They are different numbers, and Lesson 13.1's formulas use both.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-the-notation-behind-every-formul/p3">
+<p><strong>3. Deviations from the mean always add to 0.</strong></p>
+<ul>
+<li><span class="tex">\sum (x_i - \bar x) = 0</span>, because the positives and negatives cancel exactly.</li>
+<li>That's why variance <strong>squares</strong> the deviations before adding (Lesson 3.13).</li>
+</ul>
+<p><strong>Why they add to 0.</strong> Start from the sum of the deviations:</p>
+<p><span class="tex d">\sum (x_i - \bar x).</span></p>
+<p><em>Step 1. Split the sum.</em> The mean <span class="tex">\bar x</span> is one fixed number, added <span class="tex">n</span> times:</p>
+<p><span class="tex d">\sum (x_i - \bar x) = \sum x_i - n\bar x.</span></p>
+<p><em>Step 2. Put in <span class="tex">\bar x = \frac{1}{n}\sum x_i</span>.</em> The <span class="tex">n</span> cancels:</p>
+<p><span class="tex d">\boxed{\sum (x_i - \bar x) = \sum x_i - \sum x_i = 0}</span></p>
+<p><strong>The shortcut for squared deviations.</strong> Computer formulas often use <span class="tex">\sum x_i^2</span> and <span class="tex">\sum x_i</span> only. We start from</p>
+<p><span class="tex d">S_{xx} = \sum (x_i - \bar x)^2.</span></p>
+<p><em>Step 1. Expand the square.</em> Use <span class="tex">(a - b)^2 = a^2 - 2ab + b^2</span> in every term:</p>
+<p><span class="tex d">S_{xx} = \sum \left(x_i^2 - 2\bar x\,x_i + \bar x^2\right).</span></p>
+<p><em>Step 2. Split the sum.</em> <span class="tex">\bar x</span> is a fixed number, so it comes out:</p>
+<p><span class="tex d">S_{xx} = \sum x_i^2 - 2\bar x\sum x_i + n\bar x^2.</span></p>
+<p><em>Step 3. Use <span class="tex">\sum x_i = n\bar x</span>.</em> The middle term becomes <span class="tex">-2n\bar x^2</span>:</p>
+<p><span class="tex d">S_{xx} = \sum x_i^2 - 2n\bar x^2 + n\bar x^2 = \sum x_i^2 - n\bar x^2.</span></p>
+<p><em>Step 4. Write <span class="tex">n\bar x^2</span> with the sum.</em> Because <span class="tex">\bar x = \frac1n\sum x_i</span>:</p>
+<p><span class="tex d">\boxed{S_{xx} = \sum x_i^2 - \frac{\left(\sum x_i\right)^2}{n}}</span></p>
+<p>Check with <span class="tex">x = (1, 2, 4)</span>: <span class="tex">21 - \frac{49}{3} = 4.667</span>, the same as in the figure below.</p>
+<p><img src="figures/sums_squares_and_logs.png" alt="Three panels. Left: three small squares of areas 1, 4 and 16 adding to Σx² = 21, next to one big 7-by-7 square for (Σx)² = 49. Middle: bars of the deviations of 1, 2, 4 from their mean 2.33: −1.33, −0.33 and +1.67, which add to 0; their squares add to 4.67. Right: a bar split into log 0.1 = −2.30, log 0.2 = −1.61 and log 0.5 = −0.69, which add to log 0.01 = −4.61" loading="lazy"></p>
+<ul>
+<li>Left: for <span class="tex">x = (1, 2, 4)</span>, squaring first gives 21, and adding first gives 49.</li>
+<li>Middle: the deviations add to exactly 0, so we square them.</li>
+<li>Right: the log of a product is the sum of the logs.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-the-notation-behind-every-formul/p4">
+<p><strong>4. Factorials and combinations.</strong> <span class="tex">n! = n(n - 1)\cdots 1</span>, with <span class="tex">0! = 1</span>.</p>
+<p>The number of ways to choose <span class="tex">k</span> items from <span class="tex">n</span>, ignoring order, is</p>
+<p><span class="tex d">\binom{n}{k} = \frac{n!}{k!\,(n - k)!}</span></p>
+<p>used in the binomial distribution (Lesson 6.2) and for counting pairs, <span class="tex">\binom{g}{2}</span>, in Lesson 17.3.</p>
+<p><strong>Why this formula counts choices.</strong> Choose 2 letters from A, B, C, D, E.</p>
+<ul>
+<li>First count <strong>with</strong> order: 5 choices for the first and 4 for the second, so <span class="tex">5 \times 4 = 20</span>. This is <span class="tex">\dfrac{5!}{3!}</span>, because the <span class="tex">3 \times 2 \times 1</span> cancels.</li>
+<li>AB and BA are the same choice. Every choice of 2 letters was counted <span class="tex">2! = 2</span> times.</li>
+<li>Divide: <span class="tex">20/2 = 10</span>. In general it is <span class="tex">\dfrac{n!}{(n - k)!}</span> divided by <span class="tex">k!</span>.</li>
+<li><span class="tex">0! = 1</span> makes the formula right at the ends. There is one way to choose all 5: <span class="tex">\dfrac{5!}{5!\,0!} = 1</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-the-notation-behind-every-formul/p5">
+<p><strong>5. Logarithms turn products into sums.</strong> The natural log <span class="tex">\ln</span> (written <span class="tex">\log</span> in statistics) undoes <span class="tex">e^x</span>.</p>
+<p>For positive <span class="tex">a</span> and <span class="tex">b</span>:</p>
+<p><span class="tex d">\log(ab) = \log a + \log b, \qquad \log(a/b) = \log a - \log b, \qquad \log(a^k) = k\log a</span></p>
+<p><strong>Where the rules come from.</strong> <span class="tex">e \approx 2.718</span> is a fixed number, and <span class="tex">\log a</span> is the power that <span class="tex">e</span> needs to become <span class="tex">a</span>. So we start from</p>
+<p><span class="tex d">e^{\log a} = a, \qquad e^{\log b} = b,</span></p>
+<p>and look for <span class="tex">\log(ab)</span>.</p>
+<p><em>Step 1. Write both numbers as powers of <span class="tex">e</span>.</em></p>
+<p><span class="tex d">ab = e^{\log a} \times e^{\log b}.</span></p>
+<p><em>Step 2. Add the powers.</em> It is the same as <span class="tex">10^2 \times 10^3 = 10^5</span>:</p>
+<p><span class="tex d">ab = e^{\log a + \log b}.</span></p>
+<p><em>Step 3. Read off the power.</em> It is the logarithm of <span class="tex">ab</span>:</p>
+<p><span class="tex d">\boxed{\log(ab) = \log a + \log b}</span></p>
+<ul>
+<li>Division subtracts the powers, so <span class="tex">\log(a/b) = \log a - \log b</span>.</li>
+<li><span class="tex">a^k</span> is <span class="tex">a</span> multiplied <span class="tex">k</span> times, so <span class="tex">\log a</span> is added <span class="tex">k</span> times: <span class="tex">\log(a^k) = k\log a</span>. For example <span class="tex">\log 8 = \log 2^3 = 3(0.693) = 2.079</span>.</li>
+<li><span class="tex">e^0 = 1</span>, so <span class="tex">\log 1 = 0</span>. Numbers between 0 and 1 have a negative log.</li>
+<li>A sum has no such rule: <span class="tex">\log(1 + 1) = 0.693</span>, but <span class="tex">\log 1 + \log 1 = 0</span>.</li>
+</ul>
+<p>But <span class="tex">\log(a + b) \ne \log a + \log b</span>.</p>
+<p><strong>Why statisticians love logs:</strong></p>
+<ul>
+<li>The likelihood of independent data is a <strong>product</strong> of many small probabilities.</li>
+<li>That product can become too small for a computer to store.</li>
+<li>The <strong>log-likelihood</strong> is a <strong>sum</strong>, which is easy to handle.</li>
+<li>The value that maximises it is the same, because log only ever increases.</li>
+</ul>
+<p><strong>Both points on numbers.</strong></p>
+<ul>
+<li>Too small: 400 probabilities of 0.1 multiply to <span class="tex">10^{-400}</span>. A computer cannot store numbers below about <span class="tex">10^{-324}</span> and writes 0. The log is no problem: <span class="tex">400 \times (-2.303) = -921</span>.</li>
+<li>The same maximum: a coin gives heads, heads, tails. The likelihood of a heads chance <span class="tex">p</span> is <span class="tex">p \cdot p \cdot (1 - p)</span>. Compare three values of <span class="tex">p</span>:</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">p</span></th><th class="right">Likelihood <span class="tex">p^2(1 - p)</span></th><th class="right">Log-likelihood <span class="tex">2\log p + \log(1 - p)</span></th></tr></thead>
+<tbody>
+<tr><td class="right">0.5</td><td class="right">0.125</td><td class="right">−2.079</td></tr>
+<tr><td class="right"><span class="tex">2/3</span></td><td class="right"><strong>0.148</strong></td><td class="right"><strong>−1.910</strong></td></tr>
+<tr><td class="right">0.8</td><td class="right">0.128</td><td class="right">−2.056</td></tr>
+</tbody></table></div>
+<p>Both columns are largest in the same row, at <span class="tex">p = 2/3</span>, which is the share of heads in the data. The likelihood says how well a value of <span class="tex">p</span> explains the data we saw.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Read and evaluate sums, products, factorials, combinations and logarithms correctly.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\sum x_i^2 \ne \left(\sum x_i\right)^2, \qquad \sum (x_i - \bar x) = 0, \qquad \binom nk = \frac{n!}{k!(n - k)!}</span></p>
+<p><span class="tex d">\log(ab) = \log a + \log b, \qquad \log\prod p_i = \sum \log p_i</span></p>
+<p><span class="tex d">\sum (x_i - \bar x)^2 = \sum x_i^2 - \frac{\left(\sum x_i\right)^2}{n}</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Let <span class="tex">x = (1, 2, 4)</span>.</p>
+<p><strong>Step 1: <span class="tex">\sum x_i^2</span>.</strong> <span class="tex">1 + 4 + 16 = 21</span></p>
+<p><strong>Step 2: <span class="tex">(\sum x_i)^2</span>.</strong> <span class="tex">(1 + 2 + 4)^2 = 7^2 = 49</span></p>
+<p><strong>Step 3: deviations.</strong></p>
+<ul>
+<li><span class="tex">\bar x = 7/3 = 2.333</span></li>
+<li>Deviations: <span class="tex">-1.333</span>, <span class="tex">-0.333</span>, <span class="tex">+1.667</span></li>
+<li>Sum: <span class="tex">0</span></li>
+<li>Sum of squares:</li>
+</ul>
+<p><span class="tex d">1.778 + 0.111 + 2.778 = 4.667</span></p>
+<p><strong>Step 4: a combination.</strong> Choosing 2 of 5 objects: <span class="tex">\binom52 = \dfrac{5!}{2!\,3!} = \dfrac{120}{2 \times 6} = 10</span>.</p>
+<p><strong>Step 5: a log-likelihood.</strong> Three independent events with probabilities 0.5, 0.2, 0.1:</p>
+<p><span class="tex d">\text{likelihood} = 0.5 \times 0.2 \times 0.1 = 0.01</span>
+<span class="tex d">\text{log-likelihood} = \log 0.5 + \log 0.2 + \log 0.1 = -0.693 - 1.609 - 2.303 = -4.605 = \log 0.01 \checkmark</span></p>
+<p><strong>In Python:</strong></p>
+<ul>
+<li><code>x**2</code> squares (elementwise for arrays).</li>
+<li><code>x^2</code> does <strong>not</strong>: in Python <code>^</code> is a bitwise operation.</li>
+<li><code>x.sum()**2</code> squares the sum.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<div class="wide"><table>
+<thead><tr><th>Want</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\sum x^2</span></td><td><code>=SUMSQ(A2:A4)</code> → 21</td></tr>
+<tr><td><span class="tex">(\sum x)^2</span></td><td><code>=SUM(A2:A4)^2</code> → 49</td></tr>
+<tr><td><span class="tex">\binom52</span></td><td><code>=COMBIN(5,2)</code> → 10</td></tr>
+<tr><td>natural log</td><td><code>=LN(0.01)</code> → −4.605</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>For <span class="tex">x = (2, 3, 5)</span>, find <span class="tex">\sum x_i^2</span>, <span class="tex">(\sum x_i)^2</span> and <span class="tex">\sum (x_i - \bar x)</span>.</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><p><span class="tex">4 + 9 + 25 = 38</span></p></li>
+<li><p><span class="tex">(2 + 3 + 5)^2 = 100</span></p></li>
+<li><p><span class="tex">\sum(x_i - \bar x) = 0</span>, as always (in code it may show as a tiny number like <span class="tex">10^{-16}</span> because of rounding).</p></li>
+<li><p>The mean is <span class="tex">\bar x = 10/3 = 3.333</span>. The deviations are <span class="tex">-1.333</span>, <span class="tex">-0.333</span> and <span class="tex">+1.667</span>.</p></li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">\sum</span> adds, <span class="tex">\prod</span> multiplies. Parentheses decide whether you square before or after adding.</li>
+<li>Deviations from the mean always add to 0, so variance squares them.</li>
+<li><span class="tex">\binom nk</span> counts unordered choices.</li>
+<li><span class="tex">\log(ab) = \log a + \log b</span>, which turns likelihood products into sums. But <span class="tex">\log(a + b) \ne \log a + \log b</span>.</li>
+<li>Python: <code>**</code> is a power, <code>^</code> is not.</li>
+</ul>
+</section>
+</template>
+<template data-k="probability_rules_and_bayes_theorem">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Appendices A–F (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 18 - Mathematical and Python Prerequisites</p>
+</blockquote>
+<section data-u="the-big-picture-which-way-round-is-the-condition">
+<h2>The big picture: which way round is the condition?</h2>
+<ul>
+<li>Chapter 5 introduced the probability rules.</li>
+<li>This lesson collects the ones the later chapters rely on, and stresses the most common trap: confusing <span class="tex">P(A \mid B)</span> with <span class="tex">P(B \mid A)</span>.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-which-way-round-is-the-condition/p1">
+<p><strong>1. The basic rules</strong> (Lessons 5.2–5.7):</p>
+<ul>
+<li>complement: <span class="tex">P(A^c) = 1 - P(A)</span></li>
+<li>addition: <span class="tex">P(A \cup B) = P(A) + P(B) - P(A \cap B)</span> (subtract the overlap so it isn't counted twice)</li>
+<li>conditional: <span class="tex">P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}</span> (restrict attention to the cases where <span class="tex">B</span> happened)</li>
+<li>multiplication: <span class="tex">P(A \cap B) = P(A \mid B)\,P(B)</span></li>
+</ul>
+<p>The signs in these rules:</p>
+<ul>
+<li><span class="tex">\cap</span> means "and", <span class="tex">\cup</span> means "or" (one of them or both), <span class="tex">A^c</span> means "not <span class="tex">A</span>", and <span class="tex">\mid</span> means "given that".</li>
+<li>The multiplication rule is the conditional rule multiplied by <span class="tex">P(B)</span> on both sides.</li>
+</ul>
+<p><strong>All four on one table.</strong> Take the 1,000 parts of the figure below: 90 are flawed and flagged, 10 are flawed and not flagged, 180 are good but flagged, 720 are good and not flagged. <span class="tex">D</span> = flawed, <span class="tex">F</span> = flagged.</p>
+<ul>
+<li>Complement: <span class="tex">P(D) = 100/1000 = 0.10</span>, so <span class="tex">P(D^c) = 0.90</span>.</li>
+<li>Addition: <span class="tex">P(D \cup F) = 0.10 + 0.27 - 0.09 = 0.28</span>. Count to check: <span class="tex">90 + 10 + 180 = 280</span> ✓.</li>
+<li>Conditional: <span class="tex">P(F \mid D) = 0.09/0.10 = 0.90</span>. Among the 100 flawed parts, 90 are flagged.</li>
+<li>Multiplication: <span class="tex">P(D \cap F) = 0.90 \times 0.10 = 0.09</span>. That is 90 of 1,000.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-which-way-round-is-the-condition/p2">
+<p><strong>2. Independence is a property, not a default.</strong></p>
+<ul>
+<li><span class="tex">A</span> and <span class="tex">B</span> are independent if <span class="tex">P(A \cap B) = P(A)P(B)</span>, i.e. knowing one doesn't change the chance of the other.</li>
+<li><strong>Mutually exclusive</strong> events (they can't both happen) are the opposite: they are <strong>dependent</strong>.</li>
+<li>If one happens, the other can't.</li>
+</ul>
+<p><strong>Examples.</strong></p>
+<ul>
+<li>Independent: roll two dice. <span class="tex">P(\text{six and six}) = \frac{1}{36} = \frac16 \times \frac16</span> ✓.</li>
+<li>Dependent: flawed and flagged. The product is <span class="tex">0.10 \times 0.27 = 0.027</span>, but <span class="tex">P(D \cap F) = 0.09</span>. A flaw makes a flag more likely, as it should.</li>
+<li>Mutually exclusive: one die shows 1 or 2. <span class="tex">P(1 \cap 2) = 0</span>, but the product is <span class="tex">\frac16 \times \frac16 = \frac{1}{36}</span>. These are not equal, so the events are dependent.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-which-way-round-is-the-condition/p3">
+<p><strong>3. Conditional probability is not symmetric.</strong> <span class="tex">P(\text{flag} \mid \text{flawed})</span> and <span class="tex">P(\text{flawed} \mid \text{flag})</span> answer different questions and can be very different.</p>
+<p><strong>Bayes' theorem</strong> connects them:</p>
+<p><span class="tex d">P(D \mid F) = \frac{P(F \mid D)\,P(D)}{P(F)}, \qquad P(F) = P(F \mid D)P(D) + P(F \mid D^c)P(D^c)</span></p>
+<p>The second formula is the <strong>law of total probability</strong>: add up the ways <span class="tex">F</span> can happen.</p>
+<p><strong>Bayes' theorem, step by step.</strong> We know <span class="tex">P(F \mid D)</span> and want <span class="tex">P(D \mid F)</span>. Start from the definition:</p>
+<p><span class="tex d">P(D \mid F) = \frac{P(D \cap F)}{P(F)}.</span></p>
+<p><em>Step 1. Rewrite the top.</em> "Flawed and flagged" is the same event as "flagged and flawed". Use the multiplication rule with <span class="tex">D</span> as the condition:</p>
+<p><span class="tex d">P(D \cap F) = P(F \mid D)\,P(D).</span></p>
+<p><em>Step 2. Split the bottom.</em> A flagged part is either flawed or good, never both. So the two chances add:</p>
+<p><span class="tex d">P(F) = P(F \cap D) + P(F \cap D^c).</span></p>
+<p><em>Step 3. Use the multiplication rule on each piece.</em></p>
+<p><span class="tex d">P(F) = P(F \mid D)P(D) + P(F \mid D^c)P(D^c).</span></p>
+<p><em>Step 4. Put both into the fraction.</em></p>
+<p><span class="tex d">\boxed{P(D \mid F) = \frac{P(F \mid D)P(D)}{P(F \mid D)P(D) + P(F \mid D^c)P(D^c)}}</span></p>
+<ul>
+<li>In words: the flags from flawed parts, divided by all flags.</li>
+<li><span class="tex">P(D)</span>, how common flaws are before any test, is called the <strong>base rate</strong> or the <strong>prior</strong> probability.</li>
+</ul>
+<p><img src="figures/bayes_sensor.png" alt="Three panels. Left: 1,000 small squares: 90 red (flawed and flagged), 10 light red (flawed, missed), 180 orange (good but flagged), 720 light blue (good, not flagged). Middle: a tree from 1,000 to flawed 100 (0.10) and good 900 (0.90), then flag 90 / no flag 10 and flag 180 / no flag 720. Right: among flagged parts, 90 of 270 are flawed (0.333) when 10% are flawed, but only 9 of 207 (0.043) when 1% are flawed" loading="lazy"></p>
+<ul>
+<li>Left and middle: out of 1,000 parts, 270 get flagged, and only 90 of those are really flawed.</li>
+<li>Right: the rarer the flaw, the smaller the share of flags that are real. The sensor itself hasn't changed.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-which-way-round-is-the-condition/p4">
+<p><strong>4. Counting is the easiest way.</strong></p>
+<ul>
+<li>Imagine 1,000 cases and fill in the tree with counts.</li>
+<li>This "natural frequency" method avoids most mistakes.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-which-way-round-is-the-condition/p5">
+<p><strong>5. Why it matters for p-values.</strong></p>
+<ul>
+<li>A p-value is <span class="tex">P(\text{data this extreme} \mid {\color{#0072B2}H_0})</span>.</li>
+<li>It is <strong>not</strong> <span class="tex">P({\color{#0072B2}H_0} \mid \text{data})</span>.</li>
+<li>Reversing the condition needs prior probabilities, just as the sensor example needed the 10% flaw rate.</li>
+<li>That is why a p-value alone can't tell you how likely a hypothesis is (Lesson 15.5).</li>
+</ul>
+<p>Lesson 15.5 has an example with counts: 1,000 ideas, of which 900 have no effect. <span class="tex">P(\text{significant} \mid \text{no effect})</span> is 0.05. But of the 135 significant results, 45 have no effect, so <span class="tex">P(\text{no effect} \mid \text{significant}) = 45/135 = 0.33</span>.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Apply the probability rules and use Bayes' theorem (or a frequency tree) to reverse a conditional probability.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \qquad P(D \mid F) = \frac{P(F \mid D)P(D)}{P(F \mid D)P(D) + P(F \mid D^c)P(D^c)}</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<ul>
+<li>10% of manufactured parts have a surface flaw.</li>
+<li>A sensor flags 90% of flawed parts and also (wrongly) flags 20% of good parts.</li>
+<li>A part is flagged.</li>
+</ul>
+<p>What is the chance it is really flawed?</p>
+<p><strong>Step 1: count (1,000 parts).</strong></p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Flagged</th><th class="right">Not flagged</th><th class="right">Total</th></tr></thead>
+<tbody>
+<tr><td>Flawed</td><td class="right"><span class="tex">100 \times 0.9 = 90</span></td><td class="right">10</td><td class="right">100</td></tr>
+<tr><td>Good</td><td class="right"><span class="tex">900 \times 0.2 = 180</span></td><td class="right">720</td><td class="right">900</td></tr>
+<tr><td><strong>Total</strong></td><td class="right"><strong>270</strong></td><td class="right">730</td><td class="right">1,000</td></tr>
+</tbody></table></div>
+<p><strong>Step 2: answer from the table.</strong>
+<span class="tex d">P(\text{flawed} \mid \text{flagged}) = \frac{90}{270} = \frac13 = 0.333</span></p>
+<p><strong>Step 3: the same with Bayes' formula.</strong>
+<span class="tex d">P(F) = 0.9(0.1) + 0.2(0.9) = 0.09 + 0.18 = 0.27</span>
+<span class="tex d">P(D \mid F) = \frac{0.9 \times 0.1}{0.27} = \frac{0.09}{0.27} = 0.333</span></p>
+<p>Here <span class="tex">P(D) = 0.1</span>, so <span class="tex">P(D^c) = 1 - 0.1 = 0.9</span>. Be careful: the two numbers 0.9 mean different things. One is <span class="tex">P(F \mid D)</span>, the other is <span class="tex">P(D^c)</span>.</p>
+<p><strong>Interpretation:</strong></p>
+<ul>
+<li>The sensor catches 90% of flaws, yet <strong>two out of three</strong> flagged parts are fine.</li>
+<li>Good parts are so common that their 20% false-flag rate produces more flags than the real flaws do.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=0.9*0.1/(0.9*0.1+0.2*0.9)</code> → 0.333</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>Keep the same sensor, but suppose only <strong>1%</strong> of parts are flawed.</p>
+<p>Find <span class="tex">P(\text{flawed} \mid \text{flagged})</span>.</p>
+<p><strong>Answer:</strong>
+<span class="tex d">\frac{0.9(0.01)}{0.9(0.01) + 0.2(0.99)} = \frac{0.009}{0.009 + 0.198} = \frac{0.009}{0.207} = 0.043</span></p>
+<ul>
+<li>Only about 4% of flags are real.</li>
+<li>(In counts: 9 real flags among 207.)</li>
+</ul>
+<p>The counts for 1,000 parts: 10 are flawed, and <span class="tex">10 \times 0.9 = 9</span> of them are flagged. 990 are good, and <span class="tex">990 \times 0.2 = 198</span> of them are flagged. Together that is <span class="tex">9 + 198 = 207</span> flags.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">P(A \mid B) = P(A \cap B)/P(B)</span>, the probability within the cases where <span class="tex">B</span> happened.</li>
+<li><span class="tex">P(A \mid B) \ne P(B \mid A)</span> in general. Bayes' theorem converts one into the other, using the base rate.</li>
+<li>Independent means the joint probability equals the product. Mutually exclusive events are dependent.</li>
+<li>Filling in a table or tree of counts for 1,000 cases is the most reliable method.</li>
+<li>A p-value is <span class="tex">P(\text{data} \mid {\color{#0072B2}H_0})</span>, not <span class="tex">P({\color{#0072B2}H_0} \mid \text{data})</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="expectation_variance_and_covariance">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Appendices A–F (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 18 - Mathematical and Python Prerequisites</p>
+</blockquote>
+<section data-u="the-big-picture-the-rules-behind-every-standard">
+<h2>The big picture: the rules behind every standard error</h2>
+
+<div class="pt" data-u="the-big-picture-the-rules-behind-every-standard/p1">
+<p><strong>1. Expectation is a probability-weighted average</strong> (Lesson 5.9):</p>
+<p><span class="tex d">E(X) = \sum x\,P(X = x) \quad \text{(discrete)}, \qquad E(X) = \int x f(x)\,dx \quad \text{(continuous)}</span></p>
+<ul>
+<li>It is the long-run average, not necessarily a value <span class="tex">X</span> can take.</li>
+<li>The expected value of a die roll, 3.5, never comes up.</li>
+</ul>
+<p><strong>One example of each.</strong></p>
+<ul>
+<li>A die: every face has chance <span class="tex">\frac16</span>, so <span class="tex">E(X) = \frac16(1 + 2 + 3 + 4 + 5 + 6) = \frac{21}{6} = 3.5</span>.</li>
+<li>A waiting time that is uniform between 0 and 2 minutes: the density is <span class="tex">f(x) = \frac12</span> there. The integral does the job of the sum:</li>
+</ul>
+<p><span class="tex d">E(X) = \int_0^2 x \cdot \tfrac12\,dx = \left[\frac{x^2}{4}\right]_0^2 = \frac44 - 0 = 1.</span></p>
+<p>The mean is 1 minute, the middle of the interval.</p>
+</div>
+<div class="pt" data-u="the-big-picture-the-rules-behind-every-standard/p2">
+<p><strong>2. Variance and covariance:</strong></p>
+<p><span class="tex d">\text{Var}(X) = E\big((X - E(X))^2\big) = E(X^2) - (E(X))^2</span></p>
+<p><span class="tex d">\text{Cov}(X, Y) = E\big((X - E(X))(Y - E(Y))\big)</span></p>
+<p>Covariance is positive when <span class="tex">X</span> and <span class="tex">Y</span> tend to be above (or below) their means together (Lesson 13.2).</p>
+<p><strong>The short form of the variance.</strong> Write <span class="tex">\mu = E(X)</span>, which is a fixed number. Start from the definition:</p>
+<p><span class="tex d">\text{Var}(X) = E\big((X - \mu)^2\big).</span></p>
+<p><em>Step 1. Expand the square.</em></p>
+<p><span class="tex d">\text{Var}(X) = E\big(X^2 - 2\mu X + \mu^2\big).</span></p>
+<p><em>Step 2. Take the average of each term.</em> Fixed numbers come out (point 3 below):</p>
+<p><span class="tex d">\text{Var}(X) = E(X^2) - 2\mu E(X) + \mu^2.</span></p>
+<p><em>Step 3. Use <span class="tex">E(X) = \mu</span>.</em> Then <span class="tex">-2\mu^2 + \mu^2 = -\mu^2</span>:</p>
+<p><span class="tex d">\boxed{\text{Var}(X) = E(X^2) - \mu^2}</span></p>
+<ul>
+<li>Check with the die: <span class="tex">E(X^2) = \frac16(1 + 4 + 9 + 16 + 25 + 36) = \frac{91}{6} = 15.17</span>, so <span class="tex">\text{Var}(X) = 15.17 - 3.5^2 = 2.92</span>.</li>
+<li>The same steps with <span class="tex">(X - \mu_X)(Y - \mu_Y)</span> give <span class="tex">\text{Cov}(X, Y) = E(XY) - E(X)E(Y)</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-the-rules-behind-every-standard/p3">
+<p><strong>3. Expectation is always simple.</strong> For any constants <span class="tex">a, b, c</span>, <strong>whether or not <span class="tex">X</span> and <span class="tex">Y</span> are related</strong>:</p>
+<p><span class="tex d">E(aX + bY + c) = aE(X) + bE(Y) + c</span></p>
+<p><strong>Why.</strong> An expectation is a sum of value times probability.</p>
+<ul>
+<li>The constants <span class="tex">a</span> and <span class="tex">b</span> are in every term of their sum, so they come out in front.</li>
+<li>The average of a sum is the sum of the averages, because only the order of adding changes.</li>
+<li><span class="tex">c</span> is multiplied by probabilities that add to 1, so it stays <span class="tex">c</span>.</li>
+<li>Example with two dice: <span class="tex">E(2X + Y + 1) = 2(3.5) + 3.5 + 1 = 11.5</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-the-rules-behind-every-standard/p4">
+<p><strong>4. Variance needs the covariance.</strong></p>
+<p><span class="tex d">\text{Var}(aX + bY) = a^2\,\text{Var}(X) + b^2\,\text{Var}(Y) + 2ab\,\text{Cov}(X, Y)</span></p>
+<ul>
+<li>Constants come out <strong>squared</strong>.</li>
+<li>Adding a constant doesn't change the variance.</li>
+<li>Dropping the covariance term is only allowed when <span class="tex">\text{Cov}(X, Y) = 0</span>.</li>
+</ul>
+<p><strong>Where the rule comes from.</strong> Write <span class="tex">U = X - \mu_X</span> and <span class="tex">V = Y - \mu_Y</span> for the deviations from the means. The mean of <span class="tex">aX + bY</span> is <span class="tex">a\mu_X + b\mu_Y</span>, so its deviation is <span class="tex">aU + bV</span>:</p>
+<p><span class="tex d">\text{Var}(aX + bY) = E\big((aU + bV)^2\big).</span></p>
+<p><em>Step 1. Expand the square.</em></p>
+<p><span class="tex d">(aU + bV)^2 = a^2U^2 + b^2V^2 + 2ab\,UV.</span></p>
+<p><em>Step 2. Take the average of each term.</em></p>
+<p><span class="tex d">\text{Var}(aX + bY) = a^2E(U^2) + b^2E(V^2) + 2ab\,E(UV).</span></p>
+<p><em>Step 3. Recognise the three averages.</em> They are the two variances and the covariance:</p>
+<p><span class="tex d">\boxed{\text{Var}(aX + bY) = a^2\,\text{Var}(X) + b^2\,\text{Var}(Y) + 2ab\,\text{Cov}(X, Y)}</span></p>
+<ul>
+<li>With <span class="tex">b = 0</span> this gives <span class="tex">\text{Var}(aX) = a^2\,\text{Var}(X)</span>.</li>
+<li>A constant <span class="tex">c</span> moves <span class="tex">X</span> and its mean by the same amount. The deviation is unchanged, so the variance is too.</li>
+<li>For more than two variables: add all variances, and add the covariance of every ordered pair. Each unordered pair counts twice, like the 2 above.</li>
+</ul>
+<p><strong>Independent variables have covariance 0.</strong> If <span class="tex">X</span> and <span class="tex">Y</span> are independent, <span class="tex">P(X = x \text{ and } Y = y) = P(X = x)\,P(Y = y)</span>. Then the average of the product splits into two factors:</p>
+<p><span class="tex d">E(XY) = \sum_x\sum_y x\,y\,P(X = x)\,P(Y = y) = \sum_x x\,P(X = x)\ \sum_y y\,P(Y = y) = E(X)\,E(Y).</span></p>
+<p>So <span class="tex">\text{Cov}(X, Y) = E(XY) - E(X)E(Y) = 0</span>.</p>
+<p><img src="figures/variance_rules.png" alt="Three panels. A: a scatter of 600 (X, Y) pairs with positive covariance, correlation 0.5. B: a histogram of X − Y with the correct normal curve of variance 4 + 9 − 2·3 = 7 and a wider dashed curve of variance 13 that ignores the covariance; the simulated variance is 7.03. C: points on the parabola Y = X² for X from −1 to 1, labelled Cov(X, Y) = 0 but Y is completely determined by X" loading="lazy"></p>
+<ul>
+<li>A: <span class="tex">X</span> and <span class="tex">Y</span> move together.</li>
+<li>B: because of that, <span class="tex">X - Y</span> varies <strong>less</strong> than you'd guess by adding the variances (7, not 13).</li>
+<li>C: zero covariance does <strong>not</strong> mean independence. <span class="tex">Y = X^2</span> is fully determined by <span class="tex">X</span>, but the left and right halves cancel, so the covariance is 0.</li>
+</ul>
+<p><strong>Panel C on three points.</strong> Let <span class="tex">X</span> be <span class="tex">-1</span>, <span class="tex">0</span> or <span class="tex">1</span>, each with chance <span class="tex">\frac13</span>, and <span class="tex">Y = X^2</span>. We want</p>
+<p><span class="tex d">\text{Cov}(X, Y) = E(XY) - E(X)E(Y).</span></p>
+<p><em>Step 1. Find the averages.</em></p>
+<p><span class="tex d">E(X) = \frac{-1 + 0 + 1}{3} = 0, \qquad E(XY) = E(X^3) = \frac{-1 + 0 + 1}{3} = 0.</span></p>
+<p><em>Step 2. Put them in.</em></p>
+<p><span class="tex d">\text{Cov}(X, Y) = 0 - 0 \times E(Y) = 0.</span></p>
+<p><em>Step 3. Test independence.</em> <span class="tex">Y = 1</span> whenever <span class="tex">X = 1</span>, but not always:</p>
+<p><span class="tex d">P(Y = 1 \mid X = 1) = 1 \ne P(Y = 1) = \frac23.</span></p>
+<p>So the covariance is 0, and yet the two are not independent.</p>
+</div>
+<div class="pt" data-u="the-big-picture-the-rules-behind-every-standard/p5">
+<p><strong>5. The most important consequence: the standard error of a mean.</strong> For <span class="tex">n</span> <strong>independent</strong> observations, each with variance <span class="tex">\sigma^2</span>:</p>
+<p><span class="tex d">\text{Var}(\bar X) = \text{Var}\!\left(\frac1n\sum X_i\right) = \frac{1}{n^2}\sum \text{Var}(X_i) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}, \qquad \text{SE}(\bar X) = \frac{\sigma}{\sqrt n}</span></p>
+<p>Read the long line from left to right:</p>
+<ul>
+<li>The mean is <span class="tex">\frac1n</span> times the sum. The constant <span class="tex">\frac1n</span> comes out squared.</li>
+<li>The observations are independent, so there are no covariances and the variances add.</li>
+<li>The sum has <span class="tex">n</span> equal terms <span class="tex">\sigma^2</span>. One <span class="tex">n</span> cancels.</li>
+</ul>
+<p>What to remember about it:</p>
+<ul>
+<li>This is the <span class="tex">\sigma/\sqrt n</span> of Lesson 8.5.</li>
+<li>If the observations are <strong>correlated</strong> (repeated measurements of the same unit, clusters), the covariance terms don't vanish, and treating the rows as independent understates the uncertainty.</li>
+<li>That's why paired and clustered designs need their own methods.</li>
+</ul>
+<p><strong>With correlation.</strong> If every pair of observations has correlation <span class="tex">\rho</span>, each of the <span class="tex">n(n - 1)</span> ordered pairs adds a covariance <span class="tex">\rho\sigma^2</span>:</p>
+<p><span class="tex d">\text{Var}(\bar X) = \frac{n\sigma^2 + n(n - 1)\rho\sigma^2}{n^2} = \frac{\sigma^2}{n}\,\big[1 + (n - 1)\rho\big].</span></p>
+<p>With <span class="tex">n = 10</span> and <span class="tex">\rho = 0.5</span> the bracket is 5.5. The variance is 5.5 times as large as <span class="tex">\sigma^2/n</span>. This bracket is the design effect of Lesson 15.3.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Use the rules for expectation and variance of combinations, and derive the standard error of a mean.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Rule</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>linearity of expectation</td><td><span class="tex">E(aX + bY + c) = aE(X) + bE(Y) + c</span></td></tr>
+<tr><td>variance of a combination</td><td><span class="tex">\text{Var}(aX + bY) = a^2\text{Var}X + b^2\text{Var}Y + 2ab\,\text{Cov}(X, Y)</span></td></tr>
+<tr><td>independent ⇒</td><td><span class="tex">\text{Cov}(X, Y) = 0</span> (not the other way round)</td></tr>
+<tr><td>mean of <span class="tex">n</span> independent</td><td><span class="tex">\text{Var}(\bar X) = \sigma^2/n</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<ul>
+<li><span class="tex">\text{Var}(X) = 4</span></li>
+<li><span class="tex">\text{Var}(Y) = 9</span></li>
+<li><span class="tex">\text{Cov}(X, Y) = 3</span></li>
+</ul>
+<p><strong>Step 1: variance of the difference.</strong> <span class="tex">a = 1</span>, <span class="tex">b = -1</span>:
+<span class="tex d">\text{Var}(X - Y) = 4 + 9 + 2(1)(-1)(3) = 13 - 6 = 7</span></p>
+<p><strong>Step 2: what if we wrongly assume independence?</strong> <span class="tex">4 + 9 = 13</span>, which is almost twice too big.</p>
+<p><strong>Step 3: variance of the sum.</strong>
+<span class="tex d">\text{Var}(X + Y) = 4 + 9 + 2(3) = 19</span></p>
+<p><strong>Step 4: scaling.</strong>
+<span class="tex d">\text{Var}(3X) = 9 \times 4 = 36</span></p>
+<p><span class="tex d">\text{Var}(X + 10) = 4</span></p>
+<p><strong>Step 5: correlation.</strong>
+<span class="tex d">r = \frac{\text{Cov}}{\sigma_X\sigma_Y} = \frac{3}{2 \times 3} = 0.5</span></p>
+<p>The SDs are the roots of the variances: <span class="tex">\sigma_X = \sqrt 4 = 2</span> and <span class="tex">\sigma_Y = \sqrt 9 = 3</span>.</p>
+<p><strong>Why this matters for paired data</strong> (Lesson 11.4):</p>
+<ul>
+<li>Before/after measurements on the same unit are positively correlated.</li>
+<li>The variance of the difference is smaller than the sum of the variances.</li>
+<li>That is why a paired test can be much more powerful than an independent-groups test.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>For data columns: <code>=VAR.S(A:A)</code>, <code>=COVARIANCE.S(A:A,B:B)</code>. Check the rule: <code>=VAR.S(C:C)</code> where <code>C = A − B</code> equals <code>VAR.S(A) + VAR.S(B) − 2*COVARIANCE.S(A,B)</code>.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<ul>
+<li>Two variables have variances 4 and 9 and covariance 3.</li>
+<li>Find the variance of their difference.</li>
+<li>What would an independence assumption change?</li>
+</ul>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><span class="tex">4 + 9 - 2(3) = 7</span></li>
+<li>Assuming independence removes the covariance term and gives 13, overstating the variance of the difference.</li>
+<li>Use the actual dependence structure.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Expectation is linear, always: <span class="tex">E(aX + bY) = aE(X) + bE(Y)</span>.</li>
+<li><span class="tex">\text{Var}(aX + bY) = a^2\text{Var}X + b^2\text{Var}Y + 2ab\,\text{Cov}(X, Y)</span>. Constants come out squared.</li>
+<li>Independence ⇒ zero covariance, but zero covariance does not imply independence.</li>
+<li>For <span class="tex">n</span> independent observations, <span class="tex">\text{Var}(\bar X) = \sigma^2/n</span>, so <span class="tex">\text{SE} = \sigma/\sqrt n</span>.</li>
+<li>Correlated observations (pairs, clusters) need the covariance terms.</li>
+</ul>
+</section>
+</template>
+<template data-k="law_of_large_numbers_and_central_limit_theorem">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Appendices A–F (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 18 - Mathematical and Python Prerequisites</p>
+</blockquote>
+<section data-u="the-big-picture-two-different-promises-about-the">
+<h2>The big picture: two different promises about the sample mean</h2>
+<ul>
+<li>Lessons 8.3 and 8.4 introduced these two theorems.</li>
+<li>This lesson puts them side by side, because they are often mixed up.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-two-different-promises-about-the/p1">
+<p><strong>1. Law of large numbers (LLN): where the mean goes.</strong></p>
+<ul>
+<li>For independent observations from the same distribution with mean <span class="tex">\mu</span>, the sample mean <span class="tex">\bar x_n</span> gets closer and closer to <span class="tex">\mu</span> as <span class="tex">n</span> grows.</li>
+<li>It is the reason a long-run average, a simulation estimate (Lesson 15.5) or a casino's profit is predictable.</li>
+</ul>
+<p><strong>Why it is true.</strong> The variance of the mean goes to 0. Chebyshev's theorem (Lesson 9.6) turns this into a chance. It says that at most <span class="tex">1/k^2</span> of any distribution lies <span class="tex">k</span> or more SDs away from its mean:</p>
+<p><span class="tex d">P(\lvert \bar x_n - \mu\rvert \ge k \times \text{SD}) \le \frac{1}{k^2}.</span></p>
+<p><em>Step 1. Put in the SD of the mean.</em> It is <span class="tex">\sigma/\sqrt n</span> (Lesson 18.3). Call the distance <span class="tex">c</span>:</p>
+<p><span class="tex d">c = k\,\frac{\sigma}{\sqrt n} \quad\Rightarrow\quad k = \frac{c\sqrt n}{\sigma}.</span></p>
+<p><em>Step 2. Put this <span class="tex">k</span> into the limit.</em></p>
+<p><span class="tex d">\boxed{P(\lvert \bar x_n - \mu\rvert \ge c) \le \frac{\sigma^2}{n\,c^2}}</span></p>
+<ul>
+<li>The right side goes to 0 as <span class="tex">n</span> grows, however small <span class="tex">c</span> is. That is the law of large numbers.</li>
+<li>With <span class="tex">\sigma = 2</span>, <span class="tex">c = 0.2</span> and <span class="tex">n = 1000</span>, the limit is <span class="tex">4/(1000 \times 0.04) = 0.10</span>. With <span class="tex">n = 10{,}000</span> it is 0.01. The real chances are much smaller, because Chebyshev is a very careful limit.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-two-different-promises-about-the/p2">
+<p><strong>2. Central limit theorem (CLT): the shape of the error.</strong> For independent observations with mean <span class="tex">\mu</span> and a finite, non-zero SD <span class="tex">\sigma</span>:</p>
+<p><span class="tex d">\frac{\bar X - \mu}{\sigma/\sqrt n} \;\approx\; N(0, 1) \quad \text{for large } n</span></p>
+<ul>
+<li>The <strong>distribution of the sample mean</strong> becomes approximately normal, centred at <span class="tex">\mu</span>, with standard deviation <span class="tex">\sigma/\sqrt n</span> (Lesson 18.3).</li>
+<li>This is what justifies z- and t-based intervals and tests for means even when the raw data aren't normal.</li>
+</ul>
+<p><strong>Why a bell shape?</strong> The full proof is beyond this course, but dice show the idea. There are more ways to get a middle total than an extreme one:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">Dice</th><th>Extreme total</th><th>Middle total</th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td>1: 1 way of 6</td><td>3: 1 way of 6</td></tr>
+<tr><td class="right">2</td><td>2: 1 way of 36</td><td>7: 6 ways of 36</td></tr>
+<tr><td class="right">3</td><td>3: 1 way of 216</td><td>10: 27 ways of 216</td></tr>
+</tbody></table></div>
+<p>For an extreme total, every die must be extreme. For a middle total, high and low values cancel, and that can happen in many ways. One die is flat, two dice give a triangle, and three already look like a bell. The same cancelling happens with any distribution that has a finite SD.</p>
+<p><img src="figures/lln_and_clt.png" alt="Four panels for exponential waiting times with mean 2. LLN: three running means that wander at first and then settle on the dashed line at 2. CLT n = 1: a histogram that is strongly right-skewed. CLT n = 5: the histogram of means is less skewed, with a normal curve of SD 0.89 overlaid. CLT n = 30: the histogram of means is close to the normal curve with SD 0.37" loading="lazy"></p>
+<ul>
+<li>Left: three running means start far apart and settle on 2 (the LLN).</li>
+<li>Right three panels: averaging 1, 5 and 30 skewed waiting times.</li>
+<li>The distribution of the <strong>mean</strong> narrows like <span class="tex">2/\sqrt n</span> and looks more normal as <span class="tex">n</span> grows (the CLT).</li>
+</ul>
+<p><strong>How fast the lopsided shape disappears.</strong> Skewness measures how lopsided a distribution is. It is the average cubed deviation, in units of the SD:</p>
+<p><span class="tex d">\text{skew}(X) = \frac{E\big((X - \mu)^3\big)}{\sigma^3}.</span></p>
+<p><em>Step 1. Add <span class="tex">n</span> independent values.</em> For independent values the average cubed deviations add, just like variances. The sum has <span class="tex">n</span> times the top, and its SD is <span class="tex">\sqrt n\,\sigma</span>:</p>
+<p><span class="tex d">\text{skew}(\text{sum}) = \frac{n\,E\big((X - \mu)^3\big)}{(\sqrt n\,\sigma)^3}.</span></p>
+<p><em>Step 2. Simplify.</em> <span class="tex">(\sqrt n)^3 = n\sqrt n</span>, so one <span class="tex">n</span> cancels:</p>
+<p><span class="tex d">\boxed{\text{skew}(\text{sum}) = \frac{\text{skew}(X)}{\sqrt n}}</span></p>
+<p>Dividing the sum by <span class="tex">n</span> to get the mean changes the units, not the shape, so the mean has the same skewness. The exponential distribution has skewness 2 (a known value we take without proof), which gives <span class="tex">2/\sqrt n</span>. A normal curve has skewness 0, and that is where it goes.</p>
+</div>
+<div class="pt" data-u="the-big-picture-two-different-promises-about-the/p3">
+<p><strong>3. What the theorems do NOT say.</strong></p>
+<ul>
+<li>They say nothing about the <strong>raw data</strong> becoming normal. Individual waiting times stay skewed forever.</li>
+<li>There is <strong>no magic <span class="tex">n = 30</span></strong>. How large <span class="tex">n</span> must be depends on how skewed or heavy-tailed the data are. Mild skew may need 10, extreme skew or outliers may need hundreds.</li>
+<li>They need <strong>independence</strong> (or limited dependence). Clustered or time-series data need more care.</li>
+<li>The simulation in the figure uses the <strong>known</strong> <span class="tex">\sigma = 2</span>. Replacing <span class="tex">\sigma</span> with the sample SD <span class="tex">s</span> is what leads to the t distribution (Lesson 9.3).</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>State the LLN and the CLT, tell them apart, and compute the SD of a sample mean.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\bar X_n \to \mu \quad \text{(LLN)}, \qquad \bar X \approx N\!\left(\mu,\ \frac{\sigma}{\sqrt n}\right) \quad \text{(CLT, large } n)</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<ul>
+<li>Waiting times follow an exponential distribution with mean <span class="tex">\mu = 2</span> minutes and SD <span class="tex">\sigma = 2</span> minutes.</li>
+<li>The distribution is strongly right-skewed (skewness 2).</li>
+</ul>
+<p><strong>Step 1: the SD of the mean for several <span class="tex">n</span>.</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">n</span></th><th class="right">SD of <span class="tex">\bar x</span> = <span class="tex">2/\sqrt n</span></th><th class="right">Skewness of <span class="tex">\bar x</span> = <span class="tex">2/\sqrt n</span></th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">2.00</td><td class="right">2.00 (very skewed)</td></tr>
+<tr><td class="right">5</td><td class="right">0.89</td><td class="right">0.89</td></tr>
+<tr><td class="right">30</td><td class="right">0.37</td><td class="right">0.37 (mild)</td></tr>
+<tr><td class="right">100</td><td class="right">0.20</td><td class="right">0.20</td></tr>
+</tbody></table></div>
+<p>(For exponential data the skewness of the mean also shrinks like <span class="tex">2/\sqrt n</span>.)</p>
+<p><strong>Step 2: a probability using the CLT.</strong> For <span class="tex">n = 30</span>, what is <span class="tex">P(\bar x &gt; 2.5)</span>?
+<span class="tex d">z = \frac{2.5 - 2}{0.365} = 1.37</span></p>
+<p><span class="tex d">P(Z &gt; 1.37) = 0.085</span></p>
+<p>The 0.365 is the SD of the mean, <span class="tex">2/\sqrt{30} = 2/5.477</span>. The z-table gives 0.915 to the left of 1.37, and <span class="tex">1 - 0.915 = 0.085</span>.</p>
+<ul>
+<li>So about 8.5% of samples of 30 waiting times would average more than 2.5 minutes.</li>
+<li>Because a little skew remains at <span class="tex">n = 30</span>, the exact value is slightly different (about 0.09).</li>
+<li>That's the "approximately" in the CLT.</li>
+</ul>
+<p><strong>Step 3: the LLN in action.</strong></p>
+<ul>
+<li>Each running mean in the left panel wanders a lot for the first 10–20 observations.</li>
+<li>It then stays within a few tenths of 2 after about 1,000.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=2/SQRT(30)</code> → 0.365. <code>=1-NORM.DIST(2.5, 2, 2/SQRT(30), TRUE)</code> → 0.085. To see the CLT, fill 30 columns with <code>=-2*LN(RAND())</code> (exponential, mean 2), average each row, and make a histogram of the averages.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<ul>
+<li>For the same waiting times, what is the SD of the mean of <span class="tex">n = 100</span> observations?</li>
+<li>Roughly what range covers the middle 95% of such means?</li>
+</ul>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><span class="tex">2/\sqrt{100} = 0.2</span></li>
+<li>By the CLT, about 95% of means fall within <span class="tex">2 \pm 1.96(0.2)</span>, i.e. between <strong>1.61 and 2.39</strong> minutes.</li>
+</ul>
+<p>The 1.96 is the z-value with 95% of the normal curve between <span class="tex">-1.96</span> and <span class="tex">+1.96</span> (Lesson 9.2). <span class="tex">1.96 \times 0.2 = 0.392</span>, so the ends are <span class="tex">2 - 0.392 = 1.608</span> and <span class="tex">2 + 0.392 = 2.392</span>.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>LLN: the sample mean settles at <span class="tex">\mu</span> as <span class="tex">n</span> grows.</li>
+<li>CLT: the sample mean's distribution is approximately normal with SD <span class="tex">\sigma/\sqrt n</span>.</li>
+<li>Neither makes the raw data normal, and there is no universal "<span class="tex">n = 30</span>" rule.</li>
+<li>Both need independent observations. Skewed or heavy-tailed data need larger <span class="tex">n</span>.</li>
+<li>Replacing the unknown <span class="tex">\sigma</span> with <span class="tex">s</span> leads to the t distribution.</li>
+</ul>
+</section>
+</template>
+<template data-k="derivatives_and_the_chain_rule">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Appendices A–F (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 18 - Mathematical and Python Prerequisites</p>
+</blockquote>
+<section data-u="the-big-picture-finding-the-bottom-of-a-curve">
+<h2>The big picture: finding the bottom of a curve</h2>
+<ul>
+<li>Least squares (Lesson 13.1) says "choose the line with the <strong>smallest</strong> sum of squared errors".</li>
+<li>To find that minimum exactly, we need derivatives.</li>
+<li>Lesson 8.2 already used calculus for areas under curves.</li>
+<li>Here we use it for slopes.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-finding-the-bottom-of-a-curve/p1">
+<p><strong>1. A derivative is a slope at a point.</strong></p>
+<p><span class="tex d">f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}</span></p>
+<p>It is the slope of the <strong>tangent line</strong>, the straight line that just touches the curve at <span class="tex">x</span>.</p>
+<ul>
+<li>Negative means the curve is going down;</li>
+<li>positive means going up;</li>
+<li>0 means flat.</li>
+</ul>
+<p><strong>The slope of x squared, from the definition.</strong> Read the fraction as "rise divided by run": the curve rises by <span class="tex">f(x + h) - f(x)</span> while <span class="tex">x</span> moves by <span class="tex">h</span>. "<span class="tex">\lim h \to 0</span>" means: make the step smaller and smaller. For <span class="tex">f(x) = x^2</span>:</p>
+<p><span class="tex d">f'(x) = \lim_{h \to 0} \frac{(x + h)^2 - x^2}{h}.</span></p>
+<p><em>Step 1. Expand the square.</em></p>
+<p><span class="tex d">\frac{x^2 + 2xh + h^2 - x^2}{h} = \frac{2xh + h^2}{h}.</span></p>
+<p><em>Step 2. Divide by <span class="tex">h</span>.</em></p>
+<p><span class="tex d">2x + h.</span></p>
+<p><em>Step 3. Let <span class="tex">h</span> go to 0.</em></p>
+<p><span class="tex d">\boxed{f'(x) = 2x}</span></p>
+<p>At <span class="tex">x = 3</span> the slope is 6: near 3, the square grows 6 times as fast as <span class="tex">x</span>. Check: <span class="tex">3.01^2 = 9.0601</span>, so a step of 0.01 gives a rise of 0.0601, about <span class="tex">6 \times 0.01</span>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-finding-the-bottom-of-a-curve/p2">
+<p><strong>2. The rules you need.</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Function</th><th>Derivative</th></tr></thead>
+<tbody>
+<tr><td>constant <span class="tex">c</span></td><td><span class="tex">0</span></td></tr>
+<tr><td><span class="tex">x^r</span></td><td><span class="tex">r\,x^{r - 1}</span> (power rule)</td></tr>
+<tr><td><span class="tex">c\,f(x)</span></td><td><span class="tex">c\,f'(x)</span></td></tr>
+<tr><td><span class="tex">f(x) + g(x)</span></td><td><span class="tex">f'(x) + g'(x)</span></td></tr>
+<tr><td><span class="tex">f(g(x))</span></td><td><span class="tex">f'(g(x))\cdot g'(x)</span> (<strong>chain rule</strong>)</td></tr>
+</tbody></table></div>
+<p><strong>One example for each rule.</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Rule</th><th>Example</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>constant</td><td><span class="tex">7 \to 0</span></td><td>a flat line has no slope</td></tr>
+<tr><td>power</td><td><span class="tex">x^3 \to 3x^2</span>, <span class="tex">\ x \to 1</span></td><td>the power comes down in front, and then goes down by 1</td></tr>
+<tr><td>constant factor</td><td><span class="tex">4x^2 \to 4 \times 2x = 8x</span></td><td>a curve 4 times as high is 4 times as steep</td></tr>
+<tr><td>sum</td><td><span class="tex">x^2 + 3x \to 2x + 3</span></td><td>the rises add</td></tr>
+<tr><td>chain</td><td><span class="tex">(5 - 2m)^2 \to 2(5 - 2m)(-2)</span></td><td>see point 3</td></tr>
+</tbody></table></div>
+<p>The power rule for <span class="tex">x^3</span> works like the one for <span class="tex">x^2</span>: <span class="tex">(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3</span>. Subtract <span class="tex">x^3</span>, divide by <span class="tex">h</span>, and let <span class="tex">h</span> go to 0. Only <span class="tex">3x^2</span> is left.</p>
+</div>
+<div class="pt" data-u="the-big-picture-finding-the-bottom-of-a-curve/p3">
+<p><strong>3. The chain rule: outside times inside.</strong> For something like <span class="tex">(5 - 2m)^2</span>:</p>
+<ul>
+<li>differentiate the <strong>outside</strong> (the square: <span class="tex">2 \times</span> whatever is inside);</li>
+<li>then multiply by the derivative of the <strong>inside</strong> (<span class="tex">5 - 2m</span> gives <span class="tex">-2</span>).</li>
+</ul>
+<p><strong>Why multiply?</strong> Let <span class="tex">u = 5 - 2m</span> be the inside. If <span class="tex">m</span> grows by 1, <span class="tex">u</span> changes by <span class="tex">-2</span>. If <span class="tex">u</span> grows by a little, <span class="tex">u^2</span> changes <span class="tex">2u</span> times as much. So a small step in <span class="tex">m</span> is first multiplied by <span class="tex">-2</span> and then by <span class="tex">2u</span>.</p>
+<p><strong>Check without the chain rule.</strong> Expand first: <span class="tex">(5 - 2m)^2 = 25 - 20m + 4m^2</span>. The power rule gives <span class="tex">-20 + 8m</span>. The chain rule gives <span class="tex">2(5 - 2m)(-2) = -20 + 8m</span>, the same.</p>
+</div>
+<div class="pt" data-u="the-big-picture-finding-the-bottom-of-a-curve/p4">
+<p><strong>4. At a minimum, the derivative is 0.</strong></p>
+<ul>
+<li>At the bottom of a smooth valley the tangent is flat.</li>
+<li>So: set <span class="tex">f'(x) = 0</span> and solve.</li>
+<li>Then check that it really is a <strong>minimum</strong>: the <strong>second derivative</strong> <span class="tex">f''(x) &gt; 0</span> means the curve bends upward (a valley, not a hill).</li>
+</ul>
+<p><strong>Three curves with slope 0 at <span class="tex">x = 0</span>.</strong> The condition <span class="tex">f'(x) = 0</span> alone is not enough:</p>
+<div class="wide"><table>
+<thead><tr><th>Curve</th><th><span class="tex">f'(x)</span></th><th><span class="tex">f''(x)</span></th><th>At <span class="tex">x = 0</span></th></tr></thead>
+<tbody>
+<tr><td><span class="tex">x^2</span></td><td><span class="tex">2x</span></td><td><span class="tex">2 &gt; 0</span></td><td>a valley: minimum</td></tr>
+<tr><td><span class="tex">-x^2</span></td><td><span class="tex">-2x</span></td><td><span class="tex">-2 &lt; 0</span></td><td>a hill: maximum</td></tr>
+<tr><td><span class="tex">x^3</span></td><td><span class="tex">3x^2</span></td><td><span class="tex">6x</span>, so 0 at <span class="tex">x = 0</span></td><td>neither: flat for a moment, then up again</td></tr>
+</tbody></table></div>
+<p><span class="tex">f''</span> is the derivative of the derivative. <span class="tex">f'' &gt; 0</span> means the slope is growing: from negative (down) through 0 to positive (up). That is a valley.</p>
+<p><img src="figures/derivative_and_minimum.png" alt="Left: the U-shaped loss L(m) = (5 − 2m)² with three tangent lines: slope −12 at m = 1 (red, downhill), slope 0 at m = 2.5 (green, flat at the bottom), slope +12 at m = 4 (orange, uphill). Right: the derivative L′(m) = 8m − 20, a straight line crossing zero at m = 2.5, marked as the minimum; a note says L″(m) = 8 &gt; 0 so the curve bends upward" loading="lazy"></p>
+<ul>
+<li>Left: the tangent slopes are −12, 0 and +12.</li>
+<li>Right: the derivative is negative to the left of 2.5 and positive to the right. It crosses 0 exactly at the bottom of the curve.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-finding-the-bottom-of-a-curve/p5">
+<p><strong>5. A numerical check.</strong> You can check a derivative with a small step <span class="tex">h</span>:</p>
+<p><span class="tex d">f'(x) \approx \frac{f(x + h) - f(x - h)}{2h}</span></p>
+<p>It takes one step to the right and one to the left, so the run is <span class="tex">2h</span>. For <span class="tex">x^2</span> it is even exact: <span class="tex">(x + h)^2 - (x - h)^2 = 4xh</span>, and <span class="tex">4xh/2h = 2x</span>.</p>
+<ul>
+<li>Too large an <span class="tex">h</span> is inaccurate, and too tiny an <span class="tex">h</span> loses precision in the computer.</li>
+<li>Something like <span class="tex">h = 10^{-5}</span> is usually fine.</li>
+<li>It is a check, not a replacement for the exact derivative.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Differentiate simple functions with the power and chain rules, and use <span class="tex">f'(x) = 0</span> and <span class="tex">f''(x) &gt; 0</span> to find a minimum.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\frac{d}{dx}x^r = r\,x^{r - 1}, \qquad \frac{d}{dx}f(g(x)) = f'(g(x))\,g'(x)</span></p>
+<p>At a minimum: <span class="tex">f'(x) = 0</span> and <span class="tex">f''(x) &gt; 0</span>.</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Minimise <span class="tex">L(m) = (5 - 2m)^2</span>.</p>
+<p><strong>Step 1: derivative by the chain rule.</strong></p>
+<ul>
+<li>Outside: <span class="tex">u^2 \to 2u</span></li>
+<li>Inside: <span class="tex">u = 5 - 2m \to -2</span></li>
+</ul>
+<p><span class="tex d">L'(m) = 2(5 - 2m)(-2) = -4(5 - 2m) = 8m - 20</span></p>
+<p>The last step multiplies out the bracket: <span class="tex">-4 \times 5 = -20</span> and <span class="tex">-4 \times (-2m) = +8m</span>.</p>
+<p><strong>Step 2: set it to 0.</strong>
+<span class="tex d">8m - 20 = 0 \quad\Rightarrow\quad m = 2.5</span></p>
+<p><strong>Step 3: second derivative.</strong>
+<span class="tex d">L''(m) = 8 &gt; 0 \quad \Rightarrow \text{ a minimum}</span></p>
+<p><strong>Step 4: check.</strong></p>
+<ul>
+<li><span class="tex">L(2.5) = (5 - 5)^2 = 0</span>, the smallest possible value of a square.</li>
+<li>Tangent slopes at other points: <span class="tex">L'(1) = -12</span> and <span class="tex">L'(4) = +12</span>, as in the figure.</li>
+</ul>
+<p><strong>Step 5: numerical check at <span class="tex">m = 1</span>.</strong> With <span class="tex">h = 0.001</span>:
+<span class="tex d">\frac{L(1.001) - L(0.999)}{0.002} = \frac{(2.998)^2 - (3.002)^2}{0.002} = \frac{8.988 - 9.012}{0.002} = -12 \checkmark</span></p>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>Put <span class="tex">m</span> in A2 and <code>=(5-2*A2)^2</code> in B2. A numerical slope: <code>=((5-2*(A2+0.001))^2-(5-2*(A2-0.001))^2)/0.002</code>. <em>Solver</em> can minimise B2 by changing A2. It finds 2.5.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>Differentiate <span class="tex">(7 - 3m)^2</span> and find its minimum.</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><span class="tex">\dfrac{d}{dm}(7 - 3m)^2 = 2(7 - 3m)(-3) = 18m - 42</span></li>
+<li>Setting it to 0 gives <span class="tex">m = 7/3 \approx 2.333</span>.</li>
+<li>The second derivative is <span class="tex">18 &gt; 0</span>, so this is the unique minimum.</li>
+</ul>
+<p><strong>The same in single steps.</strong> We minimise</p>
+<p><span class="tex d">f(m) = (7 - 3m)^2.</span></p>
+<p><em>Step 1. Take the derivative with the chain rule.</em> The outside gives <span class="tex">2(7 - 3m)</span> and the inside gives <span class="tex">-3</span>:</p>
+<p><span class="tex d">f'(m) = 2(7 - 3m)(-3) = -6(7 - 3m) = 18m - 42.</span></p>
+<p><em>Step 2. Set it to 0 and solve.</em></p>
+<p><span class="tex d">18m - 42 = 0 \quad\Rightarrow\quad m = \frac{42}{18} = \frac73.</span></p>
+<p><em>Step 3. Check the bend.</em></p>
+<p><span class="tex d">f''(m) = 18 &gt; 0 \quad\Rightarrow\quad \boxed{\text{minimum at } m = \tfrac73}</span></p>
+<p><em>Step 4. Check the value.</em> A square cannot be below 0, and here it is exactly 0:</p>
+<p><span class="tex d">f\!\left(\tfrac73\right) = (7 - 7)^2 = 0.</span></p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>A derivative is the slope of the tangent: negative going down, positive going up, 0 when flat.</li>
+<li>Power rule: <span class="tex">x^r \to r x^{r - 1}</span>. Chain rule: outside derivative × inside derivative.</li>
+<li>To minimise a smooth function: set the derivative to 0, solve, and check that the second derivative is positive.</li>
+<li>A finite-difference slope is a useful check of a hand-derived derivative.</li>
+</ul>
+</section>
+</template>
+<template data-k="deriving_the_least_squares_line">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Appendices A–F (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 18 - Mathematical and Python Prerequisites</p>
+</blockquote>
+<section data-u="the-big-picture-where-lesson-13-1-s-formulas-com">
+<h2>The big picture: where Lesson 13.1's formulas come from</h2>
+<ul>
+<li>Lesson 13.1 gave formulas for the slope and intercept of the best line.</li>
+<li>This lesson <strong>derives</strong> them with the tools of Lesson 18.5.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-where-lesson-13-1-s-formulas-com/p1">
+<p><strong>1. The quantity to minimise.</strong> For a line <span class="tex">\hat y = mx + b</span>,</p>
+<p><span class="tex d">\text{SSE}(m, b) = \sum_{i=1}^n (y_i - mx_i - b)^2</span></p>
+<ul>
+<li>SSE depends on <strong>two</strong> numbers, <span class="tex">m</span> and <span class="tex">b</span>.</li>
+<li>Picture it as a bowl over the <span class="tex">(m, b)</span> plane.</li>
+<li>We want the bottom of the bowl.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-where-lesson-13-1-s-formulas-com/p2">
+<p><strong>2. Partial derivatives.</strong></p>
+<ul>
+<li>With two unknowns, differentiate with respect to one while holding the other fixed.</li>
+<li>That's a <strong>partial derivative</strong>, written <span class="tex">\partial</span>.</li>
+</ul>
+<p>Using the chain rule on each squared term:</p>
+<p><span class="tex d">\frac{\partial\,\text{SSE}}{\partial b} = -2\sum (y_i - mx_i - b), \qquad \frac{\partial\,\text{SSE}}{\partial m} = -2\sum x_i(y_i - mx_i - b)</span></p>
+<p><strong>One term in detail.</strong> The derivative of a sum is the sum of the derivatives, so look at one term, <span class="tex">(y_i - mx_i - b)^2</span>. Here <span class="tex">x_i</span> and <span class="tex">y_i</span> are fixed data. Only <span class="tex">m</span> and <span class="tex">b</span> can change.</p>
+<div class="wide"><table>
+<thead><tr><th>Derivative with respect to</th><th>Outside</th><th>Inside <span class="tex">y_i - mx_i - b</span> gives</th><th>Together</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">b</span> (<span class="tex">m</span> fixed)</td><td><span class="tex">2(y_i - mx_i - b)</span></td><td><span class="tex">-1</span></td><td><span class="tex">-2(y_i - mx_i - b)</span></td></tr>
+<tr><td><span class="tex">m</span> (<span class="tex">b</span> fixed)</td><td><span class="tex">2(y_i - mx_i - b)</span></td><td><span class="tex">-x_i</span></td><td><span class="tex">-2x_i(y_i - mx_i - b)</span></td></tr>
+</tbody></table></div>
+<p>Add over all points and take the <span class="tex">-2</span> out of the sum.</p>
+</div>
+<div class="pt" data-u="the-big-picture-where-lesson-13-1-s-formulas-com/p3">
+<p><strong>3. Set both to 0</strong> (the bottom of the bowl is flat in every direction).</p>
+<p>These are the <strong>normal equations</strong>:</p>
+<p><span class="tex d">\sum (y_i - mx_i - b) = 0, \qquad \sum x_i(y_i - mx_i - b) = 0</span></p>
+<p>The factor <span class="tex">-2</span> is gone, because <span class="tex">-2</span> times something is 0 only if the something is 0.</p>
+</div>
+<div class="pt" data-u="the-big-picture-where-lesson-13-1-s-formulas-com/p4">
+<p><strong>4. Solve.</strong> The first equation gives <span class="tex">\sum y_i = m\sum x_i + nb</span>, so</p>
+<p><span class="tex d">\hat b = \bar y - \hat m\,\bar x</span></p>
+<p>(the line passes through <span class="tex">(\bar x, \bar y)</span>).</p>
+<p>Substitute this into the second equation and rearrange using deviations from the means:</p>
+<p><span class="tex d">\hat m = \frac{S_{xy}}{S_{xx}} = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2}</span></p>
+<ul>
+<li>This is the same as Lesson 13.1's <span class="tex">m = \dfrac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}</span>.</li>
+<li>Multiply the top and bottom of <span class="tex">S_{xy}/S_{xx}</span> by <span class="tex">n</span> and you get exactly that.</li>
+</ul>
+<p><strong>The slope and intercept, step by step.</strong> We start from the two normal equations:</p>
+<p><span class="tex d">\sum (y_i - mx_i - b) = 0, \qquad \sum x_i(y_i - mx_i - b) = 0.</span></p>
+<p><em>Step 1. Split the first sum.</em> <span class="tex">b</span> is the same number <span class="tex">n</span> times:</p>
+<p><span class="tex d">\sum y_i - m\sum x_i - nb = 0.</span></p>
+<p><em>Step 2. Divide by <span class="tex">n</span> and solve for <span class="tex">b</span>.</em> The sums divided by <span class="tex">n</span> are the means:</p>
+<p><span class="tex d">\boxed{b = \bar y - m\bar x}</span></p>
+<p><em>Step 3. Put this <span class="tex">b</span> into the second equation.</em> Sort the terms with <span class="tex">y</span> and the terms with <span class="tex">x</span>:</p>
+<p><span class="tex d">\sum x_i\big[(y_i - \bar y) - m(x_i - \bar x)\big] = 0.</span></p>
+<p><em>Step 4. Split and solve for <span class="tex">m</span>.</em></p>
+<p><span class="tex d">m = \frac{\sum x_i(y_i - \bar y)}{\sum x_i(x_i - \bar x)}.</span></p>
+<p><em>Step 5. Replace <span class="tex">x_i</span> by <span class="tex">x_i - \bar x</span>.</em> This changes nothing, because deviations add to 0 (Lesson 18.1), so <span class="tex">\bar x\sum (y_i - \bar y) = 0</span> and <span class="tex">\bar x\sum (x_i - \bar x) = 0</span>:</p>
+<p><span class="tex d">\boxed{m = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2} = \frac{S_{xy}}{S_{xx}}}</span></p>
+<p><strong>The form with plain sums.</strong> Multiply out <span class="tex">S_{xy} = \sum (x_i - \bar x)(y_i - \bar y)</span>. By step 5 it equals <span class="tex">\sum x_i(y_i - \bar y)</span>, so</p>
+<p><span class="tex d">S_{xy} = \sum x_iy_i - \bar y\sum x_i = \sum x_iy_i - \frac{\sum x_i\sum y_i}{n}.</span></p>
+<p>In the same way <span class="tex">S_{xx} = \sum x_i^2 - \frac{(\sum x_i)^2}{n}</span>. Times <span class="tex">n</span>, these are the top and the bottom of Lesson 13.1's formula. Check with the example below: <span class="tex">S_{xy} = 18 - \frac{6 \times 9}{4} = 4.5</span> and <span class="tex">S_{xx} = 14 - \frac{36}{4} = 5</span>.</p>
+<p><img src="figures/least_squares_derivation.png" alt="Left: four points (0, 1), (1, 2), (2, 2), (3, 4) with the line ŷ = 0.9 + 0.9x, residuals +0.1, +0.2, −0.7, +0.4, and the point of means (1.5, 2.25) on the line. Right: contour lines of SSE over slope m and intercept b, forming nested ellipses around a star at m = 0.9, b = 0.9 where the minimum SSE is 0.7" loading="lazy"></p>
+<ul>
+<li>Left: the fitted line and its residuals. They add to 0, and their squares add to 0.7.</li>
+<li>Right: SSE as a contour map over all possible <span class="tex">(b, m)</span>. It is a bowl with a single lowest point at <span class="tex">b = 0.9</span>, <span class="tex">m = 0.9</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-where-lesson-13-1-s-formulas-com/p5">
+<p><strong>5. What the normal equations also tell us.</strong> With an intercept in the model, the residuals <span class="tex">e_i = y_i - \hat y_i</span> satisfy</p>
+<p><span class="tex d">\sum e_i = 0 \quad \text{and} \quad \sum x_i e_i = 0</span></p>
+<ul>
+<li>The residuals add to 0, and they are unrelated to <span class="tex">x</span> in the training data.</li>
+<li>These are <strong>algebraic facts</strong> of least squares, not evidence that the model's assumptions are right.</li>
+</ul>
+<p><strong>Where they come from.</strong> They are the two normal equations, with <span class="tex">e_i</span> written for <span class="tex">y_i - \hat mx_i - \hat b</span>.</p>
+<p><strong>Why this point is really the lowest.</strong> A zero slope could also be a hill. So compare the fitted line with any other line. Let the other line have slope <span class="tex">\hat m + p</span> and intercept <span class="tex">\hat b + q</span>. Its misses are</p>
+<p><span class="tex d">y_i - (\hat m + p)x_i - (\hat b + q) = e_i - (px_i + q).</span></p>
+<p><em>Step 1. Square and add.</em></p>
+<p><span class="tex d">\text{SSE}_\text{other} = \sum e_i^2 - 2\sum e_i(px_i + q) + \sum (px_i + q)^2.</span></p>
+<p><em>Step 2. Look at the middle sum.</em> Both parts are 0 by the two facts above:</p>
+<p><span class="tex d">\sum e_i(px_i + q) = p\sum x_ie_i + q\sum e_i = 0.</span></p>
+<p><em>Step 3. See what is left.</em> The last sum is made of squares, so it cannot be negative:</p>
+<p><span class="tex d">\boxed{\text{SSE}_\text{other} = \text{SSE}_\text{min} + \sum (px_i + q)^2 \ge \text{SSE}_\text{min}}</span></p>
+<p>It is equal only if <span class="tex">px_i + q = 0</span> for every point. If the <span class="tex">x_i</span> are not all the same, that needs <span class="tex">p = q = 0</span>. So there is exactly one best line.</p>
+</div>
+<div class="pt" data-u="the-big-picture-where-lesson-13-1-s-formulas-com/p6">
+<p><strong>6. When it fails.</strong> If every <span class="tex">x_i</span> is the same, <span class="tex">S_{xx} = 0</span> and the slope can't be estimated, because you can't learn how <span class="tex">y</span> changes with <span class="tex">x</span> if <span class="tex">x</span> never changes.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Derive the least squares slope and intercept, and use the deviation formulas to fit a line by hand.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\hat m = \frac{S_{xy}}{S_{xx}}, \qquad \hat b = \bar y - \hat m\,\bar x, \qquad S_{xy} = \sum(x - \bar x)(y - \bar y), \quad S_{xx} = \sum (x - \bar x)^2</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p><span class="tex">x = (0, 1, 2, 3)</span>, <span class="tex">y = (1, 2, 2, 4)</span>.</p>
+<p><strong>Step 1: means.</strong></p>
+<ul>
+<li><span class="tex">\bar x = 6/4 = 1.5</span></li>
+<li><span class="tex">\bar y = 9/4 = 2.25</span></li>
+</ul>
+<p><strong>Step 2: deviations.</strong></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">y</span></th><th class="right"><span class="tex">x - \bar x</span></th><th class="right"><span class="tex">y - \bar y</span></th><th class="right"><span class="tex">(x - \bar x)(y - \bar y)</span></th><th class="right"><span class="tex">(x - \bar x)^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">0</td><td class="right">1</td><td class="right">−1.5</td><td class="right">−1.25</td><td class="right">1.875</td><td class="right">2.25</td></tr>
+<tr><td class="right">1</td><td class="right">2</td><td class="right">−0.5</td><td class="right">−0.25</td><td class="right">0.125</td><td class="right">0.25</td></tr>
+<tr><td class="right">2</td><td class="right">2</td><td class="right">0.5</td><td class="right">−0.25</td><td class="right">−0.125</td><td class="right">0.25</td></tr>
+<tr><td class="right">3</td><td class="right">4</td><td class="right">1.5</td><td class="right">1.75</td><td class="right">2.625</td><td class="right">2.25</td></tr>
+<tr><td class="right"></td><td class="right"></td><td class="right"></td><td class="right"><strong>Sum</strong></td><td class="right"><strong>4.5</strong></td><td class="right"><strong>5</strong></td></tr>
+</tbody></table></div>
+<p><strong>Step 3: slope and intercept.</strong>
+<span class="tex d">\hat m = \frac{4.5}{5} = 0.9</span></p>
+<p><span class="tex d">\hat b = 2.25 - 0.9(1.5) = 0.9</span></p>
+<p><span class="tex d">\boxed{\hat y = 0.9 + 0.9x}</span></p>
+<p><strong>Step 4: residuals and SSE.</strong></p>
+<ul>
+<li>Fitted values: 0.9, 1.8, 2.7, 3.6.</li>
+<li>Residuals: 0.1, 0.2, −0.7, 0.4.</li>
+</ul>
+<p><span class="tex d">\text{SSE} = 0.01 + 0.04 + 0.49 + 0.16 = 0.7</span></p>
+<p><strong>Step 5: check the normal equations.</strong></p>
+<ul>
+<li><span class="tex">\sum e = 0.1 + 0.2 - 0.7 + 0.4 = 0</span> ✓</li>
+<li><span class="tex">\sum xe = 0 + 0.2 - 1.4 + 1.2 = 0</span> ✓</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=SLOPE(B2:B5, A2:A5)</code> → 0.9, <code>=INTERCEPT(B2:B5, A2:A5)</code> → 0.9, and <code>=DEVSQ(A2:A5)</code> gives <span class="tex">S_{xx}</span> = 5.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>For <span class="tex">x = (0, 1, 2)</span> and <span class="tex">y = (2, 3, 5)</span>, find the least squares intercept, slope, SSE and <span class="tex">R^2</span>.</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><span class="tex">\bar x = 1</span></li>
+<li><span class="tex">\bar y = 10/3</span></li>
+<li><span class="tex">S_{xx} = 2</span></li>
+<li><span class="tex">S_{xy} = (-1)(-4/3) + 0 + (1)(5/3) = 3</span></li>
+<li><span class="tex">\hat m = 3/2 = 1.5</span></li>
+<li><span class="tex">\hat b = 10/3 - 1.5 = 11/6 \approx 1.833</span></li>
+<li>Residuals: <span class="tex">1/6, -1/3, 1/6</span></li>
+<li>So <span class="tex">\text{SSE} = 1/36 + 1/9 + 1/36 = 1/6</span>.</li>
+<li><span class="tex">\text{TSS} = 14/3</span></li>
+<li>So <span class="tex">R^2 = 1 - (1/6)/(14/3) = 27/28 \approx 0.964</span>.</li>
+</ul>
+<p>The pieces, one by one:</p>
+<ul>
+<li><span class="tex">\sum y = 2 + 3 + 5 = 10</span>, so <span class="tex">\bar y = 10/3</span>. The deviations of <span class="tex">y</span> are <span class="tex">2 - \frac{10}{3} = -\frac43</span>, <span class="tex">3 - \frac{10}{3} = -\frac13</span> and <span class="tex">5 - \frac{10}{3} = \frac53</span>.</li>
+<li>The deviations of <span class="tex">x</span> are <span class="tex">-1, 0, 1</span>, so <span class="tex">S_{xx} = 1 + 0 + 1 = 2</span> and <span class="tex">S_{xy} = \frac43 + 0 + \frac53 = 3</span>.</li>
+<li>The intercept is <span class="tex">\hat b = \bar y - \hat m\bar x = \frac{10}{3} - 1.5 \times 1 = \frac{20}{6} - \frac{9}{6} = \frac{11}{6}</span>.</li>
+<li>The fitted values are <span class="tex">\frac{11}{6}, \frac{20}{6}, \frac{29}{6}</span>. The data are <span class="tex">\frac{12}{6}, \frac{18}{6}, \frac{30}{6}</span>. The differences are <span class="tex">\frac16, -\frac26, \frac16</span>.</li>
+<li><span class="tex">\text{TSS} = \sum (y - \bar y)^2 = \frac{16}{9} + \frac19 + \frac{25}{9} = \frac{42}{9} = \frac{14}{3}</span> (Lesson 14.5).</li>
+<li><span class="tex">\frac16 \div \frac{14}{3} = \frac16 \times \frac{3}{14} = \frac{1}{28}</span>, so <span class="tex">R^2 = 1 - \frac{1}{28} = \frac{27}{28}</span>.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Least squares minimises <span class="tex">\text{SSE}(m, b) = \sum (y - mx - b)^2</span>, a bowl with one lowest point.</li>
+<li>Setting both partial derivatives to 0 gives the normal equations.</li>
+<li><span class="tex">\hat m = S_{xy}/S_{xx}</span> and <span class="tex">\hat b = \bar y - \hat m\bar x</span>: the line passes through <span class="tex">(\bar x, \bar y)</span>.</li>
+<li>With an intercept, residuals sum to 0 and are uncorrelated with <span class="tex">x</span> in the training data.</li>
+<li>If <span class="tex">x</span> never varies (<span class="tex">S_{xx} = 0</span>), the slope can't be estimated.</li>
+</ul>
+</section>
+</template>
+<template data-k="matrix_notation_and_r_squared">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Appendices A–F (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 18 - Mathematical and Python Prerequisites</p>
+</blockquote>
+<section data-u="the-big-picture-one-formula-for-every-linear-mod">
+<h2>The big picture: one formula for every linear model</h2>
+
+<div class="pt" data-u="the-big-picture-one-formula-for-every-linear-mod/p1">
+<p><strong>1. Stack the data into matrices.</strong> Any linear regression (one predictor, many predictors, dummies, interactions) can be written as</p>
+<p><span class="tex d">\mathbf y = X\boldsymbol\beta + \boldsymbol\varepsilon</span></p>
+<ul>
+<li><span class="tex">\mathbf y</span>: the column of <span class="tex">n</span> responses</li>
+<li><span class="tex">X</span>: the <strong>design matrix</strong>, <span class="tex">n</span> rows and <span class="tex">K</span> columns. The first column is all 1s (for the intercept), then one column per predictor (Lesson 14.1).</li>
+<li><span class="tex">\boldsymbol\beta</span>: the <span class="tex">K</span> coefficients</li>
+<li><span class="tex">\boldsymbol\varepsilon</span>: the <span class="tex">n</span> errors</li>
+</ul>
+<p><strong>How to multiply matrices.</strong> Take a row of the left one and a column of the right one. Multiply entry by entry and add. That gives one number of the answer. For the row <span class="tex">(1, x_i)</span> of <span class="tex">X</span> and the column <span class="tex">(b, m)</span>:</p>
+<p><span class="tex d">\begin{bmatrix}1 &amp; x_i\end{bmatrix}\begin{bmatrix}b\\ m\end{bmatrix} = 1 \times b + x_i \times m = b + mx_i.</span></p>
+<p>That is the line at <span class="tex">x_i</span>. So <span class="tex">X\boldsymbol\beta</span> is the whole column of predictions, one row for each observation. The 1s are there so that every row gets the intercept.</p>
+</div>
+<div class="pt" data-u="the-big-picture-one-formula-for-every-linear-mod/p2">
+<p><strong>2. The least squares solution.</strong> The normal equations of Lesson 18.6, written for all coefficients at once, are</p>
+<p><span class="tex d">X^\top X\,\hat{\boldsymbol\beta} = X^\top\mathbf y \quad\Rightarrow\quad \hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf y</span></p>
+<ul>
+<li>(<span class="tex">X^\top</span> is the <strong>transpose</strong>: rows become columns.)</li>
+<li>The formula is great for understanding.</li>
+<li>In practice software uses a numerically stable least squares solver (e.g. <code>np.linalg.lstsq</code>) instead of computing the inverse.</li>
+</ul>
+<p><strong>Where this equation comes from.</strong> Lesson 18.6 found two facts about the residuals, <span class="tex">\sum e_i = 0</span> and <span class="tex">\sum x_ie_i = 0</span>. We write them with matrices. The residuals are the column</p>
+<p><span class="tex d">\mathbf e = \mathbf y - X\hat{\boldsymbol\beta}.</span></p>
+<p><em>Step 1. Write the two facts as one product.</em> The rows of <span class="tex">X^\top</span> are the columns of <span class="tex">X</span>: a row of 1s and a row of <span class="tex">x</span> values:</p>
+<p><span class="tex d">X^\top\mathbf e = \begin{bmatrix}1 &amp; 1 &amp; \cdots &amp; 1\\ x_1 &amp; x_2 &amp; \cdots &amp; x_n\end{bmatrix}\mathbf e = \begin{bmatrix}\sum e_i\\ \sum x_ie_i\end{bmatrix} = \begin{bmatrix}0\\0\end{bmatrix}.</span></p>
+<p><em>Step 2. Put in <span class="tex">\mathbf e</span> and multiply out.</em></p>
+<p><span class="tex d">X^\top\mathbf y - X^\top X\hat{\boldsymbol\beta} = \mathbf 0 \quad\Rightarrow\quad X^\top X\hat{\boldsymbol\beta} = X^\top\mathbf y.</span></p>
+<p><em>Step 3. Multiply both sides from the left by the inverse.</em> The inverse <span class="tex">A^{-1}</span> is the matrix that undoes <span class="tex">A</span>: <span class="tex">A^{-1}A = I</span>, where <span class="tex">I</span> has 1s on the diagonal, 0s elsewhere, and changes nothing:</p>
+<p><span class="tex d">\boxed{\hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf y}</span></p>
+<ul>
+<li>With more predictors, <span class="tex">X^\top</span> has more rows. Each one says that the residuals are unrelated to that predictor. The formula stays the same.</li>
+<li>We cannot "divide by <span class="tex">X</span>", because <span class="tex">X</span> is not square: it has more rows than columns.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-one-formula-for-every-linear-mod/p3">
+<p><strong>3. Identifiability: full rank.</strong></p>
+<ul>
+<li>Unique coefficients need <span class="tex">X</span> to have <strong>full column rank</strong>: no column can be built from the others.</li>
+<li>Exact duplicates (kg and g, Celsius and Fahrenheit), or an intercept plus a dummy for <strong>every</strong> category (Lesson 14.2), break this.</li>
+<li>Estimating the noise variance also needs <span class="tex">n &gt; K</span>.</li>
+</ul>
+<p><strong>What goes wrong with a duplicate.</strong> One column holds a weight in kg, <span class="tex">(1, 2)</span>. The other holds the same weight in g, <span class="tex">(1000, 2000)</span>. Then</p>
+<p><span class="tex d">X^\top X = \begin{bmatrix}5 &amp; 5000\\ 5000 &amp; 5\,000\,000\end{bmatrix}, \qquad \det = 5(5\,000\,000) - 5000(5000) = 0.</span></p>
+<p>The inverse divides by this determinant, so there is no inverse. In plain words: "2 minutes per kg" and "0.002 minutes per g" give the same predictions, and the data cannot say which column deserves the credit.</p>
+<p><img src="figures/matrix_notation.png" alt="Left: the matrix equation for the four-point example: y = (1, 2, 2, 4) equals X with rows (1, 0), (1, 1), (1, 2), (1, 3) times β̂ = (0.9, 0.9) plus residuals e = (0.1, 0.2, −0.7, 0.4); a side note gives XᵀX = [4 6; 6 14], Xᵀy = [9; 18] and β̂ = (XᵀX)⁻¹Xᵀy. Right: two bars, R² = 1 − 0.7/4.75 = 0.853 and adjusted R² = 1 − (0.7/2)/(4.75/3) = 0.779" loading="lazy"></p>
+<ul>
+<li>Left: the whole regression of Lesson 18.6 in matrix form.</li>
+<li>Right: <span class="tex">R^2</span> and adjusted <span class="tex">R^2</span> differ only in what SSE and TSS are divided by.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-one-formula-for-every-linear-mod/p4">
+<p><strong>4. <span class="tex">R^2</span> and the denominator trap.</strong> With <span class="tex">\text{TSS} = \sum(y - \bar y)^2</span>:</p>
+<p><span class="tex d">R^2 = 1 - \frac{\text{SSE}}{\text{TSS}}</span></p>
+<p>Dividing <strong>both</strong> SSE and TSS by the same <span class="tex">n</span> (turning them into mean squared errors) leaves <span class="tex">R^2</span> unchanged.</p>
+<p>With the numbers of the example below: <span class="tex">\dfrac{0.7/4}{4.75/4} = \dfrac{0.7}{4.75}</span>, because the 4s cancel.</p>
+<p>Dividing each by its own <strong>degrees of freedom</strong> turns them into variance estimates, and gives <strong>adjusted</strong> <span class="tex">R^2</span> (Lesson 14.5):</p>
+<p><span class="tex d">\bar R^2 = 1 - \frac{\text{SSE}/(n - K)}{\text{TSS}/(n - 1)}</span></p>
+<ul>
+<li><span class="tex">\text{SSE}/(n - K)</span> estimates the noise variance. The fit used up <span class="tex">K</span> coefficients, so <span class="tex">n - K</span> degrees of freedom are left. With <span class="tex">n = K</span> the model hits every point, SSE is 0, and nothing is left to measure the noise. That is why we need <span class="tex">n &gt; K</span>.</li>
+<li><span class="tex">\text{TSS}/(n - 1)</span> is the sample variance of <span class="tex">y</span> (Lesson 3.13).</li>
+</ul>
+<p>So whenever you see "MSE", ask what it was divided by and why.</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Write a regression in matrix form, solve the normal equations for a small example, and compute <span class="tex">R^2</span> and adjusted <span class="tex">R^2</span>.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf y, \qquad R^2 = 1 - \frac{\text{SSE}}{\text{TSS}}, \qquad \bar R^2 = 1 - \frac{\text{SSE}/(n - K)}{\text{TSS}/(n - 1)}</span></p>
+<p>For a 2×2 matrix: <span class="tex">\begin{bmatrix}p &amp; q\\ r &amp; s\end{bmatrix}^{-1} = \dfrac{1}{ps - qr}\begin{bmatrix}s &amp; -q\\ -r &amp; p\end{bmatrix}</span>.</p>
+<p>Check it by multiplying. The top left entry of the product is <span class="tex">\dfrac{sp - qr}{ps - qr} = 1</span>, and the top right entry is <span class="tex">\dfrac{sq - qs}{ps - qr} = 0</span>. The bottom row gives 0 and 1 in the same way, so the product is <span class="tex">I</span>. The number <span class="tex">ps - qr</span> is the <strong>determinant</strong>, <span class="tex">\det</span>.</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>The four points of Lesson 18.6:</p>
+<ul>
+<li><span class="tex">x = (0, 1, 2, 3)</span>, <span class="tex">y = (1, 2, 2, 4)</span></li>
+<li>So <span class="tex">n = 4</span>, <span class="tex">K = 2</span>.</li>
+</ul>
+<p><strong>Step 1: design matrix.</strong>
+<span class="tex d">X = \begin{bmatrix}1 &amp; 0\\1 &amp; 1\\1 &amp; 2\\1 &amp; 3\end{bmatrix}, \qquad \mathbf y = \begin{bmatrix}1\\2\\2\\4\end{bmatrix}</span></p>
+<p><strong>Step 2: <span class="tex">X^\top X</span> and <span class="tex">X^\top\mathbf y</span>.</strong>
+<span class="tex d">X^\top X = \begin{bmatrix} n &amp; \sum x\\ \sum x &amp; \sum x^2\end{bmatrix} = \begin{bmatrix}4 &amp; 6\\6 &amp; 14\end{bmatrix}</span></p>
+<p><span class="tex d">X^\top\mathbf y = \begin{bmatrix}\sum y\\ \sum xy\end{bmatrix} = \begin{bmatrix}9\\18\end{bmatrix}</span></p>
+<p>Each entry is a row of <span class="tex">X^\top</span> times a column:</p>
+<ul>
+<li><span class="tex">(1, 1, 1, 1)</span> times <span class="tex">(1, 1, 1, 1)</span> gives <span class="tex">1 + 1 + 1 + 1 = 4</span>.</li>
+<li><span class="tex">(1, 1, 1, 1)</span> times <span class="tex">(0, 1, 2, 3)</span> gives <span class="tex">0 + 1 + 2 + 3 = 6</span>.</li>
+<li><span class="tex">(0, 1, 2, 3)</span> times itself gives <span class="tex">0 + 1 + 4 + 9 = 14</span>.</li>
+<li><span class="tex">(1, 1, 1, 1)</span> times <span class="tex">\mathbf y = (1, 2, 2, 4)</span> gives <span class="tex">1 + 2 + 2 + 4 = 9</span>.</li>
+<li><span class="tex">(0, 1, 2, 3)</span> times <span class="tex">\mathbf y</span> gives <span class="tex">0 + 2 + 4 + 12 = 18</span>.</li>
+</ul>
+<p><strong>Step 3: invert and multiply.</strong> <span class="tex">\det = 4(14) - 6(6) = 20</span>.
+<span class="tex d">\hat{\boldsymbol\beta} = \frac{1}{20}\begin{bmatrix}14 &amp; -6\\-6 &amp; 4\end{bmatrix}\begin{bmatrix}9\\18\end{bmatrix} = \frac{1}{20}\begin{bmatrix}126 - 108\\-54 + 72\end{bmatrix} = \begin{bmatrix}0.9\\0.9\end{bmatrix}</span></p>
+<p>The same line as Lesson 18.6: <span class="tex">\hat y = 0.9 + 0.9x</span>.</p>
+<p>The products: <span class="tex">14 \times 9 - 6 \times 18 = 126 - 108 = 18</span> and <span class="tex">-6 \times 9 + 4 \times 18 = -54 + 72 = 18</span>. Then <span class="tex">18/20 = 0.9</span> twice.</p>
+<p><strong>Step 4: <span class="tex">R^2</span>.</strong></p>
+<ul>
+<li><span class="tex">\text{SSE} = 0.7</span></li>
+<li><span class="tex">\bar y = 2.25</span>, so</li>
+</ul>
+<p><span class="tex d">\text{TSS} = 1.5625 + 0.0625 + 0.0625 + 3.0625 = 4.75</span>
+<span class="tex d">R^2 = 1 - \frac{0.7}{4.75} = 0.853</span></p>
+<p>The deviations of <span class="tex">y</span> from 2.25 are <span class="tex">-1.25, -0.25, -0.25, 1.75</span>. Their squares are the four numbers in TSS.</p>
+<p><strong>Step 5: adjusted <span class="tex">R^2</span>.</strong>
+<span class="tex d">\bar R^2 = 1 - \frac{0.7/2}{4.75/3} = 1 - \frac{0.35}{1.583} = 0.779</span></p>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=MMULT(MINVERSE(MMULT(TRANSPOSE(X),X)), MMULT(TRANSPOSE(X),y))</code> with X = the two columns (1s and x) returns <span class="tex">\hat{\boldsymbol\beta}</span>. <code>=LINEST(y, x)</code> gives the same coefficients directly.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>A model has an intercept and dummies for <strong>all three</strong> colours (red, green, blue).</p>
+<p>Why does <span class="tex">X^\top X</span> have no inverse?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>In every row the three dummies add up to 1, which is exactly the intercept column.</li>
+<li>The columns are linearly dependent, so <span class="tex">X</span> doesn't have full rank, <span class="tex">\det(X^\top X) = 0</span>, and the coefficients aren't unique.</li>
+<li>Drop one dummy (use a reference colour).</li>
+</ul>
+<p><strong>See it on three rows.</strong> One red, one green and one blue item, with columns (intercept, red, green, blue):</p>
+<p><span class="tex d">X = \begin{bmatrix}1 &amp; 1 &amp; 0 &amp; 0\\ 1 &amp; 0 &amp; 1 &amp; 0\\ 1 &amp; 0 &amp; 0 &amp; 1\end{bmatrix}.</span></p>
+<ul>
+<li>With <span class="tex">\boldsymbol\beta = (5, 1, 2, 3)</span> the predictions are <span class="tex">5 + 1 = 6</span>, <span class="tex">5 + 2 = 7</span> and <span class="tex">5 + 3 = 8</span>.</li>
+<li>With <span class="tex">\boldsymbol\beta = (0, 6, 7, 8)</span> they are 6, 7 and 8 again.</li>
+<li>Different coefficients, the same predictions. No data can choose between them. Without the red column, only <span class="tex">(6, 1, 2)</span> works: red is 6, green is 1 more, blue is 2 more.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Every linear model is <span class="tex">\mathbf y = X\boldsymbol\beta + \boldsymbol\varepsilon</span>, with a column of 1s for the intercept.</li>
+<li><span class="tex">\hat{\boldsymbol\beta} = (X^\top X)^{-1}X^\top\mathbf y</span> solves the normal equations. Software uses a stable solver.</li>
+<li>Unique coefficients need full column rank (no redundant columns), and variance estimation needs <span class="tex">n &gt; K</span>.</li>
+<li><span class="tex">R^2 = 1 - \text{SSE}/\text{TSS}</span>. Dividing by degrees of freedom instead gives adjusted <span class="tex">R^2</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="arrays_and_reproducible_experiments">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Appendices A–F (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 18 - Mathematical and Python Prerequisites</p>
+</blockquote>
+<section data-u="the-big-picture-small-coding-slips-change-the-st">
+<h2>The big picture: small coding slips change the statistical question</h2>
+<ul>
+<li>The simulations and figures in Chapters 14–18 are made with Python (NumPy, SciPy, Matplotlib).</li>
+<li>A few habits prevent most mistakes.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-small-coding-slips-change-the-st/p1">
+<p><strong>1. Know the shape, and which axis you average over.</strong> A simulation often stores results in a 2-D array with shape <code>(experiments, observations)</code>, e.g. 1,000 experiments of 20 observations each: shape <code>(1000, 20)</code>.</p>
+<ul>
+<li><code>samples.mean(axis=1)</code> gives <strong>one mean per experiment</strong>: 1,000 numbers. Usually this is what you want.</li>
+<li><code>samples.mean(axis=0)</code> gives one mean per column: 20 numbers.</li>
+<li><code>samples.mean()</code> (no axis) gives one number: the mean of all 20,000 values.</li>
+</ul>
+<p><strong>A small one by hand.</strong> Two experiments (rows) with three observations each (columns):</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">obs 1</th><th class="right">obs 2</th><th class="right">obs 3</th><th class="right"><code>mean(axis=1)</code></th></tr></thead>
+<tbody>
+<tr><td>experiment 1</td><td class="right">2</td><td class="right">4</td><td class="right">6</td><td class="right"><strong>4</strong></td></tr>
+<tr><td>experiment 2</td><td class="right">1</td><td class="right">3</td><td class="right">5</td><td class="right"><strong>3</strong></td></tr>
+<tr><td><code>mean(axis=0)</code></td><td class="right"><strong>1.5</strong></td><td class="right"><strong>3.5</strong></td><td class="right"><strong>5.5</strong></td><td class="right"><code>mean()</code> = <strong>3.5</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li>The axis you name is the one that disappears. The shape is <code>(2, 3)</code>: axis 0 has length 2, axis 1 has length 3.</li>
+<li><code>axis=1</code> removes the 3 and leaves 2 numbers. <code>axis=0</code> removes the 2 and leaves 3 numbers.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-small-coding-slips-change-the-st/p2">
+<p><strong>2. Variance: NumPy divides by <span class="tex">n</span> unless told otherwise.</strong></p>
+<ul>
+<li><p><code>np.var(x)</code> and <code>np.std(x)</code> use <code>ddof=0</code> and divide by <span class="tex">n</span>, which is the <strong>population</strong> formula.</p></li>
+<li><p>The usual <strong>sample</strong> variance divides by <span class="tex">n - 1</span> (Lesson 3.13): use <code>np.var(x, ddof=1)</code>.</p></li>
+<li><p>pandas' <code>.var()</code> and Excel's <code>VAR.S</code> already use <span class="tex">n - 1</span>.</p></li>
+<li><p>Always check which one you're getting.</p></li>
+<li><p><code>ddof</code> means "delta degrees of freedom". It is the number that is subtracted from <span class="tex">n</span>.</p></li>
+<li><p>Example: <span class="tex">x = (2, 4, 6)</span> has mean 4 and squared deviations <span class="tex">4 + 0 + 4 = 8</span>. <code>np.var(x)</code> gives <span class="tex">8/3 = 2.67</span>, and <code>np.var(x, ddof=1)</code> gives <span class="tex">8/2 = 4</span>.</p></li>
+</ul>
+<p><img src="figures/arrays_axes_and_ddof.png" alt="Left: a 6-by-5 grid of numbers (6 experiments, 5 observations each) with one orange mean per row from mean(axis=1) and one green mean per column from mean(axis=0). Right: bars of the average variance estimate over 20,000 samples of size 5 from a population with σ² = 4: np.var(x) with ddof=0 gives 3.19, too small, while np.var(x, ddof=1) gives 3.99, matching the true value" loading="lazy"></p>
+<ul>
+<li>Left: <code>axis=1</code> collapses each row (one mean per experiment). <code>axis=0</code> collapses each column.</li>
+<li>Right: dividing by <span class="tex">n</span> underestimates the variance by the factor <span class="tex">(n - 1)/n</span>, which is 0.8 for <span class="tex">n = 5</span>. Dividing by <span class="tex">n - 1</span> is right on target.</li>
+</ul>
+<p><strong>Why dividing by n is too small.</strong> The sample mean lies in the middle of its own sample, so the data are closer to <span class="tex">\bar x</span> than to the true mean <span class="tex">\mu</span>. How much closer? Start from the squared distances to <span class="tex">\mu</span>, and write <span class="tex">n</span> independent observations with variance <span class="tex">\sigma^2</span>:</p>
+<p><span class="tex d">\sum (x_i - \mu)^2.</span></p>
+<p><em>Step 1. Go through the sample mean.</em> Write <span class="tex">x_i - \mu = (x_i - \bar x) + (\bar x - \mu)</span> and square. The middle term is 0, because deviations from <span class="tex">\bar x</span> add to 0 (Lesson 18.1):</p>
+<p><span class="tex d">\sum (x_i - \mu)^2 = \sum (x_i - \bar x)^2 + n(\bar x - \mu)^2.</span></p>
+<p><em>Step 2. Take the average over many samples.</em> Each <span class="tex">(x_i - \mu)^2</span> is <span class="tex">\sigma^2</span> on average. <span class="tex">(\bar x - \mu)^2</span> is the variance of the mean, <span class="tex">\sigma^2/n</span> (Lesson 18.3):</p>
+<p><span class="tex d">n\sigma^2 = E\left(\sum (x_i - \bar x)^2\right) + n \times \frac{\sigma^2}{n}.</span></p>
+<p><em>Step 3. Solve for the part we need.</em></p>
+<p><span class="tex d">E\left(\sum (x_i - \bar x)^2\right) = n\sigma^2 - \sigma^2 = (n - 1)\sigma^2.</span></p>
+<p><em>Step 4. Divide.</em> Dividing by <span class="tex">n</span> is too small on average, and dividing by <span class="tex">n - 1</span> is right:</p>
+<p><span class="tex d">\boxed{E\big(\text{np.var}(x)\big) = \frac{n - 1}{n}\,\sigma^2, \qquad E(s^2) = \sigma^2}</span></p>
+<p>With <span class="tex">n = 5</span> and <span class="tex">\sigma^2 = 4</span>: <span class="tex">\frac45 \times 4 = 3.2</span>. The simulation in the figure gives 3.19.</p>
+</div>
+<div class="pt" data-u="the-big-picture-small-coding-slips-change-the-st/p3">
+<p><strong>3. Missing values are not zeros.</strong></p>
+<ul>
+<li><p>A <code>NaN</code> (not a number) means "unknown".</p></li>
+<li><p><code>np.mean</code> returns <code>nan</code> if any value is missing, and <code>np.nanmean</code> skips them.</p></li>
+<li><p>Silently dropping rows can also make two models use <strong>different</strong> observations, and then comparisons like the F-test of Lesson 14.4 are invalid.</p></li>
+<li><p>Example: the data are 2, NaN, 6. <code>np.nanmean</code> gives <span class="tex">(2 + 6)/2 = 4</span>. Writing 0 for the missing value would give <span class="tex">(2 + 0 + 6)/3 = 2.67</span>, which is wrong.</p></li>
+<li><p>Why the comparison becomes invalid: a sum of squared errors grows with the number of rows. If one model has 100 rows and the other only 90, its smaller SSE may come from the missing rows and not from a better fit.</p></li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-small-coding-slips-change-the-st/p4">
+<p><strong>4. Reproducibility.</strong></p>
+<ul>
+<li>Use a <strong>seeded</strong> random generator: <code>rng = np.random.default_rng(123)</code>. The same seed gives the same "random" numbers, so the results can be repeated and checked. A seed makes a calculation repeatable. It doesn't make the model correct.</li>
+<li><strong>Restart and run everything from top to bottom</strong> before trusting a notebook or script. Leftover variables from an earlier run can make broken code look like it works.</li>
+<li>Record package versions (e.g. a <code>requirements.txt</code> file). Tiny numerical differences across computers are normal.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Choose the right axis and <code>ddof</code>, handle missing values deliberately, and make simulations reproducible.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\text{np.var}(x) = \frac{1}{n}\sum (x - \bar x)^2, \qquad \text{np.var}(x, \text{ddof}=1) = \frac{1}{n - 1}\sum (x - \bar x)^2 = s^2</span></p>
+<p><span class="tex d">E\big(\text{np.var}(x)\big) = \frac{n - 1}{n}\,\sigma^2</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p><strong>Step 1: the shape of a simulation.</strong></p>
+<pre><code class="python">import numpy as np
+rng = np.random.default_rng(123)              # seeded: same numbers every run
+samples = rng.normal(loc=50, scale=10, size=(1000, 20))
+print(samples.shape)                          # (1000, 20)
+means = samples.mean(axis=1)                  # one mean per experiment
+print(means.shape)                            # (1000,)
+print(means.std(ddof=1))                      # about 10/sqrt(20) = 2.24
+print(samples.std(ddof=1))                    # about 10: spread of single values
+</code></pre>
+<p><strong>Step 2: why the two SDs differ.</strong></p>
+<ul>
+<li><code>samples.std</code> measures the spread of <strong>individual</strong> observations (<span class="tex">\sigma = 10</span>).</li>
+<li><code>means.std</code> measures the spread of <strong>means of 20</strong> (<span class="tex">\sigma/\sqrt{20} = 2.24</span>, Lesson 18.3).</li>
+<li>Mixing them up is the SD vs SE confusion.</li>
+</ul>
+<p><strong>Step 3: the ddof bias.</strong> Draw 20,000 samples of size 5 from a population with <span class="tex">\sigma^2 = 4</span>:</p>
+<div class="wide"><table>
+<thead><tr><th>Formula</th><th class="right">Average estimate</th><th class="right">Expected</th></tr></thead>
+<tbody>
+<tr><td><code>np.var(x)</code> (÷ n)</td><td class="right">3.19</td><td class="right"><span class="tex">\tfrac{4}{5} \times 4 = 3.2</span></td></tr>
+<tr><td><code>np.var(x, ddof=1)</code> (÷ n − 1)</td><td class="right">3.99</td><td class="right">4</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=VAR.S(range)</code> divides by <span class="tex">n - 1</span> (sample) and <code>=VAR.P(range)</code> divides by <span class="tex">n</span> (population). In Excel, <code>AVERAGE</code> and <code>VAR.S</code> skip empty cells, but a cell containing 0 is a real zero.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>What does <code>samples.mean(axis=1)</code> return if <code>samples.shape == (1000, 20)</code>?</p>
+<p>Why is the SD of those values different from the SD of all 20,000 values?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>It returns 1,000 means, one per experiment, each from 20 observations.</li>
+<li>With independent sampling, their SD is about the original SD divided by <span class="tex">\sqrt{20}</span>.</li>
+<li>It describes how much a <strong>mean</strong> varies, not how much a single observation varies.</li>
+</ul>
+<p>With an SD of 10 for single values: <span class="tex">10/\sqrt{20} = 10/4.472 = 2.24</span>.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Check <code>.shape</code> and choose <code>axis</code> deliberately: <code>axis=1</code> gives one result per row (experiment).</li>
+<li><code>np.var</code>/<code>np.std</code> divide by <span class="tex">n</span> by default. Use <code>ddof=1</code> for the sample variance and SD.</li>
+<li><code>NaN</code> is not 0. Handle missing values on purpose, and make compared models use the same rows.</li>
+<li>Seed the random generator and rerun everything from a fresh start. Record package versions.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites","play":true,"short":[{"k":"s/prerequisites","no":"0.18","t":"Mathematical and Python Prerequisites","f":"0-18-prerequisites","s":[{"i":"the-one-idea","t":"The one idea","h":"d53c2975"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Sums, products and logarithms","h":"46660593"},{"i":"the-fundamental-concepts/p2","t":"2. Probability rules and Bayes","h":"b7457abe"},{"i":"the-fundamental-concepts/p3","t":"3. Expectation, variance and covariance","h":"af3605f4"},{"i":"the-fundamental-concepts/p4","t":"4. The LLN and the CLT","h":"24d0ab15"},{"i":"the-fundamental-concepts/p5","t":"5. Derivatives and least squares","h":"371da59e"},{"i":"the-fundamental-concepts/p6","t":"6. Matrix notation, <span class=\"tex\">R^2<\/span> and Python","h":"fe0281cc"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"62b360b3"},{"i":"quick-check","t":"Quick check","h":"e769013b"},{"i":"where-to-go-next","t":"Where to go next","h":"6ce0dc91"}]}],"detailed":[{"k":"sums_products_and_logarithms","no":"18.1","t":"Sums, Products, and Logarithms","f":"18-1-sums_products_and_logarithms","s":[{"i":"the-big-picture-the-notation-behind-every-formul","t":"The big picture: the notation behind every formula","p":[{"i":"the-big-picture-the-notation-behind-every-formul/p1","t":"1. <span class=\"tex\">\\sum<\/span> means \"add up\", <span class=\"tex\">\\prod<\/span> means \"multiply\"","h":"75188573"},{"i":"the-big-picture-the-notation-behind-every-formul/p2","t":"2. Where the square goes matters","h":"ba9bfc74"},{"i":"the-big-picture-the-notation-behind-every-formul/p3","t":"3. Deviations from the mean always add to 0","h":"725d8c6e"},{"i":"the-big-picture-the-notation-behind-every-formul/p4","t":"4. Factorials and combinations","h":"fbe2e52f"},{"i":"the-big-picture-the-notation-behind-every-formul/p5","t":"5. Logarithms turn products into sums","h":"02b4606b"}]},{"i":"goal","t":"Goal","h":"f8df3f4c"},{"i":"formulas","t":"Formulas","h":"0cb1e78a"},{"i":"example","t":"Example","h":"15560924"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"18b65092"},{"i":"your-turn","t":"Your turn","h":"9580f058"},{"i":"key-takeaways","t":"Key takeaways","h":"5b8658d6"}]},{"k":"probability_rules_and_bayes_theorem","no":"18.2","t":"Probability Rules and Bayes' Theorem","f":"18-2-probability_rules_and_bayes_theorem","s":[{"i":"the-big-picture-which-way-round-is-the-condition","t":"The big picture: which way round is the condition?","p":[{"i":"the-big-picture-which-way-round-is-the-condition/p1","t":"1. The basic rules","h":"ce8bb68f"},{"i":"the-big-picture-which-way-round-is-the-condition/p2","t":"2. Independence is a property, not a default","h":"e2076be9"},{"i":"the-big-picture-which-way-round-is-the-condition/p3","t":"3. Conditional probability is not symmetric","h":"ff57fec7"},{"i":"the-big-picture-which-way-round-is-the-condition/p4","t":"4. Counting is the easiest way","h":"dd365902"},{"i":"the-big-picture-which-way-round-is-the-condition/p5","t":"5. Why it matters for p-values","h":"71649c15"}]},{"i":"goal","t":"Goal","h":"1f65a5b0"},{"i":"formulas","t":"Formulas","h":"79de1135"},{"i":"example","t":"Example","h":"269eb839"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"fbb60986"},{"i":"your-turn","t":"Your turn","h":"be8fb9cf"},{"i":"key-takeaways","t":"Key takeaways","h":"9669e3f3"}]},{"k":"expectation_variance_and_covariance","no":"18.3","t":"Expectation, Variance, and Covariance","f":"18-3-expectation_variance_and_covariance","s":[{"i":"the-big-picture-the-rules-behind-every-standard","t":"The big picture: the rules behind every standard error","p":[{"i":"the-big-picture-the-rules-behind-every-standard/p1","t":"1. Expectation is a probability-weighted average","h":"6a1b3ca2"},{"i":"the-big-picture-the-rules-behind-every-standard/p2","t":"2. Variance and covariance","h":"ecd32a9f"},{"i":"the-big-picture-the-rules-behind-every-standard/p3","t":"3. Expectation is always simple","h":"a1c63792"},{"i":"the-big-picture-the-rules-behind-every-standard/p4","t":"4. Variance needs the covariance","h":"dc797c2e"},{"i":"the-big-picture-the-rules-behind-every-standard/p5","t":"5. The most important consequence: the standard error of a mean","h":"626c1256"}]},{"i":"goal","t":"Goal","h":"be65a038"},{"i":"formulas","t":"Formulas","h":"49f8194a"},{"i":"example","t":"Example","h":"a2bdcb5e"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"09eae60f"},{"i":"your-turn","t":"Your turn","h":"7d5eb768"},{"i":"key-takeaways","t":"Key takeaways","h":"c617a316"}]},{"k":"law_of_large_numbers_and_central_limit_theorem","no":"18.4","t":"The Law of Large Numbers and the Central Limit Theorem","f":"18-4-law_of_large_numbers_and_central_limit_theorem","s":[{"i":"the-big-picture-two-different-promises-about-the","t":"The big picture: two different promises about the sample mean","p":[{"i":"the-big-picture-two-different-promises-about-the/p1","t":"1. Law of large numbers (LLN): where the mean goes","h":"6134ff66"},{"i":"the-big-picture-two-different-promises-about-the/p2","t":"2. Central limit theorem (CLT): the shape of the error","h":"9f521ce7"},{"i":"the-big-picture-two-different-promises-about-the/p3","t":"3. What the theorems do NOT say","h":"738b877d"}]},{"i":"goal","t":"Goal","h":"ad44ee2b"},{"i":"formulas","t":"Formulas","h":"7b89b9ec"},{"i":"example","t":"Example","h":"5ea88c7f"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"f16e1b67"},{"i":"your-turn","t":"Your turn","h":"6f14bebe"},{"i":"key-takeaways","t":"Key takeaways","h":"2048f42e"}]},{"k":"derivatives_and_the_chain_rule","no":"18.5","t":"Derivatives and the Chain Rule","f":"18-5-derivatives_and_the_chain_rule","s":[{"i":"the-big-picture-finding-the-bottom-of-a-curve","t":"The big picture: finding the bottom of a curve","p":[{"i":"the-big-picture-finding-the-bottom-of-a-curve/p1","t":"1. A derivative is a slope at a point","h":"90d4d7cc"},{"i":"the-big-picture-finding-the-bottom-of-a-curve/p2","t":"2. The rules you need","h":"d43a8418"},{"i":"the-big-picture-finding-the-bottom-of-a-curve/p3","t":"3. The chain rule: outside times inside","h":"e19f9d4a"},{"i":"the-big-picture-finding-the-bottom-of-a-curve/p4","t":"4. At a minimum, the derivative is 0","h":"ddec2c9a"},{"i":"the-big-picture-finding-the-bottom-of-a-curve/p5","t":"5. A numerical check","h":"7106a35f"}]},{"i":"goal","t":"Goal","h":"8672b654"},{"i":"formulas","t":"Formulas","h":"e74c6751"},{"i":"example","t":"Example","h":"6f328278"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"e2366e40"},{"i":"your-turn","t":"Your turn","h":"c66ac0e8"},{"i":"key-takeaways","t":"Key takeaways","h":"08f969e6"}]},{"k":"deriving_the_least_squares_line","no":"18.6","t":"Deriving the Least Squares Line","f":"18-6-deriving_the_least_squares_line","s":[{"i":"the-big-picture-where-lesson-13-1-s-formulas-com","t":"The big picture: where Lesson 13.1's formulas come from","p":[{"i":"the-big-picture-where-lesson-13-1-s-formulas-com/p1","t":"1. The quantity to minimise","h":"1af4d0ba"},{"i":"the-big-picture-where-lesson-13-1-s-formulas-com/p2","t":"2. Partial derivatives","h":"b097789c"},{"i":"the-big-picture-where-lesson-13-1-s-formulas-com/p3","t":"3. Set both to 0","h":"a08f873e"},{"i":"the-big-picture-where-lesson-13-1-s-formulas-com/p4","t":"4. Solve","h":"9df4067c"},{"i":"the-big-picture-where-lesson-13-1-s-formulas-com/p5","t":"5. What the normal equations also tell us","h":"277014a0"},{"i":"the-big-picture-where-lesson-13-1-s-formulas-com/p6","t":"6. When it fails","h":"d072c2ce"}]},{"i":"goal","t":"Goal","h":"1e10aee8"},{"i":"formulas","t":"Formulas","h":"8212fce7"},{"i":"example","t":"Example","h":"d7b15f98"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"7f9d2d06"},{"i":"your-turn","t":"Your turn","h":"9c36cc0a"},{"i":"key-takeaways","t":"Key takeaways","h":"16ab6f12"}]},{"k":"matrix_notation_and_r_squared","no":"18.7","t":"Matrix Notation and R²","f":"18-7-matrix_notation_and_r_squared","s":[{"i":"the-big-picture-one-formula-for-every-linear-mod","t":"The big picture: one formula for every linear model","p":[{"i":"the-big-picture-one-formula-for-every-linear-mod/p1","t":"1. Stack the data into matrices","h":"5eac854e"},{"i":"the-big-picture-one-formula-for-every-linear-mod/p2","t":"2. The least squares solution","h":"43cb8901"},{"i":"the-big-picture-one-formula-for-every-linear-mod/p3","t":"3. Identifiability: full rank","h":"f3ec4f49"},{"i":"the-big-picture-one-formula-for-every-linear-mod/p4","t":"4. <span class=\"tex\">R^2<\/span> and the denominator trap","h":"b36d14d3"}]},{"i":"goal","t":"Goal","h":"2e6d72af"},{"i":"formulas","t":"Formulas","h":"f9be0e0f"},{"i":"example","t":"Example","h":"c8cc092d"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"965d5523"},{"i":"your-turn","t":"Your turn","h":"f6defbfb"},{"i":"key-takeaways","t":"Key takeaways","h":"191db064"}]},{"k":"arrays_and_reproducible_experiments","no":"18.8","t":"Arrays and Reproducible Experiments in Python","f":"18-8-arrays_and_reproducible_experiments","s":[{"i":"the-big-picture-small-coding-slips-change-the-st","t":"The big picture: small coding slips change the statistical question","p":[{"i":"the-big-picture-small-coding-slips-change-the-st/p1","t":"1. Know the shape, and which axis you average over","h":"a7a28be3"},{"i":"the-big-picture-small-coding-slips-change-the-st/p2","t":"2. Variance: NumPy divides by <span class=\"tex\">n<\/span> unless told otherwise","h":"5109dbcc"},{"i":"the-big-picture-small-coding-slips-change-the-st/p3","t":"3. Missing values are not zeros","h":"392a35cb"},{"i":"the-big-picture-small-coding-slips-change-the-st/p4","t":"4. Reproducibility","h":"364b7685"}]},{"i":"goal","t":"Goal","h":"05d649b9"},{"i":"formulas","t":"Formulas","h":"5e28e172"},{"i":"example","t":"Example","h":"4580c966"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"d1009563"},{"i":"your-turn","t":"Your turn","h":"27a65040"},{"i":"key-takeaways","t":"Key takeaways","h":"1ef513d5"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

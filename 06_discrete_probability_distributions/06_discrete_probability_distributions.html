@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Discrete Probability Distributions | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/discrete_probability_distributions">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 6 - Discrete Probability Distributions</a> (Lessons 6.1-6.5) · <strong>Previous:</strong> <a href="../05_introduction_to_probability/05_introduction_to_probability.html#0.5">Short course 5</a> · <strong>Next:</strong> <a href="../07_continuous_distributions/07_continuous_distributions.html#0.7">Short course 7</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<p>Some random counts appear again and again:</p>
+<ul>
+<li>the number of successes in <span class="tex">n</span> tries (binomial);</li>
+<li>the number of tries until the first success (geometric);</li>
+<li>the number of events in an interval (Poisson).</li>
+</ul>
+<p>Each has a formula for its probabilities and simple formulas for its mean and spread.</p>
+<p><img src="figures/binomial_distributions.png" alt="Binomial probability bar charts for all three examples" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Probability distributions.</strong></p>
+<ul>
+<li>A discrete distribution lists each value with its probability.</li>
+<li>The probabilities sum to 1.</li>
+<li>Mean <span class="tex">\mu = \sum xP(x)</span> and variance <span class="tex">\sigma^2 = \sum(x - \mu)^2P(x)</span>.</li>
+</ul>
+<p><em>(Lesson 6.1)</em></p>
+<p><img src="figures/distribution_shapes.png" alt="Example graphs of the binomial, geometric, Poisson, uniform and exponential distributions" loading="lazy"></p>
+<p>What each distribution looks like:</p>
+<ul>
+<li>The three discrete ones (top) give probability as the height of a bar at a whole number.</li>
+<li>The two continuous ones (bottom) give probability as the area under the curve, and the total area is always 1.</li>
+<li>The dashed lines mark each mean.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. The binomial distribution.</strong> <span class="tex">n</span> independent trials, each a success with probability <span class="tex">p</span>:</p>
+<p><span class="tex d">P(X = x) = {}_nC_x\,p^xq^{n-x}, \qquad \mu = np, \quad \sigma = \sqrt{npq}</span></p>
+<p>"At most" or "at least" means adding several terms. <em>(Lesson 6.2)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. The geometric distribution.</strong></p>
+<p>Waiting for the first success:</p>
+<ul>
+<li><span class="tex">P(X = x) = q^{x-1}p</span></li>
+<li><span class="tex">P(X &gt; x) = q^x</span></li>
+<li>mean <span class="tex">1/p</span></li>
+</ul>
+<p><em>(Lesson 6.3)</em></p>
+<p><img src="figures/geometric_distributions.png" alt="Geometric probability bars for the die and tire examples" loading="lazy"></p>
+<ul>
+<li>Left: the first six on roll 4 needs three failures (grey) and then a success.</li>
+<li>Right: for the tires, the range 15 to 30 (orange) is whatever is left after removing X â‰¤ 14 and X &gt; 30, which is q^14 âˆ’ q^30.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. The Poisson distribution.</strong> Events in a fixed interval at average rate <span class="tex">\mu</span>:</p>
+<p><span class="tex d">P(X = x) = \frac{\mu^xe^{-\mu}}{x!}</span></p>
+<ul>
+<li>Mean = variance = <span class="tex">\mu</span>.</li>
+<li>Rescale <span class="tex">\mu</span> when the interval changes.</li>
+</ul>
+<p><em>(Lesson 6.4)</em></p>
+<p><img src="figures/poisson_distributions.png" alt="Poisson probability bars for the phone call and text message examples" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. Discrete vs continuous.</strong></p>
+<ul>
+<li>Counted data are discrete (binomial, geometric, Poisson).</li>
+<li>Measured data are continuous (uniform, exponential, normal, next chapters).</li>
+</ul>
+<p><em>(Lesson 6.5)</em></p>
+<p><img src="figures/continuous_vs_discrete.png" alt="Stem plot of cats per house next to a smooth temperature curve" loading="lazy"></p>
+<ul>
+<li>Counted data (left) can only sit at whole numbers, so the graph is separate points.</li>
+<li>Measured data (right) can take any value, so the graph is one connected curve.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Distribution</th><th><span class="tex">P(X = x)</span></th><th>Mean</th><th>SD</th></tr></thead>
+<tbody>
+<tr><td>binomial</td><td><span class="tex">{}_nC_xp^xq^{n-x}</span></td><td><span class="tex">np</span></td><td><span class="tex">\sqrt{npq}</span></td></tr>
+<tr><td>geometric</td><td><span class="tex">q^{x-1}p</span></td><td><span class="tex">1/p</span></td><td><span class="tex">\sqrt q/p</span></td></tr>
+<tr><td>Poisson</td><td><span class="tex">\mu^xe^{-\mu}/x!</span></td><td><span class="tex">\mu</span></td><td><span class="tex">\sqrt\mu</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<ol>
+<li>A fair coin is tossed 5 times. Find <span class="tex">P(\text{exactly 2 heads})</span>, the mean and the SD.</li>
+<li>Calls arrive at 2 per minute on average. What is <span class="tex">P(\text{no calls in a minute})</span>?</li>
+</ol>
+<p><strong>Answers:</strong></p>
+<p><strong>(1)</strong></p>
+<ul>
+<li><span class="tex">10/32 = 0.3125</span></li>
+<li>Mean 2.5</li>
+<li>SD <span class="tex">\sqrt{1.25} = 1.12</span></li>
+</ul>
+<p><strong>(2)</strong></p>
+<ul>
+<li><span class="tex">e^{-2} = 0.135</span></li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 7 moves to continuous variables, where probability becomes area under a curve.</p>
+</section>
+</template>
+<template data-k="probability_distribution_formulas">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=KMLR_lOnVmI">Probability Distribution Formulas</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/discrete-probability-distributions.html">6 - Discrete Probability Distributions</a></p>
+</blockquote>
+<p>A reference sheet for the distributions in Chapters 6 and 7.</p>
+<p>Throughout, <span class="tex">p</span> = probability of success and <span class="tex">q = 1 - p</span> = probability of failure.</p>
+<p><img src="figures/distribution_shapes.png" alt="Example graphs of the binomial, geometric, Poisson, uniform and exponential distributions" loading="lazy"></p>
+<p>What each distribution looks like:</p>
+<ul>
+<li>The three discrete ones (top) give probability as the height of a bar at a whole number.</li>
+<li>The two continuous ones (bottom) give probability as the area under the curve, and the total area is always 1.</li>
+<li>The dashed lines mark each mean.</li>
+</ul>
+<p><strong>Words used on this page:</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>random variable</strong> <span class="tex">X</span></td><td>a number that a random experiment gives, e.g. the number of heads. Capital <span class="tex">X</span> is the quantity, small <span class="tex">x</span> is one value it can take</td></tr>
+<tr><td><strong>trial</strong></td><td>one try, e.g. one coin flip</td></tr>
+<tr><td><strong>success</strong></td><td>the result that we count. It does not have to be good: a defective tire can be the "success"</td></tr>
+<tr><td><strong>discrete</strong> / <strong>continuous</strong></td><td>only separate values (counted) / any value in a range (measured), see Lesson 6.5</td></tr>
+<tr><td><strong>PDF</strong> <span class="tex">f(x)</span></td><td>the height of the curve of a continuous distribution, see Lesson 7.1</td></tr>
+</tbody></table></div>
+<p><strong>Where are the formulas derived?</strong> Binomial: Lesson 6.2. Geometric: Lesson 6.3. Poisson: Lesson 6.4. Uniform: Lesson 7.3. Exponential: Lesson 7.4.</p>
+<section data-u="mean-and-variance-of-a-distribution">
+<h2>Mean and variance of a distribution</h2>
+<p>The mean <span class="tex">\mu</span> is the expected value (Lesson 5.9). The variance <span class="tex">\sigma^2</span> is the average squared distance from the mean. It is the same idea as in Lesson 3.13, but each value is weighted with its probability:</p>
+<p><span class="tex d">\mu = \sum x\,P(x), \qquad \sigma^2 = \sum (x - \mu)^2\,P(x)</span></p>
+<p>The standard deviation is <span class="tex">\sigma = \sqrt{\sigma^2}</span>. It has the same unit as <span class="tex">X</span> and says how far a typical result lies from the mean.</p>
+<p><strong>A shorter formula for the variance.</strong> We start from the definition:</p>
+<p><span class="tex d">\sigma^2 = \sum (x - \mu)^2\,P(x)</span></p>
+<p><em>Step 1. Multiply out the square.</em> Use <span class="tex">(a - b)^2 = a^2 - 2ab + b^2</span>:</p>
+<p><span class="tex d">\sigma^2 = \sum (x^2 - 2\mu x + \mu^2)\,P(x).</span></p>
+<p><em>Step 2. Split into three sums.</em> <span class="tex">\mu</span> is a fixed number, so it can stand in front of a sum:</p>
+<p><span class="tex d">\sigma^2 = \sum x^2\,P(x) - 2\mu\sum x\,P(x) + \mu^2\sum P(x).</span></p>
+<p><em>Step 3. Use what we know.</em> The second sum is <span class="tex">\mu</span>, and all probabilities add up to 1:</p>
+<p><span class="tex d">\sigma^2 = \sum x^2\,P(x) - 2\mu \cdot \mu + \mu^2 \cdot 1.</span></p>
+<p><em>Step 4. Collect the terms with <span class="tex">\mu^2</span>.</em> Write <span class="tex">E(X^2)</span> for <span class="tex">\sum x^2\,P(x)</span>, the mean of the squares:</p>
+<p><span class="tex d">\boxed{\sigma^2 = E(X^2) - \mu^2}</span></p>
+<p><strong>Example - number of heads in two flips.</strong> The table of the distribution:</p>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">x</span></th><th>0</th><th>1</th><th>2</th><th>Sum</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">P(x)</span></td><td><span class="tex">\tfrac14</span></td><td><span class="tex">\tfrac24</span></td><td><span class="tex">\tfrac14</span></td><td>1</td></tr>
+<tr><td><span class="tex">x\,P(x)</span></td><td>0</td><td><span class="tex">\tfrac24</span></td><td><span class="tex">\tfrac24</span></td><td><span class="tex">\mu = 1</span></td></tr>
+<tr><td><span class="tex">x^2\,P(x)</span></td><td>0</td><td><span class="tex">\tfrac24</span></td><td><span class="tex">\tfrac44</span></td><td><span class="tex">E(X^2) = 1.5</span></td></tr>
+</tbody></table></div>
+<p><span class="tex d">\sigma^2 = E(X^2) - \mu^2 = 1.5 - 1^2 = 0.5, \qquad \sigma = \sqrt{0.5} \approx 0.71</span></p>
+<p>The binomial formulas below give the same with <span class="tex">n = 2</span> and <span class="tex">p = q = \tfrac12</span>: <span class="tex">np = 1</span> and <span class="tex">npq = 0.5</span> ✓.</p>
+<p>For a continuous distribution the sum becomes an integral: <span class="tex">\mu = \int x f(x)\,dx</span> and <span class="tex">\sigma^2 = \int x^2 f(x)\,dx - \mu^2</span>.</p>
+</section>
+<section data-u="1-binomial-distribution">
+<h2>1. Binomial distribution</h2>
+<p><span class="tex">X</span> = number of successes in <span class="tex">n</span> independent trials.</p>
+<p><span class="tex d">P(X = x) = {}_nC_x\, p^x q^{n-x}, \qquad {}_nC_x = \frac{n!}{(n-x)!\,x!}</span></p>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Standard deviation</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu = np</span></td><td><span class="tex">\sigma = \sqrt{npq}</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="2-geometric-distribution">
+<h2>2. Geometric distribution</h2>
+<p><span class="tex">X</span> = the trial on which the <strong>first success</strong> happens.</p>
+<p><span class="tex d">P(X = n) = q^{\,n-1}p</span></p>
+<p><em>Why:</em> for the first success to be on trial 4:</p>
+<ul>
+<li>trials 1-3 must fail (<span class="tex">q \cdot q \cdot q</span>);</li>
+<li>trial 4 must succeed (<span class="tex">p</span>);</li>
+<li>so <span class="tex">P(X = 4) = q^3p</span>.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Probability</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">P(X &gt; n)</span></td><td><span class="tex">q^n</span></td></tr>
+<tr><td><span class="tex">P(X \ge n)</span></td><td><span class="tex">q^{n-1}</span></td></tr>
+<tr><td><span class="tex">P(X \le n)</span></td><td><span class="tex">1 - q^n</span></td></tr>
+<tr><td><span class="tex">P(X &lt; n)</span></td><td><span class="tex">1 - q^{n-1}</span></td></tr>
+</tbody></table></div>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Variance</th><th>Standard deviation</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu = \dfrac1p</span></td><td><span class="tex">\sigma^2 = \dfrac1p\left(\dfrac1p - 1\right) = \mu(\mu - 1) = \dfrac{q}{p^2}</span></td><td><span class="tex">\sigma = \dfrac{\sqrt{1-p}}{p}</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="3-poisson-distribution">
+<h2>3. Poisson distribution</h2>
+<p><span class="tex">X</span> = number of events in a fixed interval, where the average number of events is <span class="tex">\mu = \lambda</span>.</p>
+<p><span class="tex d">P(X = n) = \frac{\mu^n e^{-\mu}}{n!} = \frac{\lambda^n e^{-\lambda}}{n!}</span></p>
+<div class="wide"><table>
+<thead><tr><th>Probability</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">P(X \le n)</span></td><td><span class="tex">e^{-\mu}\displaystyle\sum_{x=0}^{n} \frac{\mu^x}{x!}</span></td></tr>
+<tr><td><span class="tex">P(X &gt; n)</span></td><td><span class="tex">1 - e^{-\mu}\displaystyle\sum_{x=0}^{n} \frac{\mu^x}{x!}</span></td></tr>
+</tbody></table></div>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Variance</th><th>Standard deviation</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu = \lambda</span> (<span class="tex">= np</span> when approximating a binomial)</td><td><span class="tex">\sigma^2 = \lambda</span></td><td><span class="tex">\sigma = \sqrt{\lambda}</span></td></tr>
+</tbody></table></div>
+<blockquote>
+<p>In the video the Poisson denominator is spoken as "n squared". The correct denominator is <strong><span class="tex">n!</span></strong> (<span class="tex">n</span> factorial), as in the other form written on screen.</p>
+</blockquote>
+</section>
+<section data-u="4-uniform-distribution-continuous">
+<h2>4. Uniform distribution (continuous)</h2>
+<p><span class="tex">X</span> is equally likely to be anywhere between <span class="tex">a</span> and <span class="tex">b</span>.</p>
+<p>The graph is a <strong>rectangle</strong> of width <span class="tex">b - a</span>, and its total area must be 1:</p>
+<p><span class="tex d">\text{area} = \text{base} \times \text{height} = (b - a) \cdot f(x) = 1 \;\Rightarrow\; f(x) = \frac{1}{b - a}</span></p>
+<p><strong>Probability = partial width ÷ total width:</strong></p>
+<p><span class="tex d">P(c \le X \le d) = \frac{d - c}{b - a}</span></p>
+<p>For example, <span class="tex">P(a \le X \le c) = \dfrac{c - a}{b - a}</span> and <span class="tex">P(c \le X \le b) = \dfrac{b - c}{b - a}</span>.</p>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Standard deviation</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu = \dfrac{a + b}{2}</span></td><td><span class="tex">\sigma = \dfrac{b - a}{\sqrt{12}}</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="5-exponential-distribution-continuous">
+<h2>5. Exponential distribution (continuous)</h2>
+<p>Waiting times.</p>
+<ul>
+<li><span class="tex">\lambda</span> = rate parameter.</li>
+<li><span class="tex">\mu = 1/\lambda</span>.</li>
+</ul>
+<p><span class="tex d">f(x) = \lambda e^{-\lambda x}, \quad x \ge 0</span></p>
+<div class="wide"><table>
+<thead><tr><th>Probability</th><th>Formula</th><th>From calculus</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">P(X \le n)</span> (left area)</td><td><span class="tex">1 - e^{-\lambda n}</span></td><td><span class="tex">\displaystyle\int_0^n \lambda e^{-\lambda x}\,dx</span></td></tr>
+<tr><td><span class="tex">P(X \ge n)</span> (right area)</td><td><span class="tex">e^{-\lambda n}</span></td><td><span class="tex">\displaystyle\int_n^\infty \lambda e^{-\lambda x}\,dx</span></td></tr>
+</tbody></table></div>
+<div class="wide"><table>
+<thead><tr><th>Mean</th><th>Variance</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu = \dfrac1\lambda</span></td><td><span class="tex">\sigma^2 = \dfrac{1}{\lambda^2}</span></td><td><span class="tex">\lambda = \dfrac1\mu</span></td></tr>
+</tbody></table></div>
+<p>In general, a probability for a continuous distribution is the <strong>area under</strong> <span class="tex">f(x)</span>: <span class="tex">P(a \le X \le b) = \int_a^b f(x)\,dx</span>.</p>
+</section>
+<section data-u="where-each-one-is-used">
+<h2>Where each one is used</h2>
+<div class="wide"><table>
+<thead><tr><th>Distribution</th><th>Typical question</th></tr></thead>
+<tbody>
+<tr><td>Binomial</td><td>"Exactly / at least <span class="tex">x</span> successes in <span class="tex">n</span> trials" (Lesson 6.2)</td></tr>
+<tr><td>Geometric</td><td>"First success on trial <span class="tex">n</span>" (Lesson 6.3)</td></tr>
+<tr><td>Poisson</td><td>"Number of events in a time or space interval" (Lesson 6.4)</td></tr>
+<tr><td>Uniform</td><td>"Equally likely anywhere between <span class="tex">a</span> and <span class="tex">b</span>" (Lesson 7.3)</td></tr>
+<tr><td>Exponential</td><td>"Waiting time until the next event" (Lesson 7.4)</td></tr>
+</tbody></table></div>
+</section>
+</template>
+<template data-k="finding_the_probability_of_a_binomial_distribution">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=3PWKQiLK41M">Finding The Probability of a Binomial Distribution Plus Mean &amp; Standard Deviation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/discrete-probability-distributions.html">6 - Discrete Probability Distributions</a></p>
+</blockquote>
+<section data-u="formula">
+<h2>Formula</h2>
+<p><span class="tex d">P(X = x) = {}_nC_x\, p^x\, q^{\,n-x}, \qquad {}_nC_x = \frac{n!}{(n - x)!\,x!}</span></p>
+<div class="wide"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">n</span></td><td>number of trials</td></tr>
+<tr><td><span class="tex">x</span></td><td>number of successes you want (<strong>exactly</strong> <span class="tex">x</span>)</td></tr>
+<tr><td><span class="tex">p</span></td><td>probability of success on one trial</td></tr>
+<tr><td><span class="tex">q = 1 - p</span></td><td>probability of failure on one trial</td></tr>
+</tbody></table></div>
+<p><strong>Mean and standard deviation:</strong> <span class="tex">\mu = np</span>, <span class="tex">\quad \sigma = \sqrt{npq}</span></p>
+<p><strong>Conditions:</strong></p>
+<ul>
+<li>a fixed number of trials;</li>
+<li>each trial is success or failure;</li>
+<li>the trials are independent;</li>
+<li><span class="tex">p</span> is the same on every trial.</li>
+</ul>
+</section>
+<section data-u="where-the-formulas-come-from">
+<h2>Where the formulas come from</h2>
+
+<div class="pt" data-u="where-the-formulas-come-from/start-small-2-successes-in-3-trials">
+<p><strong>Start small: 2 successes in 3 trials.</strong> Write S for success and F for failure.</p>
+<ul>
+<li>The orders with 2 successes are SSF, SFS and FSS. That is 3 orders.</li>
+<li>SSF has probability <span class="tex">p \cdot p \cdot q = p^2q</span>. SFS has <span class="tex">p \cdot q \cdot p</span>, which is the same. So has FSS.</li>
+<li>Together: <span class="tex">P(X = 2) = 3p^2q</span>. For a fair coin this is <span class="tex">3 \cdot \tfrac14 \cdot \tfrac12 = \tfrac38</span>, the answer of Lesson 5.8 ✓.</li>
+</ul>
+<p><strong>The binomial formula, step by step.</strong> All orders have the same probability, so</p>
+<p><span class="tex d">P(X = x) = (\text{number of orders}) \times (\text{probability of one order})</span></p>
+<p><em>Step 1. Find the probability of one order.</em> Take the order with all <span class="tex">x</span> successes first and then the <span class="tex">n - x</span> failures. The trials are independent, so multiply:</p>
+<p><span class="tex d">\underbrace{p \cdot p \cdots p}_{x} \cdot \underbrace{q \cdot q \cdots q}_{n - x} = p^x q^{\,n-x}.</span></p>
+<p>Any other order has the same factors in another sequence, so it has the same probability.</p>
+<p><em>Step 2. Count the orders.</em> An order is fixed when you choose which <span class="tex">x</span> of the <span class="tex">n</span> trials are the successes. The number of ways to choose is</p>
+<p><span class="tex d">{}_nC_x = \frac{n!}{(n - x)!\,x!}.</span></p>
+<p><em>Step 3. Add the equal probabilities.</em> Two different orders cannot happen together, so add them (Lesson 5.6). Adding <span class="tex">{}_nC_x</span> equal numbers is a multiplication:</p>
+<p><span class="tex d">\boxed{P(X = x) = {}_nC_x\, p^x\, q^{\,n-x}}</span></p>
+</div>
+<div class="pt" data-u="where-the-formulas-come-from/why-the-number-of-choices-has-this-formu">
+<p><strong>Why the number of choices has this formula.</strong> Follow it with <span class="tex">n = 5</span> and <span class="tex">x = 2</span>: choose 2 of the 5 trials 1, 2, 3, 4, 5.</p>
+<p><span class="tex d">{}_nC_x = \frac{n!}{(n - x)!\,x!}</span></p>
+<p><em>Step 1. Choose one after the other.</em> There are 5 ways for the first and 4 for the second:</p>
+<p><span class="tex d">5 \cdot 4 = 20.</span></p>
+<p><em>Step 2. Write this with factorials.</em> <span class="tex">n!</span> means <span class="tex">n(n-1)\cdots 2 \cdot 1</span>. Dividing by <span class="tex">3!</span> removes the factors that we do not need:</p>
+<p><span class="tex d">5 \cdot 4 = \frac{5 \cdot 4 \cdot 3 \cdot 2 \cdot 1}{3 \cdot 2 \cdot 1} = \frac{5!}{3!} = \frac{n!}{(n - x)!}.</span></p>
+<p><em>Step 3. Remove the double counting.</em> "Trials 1 and 4" and "trials 4 and 1" are the same choice. Two things can be put in <span class="tex">2! = 2</span> orders, so every choice was counted <span class="tex">x! = 2</span> times. Divide:</p>
+<p><span class="tex d">{}_5C_2 = \frac{5!}{3!\,2!} = \frac{20}{2} = \boxed{10}</span></p>
+</div>
+<div class="pt" data-u="where-the-formulas-come-from/the-special-case-0-1">
+<p><strong>The special case <span class="tex">0! = 1</span>.</strong> There is one way to choose nothing, so <span class="tex">{}_nC_0</span> must be 1. The formula gives <span class="tex">\dfrac{n!}{n!\,0!}</span>, and this is 1 only when <span class="tex">0! = 1</span>.</p>
+<p><strong>The mean and the standard deviation.</strong> Split the number of successes into single trials. <span class="tex">X_i</span> is 1 when trial <span class="tex">i</span> is a success and 0 when it is a failure:</p>
+<p><span class="tex d">X = X_1 + X_2 + \dots + X_n</span></p>
+<p><em>Step 1. Find the mean of one trial.</em> Value times probability, added up:</p>
+<p><span class="tex d">E(X_i) = 1 \cdot p + 0 \cdot q = p.</span></p>
+<p><em>Step 2. Find the variance of one trial.</em> Use <span class="tex">\sigma^2 = E(X_i^2) - \mu^2</span> (Lesson 6.1). Because <span class="tex">1^2 = 1</span> and <span class="tex">0^2 = 0</span>, <span class="tex">E(X_i^2)</span> is also <span class="tex">p</span>:</p>
+<p><span class="tex d">\text{Var}(X_i) = p - p^2 = p(1 - p) = pq.</span></p>
+<p><em>Step 3. Add the <span class="tex">n</span> means.</em> The mean of a sum is the sum of the means:</p>
+<p><span class="tex d">\mu = p + p + \dots + p = np.</span></p>
+<p><em>Step 4. Add the <span class="tex">n</span> variances.</em> This is allowed because the trials are independent (Lesson 18.3):</p>
+<p><span class="tex d">\sigma^2 = pq + pq + \dots + pq = npq.</span></p>
+<p><em>Step 5. Take the square root.</em></p>
+<p><span class="tex d">\boxed{\mu = np, \qquad \sigma = \sqrt{npq}}</span></p>
+<p><strong>What the mean says.</strong> In 30 trials with <span class="tex">p = 0.25</span>, about a quarter of the trials succeed: <span class="tex">30 \times 0.25 = 7.5</span> on average.</p>
+</div>
+</section>
+<section data-u="example-1-rolling-a-die">
+<h2>Example 1 - rolling a die</h2>
+<p>A die is rolled <strong>12</strong> times.</p>
+<p>What is the probability of getting a <strong>4 exactly five times</strong>?</p>
+<ul>
+<li><span class="tex">n = 12</span></li>
+<li><span class="tex">x = 5</span></li>
+<li><span class="tex">p = \tfrac16</span> (one face out of six)</li>
+<li><span class="tex">q = \tfrac56</span></li>
+</ul>
+<p><strong>Combination by hand:</strong>
+<span class="tex d">{}_{12}C_5 = \frac{n!}{(n - x)!\,x!} = \frac{12!}{7!\,5!} = \frac{12 \cdot 11 \cdot 10 \cdot 9 \cdot 8}{5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} = 11 \cdot 9 \cdot 8 = 792</span></p>
+<ul>
+<li><span class="tex">12! = 12 \cdot 11 \cdot 10 \cdot 9 \cdot 8 \cdot 7!</span>, so the <span class="tex">7!</span> cancels.</li>
+<li>Below, <span class="tex">5 \cdot 2 = 10</span> cancels the 10 above, and <span class="tex">4 \cdot 3 = 12</span> cancels the 12 above. That leaves <span class="tex">11 \cdot 9 \cdot 8</span>.</li>
+</ul>
+<p><strong>Probability:</strong>
+<span class="tex d">P(X = 5) = {}_nC_x\, p^x\, q^{\,n-x} = 792 \left(\tfrac16\right)^5 \left(\tfrac56\right)^7 \approx 0.0284 = 2.84\%</span></p>
+<p>With numbers: <span class="tex">\left(\tfrac16\right)^5 \approx 0.0001286</span> and <span class="tex">\left(\tfrac56\right)^7 \approx 0.2791</span>, so <span class="tex">792 \times 0.0001286 \times 0.2791 \approx 0.0284</span>. The mean is <span class="tex">np = 12 \cdot \tfrac16 = 2</span> fours, so five of them is rare.</p>
+</section>
+<section data-u="example-2-guessing-on-a-multiple-choice-test">
+<h2>Example 2 - guessing on a multiple-choice test</h2>
+<p>A test has <strong>20</strong> questions, each with 4 choices (A-D) and one correct answer.</p>
+<p>A student guesses on every question.</p>
+<p>What is the probability of <strong>exactly 6</strong> correct?</p>
+<ul>
+<li><span class="tex">n = 20</span></li>
+<li><span class="tex">x = 6</span></li>
+<li><span class="tex">p = \tfrac14 = 0.25</span></li>
+<li><span class="tex">q = 0.75</span></li>
+</ul>
+<p><span class="tex d">{}_{20}C_6 = \frac{n!}{(n - x)!\,x!} = \frac{20!}{14!\,6!} = \frac{20 \cdot 19 \cdot 18 \cdot 17 \cdot 16 \cdot 15}{6!} = 38{,}760</span></p>
+<p><span class="tex d">P(X = 6) = {}_nC_x\, p^x\, q^{\,n-x} = 38{,}760\,(0.25)^6(0.75)^{14} \approx 0.1686 = 16.86\%</span></p>
+<p>With numbers: <span class="tex">6! = 720</span> and <span class="tex">\dfrac{27{,}907{,}200}{720} = 38{,}760</span>. Then <span class="tex">(0.25)^6 \approx 0.0002441</span> and <span class="tex">(0.75)^{14} \approx 0.01782</span>.</p>
+<p>(With 5 answer choices instead, <span class="tex">p = 0.20</span> and <span class="tex">q = 0.80</span>.)</p>
+</section>
+<section data-u="example-3-students-taking-algebra">
+<h2>Example 3 - students taking algebra</h2>
+<p>25% of students at a school take algebra.</p>
+<p><strong>30</strong> students are chosen at random.</p>
+<ul>
+<li><span class="tex">n = 30</span></li>
+<li><span class="tex">p = 0.25</span></li>
+<li><span class="tex">q = 0.75</span></li>
+</ul>
+<p><strong>(a) P(exactly 7 take algebra)</strong>
+<span class="tex d">P(X = 7) = {}_nC_x\, p^x\, q^{\,n-x} = {}_{30}C_7\,(0.25)^7(0.75)^{23} = 2{,}035{,}800\,(0.25)^7(0.75)^{23} \approx 0.1662 = 16.6\%</span></p>
+<p><strong>(b) P(fewer than 5 take algebra)</strong>, so <span class="tex">X &lt; 5</span>, meaning <span class="tex">X = 0, 1, 2, 3, 4</span> (5 is not included):</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">P(X = x) = {}_{30}C_x (0.25)^x (0.75)^{30-x}</span></th></tr></thead>
+<tbody>
+<tr><td class="right">0</td><td class="right">0.000179</td></tr>
+<tr><td class="right">1</td><td class="right">0.001786</td></tr>
+<tr><td class="right">2</td><td class="right">0.008631</td></tr>
+<tr><td class="right">3</td><td class="right">0.026853</td></tr>
+<tr><td class="right">4</td><td class="right">0.060420</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"><strong>0.09787</strong> ≈ <strong>9.79%</strong></td></tr>
+</tbody></table></div>
+<p><strong>The first rows worked out:</strong></p>
+<p><span class="tex d">P(X = 0) = {}_{30}C_0\,(0.25)^0(0.75)^{30} = 1 \cdot 1 \cdot 0.0001786 \approx 0.000179</span></p>
+<p><span class="tex d">P(X = 1) = {}_{30}C_1\,(0.25)^1(0.75)^{29} = 30 \cdot 0.25 \cdot 0.0002381 \approx 0.001786</span></p>
+<p>Any number to the power 0 is 1, and there are 30 places for a single success.</p>
+<blockquote>
+<p><strong>Correction:</strong> the video adds only <span class="tex">x = 1</span> to <span class="tex">4</span> and gets 9.77%. "Fewer than 5" also includes <strong><span class="tex">x = 0</span></strong> (no algebra students at all), which adds 0.00018, so the correct total is about <strong>9.79%</strong>. The difference is tiny here, but leaving out <span class="tex">x = 0</span> is a common mistake.</p>
+</blockquote>
+<p>For large <span class="tex">n</span>, adding many terms gets tedious.</p>
+<p>A normal approximation, or the complement rule with a calculator's binomial CDF, is faster.</p>
+<ul>
+<li><strong>Binomial CDF</strong> means the sum <span class="tex">P(X \le x)</span> of all terms from 0 up to <span class="tex">x</span>. In Excel, <code>=BINOM.DIST(4,30,0.25,TRUE)</code> gives 0.0979.</li>
+<li><strong>Complement rule:</strong> "at least 5" is the opposite of "fewer than 5". So <span class="tex">P(X \ge 5) = 1 - P(X \le 4) = 1 - 0.0979 = 0.9021</span>.</li>
+<li><strong>At least one</strong> is the shortest case: <span class="tex">P(X \ge 1) = 1 - P(X = 0) = 1 - q^n = 1 - (0.75)^{30} \approx 0.9998</span>.</li>
+<li><strong>Normal approximation</strong> means: use the bell curve with the same <span class="tex">\mu</span> and <span class="tex">\sigma</span> (Lesson 8.1).</li>
+</ul>
+<p><strong>(c) Mean and standard deviation</strong>
+<span class="tex d">\mu = np = 30(0.25) = 7.5</span>
+<span class="tex d">\sigma = \sqrt{npq} = \sqrt{30(0.25)(0.75)} = \sqrt{5.625} \approx 2.37</span></p>
+<p><strong>What this says:</strong> two standard deviations around the mean run from <span class="tex">7.5 - 4.74 = 2.76</span> to <span class="tex">7.5 + 4.74 = 12.24</span>. So 3 to 12 algebra students is the usual result. Adding the exact terms from 3 to 12 gives about 97%.</p>
+<p><img src="figures/binomial_distributions.png" alt="Binomial probability bar charts for all three examples" loading="lazy"></p>
+<p>The full distribution behind each example.</p>
+<ul>
+<li>"Exactly 7" is a single bar.</li>
+<li>"Fewer than 5" is the sum of the five green bars, including the almost invisible bar at x = 0.</li>
+<li>The bars are tallest near the mean np = 7.5.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Identify <span class="tex">n</span>, <span class="tex">x</span>, <span class="tex">p</span> and <span class="tex">q</span> first, then substitute into <span class="tex">{}_nC_x p^x q^{n-x}</span>.</li>
+<li>"Exactly <span class="tex">x</span>" → one term. "Fewer than / at most / at least" → <strong>add several terms</strong>, and remember <span class="tex">x = 0</span> when it applies.</li>
+<li><span class="tex">\mu = np</span> and <span class="tex">\sigma = \sqrt{npq}</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="the_geometric_distribution">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=d5iAWPnrH6w">Geometric Distribution - Probability, Mean, Variance, &amp; Standard Deviation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/discrete-probability-distributions.html">6 - Discrete Probability Distributions</a></p>
+</blockquote>
+<section data-u="the-idea">
+<h2>The idea</h2>
+<p>A <strong>geometric distribution</strong> answers: <em>on which trial does the <strong>first</strong> success happen?</em></p>
+<p>If the first success is on trial <span class="tex">x</span>, then the first <span class="tex">x - 1</span> trials failed and trial <span class="tex">x</span> succeeded:</p>
+<p><span class="tex d">P(X = x) = q^{\,x-1}\,p, \qquad q = 1 - p</span></p>
+</section>
+<section data-u="all-the-formulas">
+<h2>All the formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Question</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>First success <strong>on</strong> trial <span class="tex">x</span></td><td><span class="tex">P(X = x) = q^{x-1}p</span></td></tr>
+<tr><td>First success <strong>by</strong> trial <span class="tex">x</span> (within the first <span class="tex">x</span>)</td><td><span class="tex">P(X \le x) = 1 - q^x</span></td></tr>
+<tr><td>First success <strong>before</strong> trial <span class="tex">x</span></td><td><span class="tex">P(X &lt; x) = 1 - q^{x-1}</span></td></tr>
+<tr><td>First success <strong>after</strong> trial <span class="tex">x</span></td><td><span class="tex">P(X &gt; x) = q^x</span></td></tr>
+<tr><td>First success on trial <span class="tex">x</span> <strong>or later</strong></td><td><span class="tex">P(X \ge x) = q^{x-1}</span></td></tr>
+<tr><td>Mean (expected trial of the first success)</td><td><span class="tex">\mu = \dfrac1p</span></td></tr>
+<tr><td>Variance</td><td><span class="tex">\sigma^2 = \dfrac1p\left(\dfrac1p - 1\right) = \dfrac{1-p}{p^2}</span></td></tr>
+<tr><td>Standard deviation</td><td><span class="tex">\sigma = \sqrt{\dfrac{1-p}{p^2}} = \dfrac{\sqrt{1-p}}{p}</span></td></tr>
+</tbody></table></div>
+<p><strong>Why <span class="tex">P(X &gt; x) = q^x</span>:</strong></p>
+<ul>
+<li>"No success in the first <span class="tex">x</span> trials" means <span class="tex">x</span> failures in a row.</li>
+<li>Then <span class="tex">P(X \le x) = 1 - q^x</span> is its complement.</li>
+</ul>
+<p><strong>Tip for <span class="tex">&lt;</span> and <span class="tex">\ge</span>:</strong> shift by one so you can use the formulas above.</p>
+<ul>
+<li><span class="tex">P(X &lt; 7) = P(X \le 6)</span></li>
+<li><span class="tex">P(X \ge 18) = P(X &gt; 17)</span></li>
+</ul>
+<p>This works because <span class="tex">X</span> is a whole number: "smaller than 7" is the same as "6 or smaller".</p>
+</section>
+<section data-u="where-the-formulas-come-from">
+<h2>Where the formulas come from</h2>
+
+<div class="pt" data-u="where-the-formulas-come-from/by-trial-x-found-by-adding">
+<p><strong>"By trial <span class="tex">x</span>", found by adding.</strong> Add the probabilities of success on trial 1, 2, ..., <span class="tex">x</span>:</p>
+<p><span class="tex d">P(X \le x) = p + qp + q^2p + \dots + q^{x-1}p</span></p>
+<p><em>Step 1. Take <span class="tex">p</span> out and name the sum.</em> The rest is a sum of powers of <span class="tex">q</span>:</p>
+<p><span class="tex d">P(X \le x) = p\,S, \qquad S = 1 + q + q^2 + \dots + q^{x-1}.</span></p>
+<p><em>Step 2. Multiply the sum by <span class="tex">q</span>.</em> Every power goes up by one:</p>
+<p><span class="tex d">qS = q + q^2 + \dots + q^{x-1} + q^x.</span></p>
+<p><em>Step 3. Subtract the two lines.</em> Almost everything cancels:</p>
+<p><span class="tex d">S - qS = 1 - q^x.</span></p>
+<p><em>Step 4. Solve for <span class="tex">S</span>.</em> The left side is <span class="tex">(1 - q)S</span>, and <span class="tex">1 - q = p</span>:</p>
+<p><span class="tex d">p\,S = 1 - q^x.</span></p>
+<p><em>Step 5. Read the answer.</em> The left side is the probability that we want:</p>
+<p><span class="tex d">\boxed{P(X \le x) = 1 - q^x}</span></p>
+<p><strong>Do all probabilities add up to 1?</strong> Yes. When <span class="tex">x</span> grows, <span class="tex">q^x</span> goes to 0 (for example <span class="tex">0.5^{10} \approx 0.001</span>), so <span class="tex">1 - q^x</span> goes to 1. The success comes sooner or later.</p>
+</div>
+<div class="pt" data-u="where-the-formulas-come-from/the-mean-step-by-step">
+<p><strong>The mean, step by step.</strong> <span class="tex">\mu</span> is the average number of trials up to and including the first success:</p>
+<p><span class="tex d">\mu = E(X)</span></p>
+<p><em>Step 1. Look only at the first trial.</em> With probability <span class="tex">p</span> it succeeds, and the count is 1. With probability <span class="tex">q</span> it fails: one trial is used, and we start again from the beginning, so on average <span class="tex">\mu</span> more trials follow:</p>
+<p><span class="tex d">\mu = p \cdot 1 + q\,(1 + \mu).</span></p>
+<p><em>Step 2. Multiply out.</em> Use <span class="tex">p + q = 1</span>:</p>
+<p><span class="tex d">\mu = p + q + q\mu = 1 + q\mu.</span></p>
+<p><em>Step 3. Bring <span class="tex">\mu</span> to one side.</em></p>
+<p><span class="tex d">\mu - q\mu = (1 - q)\,\mu = p\,\mu = 1.</span></p>
+<p><em>Step 4. Divide by <span class="tex">p</span>.</em></p>
+<p><span class="tex d">\boxed{\mu = \frac1p}</span></p>
+<p><strong>What the mean says.</strong> For a die, <span class="tex">p = \tfrac16</span> gives <span class="tex">\mu = 6</span>: on average the first six comes on roll 6. That fits, because one roll in six is a six.</p>
+</div>
+<div class="pt" data-u="where-the-formulas-come-from/the-variance-step-by-step">
+<p><strong>The variance, step by step.</strong> Use the short formula of Lesson 6.1:</p>
+<p><span class="tex d">\sigma^2 = E(X^2) - \mu^2</span></p>
+<p><em>Step 1. Look at the first trial again.</em> After a failure the count is <span class="tex">1 + Y</span>, where <span class="tex">Y</span> is a new wait of the same kind as <span class="tex">X</span>:</p>
+<p><span class="tex d">E(X^2) = p \cdot 1^2 + q\,E\big((1 + Y)^2\big).</span></p>
+<p><em>Step 2. Multiply out the square.</em> <span class="tex">(1 + Y)^2 = 1 + 2Y + Y^2</span>, and <span class="tex">Y</span> has the same averages as <span class="tex">X</span>, so <span class="tex">E(Y) = \mu</span> and <span class="tex">E(Y^2) = E(X^2)</span>:</p>
+<p><span class="tex d">E(X^2) = p + q + 2q\mu + q\,E(X^2) = 1 + 2q\mu + q\,E(X^2).</span></p>
+<p><em>Step 3. Bring <span class="tex">E(X^2)</span> to one side.</em> Again <span class="tex">1 - q = p</span>, and <span class="tex">\mu = \tfrac1p</span>:</p>
+<p><span class="tex d">p\,E(X^2) = 1 + \frac{2q}{p} = \frac{p + 2q}{p}.</span></p>
+<p><em>Step 4. Divide by <span class="tex">p</span>.</em></p>
+<p><span class="tex d">E(X^2) = \frac{p + 2q}{p^2}.</span></p>
+<p><em>Step 5. Subtract <span class="tex">\mu^2 = \tfrac{1}{p^2}</span>.</em> Use <span class="tex">p - 1 = -q</span>:</p>
+<p><span class="tex d">\sigma^2 = \frac{p + 2q - 1}{p^2} = \frac{2q - q}{p^2} = \boxed{\frac{q}{p^2}}</span></p>
+<p><strong>The two forms are the same.</strong> Split the fraction: <span class="tex">\dfrac{q}{p^2} = \dfrac1p \cdot \dfrac{1 - p}{p} = \dfrac1p\left(\dfrac1p - 1\right)</span>, because <span class="tex">\dfrac{1 - p}{p} = \dfrac1p - \dfrac pp</span>.</p>
+</div>
+</section>
+<section data-u="example-1-first-six-on-the-fourth-roll">
+<h2>Example 1 - first six on the fourth roll</h2>
+<p><span class="tex">p = \tfrac16</span> (rolling a 6), <span class="tex">q = \tfrac56</span>:</p>
+<p><span class="tex d">P(X = 4) = q^{\,x-1}\,p = \left(\tfrac56\right)^3 \cdot \tfrac16 = \frac{125}{1296} \approx 0.0965 = 9.6\%</span></p>
+<p>Three failures, then one success.</p>
+</section>
+<section data-u="example-2-first-blue-car-is-the-7th-car">
+<h2>Example 2 - first blue car is the 7th car</h2>
+<p>15% of cars are blue: <span class="tex">p = 0.15</span>, <span class="tex">q = 0.85</span>.</p>
+<p><span class="tex d">P(X = 7) = q^{\,x-1}\,p = (0.85)^6(0.15) \approx 0.0566 = 5.7\%</span></p>
+</section>
+<section data-u="example-3-the-10th-person-you-meet-is-the-first">
+<h2>Example 3 - the 10th person you meet is the first teacher</h2>
+<p>4% of a town's residents are teachers: <span class="tex">p = 0.04</span>, <span class="tex">q = 0.96</span>.</p>
+<p><strong>(a)</strong>
+<span class="tex d">P(X = 10) = q^{\,x-1}\,p = (0.96)^9(0.04) \approx 0.0277 = 2.77\%</span></p>
+<p><strong>(b) Mean, variance, standard deviation</strong>
+<span class="tex d">\mu = \frac1p = \frac{1}{0.04} = 25</span></p>
+<p><span class="tex d">\sigma^2 = \frac1p\left(\frac1p - 1\right) = 25(25 - 1) = 600</span></p>
+<p><span class="tex d">\sigma = \sqrt{\sigma^2} = \sqrt{600} \approx 24.49</span></p>
+<p><strong>What this says:</strong> on average you meet 25 people up to the first teacher. The standard deviation is almost as large as the mean, so a single try can be far from 25.</p>
+</section>
+<section data-u="example-4-defective-tires-p-0-02-q-0-98">
+<h2>Example 4 - defective tires (<span class="tex">p = 0.02</span>, <span class="tex">q = 0.98</span>)</h2>
+<p>2% of tires are defective, and a sample of tires is tested one at a time.</p>
+<p><strong>(a) The 8th tire is the first defective one</strong>
+<span class="tex d">P(X = 8) = q^{\,x-1}\,p = (0.98)^7(0.02) \approx 0.0174 = 1.7\%</span></p>
+<p><strong>(b) The first defect is found within the first 5 tires</strong>
+Adding each case:
+<span class="tex d">P(X \le 5) = p + qp + q^2p + q^3p + q^4p = p(1 + q + q^2 + q^3 + q^4) \approx 0.0961</span>
+With the cumulative formula, which is much faster:
+<span class="tex d">P(X \le 5) = 1 - q^x = 1 - (0.98)^5 \approx 0.0961 = 9.6\%</span></p>
+<p><strong>(c) The first defect is found within the first 10</strong>
+<span class="tex d">P(X \le 10) = 1 - q^x = 1 - (0.98)^{10} \approx 0.1829 = 18.3\%</span></p>
+<p><strong>(d) How many tires do you expect to test to find the first defect?</strong>
+<span class="tex d">\mu = \frac1p = \frac{1}{0.02} = 50 \text{ tires}</span></p>
+<p><strong>Careful:</strong> 50 is an average, not a promise. The chance to find a defect within the first 50 tires is <span class="tex">1 - (0.98)^{50} \approx 0.636</span>, and not 1.</p>
+</section>
+<section data-u="example-5-more-cumulative-questions-same-tires">
+<h2>Example 5 - more cumulative questions (same tires)</h2>
+<p><strong>(a) First defect before the 7th tire</strong>
+<span class="tex d">P(X &lt; 7) = P(X \le 6) = 1 - q^6 = 1 - (0.98)^6 \approx 0.1142 = 11.4\%</span></p>
+<p><strong>(b) First defect after the 12th tire</strong>
+<span class="tex d">P(X &gt; 12) = q^x = (0.98)^{12} \approx 0.7847 = 78.5\%</span></p>
+<p><strong>(c) First defect on the 18th tire or later</strong>
+<span class="tex d">P(X \ge 18) = P(X &gt; 17) = (0.98)^{17} \approx 0.7093 = 70.9\%</span></p>
+<p><strong>(d) First defect between tire 15 and tire 30 (inclusive)</strong></p>
+<p>Split the whole range (total probability 1) into three pieces:</p>
+<ul>
+<li>A = <span class="tex">X \le 14</span></li>
+<li>B = <span class="tex">15 \le X \le 30</span></li>
+<li>C = <span class="tex">X &gt; 30</span></li>
+</ul>
+<p><span class="tex d">P(15 \le X \le 30) = 1 - P(X \le 14) - P(X &gt; 30)</span>
+<span class="tex d">= 1 - \left[1 - (0.98)^{14}\right] - (0.98)^{30} = (0.98)^{14} - (0.98)^{30} \approx 0.7536 - 0.5455 = 0.2082 = 20.8\%</span></p>
+<p>In the bracket, minus times minus is plus: <span class="tex">1 - 1 + (0.98)^{14} = (0.98)^{14}</span>.</p>
+<p><strong>(e) First defect after tire 20 but no later than tire 45</strong> (<span class="tex">21 \le X \le 45</span>)
+<span class="tex d">= 1 - P(X \le 20) - P(X &gt; 45) = (0.98)^{20} - (0.98)^{45} \approx 0.6676 - 0.4029 = 0.2647 = 26.5\%</span></p>
+<blockquote>
+<p><strong>Shortcut:</strong> <span class="tex">P(a \le X \le b) = q^{a-1} - q^{b}</span>. Check: (d) is <span class="tex">q^{14} - q^{30}</span> ✓ and (e) is <span class="tex">q^{20} - q^{45}</span> ✓. Make sure no trial is counted twice or left out.</p>
+</blockquote>
+<p><strong>Where the shortcut comes from.</strong> Take everything up to <span class="tex">b</span> and remove everything before <span class="tex">a</span>. "Before <span class="tex">a</span>" means "up to <span class="tex">a - 1</span>":</p>
+<p><span class="tex d">P(a \le X \le b) = P(X \le b) - P(X \le a - 1)</span></p>
+<p><em>Step 1. Put in the formula <span class="tex">1 - q^x</span> twice.</em></p>
+<p><span class="tex d">P(a \le X \le b) = (1 - q^b) - (1 - q^{a-1}).</span></p>
+<p><em>Step 2. Remove the brackets.</em> The two ones cancel:</p>
+<p><span class="tex d">\boxed{P(a \le X \le b) = q^{a-1} - q^b}</span></p>
+<p><img src="figures/geometric_distributions.png" alt="Geometric probability bars for the die and tire examples" loading="lazy"></p>
+<ul>
+<li>Left: the first six on roll 4 needs three failures (grey) and then a success.</li>
+<li>Right: for the tires, the range 15 to 30 (orange) is whatever is left after removing X ≤ 14 and X &gt; 30, which is q^14 − q^30.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Geometric = waiting for the <strong>first</strong> success: <span class="tex">P(X = x) = q^{x-1}p</span>.</li>
+<li>Cumulative: <span class="tex">P(X \le x) = 1 - q^x</span> and <span class="tex">P(X &gt; x) = q^x</span>. Convert <span class="tex">&lt;</span> and <span class="tex">\ge</span> by shifting by 1.</li>
+<li><span class="tex">\mu = 1/p</span> is the expected number of trials until the first success.</li>
+</ul>
+</section>
+</template>
+<template data-k="the_poisson_distribution">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=m0o-585xwW0">Introduction to Poisson Distribution - Probability &amp; Statistics</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/discrete-probability-distributions.html">6 - Discrete Probability Distributions</a></p>
+</blockquote>
+<section data-u="the-idea">
+<h2>The idea</h2>
+<p>The <strong>Poisson distribution</strong> gives the probability of <strong>exactly <span class="tex">x</span> events in a fixed interval</strong> (of time, area, ...) when the events happen at a known <strong>average rate</strong> <span class="tex">\mu</span> (also written <span class="tex">\lambda</span>).</p>
+<p><span class="tex d">P(X = x) = \frac{\mu^x\, e^{-\mu}}{x!}</span></p>
+<ul>
+<li><span class="tex">e \approx 2.71828</span></li>
+<li><span class="tex">x! = x(x-1)\cdots 2 \cdot 1</span>, with <span class="tex">0! = 1</span></li>
+</ul>
+<p><strong>When may you use it?</strong></p>
+<ul>
+<li>The events come one at a time.</li>
+<li>One event does not make another one more or less likely (independent).</li>
+<li>The average rate is the same during the whole interval.</li>
+</ul>
+<p>There is no largest value: <span class="tex">x</span> can be 0, 1, 2, 3, and so on without end.</p>
+<div class="pt" data-u="the-idea/where-the-formula-comes-from">
+<h3>Where the formula comes from</h3>
+<p><strong>From binomial to Poisson.</strong> Cut the interval into <span class="tex">n</span> very short slices, so short that a slice holds one event or none. Each slice is a trial with <span class="tex">p = \dfrac{\mu}{n}</span>, because the <span class="tex">n</span> slices together must give <span class="tex">np = \mu</span> events on average. The binomial formula (Lesson 6.2) says</p>
+<p><span class="tex d">P(X = x) = \frac{n!}{(n - x)!\,x!}\left(\frac{\mu}{n}\right)^x\left(1 - \frac{\mu}{n}\right)^{n-x}</span></p>
+<p><em>Step 1. Shorten the factorials.</em> In <span class="tex">\dfrac{n!}{(n - x)!}</span> only the <span class="tex">x</span> largest factors remain:</p>
+<p><span class="tex d">\frac{n!}{(n - x)!} = n(n - 1)\cdots(n - x + 1).</span></p>
+<p><em>Step 2. Sort the factors into four groups.</em> The <span class="tex">n^x</span> from <span class="tex">\left(\tfrac{\mu}{n}\right)^x</span> goes under the group of step 1:</p>
+<p><span class="tex d">P(X = x) = \frac{n(n - 1)\cdots(n - x + 1)}{n^x} \cdot \frac{\mu^x}{x!} \cdot \left(1 - \frac{\mu}{n}\right)^{n} \cdot \left(1 - \frac{\mu}{n}\right)^{-x}.</span></p>
+<p><em>Step 3. Let the slices become shorter and shorter, so <span class="tex">n \to \infty</span>.</em> The first group is <span class="tex">\dfrac nn \cdot \dfrac{n-1}{n} \cdots</span>, and each of these <span class="tex">x</span> fractions goes to 1. In the last group <span class="tex">\dfrac{\mu}{n}</span> goes to 0, so it goes to <span class="tex">1^{-x} = 1</span>:</p>
+<p><span class="tex d">P(X = x) \approx 1 \cdot \frac{\mu^x}{x!} \cdot \left(1 - \frac{\mu}{n}\right)^{n} \cdot 1 \qquad (n \text{ very large}).</span></p>
+<p><em>Step 4. Use the limit that belongs to the number <span class="tex">e</span>.</em> It is a known result of calculus:</p>
+<p><span class="tex d">\left(1 - \frac{\mu}{n}\right)^{n} \to e^{-\mu}.</span></p>
+<p><em>Step 5. Put it in.</em></p>
+<p><span class="tex d">\boxed{P(X = x) = \frac{\mu^x\,e^{-\mu}}{x!}}</span></p>
+<p><strong>The idea behind step 4.</strong> For a very small number <span class="tex">h</span>, <span class="tex">\ln(1 - h) \approx -h</span> (for example <span class="tex">\ln 0.99 = -0.01005</span>). So <span class="tex">\ln\left(1 - \dfrac{\mu}{n}\right)^n = n\ln\left(1 - \dfrac{\mu}{n}\right) \approx n \cdot \left(-\dfrac{\mu}{n}\right) = -\mu</span>, and undoing the logarithm gives <span class="tex">e^{-\mu}</span>.</p>
+<p><strong>Check the limit of step 4 with numbers.</strong> For <span class="tex">\mu = 1</span>: <span class="tex">n = 10</span> gives <span class="tex">0.9^{10} = 0.3487</span>, <span class="tex">n = 100</span> gives <span class="tex">0.99^{100} = 0.3660</span>, <span class="tex">n = 1000</span> gives <span class="tex">0.3677</span>. And <span class="tex">e^{-1} = 0.3679</span> ✓.</p>
+<p><strong>Check the whole result.</strong> Take <span class="tex">\mu = 8</span> and <span class="tex">x = 7</span>, as in Example 3 below. The binomial value with <span class="tex">n = 100</span> slices is 0.1440, with 1,000 slices 0.1400, and the Poisson value is 0.1396 ✓. So for large <span class="tex">n</span> and small <span class="tex">p</span> you can also use Poisson, with <span class="tex">\mu = np</span>, in the place of the binomial.</p>
+<p><strong>The mean and the variance.</strong> The binomial has mean <span class="tex">np</span> and variance <span class="tex">npq</span>. With <span class="tex">p = \dfrac{\mu}{n}</span> the mean stays <span class="tex">\mu</span>, and the variance is <span class="tex">\mu\left(1 - \dfrac{\mu}{n}\right)</span>. For <span class="tex">n \to \infty</span> this also becomes <span class="tex">\mu</span>. So for Poisson</p>
+<p><span class="tex d">\text{mean} = \text{variance} = \mu, \qquad \sigma = \sqrt{\mu}.</span></p>
+<p><em>Example:</em> with 8 calls per hour on average, <span class="tex">\sigma = \sqrt 8 \approx 2.8</span> calls.</p>
+<p><strong>Do all probabilities add up to 1?</strong> Yes. Another known result of calculus is <span class="tex">\dfrac{\mu^0}{0!} + \dfrac{\mu^1}{1!} + \dfrac{\mu^2}{2!} + \dots = e^{\mu}</span>. Multiply it by the common factor <span class="tex">e^{-\mu}</span> and you get <span class="tex">e^{\mu}e^{-\mu} = e^0 = 1</span>.</p>
+</div>
+<div class="pt" data-u="the-idea/the-mean-must-match-the-interval">
+<h3>The mean must match the interval</h3>
+<p>If the interval changes, scale the mean in proportion:</p>
+<p><span class="tex d">\frac{\mu_2}{\mu_1} = \frac{t_2}{t_1}</span></p>
+<p>Here <span class="tex">\mu_1</span> is the mean for the time <span class="tex">t_1</span>, and <span class="tex">\mu_2</span> is the mean for the time <span class="tex">t_2</span>. The rate is constant, so twice the time gives twice as many events on average. Solved for the new mean: <span class="tex">\mu_2 = \mu_1 \cdot \dfrac{t_2}{t_1}</span>.</p>
+</div>
+</section>
+<section data-u="example-1-customers-per-day">
+<h2>Example 1 - customers per day</h2>
+<p>A business averages <strong>12 customers per day</strong>.</p>
+<p>What is the probability of exactly <strong>8</strong> customers in one day?</p>
+<p><span class="tex d">P(X = 8) = \frac{\mu^x\, e^{-\mu}}{x!} = \frac{12^8 e^{-12}}{8!} \approx 0.0655 = 6.55\%</span></p>
+<p>With numbers: <span class="tex">12^8 = 429{,}981{,}696</span>, <span class="tex">\;e^{-12} \approx 0.000006144</span> and <span class="tex">8! = 40{,}320</span>. The top is about <span class="tex">2641.9</span>, and <span class="tex">\dfrac{2641.9}{40{,}320} \approx 0.0655</span>.</p>
+</section>
+<section data-u="example-2-text-messages">
+<h2>Example 2 - text messages</h2>
+<p>A student receives on average <strong>7 texts per 2 hours</strong>.</p>
+<p><strong>(a) Exactly 9 texts in 2 hours.</strong> The interval is the same, so <span class="tex">\mu = 7</span>:
+<span class="tex d">P(X = 9) = \frac{\mu^x\, e^{-\mu}}{x!} = \frac{7^9 e^{-7}}{9!} \approx 0.1014 = 10.14\%</span></p>
+<p><strong>(b) Exactly 24 texts in 8 hours.</strong> The interval is 4 times longer, so the mean is 4 times larger:
+<span class="tex d">\frac{\mu_2}{7} = \frac{8}{2} \;\Rightarrow\; \mu_2 = 28</span></p>
+<p>Multiply both sides by 7: <span class="tex">\mu_2 = 7 \cdot 4 = 28</span> texts in 8 hours. Put this into the formula:</p>
+<p><span class="tex d">P(X = 24) = \frac{\mu^x\, e^{-\mu}}{x!} = \frac{28^{24} e^{-28}}{24!} \approx 0.0601 = 6.01\%</span></p>
+</section>
+<section data-u="example-3-phone-calls-8-per-hour">
+<h2>Example 3 - phone calls (<span class="tex">\mu = 8</span> per hour)</h2>
+<p><strong>(a) Exactly 7 calls in one hour</strong>
+<span class="tex d">P(X = 7) = \frac{\mu^x\, e^{-\mu}}{x!} = \frac{8^7 e^{-8}}{7!} \approx 0.1396 = 13.96\%</span></p>
+<p><strong>(b) At most 5 calls</strong> (<span class="tex">X \le 5</span>, so <span class="tex">X = 0, 1, \dots, 5</span>)</p>
+<p>Factor out <span class="tex">e^{-\mu}</span>, since only <span class="tex">\mu^x / x!</span> changes from term to term:</p>
+<p><span class="tex d">P(X \le 5) = e^{-8}\left(\frac{8^0}{0!} + \frac{8^1}{1!} + \frac{8^2}{2!} + \frac{8^3}{3!} + \frac{8^4}{4!} + \frac{8^5}{5!}\right)</span>
+<span class="tex d">= e^{-8}\,(1 + 8 + 32 + 85.33 + 170.67 + 273.07) = e^{-8}(570.07) \approx 0.1912 = 19.12\%</span></p>
+<ul>
+<li>Here <span class="tex">e^{-8} \approx 0.00033546</span>, and <span class="tex">0.00033546 \times 570.07 \approx 0.1912</span>.</li>
+<li><strong>A quick way to get the terms:</strong> each term is the one before times <span class="tex">\dfrac{\mu}{x}</span>. So <span class="tex">1 \cdot \tfrac81 = 8</span>, then <span class="tex">8 \cdot \tfrac82 = 32</span>, then <span class="tex">32 \cdot \tfrac83 = 85.33</span>, then <span class="tex">85.33 \cdot \tfrac84 = 170.67</span>, then <span class="tex">170.67 \cdot \tfrac85 = 273.07</span>.</li>
+</ul>
+<p><strong>(c) More than 6 calls</strong> (<span class="tex">X &gt; 6</span>, which runs on to infinity)</p>
+<p>Use the complement, since the total probability is 1:</p>
+<p><span class="tex d">P(X &gt; 6) = 1 - P(X \le 6) = 1 - e^{-8}\sum_{x=0}^{6}\frac{8^x}{x!} = 1 - e^{-8}(934.16) \approx 1 - 0.3134 = 0.6866 = 68.7\%</span></p>
+<p>The sum is the one from (b) plus one more term: <span class="tex">273.07 \cdot \tfrac86 = 364.09</span>, and <span class="tex">570.07 + 364.09 = 934.16</span>.</p>
+<p>This is likely, which makes sense: the average is 8 calls, so more than 6 is the usual case.</p>
+<p><img src="figures/poisson_distributions.png" alt="Poisson probability bars for the phone call and text message examples" loading="lazy"></p>
+<ul>
+<li>Left: "at most 5" adds the green bars and "more than 6" is everything orange, found as 1 − P(X ≤ 6).</li>
+<li>Right: changing the interval from 2 hours to 8 hours multiplies the mean by 4, which moves and spreads out the whole distribution.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Poisson: <span class="tex">P(X = x) = \dfrac{\mu^x e^{-\mu}}{x!}</span> counts events in a fixed interval.</li>
+<li><strong>Adjust <span class="tex">\mu</span></strong> whenever the interval in the question differs from the one in the given rate.</li>
+<li>"At most <span class="tex">k</span>" → add <span class="tex">x = 0</span> to <span class="tex">k</span>. "More than <span class="tex">k</span>" → <span class="tex">1 - P(X \le k)</span>.</li>
+<li>Mean = variance = <span class="tex">\mu</span>, and the standard deviation is <span class="tex">\sqrt{\mu}</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="continuous_vs_discrete_data">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=cz4nPSA9rlc">Continuous vs Discrete Data</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/discrete-probability-distributions.html">6 - Discrete Probability Distributions</a></p>
+</blockquote>
+<section data-u="definitions">
+<h2>Definitions</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th>Continuous data</th><th>Discrete data</th></tr></thead>
+<tbody>
+<tr><td>Values</td><td><strong>Any</strong> value in an interval</td><td>Only <strong>specific</strong> values (often whole numbers)</td></tr>
+<tr><td>How it's obtained</td><td><strong>Measured</strong></td><td><strong>Counted</strong></td></tr>
+<tr><td>Values between 1 and 10</td><td>1, 1.3, 2.46, 5.389, ...</td><td>1, 2, 3, ..., 10</td></tr>
+<tr><td>Example</td><td>Temperature: 83.6 °F, 99.46 °F</td><td>Rolling a die: 1-6 only (never 2.37)</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="practice-continuous-c-or-discrete-d">
+<h2>Practice - continuous (C) or discrete (D)?</h2>
+<div class="wide"><table>
+<thead><tr><th>#</th><th>Quantity</th><th class="center">Answer</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Speed of a car</td><td class="center"><strong>C</strong></td><td>Measured: 25.6 mph, 42.86 mph, ...</td></tr>
+<tr><td>2</td><td>Number of cats in a neighborhood</td><td class="center"><strong>D</strong></td><td>Counted; no half cats</td></tr>
+<tr><td>3</td><td>Your body weight</td><td class="center"><strong>C</strong></td><td>Measured: 160 lb, 173.4 lb, ...</td></tr>
+<tr><td>4</td><td>Number of doctors in a town</td><td class="center"><strong>D</strong></td><td>Counted</td></tr>
+<tr><td>5</td><td>Number of books on a shelf</td><td class="center"><strong>D</strong></td><td>Counted</td></tr>
+<tr><td>6</td><td>Height of a student</td><td class="center"><strong>C</strong></td><td>Measured: 5.84 ft, 6.3 ft, ...</td></tr>
+<tr><td>7</td><td>Number of students in a classroom</td><td class="center"><strong>D</strong></td><td>Counted</td></tr>
+<tr><td>8</td><td>Your age <strong>rounded</strong> to the nearest whole number</td><td class="center"><strong>D</strong></td><td>Only whole numbers: 16, 19, 22, 24</td></tr>
+<tr><td>9</td><td>Your <strong>exact</strong> age</td><td class="center"><strong>C</strong></td><td>Measured: 16.2, 19.3, 21.76, 23.958 years</td></tr>
+</tbody></table></div>
+<p>Items 8 and 9 show that <strong>rounding</strong> a continuous quantity turns it into discrete data.</p>
+<p><strong>Discrete does not always mean whole numbers.</strong> Shoe sizes are 7, 7.5, 8, 8.5, and nothing in between. Prices go in steps of 0.01. The test is whether there are <strong>gaps</strong> between the possible values.</p>
+<p><strong>Why the difference matters for probability:</strong></p>
+<div class="wide"><table>
+<thead><tr><th></th><th>Discrete</th><th>Continuous</th></tr></thead>
+<tbody>
+<tr><td>One exact value</td><td>can have a probability above 0: <span class="tex">P(X = 3) = \tfrac16</span> on a die</td><td>always probability 0 (Lesson 7.1)</td></tr>
+<tr><td>A range of values</td><td><strong>add</strong> the probabilities of the values</td><td>find an <strong>area</strong> under a curve</td></tr>
+<tr><td>"Less than 3" and "at most 3"</td><td>different, because 3 itself counts</td><td>the same probability</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="recognizing-them-on-a-graph">
+<h2>Recognizing them on a graph</h2>
+<ul>
+<li><strong>Continuous:</strong> one connected line or curve with no jumps or gaps.</li>
+<li><strong>Discrete:</strong> <strong>separate points</strong>, or bars/steps that don't connect into a smooth line.</li>
+</ul>
+<p><img src="figures/continuous_vs_discrete.png" alt="Stem plot of cats per house next to a smooth temperature curve" loading="lazy"></p>
+<ul>
+<li>Counted data (left) can only sit at whole numbers, so the graph is separate points.</li>
+<li>Measured data (right) can take any value, so the graph is one connected curve.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>Measured → continuous</strong> (any value in a range). <strong>Counted → discrete</strong> (specific values only).</li>
+<li>Rounding turns continuous data into discrete data.</li>
+<li>Graphs: a smooth connected line means continuous; isolated points mean discrete.</li>
+<li>This distinction decides which distributions apply: binomial, geometric and Poisson are <strong>discrete</strong> (Chapter 6); uniform, exponential and normal are <strong>continuous</strong> (Chapters 7-8).</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions","play":true,"short":[{"k":"s/discrete_probability_distributions","no":"0.6","t":"Discrete Probability Distributions","f":"0-6-discrete_probability_distributions","s":[{"i":"the-one-idea","t":"The one idea","h":"1e42b44c"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Probability distributions","h":"daa44464"},{"i":"the-fundamental-concepts/p2","t":"2. The binomial distribution","h":"faca2544"},{"i":"the-fundamental-concepts/p3","t":"3. The geometric distribution","h":"d63f93ab"},{"i":"the-fundamental-concepts/p4","t":"4. The Poisson distribution","h":"9d9e8631"},{"i":"the-fundamental-concepts/p5","t":"5. Discrete vs continuous","h":"15b468f8"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"39abe86b"},{"i":"quick-check","t":"Quick check","h":"1a9cde51"},{"i":"where-it-leads","t":"Where it leads","h":"352ee6e0"}]}],"detailed":[{"k":"probability_distribution_formulas","no":"6.1","t":"Probability Distribution Formulas","f":"6-1-probability_distribution_formulas","s":[{"i":"mean-and-variance-of-a-distribution","t":"Mean and variance of a distribution","h":"9dd991e5"},{"i":"1-binomial-distribution","t":"1. Binomial distribution","h":"59e77cad"},{"i":"2-geometric-distribution","t":"2. Geometric distribution","h":"2368b720"},{"i":"3-poisson-distribution","t":"3. Poisson distribution","h":"a027d0f5"},{"i":"4-uniform-distribution-continuous","t":"4. Uniform distribution (continuous)","h":"90172647"},{"i":"5-exponential-distribution-continuous","t":"5. Exponential distribution (continuous)","h":"55876ab8"},{"i":"where-each-one-is-used","t":"Where each one is used","h":"935e8c6f"}]},{"k":"finding_the_probability_of_a_binomial_distribution","no":"6.2","t":"Finding the Probability of a Binomial Distribution","f":"6-2-finding_the_probability_of_a_binomial_distribution","s":[{"i":"formula","t":"Formula","h":"48710059"},{"i":"where-the-formulas-come-from","t":"Where the formulas come from","p":[{"i":"where-the-formulas-come-from/start-small-2-successes-in-3-trials","t":"Start small: 2 successes in 3 trials","h":"2ca6c98b"},{"i":"where-the-formulas-come-from/why-the-number-of-choices-has-this-formu","t":"Why the number of choices has this formula","h":"71c57d34"},{"i":"where-the-formulas-come-from/the-special-case-0-1","t":"The special case <span class=\"tex\">0! = 1<\/span>","h":"be1c5646"}]},{"i":"example-1-rolling-a-die","t":"Example 1 - rolling a die","h":"7fefc5d2"},{"i":"example-2-guessing-on-a-multiple-choice-test","t":"Example 2 - guessing on a multiple-choice test","h":"d1628234"},{"i":"example-3-students-taking-algebra","t":"Example 3 - students taking algebra","h":"0e28d9d7"},{"i":"key-takeaways","t":"Key takeaways","h":"07e3bf4d"}]},{"k":"the_geometric_distribution","no":"6.3","t":"The Geometric Distribution","f":"6-3-the_geometric_distribution","s":[{"i":"the-idea","t":"The idea","h":"5ea9d66f"},{"i":"all-the-formulas","t":"All the formulas","h":"4e45e116"},{"i":"where-the-formulas-come-from","t":"Where the formulas come from","p":[{"i":"where-the-formulas-come-from/by-trial-x-found-by-adding","t":"\"By trial <span class=\"tex\">x<\/span>\", found by adding","h":"3e5ab76b"},{"i":"where-the-formulas-come-from/the-mean-step-by-step","t":"The mean, step by step","h":"6d5298a2"},{"i":"where-the-formulas-come-from/the-variance-step-by-step","t":"The variance, step by step","h":"186eea7e"}]},{"i":"example-1-first-six-on-the-fourth-roll","t":"Example 1 - first six on the fourth roll","h":"360a3c10"},{"i":"example-2-first-blue-car-is-the-7th-car","t":"Example 2 - first blue car is the 7th car","h":"9814ab46"},{"i":"example-3-the-10th-person-you-meet-is-the-first","t":"Example 3 - the 10th person you meet is the first teacher","h":"5a64d350"},{"i":"example-4-defective-tires-p-0-02-q-0-98","t":"Example 4 - defective tires (<span class=\"tex\">p = 0.02<\/span>, <span class=\"tex\">q = 0.98<\/span>)","h":"7c59e7f8"},{"i":"example-5-more-cumulative-questions-same-tires","t":"Example 5 - more cumulative questions (same tires)","h":"ff0136ef"},{"i":"key-takeaways","t":"Key takeaways","h":"7036d86d"}]},{"k":"the_poisson_distribution","no":"6.4","t":"The Poisson Distribution","f":"6-4-the_poisson_distribution","s":[{"i":"the-idea","t":"The idea","p":[{"i":"the-idea/where-the-formula-comes-from","t":"Where the formula comes from","h":"dfb00727"},{"i":"the-idea/the-mean-must-match-the-interval","t":"The mean must match the interval","h":"f7a2ddf6"}]},{"i":"example-1-customers-per-day","t":"Example 1 - customers per day","h":"aacdd0ba"},{"i":"example-2-text-messages","t":"Example 2 - text messages","h":"7f685344"},{"i":"example-3-phone-calls-8-per-hour","t":"Example 3 - phone calls (<span class=\"tex\">\\mu = 8<\/span> per hour)","h":"f00e3d47"},{"i":"key-takeaways","t":"Key takeaways","h":"0897c26b"}]},{"k":"continuous_vs_discrete_data","no":"6.5","t":"Continuous vs Discrete Data","f":"6-5-continuous_vs_discrete_data","s":[{"i":"definitions","t":"Definitions","h":"3f10d35a"},{"i":"practice-continuous-c-or-discrete-d","t":"Practice - continuous (C) or discrete (D)?","h":"49d5d316"},{"i":"recognizing-them-on-a-graph","t":"Recognizing them on a graph","h":"32167dbf"},{"i":"key-takeaways","t":"Key takeaways","h":"ce60a95d"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. The Chi-Square Distribution | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/the_chi_square_distribution">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 12 - The Chi-Square Distribution</a> (Lessons 12.1-12.3) · <strong>Previous:</strong> <a href="../11_hypothesis_testing-2_samples/11_hypothesis_testing-2_samples.html#0.11">Short course 11</a> · <strong>Next:</strong> <a href="../13_regression_and_correlation/13_regression_and_correlation.html#0.13">Short course 13</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>When data are counts in categories, compare the observed counts with the counts you would expect if <span class="tex">{\color{#0072B2}H_0}</span> were true.</li>
+<li>The gaps <span class="tex">O - E</span> always sum to zero, so they are squared and scaled by <span class="tex">E</span>.</li>
+<li>The total, <span class="tex">\chi^2</span>, is large when the data don't fit.</li>
+<li>The same distribution also tests a single standard deviation.</li>
+</ul>
+<p><img src="figures/from_gaps_to_chi_square.png" alt="Three panels. 1: the gaps O − E for Monday to Friday are +3, −4, −6, −1 and +8, and they add up to 0. 2: after squaring and dividing by 20, the pieces 0.45, 0.80, 1.80, 0.05 and 3.20 add up to χ² = 6.30. 3: the χ² curve with df 4 has its average at 4, the critical value 9.49 cuts off the top 5%, and 6.3 falls below it, so we fail to reject H0" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. The goodness-of-fit test.</strong></p>
+<p><span class="tex d">\chi^2 = \sum\frac{(O - E)^2}{E}</span></p>
+<p>with df = number of categories − 1.</p>
+<p>It is always right-tailed: a large <span class="tex">\chi^2</span> means the data don't fit the expected distribution.</p>
+<p><em>(Lesson 12.1)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Testing a single standard deviation.</strong></p>
+<ul>
+<li><span class="tex">\chi^2 = (n - 1)s^2/\sigma_0^2</span> with df <span class="tex">= n - 1</span>.</li>
+<li>Under <span class="tex">{\color{#0072B2}H_0}</span> it sits near the df; far below suggests less spread, far above more.</li>
+<li>Tables list right-tail areas.</li>
+</ul>
+<p><em>(Lesson 12.2)</em></p>
+<p><img src="figures/chi_square_shapes_and_variance_test.png" alt="Chi-square curves for several degrees of freedom, and a left-tailed test with df 19" loading="lazy"></p>
+<ul>
+<li>Left: χ² is never negative and is skewed to the right; with more degrees of freedom it moves right and spreads out.</li>
+<li>Right: for the left-tailed variance test the rejection region is the left tail below 10.117, and 12.23 does not reach it.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Tests of independence.</strong> In a contingency table, independence means every row has the same split as the whole table, so</p>
+<p><span class="tex d">E = \frac{\text{row total} \times \text{column total}}{\text{grand total}}, \qquad \text{df} = (r - 1)(c - 1)</span></p>
+<p>A large <span class="tex">\chi^2</span> means the variables are related. <em>(Lesson 12.3)</em></p>
+<p><img src="figures/test_of_independence.png" alt="Observed and expected counts for freshmen and seniors by study time, and the chi-square curve with df 2" loading="lazy"></p>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>chi-square statistic</td><td><span class="tex">\sum(O - E)^2/E</span></td></tr>
+<tr><td>goodness-of-fit df</td><td><span class="tex">k - 1</span></td></tr>
+<tr><td>variance test</td><td><span class="tex">(n - 1)s^2/\sigma_0^2</span>, df <span class="tex">n - 1</span></td></tr>
+<tr><td>expected count</td><td>row total × column total ÷ grand total</td></tr>
+<tr><td>independence df</td><td><span class="tex">(r - 1)(c - 1)</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>A die is rolled 60 times: 5, 10, 10, 10, 10 and 15 times for faces 1-6.</p>
+<p>Is it fair at <span class="tex">\alpha = 0.05</span> (critical value 11.07 for 5 df)?</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li>Expected 10 each.</li>
+<li><span class="tex">\chi^2 = (25 + 0 + 0 + 0 + 0 + 25)/10 = 5.0 &lt; 11.07</span>: fail to reject.</li>
+<li>No evidence the die is unfair.</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 13 studies the relationship between two numerical variables: regression and correlation.</p>
+</section>
+</template>
+<template data-k="the_chi_square_test">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=HKDqlYSLt68">Chi Square Test</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/chi-square-distributions.html">12 - The Chi-Square Distribution</a></p>
+</blockquote>
+<section data-u="the-big-picture-testing-counts-not-averages">
+<h2>The big picture: testing counts, not averages</h2>
+<ul>
+<li>Chapters 10 and 11 tested <strong>one number</strong>: a mean, a proportion, or a difference.</li>
+<li>Many questions are about <strong>how counts are spread across several categories</strong>: absences on each weekday, M&amp;M colors in a bag, votes for 4 candidates.</li>
+<li>There is no single average to test.</li>
+<li>We need a way to compare a <strong>whole table of counts</strong> with what <span class="tex">{\color{#0072B2}H_0}</span> predicts.</li>
+</ul>
+<p><img src="figures/one_number_vs_table_of_counts.png" alt="Left: chapters 10 and 11 compare one number, a sample mean of 98 g, with the H0 claim of 100 g; one gap gives one test statistic. Right: chapter 12 compares five observed counts of teacher absences (23, 16, 14, 19, 28) with the 20 per day that H0 expects; five gaps and no single average to test, so we need one number for the total mismatch, χ²" loading="lazy"></p>
+<ul>
+<li>Left: one sample number and one claim give one gap, which becomes z or t.</li>
+<li>Right: a table of counts has a gap in every category.</li>
+<li>Chapter 12 combines all those gaps into one number, χ².</li>
+</ul>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p1">
+<p><strong>1. <span class="tex">{\color{#0072B2}H_0}</span> gives the expected counts.</strong></p>
+<p><span class="tex">{\color{#0072B2}H_0}</span> says what share each category should get.</p>
+<p>Multiply by the sample size:</p>
+<p><span class="tex d">E = n \times p</span></p>
+<p>With 100 teachers and "absences are spread equally over 5 days", each day expects <span class="tex">E = 100 \times \frac15 = 20</span>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p2">
+<p><strong>2. Why not just add up the gaps <span class="tex">O - E</span>?</strong></p>
+<ul>
+<li>Because they always add up to 0.</li>
+<li>The observed and expected counts both total 100, so every extra absence on one day is a missing one somewhere else: <span class="tex">+3 - 4 - 6 - 1 + 8 = 0</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p3">
+<p><strong>3. Square, then divide by <span class="tex">E</span>.</strong></p>
+<ul>
+<li><strong>Squaring</strong> makes every gap positive, so the gaps can't cancel. It also gives big gaps extra weight.</li>
+<li><strong>Dividing by <span class="tex">E</span></strong> measures each gap <strong>relative to what was expected</strong>. Missing by 8 is a lot when you expect 20, but almost nothing when you expect 1000.</li>
+</ul>
+<p><strong>Why divide by <span class="tex">E</span>, and not by <span class="tex">E^2</span>?</strong> With only two categories we can see it exactly. Category 1 has chance <span class="tex">p</span> and category 2 has chance <span class="tex">q = 1 - p</span>, so <span class="tex">E_1 = np</span> and <span class="tex">E_2 = nq</span>. We start from the formula:</p>
+<p><span class="tex d">\chi^2 = \frac{(O_1 - np)^2}{np} + \frac{(O_2 - nq)^2}{nq}.</span></p>
+<p><em>Step 1. Compare the two gaps.</em> The counts add up to <span class="tex">n</span>, so what one category has too much, the other has too little:</p>
+<p><span class="tex d">O_2 - nq = -(O_1 - np).</span></p>
+<p><em>Step 2. Square it.</em> The minus sign disappears, so both tops are the same:</p>
+<p><span class="tex d">\chi^2 = (O_1 - np)^2\left(\frac{1}{np} + \frac{1}{nq}\right).</span></p>
+<p><em>Step 3. Add the two fractions.</em> Use the common bottom <span class="tex">npq</span>, and <span class="tex">p + q = 1</span>:</p>
+<p><span class="tex d">\frac{1}{np} + \frac{1}{nq} = \frac{q + p}{npq} = \frac{1}{npq}.</span></p>
+<p><em>Step 4. Recognise a z-score.</em> A count has mean <span class="tex">np</span> and SD <span class="tex">\sqrt{npq}</span> (the binomial distribution, Lesson 6.2):</p>
+<p><span class="tex d">\boxed{\chi^2 = \left(\frac{O_1 - np}{\sqrt{npq}}\right)^2 = z^2}</span></p>
+<p><strong>What it says.</strong> With two categories, χ² is one squared z-score. Dividing by <span class="tex">E</span> is what makes this come out right. Two gaps, but only one free number, so df = 1.</p>
+<p><strong>Check with a coin.</strong> 100 throws give 60 heads and 40 tails. <span class="tex">{\color{#0072B2}H_0}</span>: the coin is fair, <span class="tex">E = 50</span> and <span class="tex">50</span>.</p>
+<ul>
+<li><span class="tex">\chi^2 = \dfrac{10^2}{50} + \dfrac{(-10)^2}{50} = 2 + 2 = 4</span>.</li>
+<li><span class="tex">z = \dfrac{60 - 50}{\sqrt{100 \times 0.5 \times 0.5}} = \dfrac{10}{5} = 2</span>, and <span class="tex">2^2 = 4</span> ✓.</li>
+<li>The critical values agree too: <span class="tex">1.96^2 = 3.84</span>, which is the table value <span class="tex">\chi^2_{0.05,\,1}</span>.</li>
+</ul>
+<p>Add up the pieces for every category, and you get one number for the total mismatch:</p>
+<p><span class="tex d">\chi^2 = \sum \frac{(O - E)^2}{E}</span></p>
+<p><img src="figures/from_gaps_to_chi_square.png" alt="Three panels. 1: the gaps O − E for Monday to Friday are +3, −4, −6, −1 and +8, and they add up to 0. 2: after squaring and dividing by 20, the pieces 0.45, 0.80, 1.80, 0.05 and 3.20 add up to χ² = 6.30. 3: the χ² curve with df 4 has its average at 4, the critical value 9.49 cuts off the top 5%, and 6.3 falls below it, so we fail to reject H0" loading="lazy"></p>
+<ul>
+<li>The five gaps cancel out, so they are squared and scaled by <span class="tex">E</span> before being added.</li>
+<li>The total, 6.3, is then compared with the χ² curve to see whether it is unusually large.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p4">
+<p><strong>4. Why the test is always right-tailed.</strong></p>
+<ul>
+<li>χ² can't be negative, and <span class="tex">\chi^2 = 0</span> means a perfect fit.</li>
+<li>Only a <strong>large</strong> χ² is evidence against <span class="tex">{\color{#0072B2}H_0}</span>, so the rejection region is always the right tail.</li>
+<li>A χ² near 0 just means the data fit very well.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p5">
+<p><strong>5. Where the χ² curve comes from.</strong></p>
+<p>Each piece <span class="tex">\frac{O - E}{\sqrt E}</span> behaves roughly like a z-score, so χ² is roughly a <strong>sum of squared z-scores</strong>.</p>
+<p>That sum has its own distribution, the <strong>chi-square distribution</strong>:</p>
+<ul>
+<li>It starts at 0 and is skewed right, because squares are never negative.</li>
+<li>Its shape depends on the <strong>degrees of freedom</strong>. On average, χ² is about <strong>df</strong> when <span class="tex">{\color{#0072B2}H_0}</span> is true. Here df = 4 and we got 6.3, a bit more than average but not unusual.</li>
+</ul>
+<p><strong>The chi-square distribution formula.</strong> If <span class="tex">Z_1, \dots, Z_k</span> are independent standard normal variables, then</p>
+<p><span class="tex d">\chi^2 = Z_1^2 + Z_2^2 + \dots + Z_k^2</span></p>
+<p>follows a chi-square distribution with <span class="tex">k</span> degrees of freedom.</p>
+<p>Its curve (probability density function) is</p>
+<p><span class="tex d">f(x) = \frac{x^{\,k/2 - 1}\, e^{-x/2}}{2^{k/2}\,\Gamma\!\left(\frac{k}{2}\right)}, \qquad x &gt; 0</span></p>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Mean</td><td><span class="tex">\mu = k</span></td></tr>
+<tr><td>Variance</td><td><span class="tex">\sigma^2 = 2k</span></td></tr>
+<tr><td>Standard deviation</td><td><span class="tex">\sigma = \sqrt{2k}</span></td></tr>
+</tbody></table></div>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p5-where-the-mean-k-and-the-variance-2k-com">
+<p><strong>Where the mean <span class="tex">k</span> and the variance <span class="tex">2k</span> come from.</strong> We need two averages, <span class="tex">E[Z^2]</span> and <span class="tex">E[Z^4]</span>. The curve of <span class="tex">Z</span> is <span class="tex">\varphi(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}</span>. We start from the sum:</p>
+<p><span class="tex d">\chi^2 = Z_1^2 + Z_2^2 + \dots + Z_k^2.</span></p>
+<p><em>Step 1. Average of one square.</em> <span class="tex">Z</span> has mean 0 and variance 1, and the variance is the average squared distance from the mean:</p>
+<p><span class="tex d">E[Z^2] = E[(Z - 0)^2] = \text{Var}(Z) = 1.</span></p>
+<p><em>Step 2. Add <span class="tex">k</span> of them.</em> The average of a sum is the sum of the averages:</p>
+<p><span class="tex d">\boxed{E[\chi^2] = 1 + 1 + \dots + 1 = k}</span></p>
+<p><em>Step 3. Find the slope of <span class="tex">\varphi</span>.</em> The chain rule gives</p>
+<p><span class="tex d">\varphi'(z) = -z\,\varphi(z) \quad\Rightarrow\quad z\,\varphi(z) = -\varphi'(z).</span></p>
+<p><em>Step 4. Average of the fourth power.</em> Write <span class="tex">z^4 = z^3 \cdot z</span> and use Step 3:</p>
+<p><span class="tex d">E[Z^4] = \int_{-\infty}^{\infty} z^3 \cdot z\,\varphi(z)\,dz = -\int_{-\infty}^{\infty} z^3\,\varphi'(z)\,dz.</span></p>
+<p><em>Step 5. Integrate by parts.</em> The rule is <span class="tex">\int u\,v' = [u\,v] - \int u'\,v</span>, here with <span class="tex">u = z^3</span> and <span class="tex">v = \varphi</span>. The bracket is 0, because <span class="tex">\varphi</span> falls to 0 much faster than <span class="tex">z^3</span> grows:</p>
+<p><span class="tex d">E[Z^4] = -\big[z^3\varphi(z)\big]_{-\infty}^{\infty} + 3\int_{-\infty}^{\infty} z^2\,\varphi(z)\,dz = 0 + 3\,E[Z^2] = 3.</span></p>
+<p><em>Step 6. Variance of one square.</em> Use <span class="tex">\text{Var}(X) = E[X^2] - (E[X])^2</span> with <span class="tex">X = Z^2</span>:</p>
+<p><span class="tex d">\text{Var}(Z^2) = E[Z^4] - (E[Z^2])^2 = 3 - 1 = 2.</span></p>
+<p><em>Step 7. Add <span class="tex">k</span> of them.</em> The <span class="tex">Z</span>'s are independent, so the variances add (Lesson 11.1):</p>
+<p><span class="tex d">\boxed{\text{Var}(\chi^2) = 2 + 2 + \dots + 2 = 2k}</span></p>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p5-about-the-symbols-in-f-x">
+<p><strong>About the symbols in <span class="tex">f(x)</span>.</strong></p>
+<ul>
+<li><span class="tex">k</span> is the degrees of freedom (df).</li>
+<li><span class="tex">\Gamma</span> is the gamma function, which extends the factorial: <span class="tex">\Gamma(n) = (n - 1)!</span> for whole numbers, and <span class="tex">\Gamma\!\left(\frac12\right) = \sqrt\pi</span>.</li>
+<li>The full definition is <span class="tex">\Gamma(a) = \int_0^\infty t^{a - 1}e^{-t}\,dt</span>. The whole bottom, <span class="tex">2^{k/2}\,\Gamma(k/2)</span>, is only one number for each <span class="tex">k</span>. It is there to make the total area under the curve equal to 1.</li>
+<li><span class="tex">x &gt; 0</span> only, because a sum of squares can't be negative. That is why the curve starts at 0.</li>
+<li>The mean <span class="tex">\mu = k</span> is why χ² "averages about df" when <span class="tex">{\color{#0072B2}H_0}</span> is true.</li>
+</ul>
+<p><strong>Where the curve comes from.</strong> A proof for every <span class="tex">k</span> needs more advanced calculus. But the cases <span class="tex">k = 1</span>, 2 and 4 can be done here, and they show the pattern: <span class="tex">e^{-x/2}</span> comes from the normal curve, and the power of <span class="tex">x</span> grows with <span class="tex">k</span>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p5-the-curve-for-df-1">
+<p><strong>The curve for df = 1.</strong> We start from the area up to <span class="tex">x</span>, for one squared z-score:</p>
+<p><span class="tex d">P(Z^2 \le x) = P(-\sqrt x \le Z \le \sqrt x) = 2\int_0^{\sqrt x} \varphi(z)\,dz.</span></p>
+<p><em>Step 1. Take the slope.</em> The area up to <span class="tex">x</span> is the integral of the density, so the density is the slope of that area. The upper limit is <span class="tex">\sqrt x</span>, so the chain rule brings its slope <span class="tex">\frac{1}{2\sqrt x}</span>:</p>
+<p><span class="tex d">f(x) = 2\,\varphi(\sqrt x)\cdot\frac{1}{2\sqrt x} = \frac{\varphi(\sqrt x)}{\sqrt x}.</span></p>
+<p><em>Step 2. Put in <span class="tex">\varphi</span>.</em> Here <span class="tex">(\sqrt x)^2 = x</span>:</p>
+<p><span class="tex d">\boxed{f(x) = \frac{1}{\sqrt{2\pi}}\,x^{-1/2}\,e^{-x/2}}</span></p>
+<p><em>Step 3. Compare with the general formula.</em> With <span class="tex">k = 1</span> the power is <span class="tex">\frac12 - 1 = -\frac12</span>, and the bottom is <span class="tex">2^{1/2}\,\Gamma\!\left(\frac12\right) = \sqrt2\,\sqrt\pi = \sqrt{2\pi}</span> ✓.</p>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p5-the-curve-for-df-2">
+<p><strong>The curve for df = 2.</strong> Think of <span class="tex">(Z_1, Z_2)</span> as a random point in a plane. Then <span class="tex">Z_1^2 + Z_2^2</span> is its squared distance <span class="tex">r^2</span> from the centre. The two are independent, so their curves multiply:</p>
+<p><span class="tex d">\varphi(z_1)\,\varphi(z_2) = \frac{1}{2\pi}\,e^{-(z_1^2 + z_2^2)/2} = \frac{1}{2\pi}\,e^{-r^2/2}.</span></p>
+<p><em>Step 1. Cut the plane into thin rings.</em> A ring at distance <span class="tex">r</span> with thickness <span class="tex">dr</span> has the area <span class="tex">2\pi r\,dr</span>. The points with <span class="tex">r^2 &gt; x</span> lie outside the circle of radius <span class="tex">\sqrt x</span>:</p>
+<p><span class="tex d">P(\chi^2 &gt; x) = \int_{\sqrt x}^{\infty} \frac{1}{2\pi}\,e^{-r^2/2}\cdot 2\pi r\,dr = \int_{\sqrt x}^{\infty} r\,e^{-r^2/2}\,dr.</span></p>
+<p><em>Step 2. Integrate.</em> The slope of <span class="tex">-e^{-r^2/2}</span> is <span class="tex">r\,e^{-r^2/2}</span>, so</p>
+<p><span class="tex d">\boxed{P(\chi^2 &gt; x) = \Big[-e^{-r^2/2}\Big]_{\sqrt x}^{\infty} = 0 + e^{-x/2} = e^{-x/2}}</span></p>
+<p><em>Step 3. Get the curve.</em> The right-tail area falls as <span class="tex">x</span> grows, so the density is minus its slope:</p>
+<p><span class="tex d">f(x) = -\frac{d}{dx}\,e^{-x/2} = \tfrac12\,e^{-x/2}.</span></p>
+<p><em>Step 4. Compare with the general formula.</em> With <span class="tex">k = 2</span> the power of <span class="tex">x</span> is 0, and the bottom is <span class="tex">2^1\,\Gamma(1) = 2</span> ✓.</p>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p5-why-this-is-useful">
+<p><strong>Why this is useful.</strong> For df = 2 you need no table. The critical value solves <span class="tex">e^{-x/2} = 0.05</span>, so <span class="tex">x = -2\ln 0.05 = 5.99</span>. That is exactly the value in Lesson 12.3.</p>
+<p><strong>The curve for df = 4.</strong> Four squares are two pairs, and each pair has df = 2. We start from the curve of one pair:</p>
+<p><span class="tex d">g(s) = \tfrac12\,e^{-s/2}.</span></p>
+<p><em>Step 1. List the ways to reach the total <span class="tex">x</span>.</em> If the first pair gives <span class="tex">s</span>, the second must give <span class="tex">x - s</span>, with <span class="tex">s</span> anywhere from 0 to <span class="tex">x</span>. Multiply the two curves and add up over all <span class="tex">s</span>:</p>
+<p><span class="tex d">f(x) = \int_0^x g(s)\,g(x - s)\,ds = \int_0^x \tfrac12\,e^{-s/2}\cdot\tfrac12\,e^{-(x - s)/2}\,ds.</span></p>
+<p><em>Step 2. Join the powers of <span class="tex">e</span>.</em> The <span class="tex">s</span> cancels, because <span class="tex">-\frac s2 - \frac{x - s}{2} = -\frac x2</span>:</p>
+<p><span class="tex d">f(x) = \int_0^x \tfrac14\,e^{-x/2}\,ds.</span></p>
+<p><em>Step 3. Integrate.</em> Nothing under the integral depends on <span class="tex">s</span>, so it is the height times the width <span class="tex">x</span>:</p>
+<p><span class="tex d">\boxed{f(x) = \frac{x\,e^{-x/2}}{4}}</span></p>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p5-example-df-4">
+<p><strong>Example: df = 4.</strong> Here <span class="tex">\Gamma(2) = 1! = 1</span> and <span class="tex">2^{4/2} = 4</span>, so the curve is</p>
+<p><span class="tex d">f(x) = \frac{x^{\,4/2 - 1}\, e^{-x/2}}{2^{4/2}\,\Gamma(2)} = \frac{x\, e^{-x/2}}{4}</span></p>
+<p>For df = 4 the right-tail area also has a short closed form, <span class="tex">P(\chi^2 &gt; x) = e^{-x/2}\left(1 + \frac{x}{2}\right)</span>.</p>
+<p><strong>The right-tail area for df = 4.</strong> We start from the area under the curve beyond <span class="tex">x</span>:</p>
+<p><span class="tex d">P(\chi^2 &gt; x) = \int_x^\infty \frac{t\,e^{-t/2}}{4}\,dt.</span></p>
+<p><em>Step 1. Integrate by parts.</em> Take <span class="tex">u = \frac t4</span>, so <span class="tex">u' = \frac14</span>, and <span class="tex">v' = e^{-t/2}</span>, so <span class="tex">v = -2e^{-t/2}</span>:</p>
+<p><span class="tex d">P(\chi^2 &gt; x) = \Big[-\frac t2\,e^{-t/2}\Big]_x^\infty + \int_x^\infty \tfrac12\,e^{-t/2}\,dt.</span></p>
+<p><em>Step 2. Work out the bracket.</em> At infinity it is 0, and we subtract the value at <span class="tex">x</span>:</p>
+<p><span class="tex d">\Big[-\frac t2\,e^{-t/2}\Big]_x^\infty = 0 + \frac x2\,e^{-x/2}.</span></p>
+<p><em>Step 3. Work out the last integral.</em></p>
+<p><span class="tex d">\int_x^\infty \tfrac12\,e^{-t/2}\,dt = \Big[-e^{-t/2}\Big]_x^\infty = e^{-x/2}.</span></p>
+<p><em>Step 4. Add the two.</em></p>
+<p><span class="tex d">\boxed{P(\chi^2 &gt; x) = e^{-x/2}\left(1 + \frac x2\right)}</span></p>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p5-using-it-on-the-absences">
+<p><strong>Using it on the absences.</strong></p>
+<p>This checks the table and gives the p-value:</p>
+<ul>
+<li>At the critical value: <span class="tex">P(\chi^2 &gt; 9.49) = e^{-4.745}(1 + 4.745) \approx 0.0087 \times 5.745 \approx 0.050</span> ✓. That is exactly the 5% the table promises.</li>
+<li>At our value: <span class="tex">P(\chi^2 &gt; 6.3) = e^{-3.15}(1 + 3.15) \approx 0.0429 \times 4.15 \approx 0.178</span>. The p-value is about 0.18, which is greater than 0.05, so we fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ul>
+<p><img src="figures/chi_square_distribution_formula.png" alt="Left: chi-square curves for df = 1, 2, 4 and 10, each with a dot at its mean μ = k; with more df the curve moves right and spreads out. Right: the df = 4 curve f(x) = x e^(−x/2)/4, peaking at x = 2 with mean 4; the area beyond our χ² = 6.3 is about 0.178 (the p-value) and the area beyond the critical value 9.49 is 0.05. A box gives the density formula, mean k, variance 2k and the df = 4 tail formula" loading="lazy"></p>
+<p>Left:</p>
+<ul>
+<li>Each df has its own curve.</li>
+<li>For <span class="tex">k &gt; 2</span> the top of the curve is at <span class="tex">x = k - 2</span>. For df = 4, the slope of <span class="tex">f</span> is <span class="tex">\frac14 e^{-x/2}\left(1 - \frac x2\right)</span>, which is 0 at <span class="tex">x = 2</span>.</li>
+<li>The mean sits at <span class="tex">k</span>, so the curve slides right and spreads out as df grows.</li>
+</ul>
+<p>Right: the df = 4 curve from the absences example.</p>
+<ul>
+<li>The p-value (light red, about 0.178) is the area beyond our 6.3.</li>
+<li>The darker tail beyond 9.49 is the 5% rejection region.</li>
+</ul>
+<p>You won't usually compute <span class="tex">f(x)</span> by hand. The χ² table (or software) already lists the areas.</p>
+<p>The formula explains the curve's shape: it starts at 0, rises, then has a long right tail.</p>
+</div>
+<div class="pt" data-u="the-big-picture-testing-counts-not-averages/p6">
+<p><strong>6. Why df <span class="tex">= k - 1</span>.</strong></p>
+<ul>
+<li>The counts must add up to the total.</li>
+<li>Once you know 4 of the 5 days, the 5th is forced: <span class="tex">100 - 23 - 16 - 14 - 19 = 28</span>.</li>
+<li>Only <span class="tex">k - 1</span> counts are free to vary.</li>
+</ul>
+<p><strong>The average of χ² is <span class="tex">k - 1</span>.</strong> We can prove that the total mismatch averages exactly <span class="tex">k - 1</span> when <span class="tex">{\color{#0072B2}H_0}</span> is true. Here <span class="tex">k</span> is the number of categories. We start from the average of the sum:</p>
+<p><span class="tex d">E[\chi^2] = \sum \frac{E[(O - np)^2]}{np}.</span></p>
+<p><em>Step 1. Name the top.</em> It is the variance of a count, <span class="tex">np(1 - p)</span> (Lesson 6.2):</p>
+<p><span class="tex d">\frac{E[(O - np)^2]}{np} = \frac{np(1 - p)}{np} = 1 - p.</span></p>
+<p><em>Step 2. Add over the <span class="tex">k</span> categories.</em> The shares <span class="tex">p</span> add up to 1:</p>
+<p><span class="tex d">\boxed{E[\chi^2] = \sum (1 - p) = k - \sum p = k - 1}</span></p>
+<p><strong>What it says.</strong> Each category adds a little less than 1, and together they miss exactly one. That is the one degree of freedom we lose. For the five days: <span class="tex">5 \times (1 - 0.2) = 4</span> ✓.</p>
+<p>The 5 steps are the same as in Chapters 10 and 11:</p>
+<ol>
+<li>Write <span class="tex">{\color{#0072B2}H_0}</span> (the expected distribution) and <span class="tex">{\color{#D55E00}H_a}</span> (it doesn't fit).</li>
+<li>Choose <span class="tex">\alpha</span>.</li>
+<li>Find the critical value from the χ² table, with df <span class="tex">= k - 1</span> and right-tail area <span class="tex">\alpha</span>.</li>
+<li><strong>Compute</strong> <span class="tex">\chi^2 = \sum (O - E)^2/E</span>. ← this lesson</li>
+<li><span class="tex">\chi^2</span> greater than the critical value → reject <span class="tex">{\color{#0072B2}H_0}</span>. Otherwise → fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ol>
+</div>
+</section>
+<section data-u="the-goodness-of-fit-test">
+<h2>The goodness-of-fit test</h2>
+<p>Does the <strong>observed</strong> distribution of counts across categories match an <strong>expected</strong> distribution?</p>
+<p><span class="tex d">\chi^2 = \sum \frac{(O - E)^2}{E}</span></p>
+<ul>
+<li><span class="tex">O</span> = observed count, <span class="tex">E</span> = expected count, for each category</li>
+<li><strong>Degrees of freedom</strong> = <span class="tex">k - 1</span>, where <span class="tex">k</span> = number of categories</li>
+<li>It is always a <strong>right-tailed</strong> test: a large <span class="tex">\chi^2</span> means the observed counts are far from the expected ones</li>
+<li>The χ² curve is only an approximation for counts. The common rule is that every <span class="tex">E</span> should be <strong>at least 5</strong>. If one is smaller, join it with a neighbouring category.</li>
+</ul>
+<p><strong>The chi-square distribution</strong> is <strong>not symmetric</strong>; it is skewed to the right.</p>
+<p>The critical value <span class="tex">\chi^2_\alpha</span> cuts off area <span class="tex">\alpha</span> in the right tail:</p>
+<ul>
+<li>calculated <span class="tex">\chi^2</span> &gt; critical value → <strong>rejection region</strong> → reject <span class="tex">{\color{#0072B2}H_0}</span></li>
+<li>calculated <span class="tex">\chi^2</span> ≤ critical value → <strong>do-not-reject region</strong></li>
+</ul>
+</section>
+<section data-u="example-which-weekday-has-the-most-absences">
+<h2>Example - which weekday has the most absences?</h2>
+<ul>
+<li>A principal expects absences to be spread <strong>equally</strong> over the 5-day school week.</li>
+<li>100 teachers were asked which day had the most absences.</li>
+<li>Test at <span class="tex">\alpha = 0.05</span>.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Day</th><th class="right">Mon</th><th class="right">Tue</th><th class="right">Wed</th><th class="right">Thu</th><th class="right">Fri</th><th class="right">Total</th></tr></thead>
+<tbody>
+<tr><td>Observed <span class="tex">O</span></td><td class="right">23</td><td class="right">16</td><td class="right">14</td><td class="right">19</td><td class="right">28</td><td class="right">100</td></tr>
+<tr><td>Expected <span class="tex">E</span></td><td class="right">20</td><td class="right">20</td><td class="right">20</td><td class="right">20</td><td class="right">20</td><td class="right">100</td></tr>
+</tbody></table></div>
+<p><strong>Expected counts:</strong> <span class="tex">E = n \times p = 100 \times \dfrac15 = 20</span> for each day.</p>
+<p><strong>Hypotheses:</strong></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span>: absences happen with <strong>equal frequencies</strong> (a uniform distribution)</li>
+<li><span class="tex">{\color{#D55E00}H_a}</span>: absences do <strong>not</strong> happen with equal frequencies</li>
+</ul>
+<p><strong>Critical value:</strong></p>
+<ul>
+<li>df <span class="tex">= k - 1 = 5 - 1 = 4</span></li>
+<li>In the χ² table with right-tail area 0.05: <span class="tex">\chi^2_{0.05,\,4} = 9.49</span>.</li>
+</ul>
+<p><strong>Test statistic:</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Day</th><th class="right"><span class="tex">O - E</span></th><th class="right"><span class="tex">(O - E)^2</span></th><th class="right"><span class="tex">(O - E)^2 / E</span></th></tr></thead>
+<tbody>
+<tr><td>Mon</td><td class="right">3</td><td class="right">9</td><td class="right">0.45</td></tr>
+<tr><td>Tue</td><td class="right">−4</td><td class="right">16</td><td class="right">0.80</td></tr>
+<tr><td>Wed</td><td class="right">−6</td><td class="right">36</td><td class="right">1.80</td></tr>
+<tr><td>Thu</td><td class="right">−1</td><td class="right">1</td><td class="right">0.05</td></tr>
+<tr><td>Fri</td><td class="right">8</td><td class="right">64</td><td class="right">3.20</td></tr>
+<tr><td><strong>Sum</strong></td><td class="right"></td><td class="right"><strong>126</strong></td><td class="right"><strong>6.30</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">\chi^2 = \sum \frac{(O - E)^2}{E} = \frac{9 + 16 + 36 + 1 + 64}{20} = \frac{126}{20} = 6.3</span></p>
+<p>(Every <span class="tex">E</span> is 20 here, so you can add the squares first and divide once.)</p>
+<ul>
+<li><span class="tex">6.3 &lt; 9.49</span>, which is in the do-not-reject region.</li>
+<li><strong>Fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>The variation between days is not large enough to say that absences are unevenly spread across the week.</p>
+<p><strong>In Excel:</strong> <code>=CHISQ.INV.RT(0.05, 4)</code> gives 9.488 and <code>=CHISQ.DIST.RT(6.3, 4)</code> gives the p-value 0.178.</p>
+<p><img src="figures/goodness_of_fit.png" alt="Bar chart of observed absences by weekday against 20 expected, and the chi-square curve with df 4" loading="lazy"></p>
+<ul>
+<li>Left: Friday and Wednesday are furthest from the expected 20, so they contribute the most to χ².</li>
+<li>Right: the total, 6.3, is still below the critical value 9.49, so the uneven pattern could be due to chance.</li>
+</ul>
+</section>
+<section data-u="example-2-expected-shares-that-are-not-equal">
+<h2>Example 2 - expected shares that are not equal</h2>
+<p>A shop expects its customers to pay by card (50%), by phone (30%) or in cash (20%). In a sample of 200 customers, 90 paid by card, 70 by phone and 40 in cash. Does the claim fit? <span class="tex">\alpha = 0.05</span>.</p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span>: the shares are 50%, 30% and 20%.</li>
+<li><span class="tex">{\color{#D55E00}H_a}</span>: at least one share is different.</li>
+</ul>
+<p><strong>Card, phone and cash.</strong> We start from the formula:</p>
+<p><span class="tex d">\chi^2 = \sum \frac{(O - E)^2}{E}, \qquad E = n\,p.</span></p>
+<p><em>Step 1. Find the expected counts.</em> Now each category has its own <span class="tex">p</span>:</p>
+<p><span class="tex d">E = 200(0.5) = 100, \qquad 200(0.3) = 60, \qquad 200(0.2) = 40.</span></p>
+<p><em>Step 2. Find the gaps and check that they add up to 0.</em></p>
+<p><span class="tex d">90 - 100 = -10, \qquad 70 - 60 = 10, \qquad 40 - 40 = 0.</span></p>
+<p><em>Step 3. Square and divide each by its own <span class="tex">E</span>.</em></p>
+<p><span class="tex d">\chi^2 = \frac{100}{100} + \frac{100}{60} + \frac{0}{40} = 1 + 1.667 + 0 = 2.667.</span></p>
+<p><em>Step 4. Find the critical value.</em> There are 3 categories, so df = 2:</p>
+<p><span class="tex d">\chi^2_{0.05,\,2} = 5.99.</span></p>
+<p><em>Step 5. Decide.</em></p>
+<p><span class="tex d">\boxed{2.667 &lt; 5.99 \;\Rightarrow\; \text{fail to reject}}</span></p>
+<p><strong>What to notice.</strong> The same gap of 10 counts more where less was expected: 1.667 for phone, but 1 for card. The p-value is <span class="tex">e^{-2.667/2} = 0.26</span> (the df = 2 formula above). The data fit the claim well enough.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>The gaps <span class="tex">O - E</span> always add up to 0, so they are squared and divided by <span class="tex">E</span> before being added.</li>
+<li><span class="tex">\chi^2 = \sum (O - E)^2/E</span> measures how far the observed counts are from the expected ones.</li>
+<li>Goodness of fit: df = number of categories − 1. It is always right-tailed.</li>
+<li>Large <span class="tex">\chi^2</span> (beyond the critical value) → reject <span class="tex">{\color{#0072B2}H_0}</span> (the data don't fit the expected distribution).</li>
+</ul>
+</section>
+</template>
+<template data-k="the_chi_square_distribution_test_of_a_single_standard_deviation">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=O6a76Dnn104">Chi Square Distribution Test of a Single Variance or Standard Deviation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/chi-square-distributions.html">12 - The Chi-Square Distribution</a></p>
+</blockquote>
+<section data-u="the-big-picture-testing-spread-instead-of-center">
+<h2>The big picture: testing spread instead of center</h2>
+<p>Every test so far has been about a <strong>center</strong>: a mean or a proportion.</p>
+<p>Sometimes the question is about <strong>consistency</strong>:</p>
+<ul>
+<li>Does a machine fill bags more evenly after a repair?</li>
+<li>Are this professor's exam scores less spread out than the department's?</li>
+<li>Is a new investment less risky (less variable)?</li>
+</ul>
+<p>These questions make a claim about the population <strong>standard deviation</strong> <span class="tex">\sigma</span> (or the variance <span class="tex">\sigma^2</span>), so we need a test for spread.</p>
+<div class="pt" data-u="the-big-picture-testing-spread-instead-of-center/p1">
+<p><strong>1. Compare the sample's spread with the claim.</strong> The natural measure is the ratio</p>
+<p><span class="tex d">\frac{s^2}{\sigma_0^2}</span></p>
+<ul>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is true, this ratio should be close to 1.</li>
+<li>A ratio well below 1 suggests a smaller spread, and well above 1 a bigger one.</li>
+<li>In the example, <span class="tex">6.9^2 / 8.6^2 = 0.64</span>.</li>
+<li>Is that far enough below 1?</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-testing-spread-instead-of-center/p2">
+<p><strong>2. Why multiply by <span class="tex">(n - 1)</span>?</strong></p>
+<p>The sample variance is <span class="tex">s^2 = \dfrac{\sum (x - \bar x)^2}{n - 1}</span>, so <span class="tex">(n - 1)s^2 = \sum (x - \bar x)^2</span>.</p>
+<p>Then:</p>
+<p><span class="tex d">\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2} = \sum \left(\frac{x - \bar x}{\sigma_0}\right)^2</span></p>
+<ul>
+<li>That is a <strong>sum of squared z-scores</strong>, just like in Lesson 12.1.</li>
+<li>It follows the χ² distribution, provided the population is roughly normal.</li>
+<li>"Roughly normal" matters more here than in a test of a mean. The central limit theorem does not repair it, so look at a histogram first.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-testing-spread-instead-of-center/p3">
+<p><strong>3. Why df <span class="tex">= n - 1</span>?</strong></p>
+<ul>
+<li>The deviations <span class="tex">x - \bar x</span> always add up to 0.</li>
+<li>Once you know <span class="tex">n - 1</span> of them, the last one is forced.</li>
+<li>This is the same reason that df <span class="tex">= k - 1</span> in Lesson 12.1.</li>
+</ul>
+<p><strong>Where the lost degree of freedom goes.</strong> With the true mean <span class="tex">\mu</span> we would have <span class="tex">n</span> squared z-scores. We start from their sum of squares and split each gap in two, through <span class="tex">\bar x</span>:</p>
+<p><span class="tex d">\sum (x - \mu)^2 = \sum \big[(x - \bar x) + (\bar x - \mu)\big]^2.</span></p>
+<p><em>Step 1. Expand the square.</em> <span class="tex">\bar x - \mu</span> is the same number for every <span class="tex">x</span>, so it can go in front of the sums:</p>
+<p><span class="tex d">\sum (x - \mu)^2 = \sum (x - \bar x)^2 + 2(\bar x - \mu)\sum (x - \bar x) + n(\bar x - \mu)^2.</span></p>
+<p><em>Step 2. Remove the middle term.</em> The deviations from the sample mean add up to 0:</p>
+<p><span class="tex d">\sum (x - \mu)^2 = \sum (x - \bar x)^2 + n(\bar x - \mu)^2.</span></p>
+<p><em>Step 3. Divide by <span class="tex">\sigma^2</span>.</em> In the last term, <span class="tex">\frac{n(\bar x - \mu)^2}{\sigma^2} = \left(\frac{\bar x - \mu}{\sigma/\sqrt n}\right)^2</span>:</p>
+<p><span class="tex d">\sum \left(\frac{x - \mu}{\sigma}\right)^2 = \sum \left(\frac{x - \bar x}{\sigma}\right)^2 + \left(\frac{\bar x - \mu}{\sigma/\sqrt n}\right)^2.</span></p>
+<p><em>Step 4. Count the squared z-scores.</em> The left side has <span class="tex">n</span> of them. The last term is the z-score of the mean, squared, so it takes 1. What is left for our χ² is</p>
+<p><span class="tex d">\boxed{\text{df} = n - 1}</span></p>
+<p><strong>One thing we do not prove.</strong> For normal data the two terms on the right are independent. That makes the count in Step 4 exact, but the proof is beyond this course.</p>
+<p><strong>What this says about <span class="tex">s^2</span>.</strong> A χ² with <span class="tex">n - 1</span> df has mean <span class="tex">n - 1</span> and variance <span class="tex">2(n - 1)</span> (Lesson 12.1). We start from the formula, solved for <span class="tex">s^2</span>:</p>
+<p><span class="tex d">s^2 = \frac{\sigma^2}{n - 1}\,\chi^2.</span></p>
+<p><em>Step 1. Take the average.</em></p>
+<p><span class="tex d">E[s^2] = \frac{\sigma^2}{n - 1}\,(n - 1) = \sigma^2.</span></p>
+<p><em>Step 2. Take the variance.</em> A constant in front comes out squared (Lesson 11.1):</p>
+<p><span class="tex d">\boxed{\text{Var}(s^2) = \frac{\sigma^4}{(n - 1)^2}\cdot 2(n - 1) = \frac{2\sigma^4}{n - 1}}</span></p>
+<p><strong>In words.</strong> Step 1 is the reason for dividing by <span class="tex">n - 1</span> in the sample variance: on average it hits <span class="tex">\sigma^2</span> exactly. Step 2 says that <span class="tex">s^2</span> becomes steadier when <span class="tex">n</span> grows.</p>
+<p><strong>Back to the example.</strong></p>
+<ul>
+<li>When <span class="tex">{\color{#0072B2}H_0}</span> is true, χ² averages about df.</li>
+<li>Here that's 19, and we got 12.23: lower than usual, but is it low enough?</li>
+</ul>
+<p><img src="figures/testing_a_spread.png" alt="Left: two normal curves with the same center, a wider one for the claimed σ = 8.6 and a narrower one for a smaller spread. Right: the distribution of the sample SD s across many samples of 20 when σ = 8.6; the lowest 5% is below s = 6.28, and the observed s = 6.9 is not in it. A box shows χ² = (n − 1)s²/σ0² = 19 × 6.9²/8.6² = 12.23, which is above 10.117, so we fail to reject H0" loading="lazy"></p>
+<ul>
+<li>Even when <span class="tex">\sigma</span> really is 8.6, samples of 20 give a range of <span class="tex">s</span> values: about 90% fall between 6.3 and 10.8.</li>
+<li>To land in the lowest 5%, <span class="tex">s</span> would have to be below 6.28 (that is, χ² below 10.117).</li>
+<li>How to get 6.28: solve <span class="tex">\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2}</span> for <span class="tex">s</span>. That gives <span class="tex">s = \sigma_0\sqrt{\dfrac{\chi^2}{n - 1}} = 8.6\sqrt{\dfrac{10.117}{19}} = 6.28</span>. The upper end is <span class="tex">8.6\sqrt{\dfrac{30.14}{19}} = 10.8</span>.</li>
+<li>Our <span class="tex">s = 6.9</span> isn't low enough.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-testing-spread-instead-of-center/p4">
+<p><strong>4. The curve is not symmetric.</strong></p>
+<p>χ² can't be negative and is skewed right, so the left and right critical values are <strong>not</strong> mirror images like <span class="tex">\pm 1.96</span>.</p>
+<p>χ² tables list <strong>right-tail</strong> areas:</p>
+<ul>
+<li><strong>Right-tailed test:</strong> look up <span class="tex">\alpha</span>.</li>
+<li><strong>Left-tailed test:</strong> look up <span class="tex">1 - \alpha</span> (here, 0.95).</li>
+<li><strong>Two-tailed test:</strong> look up both <span class="tex">1 - \alpha/2</span> and <span class="tex">\alpha/2</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-testing-spread-instead-of-center/p5">
+<p><strong>5. Variance or standard deviation, it's the same test.</strong></p>
+<ul>
+<li>A claim about <span class="tex">\sigma</span> is a claim about <span class="tex">\sigma^2</span>.</li>
+<li>Square the claimed SD: <span class="tex">\sigma_0 = 8.6</span> becomes <span class="tex">\sigma_0^2 = 73.96</span>.</li>
+</ul>
+<p>The 5 steps are the same as always.</p>
+<p>Only step 4 uses a new formula:</p>
+<ol>
+<li>Write <span class="tex">{\color{#0072B2}H_0}</span> (<span class="tex">\sigma^2 = \sigma_0^2</span>) and <span class="tex">{\color{#D55E00}H_a}</span> (<span class="tex">&lt;</span>, <span class="tex">&gt;</span> or <span class="tex">\ne</span>).</li>
+<li>Choose <span class="tex">\alpha</span>.</li>
+<li>Find the χ² critical value(s) with df <span class="tex">= n - 1</span>, using right-tail areas.</li>
+<li><strong>Compute</strong> <span class="tex">\chi^2 = (n - 1)s^2/\sigma_0^2</span>. ← this lesson</li>
+<li>In the rejection region → reject <span class="tex">{\color{#0072B2}H_0}</span>. Otherwise → fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ol>
+</div>
+</section>
+<section data-u="test-statistic">
+<h2>Test statistic</h2>
+<p>To test a claim about a population <strong>variance</strong> <span class="tex">\sigma^2</span> (or standard deviation <span class="tex">\sigma</span>):</p>
+<p><span class="tex d">\chi^2 = \frac{(n - 1)\,s^2}{\sigma_0^2}, \qquad \text{df} = n - 1</span></p>
+<ul>
+<li><span class="tex">s^2</span> = sample variance</li>
+<li><span class="tex">\sigma_0^2</span> = the variance claimed in <span class="tex">{\color{#0072B2}H_0}</span></li>
+</ul>
+<p><img src="figures/variance_test_formula.png" alt="Left: the chi-square curve for df = 19 drawn over two aligned scales, χ² on top and the ratio s²/σ0² below; ratio 1 lines up with χ² = 19, our ratio 0.64 with χ² = 12.23, and the critical ratio 0.53 with χ² = 10.117, which cuts off the lowest 5%. Right: 20 bars, one squared z-score ((x − x̄)/σ0)² per score, which add up to 12.23; the deviations sum to 0, so only 19 are free and df = n − 1. A box shows χ² = (n − 1)s²/σ0² = 19 × 6.9²/8.6² = 12.23, which is above 10.117, so we fail to reject H0" loading="lazy"></p>
+<p>Two ways to read the formula.</p>
+<p>Left: <span class="tex">\chi^2 = \text{df} \times \dfrac{s^2}{\sigma_0^2}</span>, the spread ratio stretched by df.</p>
+<ul>
+<li>A ratio of 1 (what <span class="tex">{\color{#0072B2}H_0}</span> expects) becomes χ² = df = 19.</li>
+<li>Our ratio of 0.64 becomes 12.23, which is not below the critical value 10.117 (ratio 0.53).</li>
+</ul>
+<p>Right: multiplying by <span class="tex">n - 1</span> turns <span class="tex">s^2</span> back into a sum of squared deviations, so χ² is a sum of squared z-scores.</p>
+<p>That's why it follows the χ² distribution, with df <span class="tex">= n - 1</span>.</p>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">{\color{#D55E00}H_a}</span></th><th>Test</th><th>Rejection region</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\sigma^2 &lt; \sigma_0^2</span></td><td>Left-tailed</td><td><span class="tex">\chi^2 &lt;</span> critical value, with area <span class="tex">\alpha</span> on the left (look up right-tail area <span class="tex">1 - \alpha</span>)</td></tr>
+<tr><td><span class="tex">\sigma^2 &gt; \sigma_0^2</span></td><td>Right-tailed</td><td><span class="tex">\chi^2 &gt;</span> critical value, with right-tail area <span class="tex">\alpha</span></td></tr>
+<tr><td><span class="tex">\sigma^2 \ne \sigma_0^2</span></td><td>Two-tailed</td><td>both tails, <span class="tex">\alpha/2</span> each</td></tr>
+</tbody></table></div>
+<p><strong>All three cases with df = 19 and <span class="tex">\alpha = 0.05</span>.</strong> Suppose the same sample (<span class="tex">\chi^2 = 12.23</span>, worked out below) were used for each question:</p>
+<div class="wide"><table>
+<thead><tr><th>Question</th><th>Look up right-tail area</th><th>Critical value(s)</th><th>Decision for <span class="tex">\chi^2 = 12.23</span></th></tr></thead>
+<tbody>
+<tr><td>Is <span class="tex">\sigma</span> smaller?</td><td>0.95</td><td>10.117</td><td>not below 10.117: fail to reject</td></tr>
+<tr><td>Is <span class="tex">\sigma</span> bigger?</td><td>0.05</td><td>30.144</td><td>not above 30.144: fail to reject</td></tr>
+<tr><td>Is <span class="tex">\sigma</span> different?</td><td>0.975 and 0.025</td><td>8.907 and 32.852</td><td>between the two: fail to reject</td></tr>
+</tbody></table></div>
+<ul>
+<li>The distances from 19 are not equal: <span class="tex">19 - 8.907 = 10.1</span>, but <span class="tex">32.852 - 19 = 13.9</span>. That is the skew.</li>
+<li>In Excel: <code>=CHISQ.INV.RT(0.95, 19)</code> gives 10.117.</li>
+</ul>
+</section>
+<section data-u="example-is-the-spread-of-exam-scores-smaller">
+<h2>Example - is the spread of exam scores smaller?</h2>
+<ul>
+<li>The math department's exam scores have <span class="tex">\sigma = 8.6</span>.</li>
+<li>A professor thinks it is <strong>less</strong>.</li>
+<li>A sample of 20 scores has <span class="tex">s = 6.9</span>.</li>
+<li>Test at <span class="tex">\alpha = 0.05</span>.</li>
+</ul>
+<p><strong>Known values:</strong></p>
+<ul>
+<li><span class="tex">\sigma_0^2 = 8.6^2</span></li>
+<li><span class="tex">s^2 = 6.9^2</span></li>
+<li><span class="tex">n = 20</span></li>
+<li><span class="tex">\text{df} = n - 1 = 19</span></li>
+</ul>
+<p><strong>Hypotheses:</strong>
+<span class="tex d">{\color{#0072B2}H_0}: \sigma^2 = 8.6^2 \qquad {\color{#D55E00}H_a}: \sigma^2 &lt; 8.6^2 \quad\text{(left-tailed)}</span></p>
+<p><strong>Critical value:</strong></p>
+<ul>
+<li>The left-tail area is 0.05, so the right-tail area is 0.95.</li>
+<li>With df = 19 the table gives <span class="tex">\chi^2 = 10.117</span>.</li>
+<li>Reject <span class="tex">{\color{#0072B2}H_0}</span> only if the calculated <span class="tex">\chi^2</span> is <strong>less than 10.117</strong>.</li>
+</ul>
+<p><strong>Test statistic:</strong>
+<span class="tex d">\chi^2 = \frac{(n - 1)\,s^2}{\sigma_0^2} = \frac{19 \times 6.9^2}{8.6^2} = \frac{19 \times 47.61}{73.96} \approx 12.23</span></p>
+<ul>
+<li><span class="tex">12.23 &gt; 10.117</span>, which is in the do-not-reject region.</li>
+<li><strong>Fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>At the 5% level the sample does not provide enough evidence that the standard deviation is less than 8.6.</p>
+<p><strong>With a p-value.</strong> Left-tailed, so it is the area to the left of 12.23: <code>=CHISQ.DIST(12.23, 19, TRUE)</code> gives <span class="tex">0.124</span>. If <span class="tex">\sigma</span> really is 8.6, about 1 sample in 8 has a spread this small or smaller. That is not rare enough.</p>
+<p><strong>A 95% interval for <span class="tex">\sigma</span>.</strong> The sample can also say which values of <span class="tex">\sigma</span> are possible. We start from the middle 95% of the χ² curve with df = 19:</p>
+<p><span class="tex d">8.907 \le \frac{(n - 1)s^2}{\sigma^2} \le 32.852.</span></p>
+<p><em>Step 1. Put in the sample.</em> <span class="tex">(n - 1)s^2 = 19 \times 47.61 = 904.59</span>:</p>
+<p><span class="tex d">8.907 \le \frac{904.59}{\sigma^2} \le 32.852.</span></p>
+<p><em>Step 2. Turn all parts upside down.</em> For positive numbers this turns the inequality signs around:</p>
+<p><span class="tex d">\frac{1}{32.852} \le \frac{\sigma^2}{904.59} \le \frac{1}{8.907}.</span></p>
+<p><em>Step 3. Multiply by 904.59.</em></p>
+<p><span class="tex d">27.5 \le \sigma^2 \le 101.6.</span></p>
+<p><em>Step 4. Take the roots.</em></p>
+<p><span class="tex d">\boxed{5.2 \le \sigma \le 10.1}</span></p>
+<p><strong>What it says.</strong> The claimed 8.6 is inside, so it stays possible. Note that the <strong>bigger</strong> χ² value gives the <strong>lower</strong> end, because <span class="tex">\sigma^2</span> is at the bottom of the fraction. The interval is not centred on <span class="tex">s = 6.9</span>, because the χ² curve is skewed.</p>
+<p><img src="figures/chi_square_shapes_and_variance_test.png" alt="Chi-square curves for several degrees of freedom, and a left-tailed test with df 19" loading="lazy"></p>
+<ul>
+<li>Left: χ² is never negative and is skewed to the right; with more degrees of freedom it moves right and spreads out.</li>
+<li>Right: for the left-tailed variance test the rejection region is the left tail below 10.117, and 12.23 does not reach it.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Testing a variance or SD: <span class="tex">\chi^2 = (n - 1)s^2/\sigma_0^2</span> with df <span class="tex">= n - 1</span>.</li>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is true, <span class="tex">s^2/\sigma_0^2 \approx 1</span>, so χ² is near df. A χ² far below df suggests less spread, and far above suggests more.</li>
+<li>χ² tables list <strong>right-tail areas</strong>. For a left-tailed test, look up <span class="tex">1 - \alpha</span>.</li>
+<li>Left-tailed: reject only when <span class="tex">\chi^2</span> is <strong>below</strong> the critical value.</li>
+</ul>
+</section>
+</template>
+<template data-k="tests_of_independence_using_chi_square_distribution">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=y5nxiL6civU">Test of Independence Using Chi-Square Distribution</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/chi-square-distributions.html">12 - The Chi-Square Distribution</a></p>
+</blockquote>
+<section data-u="the-big-picture-are-two-categories-related">
+<h2>The big picture: are two categories related?</h2>
+<ul>
+<li>Lesson 12.1 compared <strong>one</strong> categorical variable with a distribution that <span class="tex">{\color{#0072B2}H_0}</span> stated in advance.</li>
+<li>Here there are <strong>two</strong> categorical variables measured on the same people, for example student type (freshman or senior) and daily study time (0-2, 2-4 or 4-6 hours).</li>
+<li>The question: <strong>does knowing one tell you anything about the other?</strong></li>
+</ul>
+<div class="pt" data-u="the-big-picture-are-two-categories-related/p1">
+<p><strong>1. Count the combinations in a table.</strong></p>
+<ul>
+<li>Each student falls into one row and one column.</li>
+<li>The result is a <strong>contingency table</strong> of counts, with row totals, column totals and a grand total.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-are-two-categories-related/p2">
+<p><strong>2. What would "no relationship" look like?</strong></p>
+<p>If study time had nothing to do with student type, freshmen and seniors would split across the study-time columns in the <strong>same proportions</strong>: the split of all 630 students.</p>
+<p>Overall, <span class="tex">223/630 = 35.4\%</span> study 0-2 hours, so we'd expect 35.4% of the 310 freshmen to do so too:</p>
+<p><span class="tex d">E = 310 \times \frac{223}{630} = 109.7</span></p>
+</div>
+<div class="pt" data-u="the-big-picture-are-two-categories-related/p3">
+<p><strong>3. Where <span class="tex">E = \dfrac{\text{row total} \times \text{column total}}{\text{grand total}}</span> comes from.</strong> Use the multiplication rule for independent events (Lesson 5.5):</p>
+<p><span class="tex d">P(\text{row and column}) = P(\text{row}) \times P(\text{column}) = \frac{\text{row total}}{N} \times \frac{\text{column total}}{N}</span></p>
+<p>To turn a probability into a count, multiply by <span class="tex">N</span>:</p>
+<p><span class="tex d">E = N \times \frac{\text{row total}}{N} \times \frac{\text{column total}}{N} = \frac{\text{row total} \times \text{column total}}{N}</span></p>
+<p>So <span class="tex">{\color{#0072B2}H_0}</span> (independence) gives us every expected count, built from the table's own totals.</p>
+</div>
+<div class="pt" data-u="the-big-picture-are-two-categories-related/p4">
+<p><strong>4. Then it's the same χ² as Lesson 12.1.</strong></p>
+<ul>
+<li>Compare each observed count with its expected count, and add up <span class="tex">\frac{(O - E)^2}{E}</span> over <strong>every cell</strong> of the table.</li>
+<li>A large χ² means the real table is far from the "independent" table.</li>
+</ul>
+<p><img src="figures/what_independence_looks_like.png" alt="Three panels. 1: observed split, where 25% of freshmen but 46% of seniors study only 0–2 hours. 2: expected if independent, where both rows copy the overall split of 35%, 40% and 25%. 3: a 2 × 3 grid with row totals 310 and 320 and column totals 223, 252 and 155; only 2 cells are free, the rest are forced by the totals, so df = 2. A box shows E = row total × column total / grand total = 310 × 223 / 630 = 109.7, and χ² ≈ 32.3 is far beyond 5.99, so we reject H0" loading="lazy"></p>
+<ul>
+<li>Left: in the real data the freshman and senior rows look different.</li>
+<li>Middle: under independence both rows would have the same split.</li>
+<li>χ² measures the distance between these two pictures.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-are-two-categories-related/p5">
+<p><strong>5. Why df <span class="tex">= (r - 1)(c - 1)</span>.</strong></p>
+<ul>
+<li>The row and column totals are fixed.</li>
+<li>In each row, the last cell is forced by the row total, which leaves <span class="tex">c - 1</span> free cells per row.</li>
+<li>The last row is forced by the column totals, which leaves <span class="tex">r - 1</span> free rows.</li>
+<li>Try it on the example below. If you know only the two numbers 76 and 143, the totals give the rest: <span class="tex">310 - 76 - 143 = 91</span>, then <span class="tex">223 - 76 = 147</span>, <span class="tex">252 - 143 = 109</span> and <span class="tex">155 - 91 = 64</span>.</li>
+<li>Here that is <span class="tex">(2 - 1)(3 - 1) = 2</span> free cells.</li>
+</ul>
+<p><strong>The same number by counting.</strong> We start from all the cells and take away what is estimated from the table:</p>
+<p><span class="tex d">\text{df} = rc - 1 - (\text{number of estimated shares}).</span></p>
+<p><em>Step 1. Why <span class="tex">rc - 1</span>.</em> There are <span class="tex">rc</span> cells and one grand total, as in Lesson 12.1.</p>
+<p><em>Step 2. Count the estimated shares.</em> The <span class="tex">r</span> row shares add up to 1, so only <span class="tex">r - 1</span> are free. In the same way <span class="tex">c - 1</span> column shares are free:</p>
+<p><span class="tex d">\text{df} = rc - 1 - (r - 1) - (c - 1).</span></p>
+<p><em>Step 3. Remove the brackets.</em></p>
+<p><span class="tex d">\text{df} = rc - 1 - r + 1 - c + 1 = rc - r - c + 1.</span></p>
+<p><em>Step 4. Factor.</em> Multiply out <span class="tex">(r - 1)(c - 1)</span> to check:</p>
+<p><span class="tex d">\boxed{\text{df} = (r - 1)(c - 1)}</span></p>
+</div>
+<div class="pt" data-u="the-big-picture-are-two-categories-related/p6">
+<p><strong>6. Related, not "causes".</strong></p>
+<ul>
+<li>Rejecting <span class="tex">{\color{#0072B2}H_0}</span> says the variables are <strong>associated</strong>.</li>
+<li>It doesn't say why.</li>
+<li>Seniors might study less for many reasons, and the test can't tell which.</li>
+</ul>
+<p><strong>How this compares with Lesson 12.1:</strong></p>
+<div class="wide"><table>
+<thead><tr><th></th><th>Goodness of fit (12.1)</th><th>Independence (this lesson)</th></tr></thead>
+<tbody>
+<tr><td>Variables</td><td>one</td><td>two</td></tr>
+<tr><td>Expected counts come from</td><td>the proportions that <span class="tex">{\color{#0072B2}H_0}</span> states</td><td>the table's own row and column totals</td></tr>
+<tr><td>df</td><td><span class="tex">k - 1</span></td><td><span class="tex">(r - 1)(c - 1)</span></td></tr>
+<tr><td>Test statistic</td><td><span class="tex">\sum (O - E)^2/E</span></td><td><span class="tex">\sum (O - E)^2/E</span> over all cells</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section data-u="the-idea">
+<h2>The idea</h2>
+<p>A <strong>test of independence</strong> checks whether two categorical variables in a <strong>contingency table</strong> are related.</p>
+<div class="wide"><table>
+<thead><tr><th></th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">{\color{#0072B2}H_0}</span></td><td>the variables are <strong>independent</strong></td></tr>
+<tr><td><span class="tex">{\color{#D55E00}H_a}</span></td><td>the variables are <strong>dependent</strong> (related)</td></tr>
+<tr><td>Expected count for each cell</td><td><span class="tex">E = \dfrac{\text{row total} \times \text{column total}}{\text{grand total}}</span></td></tr>
+<tr><td>Test statistic</td><td><span class="tex">\chi^2 = \sum \dfrac{(O - E)^2}{E}</span> over <strong>all</strong> cells</td></tr>
+<tr><td>Degrees of freedom</td><td><span class="tex">(r - 1)(c - 1)</span>, where <span class="tex">r</span> = rows and <span class="tex">c</span> = columns</td></tr>
+</tbody></table></div>
+<p>It is a <strong>right-tailed</strong> test: reject <span class="tex">{\color{#0072B2}H_0}</span> if <span class="tex">\chi^2</span> exceeds the critical value.</p>
+</section>
+<section data-u="example-study-time-vs-type-of-student">
+<h2>Example - study time vs type of student</h2>
+<p>Is the number of hours spent studying each day related to whether a student is a freshman or a senior? <span class="tex">\alpha = 0.05</span>.</p>
+<h3>Step 1 - complete the observed table</h3>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">0-2 h</th><th class="right">2-4 h</th><th class="right">4-6 h</th><th class="right"><strong>Row total</strong></th></tr></thead>
+<tbody>
+<tr><td>Freshmen</td><td class="right">76</td><td class="right">143</td><td class="right">91</td><td class="right"><strong>310</strong></td></tr>
+<tr><td>Seniors</td><td class="right">147</td><td class="right">109</td><td class="right">64</td><td class="right"><strong>320</strong></td></tr>
+<tr><td><strong>Column total</strong></td><td class="right"><strong>223</strong></td><td class="right"><strong>252</strong></td><td class="right"><strong>155</strong></td><td class="right"><strong>630</strong></td></tr>
+</tbody></table></div>
+<h3>Step 2 - hypotheses and critical value</h3>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span>: study hours are <strong>independent</strong> of student type</li>
+<li><span class="tex">{\color{#D55E00}H_a}</span>: study hours <strong>depend</strong> on student type</li>
+<li>df <span class="tex">= (r - 1)(c - 1) = (2 - 1)(3 - 1) = 2</span>, right-tail area 0.05: <span class="tex">\chi^2_{\text{crit}} = 5.99</span></li>
+</ul>
+<h3>Step 3 - expected counts</h3>
+<p><span class="tex d">E = \frac{\text{row total} \times \text{column total}}{\text{grand total}}</span></p>
+<p>Example:</p>
+<ul>
+<li><span class="tex">E_{1,1} = \dfrac{310 \times 223}{630} \approx 109.7</span></li>
+<li>The other cells use their own row and column totals, for example <span class="tex">E_{2,3} = \dfrac{320 \times 155}{630} \approx 78.7</span>.</li>
+<li>The remaining four: <span class="tex">\dfrac{310 \times 252}{630} = 124.0</span>, <span class="tex">\;\dfrac{310 \times 155}{630} = 76.3</span>, <span class="tex">\;\dfrac{320 \times 223}{630} = 113.3</span>, <span class="tex">\;\dfrac{320 \times 252}{630} = 128.0</span>.</li>
+<li>The small numbers are the place in the table: <span class="tex">E_{2,3}</span> is row 2, column 3.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">0-2 h</th><th class="right">2-4 h</th><th class="right">4-6 h</th></tr></thead>
+<tbody>
+<tr><td>Freshmen</td><td class="right">109.7 (≈110)</td><td class="right">124.0</td><td class="right">76.3 (≈76)</td></tr>
+<tr><td>Seniors</td><td class="right">113.3 (≈113)</td><td class="right">128.0</td><td class="right">78.7 (≈79)</td></tr>
+</tbody></table></div>
+<p>The rounded values still match every row and column total (e.g. 110 + 124 + 76 = 310).</p>
+<p>Every expected count is far above 5, so the χ² curve is a good approximation (Lesson 12.1).</p>
+<h3>Step 4 - test statistic (with the video's rounded expected counts)</h3>
+<p><span class="tex d">\chi^2 = \sum_{\text{all cells}} \frac{(O - E)^2}{E}</span></p>
+<p><span class="tex d">\text{for example, the first cell: } \frac{(76 - 110)^2}{110} = \frac{1156}{110} = 10.51</span></p>
+<div class="wide"><table>
+<thead><tr><th>Cell</th><th class="right"><span class="tex">O</span></th><th class="right"><span class="tex">E</span></th><th class="right"><span class="tex">(O - E)^2/E</span></th></tr></thead>
+<tbody>
+<tr><td>Freshmen, 0-2</td><td class="right">76</td><td class="right">110</td><td class="right">10.51</td></tr>
+<tr><td>Freshmen, 2-4</td><td class="right">143</td><td class="right">124</td><td class="right">2.91</td></tr>
+<tr><td>Freshmen, 4-6</td><td class="right">91</td><td class="right">76</td><td class="right">2.96</td></tr>
+<tr><td>Seniors, 0-2</td><td class="right">147</td><td class="right">113</td><td class="right">10.23</td></tr>
+<tr><td>Seniors, 2-4</td><td class="right">109</td><td class="right">128</td><td class="right">2.82</td></tr>
+<tr><td>Seniors, 4-6</td><td class="right">64</td><td class="right">79</td><td class="right">2.85</td></tr>
+</tbody></table></div>
+<p>The gaps <span class="tex">O - E</span> behind the last column are:</p>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">O - E</span></th><th class="right">0-2 h</th><th class="right">2-4 h</th><th class="right">4-6 h</th><th class="right">Sum</th></tr></thead>
+<tbody>
+<tr><td>Freshmen</td><td class="right">−34</td><td class="right">19</td><td class="right">15</td><td class="right">0</td></tr>
+<tr><td>Seniors</td><td class="right">34</td><td class="right">−19</td><td class="right">−15</td><td class="right">0</td></tr>
+<tr><td><strong>Sum</strong></td><td class="right">0</td><td class="right">0</td><td class="right">0</td><td class="right">0</td></tr>
+</tbody></table></div>
+<ul>
+<li>Every row and every column adds up to 0, because <span class="tex">O</span> and <span class="tex">E</span> have the same totals. This is a good check of your table.</li>
+<li>The sum of the six parts is <span class="tex">10.51 + 2.91 + 2.96 + 10.23 + 2.82 + 2.85 = 32.28</span>.</li>
+</ul>
+<p>| <strong>Total</strong> | | | <strong>≈ 32.3</strong> |</p>
+<blockquote>
+<p><strong>Note:</strong> expected counts don't have to be whole numbers. Using the unrounded values (109.73, 124.0, 76.27, 113.27, 128.0, 78.73) gives <span class="tex">\chi^2 \approx 31.7</span>. The conclusion is the same.</p>
+</blockquote>
+<h3>Step 5 - decision</h3>
+<ul>
+<li><span class="tex">32.3 &gt; 5.99</span>, which is in the rejection region.</li>
+<li>For df = 2 the p-value has a short formula, <span class="tex">e^{-\chi^2/2}</span> (Lesson 12.1). Here it is <span class="tex">e^{-32.3/2} \approx 0.0000001</span>, far below 0.05. The critical value comes from the same formula: <span class="tex">e^{-5.99/2} = 0.05</span>.</li>
+<li><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>There is strong evidence that study time <strong>depends</strong> on student type.</p>
+<p>In the data, seniors are much more likely than freshmen to study only 0-2 hours a day.</p>
+<p><strong>How to see this in the table.</strong> χ² says only that the rows differ. To say <strong>how</strong>, divide each row by its own total:</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">0-2 h</th><th class="right">2-4 h</th><th class="right">4-6 h</th></tr></thead>
+<tbody>
+<tr><td>Freshmen (of 310)</td><td class="right">24.5%</td><td class="right">46.1%</td><td class="right">29.4%</td></tr>
+<tr><td>Seniors (of 320)</td><td class="right">45.9%</td><td class="right">34.1%</td><td class="right">20.0%</td></tr>
+<tr><td>All (of 630)</td><td class="right">35.4%</td><td class="right">40.0%</td><td class="right">24.6%</td></tr>
+</tbody></table></div>
+<ul>
+<li>For example <span class="tex">76/310 = 24.5\%</span> and <span class="tex">147/320 = 45.9\%</span>. The 0-2 h cells also give the two largest parts of χ², 10.51 and 10.23.</li>
+<li>In Excel, <code>=CHISQ.TEST(observed, expected)</code> gives the p-value from the two tables of counts (without totals).</li>
+</ul>
+<p><img src="figures/test_of_independence.png" alt="Observed and expected counts for freshmen and seniors by study time, and the chi-square curve with df 2" loading="lazy"></p>
+<ul>
+<li>Left: if study time were independent of student type, the bars would roughly fill the outlined expected boxes.</li>
+<li>The 0-2 hour group is far off for both freshmen and seniors.</li>
+<li>Right: χ² ≈ 32.3 is far beyond 5.99.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Under independence every row has the same split as the whole table. That is where expected count = (row total × column total) ÷ grand total comes from.</li>
+<li><span class="tex">\chi^2 = \sum (O - E)^2/E</span> over every cell, with df <span class="tex">= (r-1)(c-1)</span>.</li>
+<li>Right-tailed: a large <span class="tex">\chi^2</span> → reject independence → the variables are related.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution","play":true,"short":[{"k":"s/the_chi_square_distribution","no":"0.12","t":"The Chi-Square Distribution","f":"0-12-the_chi_square_distribution","s":[{"i":"the-one-idea","t":"The one idea","h":"3293d538"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. The goodness-of-fit test","h":"d23ad6a6"},{"i":"the-fundamental-concepts/p2","t":"2. Testing a single standard deviation","h":"7cafd7d0"},{"i":"the-fundamental-concepts/p3","t":"3. Tests of independence","h":"785b065e"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"ca1b668d"},{"i":"quick-check","t":"Quick check","h":"43e721b4"},{"i":"where-it-leads","t":"Where it leads","h":"36ed0b62"}]}],"detailed":[{"k":"the_chi_square_test","no":"12.1","t":"The Chi Square Test","f":"12-1-the_chi_square_test","s":[{"i":"the-big-picture-testing-counts-not-averages","t":"The big picture: testing counts, not averages","p":[{"i":"the-big-picture-testing-counts-not-averages/p1","t":"1. <span class=\"tex\">{\\color{#0072B2}H_0}<\/span> gives the expected counts","h":"fb2bd0c1"},{"i":"the-big-picture-testing-counts-not-averages/p2","t":"2. Why not just add up the gaps <span class=\"tex\">O - E<\/span>?","h":"e9a66694"},{"i":"the-big-picture-testing-counts-not-averages/p3","t":"3. Square, then divide by <span class=\"tex\">E<\/span>","h":"ea20cc39"},{"i":"the-big-picture-testing-counts-not-averages/p4","t":"4. Why the test is always right-tailed","h":"ef563d42"},{"i":"the-big-picture-testing-counts-not-averages/p5","t":"5. Where the χ² curve comes from","h":"9f174c6f"},{"i":"the-big-picture-testing-counts-not-averages/p5-where-the-mean-k-and-the-variance-2k-com","t":"Where the mean <span class=\"tex\">k<\/span> and the variance <span class=\"tex\">2k<\/span> come from","h":"ed39c4b7","d":1},{"i":"the-big-picture-testing-counts-not-averages/p5-about-the-symbols-in-f-x","t":"About the symbols in <span class=\"tex\">f(x)<\/span>","h":"1efbc714","d":1},{"i":"the-big-picture-testing-counts-not-averages/p5-the-curve-for-df-1","t":"The curve for df = 1","h":"931df4f2","d":1},{"i":"the-big-picture-testing-counts-not-averages/p5-the-curve-for-df-2","t":"The curve for df = 2","h":"7c0ea9c4","d":1},{"i":"the-big-picture-testing-counts-not-averages/p5-why-this-is-useful","t":"Why this is useful","h":"65db0db0","d":1},{"i":"the-big-picture-testing-counts-not-averages/p5-example-df-4","t":"Example: df = 4","h":"d137cb01","d":1},{"i":"the-big-picture-testing-counts-not-averages/p5-using-it-on-the-absences","t":"Using it on the absences","h":"e27e2c86","d":1},{"i":"the-big-picture-testing-counts-not-averages/p6","t":"6. Why df <span class=\"tex\">= k - 1<\/span>","h":"3c5f77c2"}]},{"i":"the-goodness-of-fit-test","t":"The goodness-of-fit test","h":"6b4e97fd"},{"i":"example-which-weekday-has-the-most-absences","t":"Example - which weekday has the most absences?","h":"9f55f2b8"},{"i":"example-2-expected-shares-that-are-not-equal","t":"Example 2 - expected shares that are not equal","h":"ad6424af"},{"i":"key-takeaways","t":"Key takeaways","h":"8e1ac506"}]},{"k":"the_chi_square_distribution_test_of_a_single_standard_deviation","no":"12.2","t":"The Chi Square Distribution Test of a Single Standard Deviation","f":"12-2-the_chi_square_distribution_test_of_a_single_standard_deviation","s":[{"i":"the-big-picture-testing-spread-instead-of-center","t":"The big picture: testing spread instead of center","p":[{"i":"the-big-picture-testing-spread-instead-of-center/p1","t":"1. Compare the sample's spread with the claim","h":"17ba4257"},{"i":"the-big-picture-testing-spread-instead-of-center/p2","t":"2. Why multiply by <span class=\"tex\">(n - 1)<\/span>?","h":"8375445c"},{"i":"the-big-picture-testing-spread-instead-of-center/p3","t":"3. Why df <span class=\"tex\">= n - 1<\/span>?","h":"b5b694a2"},{"i":"the-big-picture-testing-spread-instead-of-center/p4","t":"4. The curve is not symmetric","h":"1545fd13"},{"i":"the-big-picture-testing-spread-instead-of-center/p5","t":"5. Variance or standard deviation, it's the same test","h":"f381b6b9"}]},{"i":"test-statistic","t":"Test statistic","h":"1b764599"},{"i":"example-is-the-spread-of-exam-scores-smaller","t":"Example - is the spread of exam scores smaller?","h":"4062484d"},{"i":"key-takeaways","t":"Key takeaways","h":"954ef62f"}]},{"k":"tests_of_independence_using_chi_square_distribution","no":"12.3","t":"Tests of Independence Using Chi-Square Distribution","f":"12-3-tests_of_independence_using_chi_square_distribution","s":[{"i":"the-big-picture-are-two-categories-related","t":"The big picture: are two categories related?","p":[{"i":"the-big-picture-are-two-categories-related/p1","t":"1. Count the combinations in a table","h":"9d3ffc3c"},{"i":"the-big-picture-are-two-categories-related/p2","t":"2. What would \"no relationship\" look like?","h":"2053b2be"},{"i":"the-big-picture-are-two-categories-related/p3","t":"3. Where <span class=\"tex\">E = \\dfrac{\\text{row total} \\times \\text{column total}}{\\text{grand total}}<\/span> comes from","h":"bea7a488"},{"i":"the-big-picture-are-two-categories-related/p4","t":"4. Then it's the same χ² as Lesson 12.1","h":"bdbee8d6"},{"i":"the-big-picture-are-two-categories-related/p5","t":"5. Why df <span class=\"tex\">= (r - 1)(c - 1)<\/span>","h":"628e27cc"},{"i":"the-big-picture-are-two-categories-related/p6","t":"6. Related, not \"causes\"","h":"298c65c2"}]},{"i":"the-idea","t":"The idea","h":"07b62bd9"},{"i":"example-study-time-vs-type-of-student","t":"Example - study time vs type of student","h":"176ecb72"},{"i":"key-takeaways","t":"Key takeaways","h":"f60aa88c"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

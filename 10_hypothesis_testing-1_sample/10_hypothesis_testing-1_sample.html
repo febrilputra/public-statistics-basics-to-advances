@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Hypothesis Testing - 1 Sample | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/hypothesis_testing_1_sample">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 10 - Hypothesis Testing - 1 Sample</a> (Lessons 10.1-10.7) · <strong>Previous:</strong> <a href="../09_confidence_intervals/09_confidence_intervals.html#0.9">Short course 9</a> · <strong>Next:</strong> <a href="../11_hypothesis_testing-2_samples/11_hypothesis_testing-2_samples.html#0.11">Short course 11</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>A hypothesis test asks whether the sample is too far from a claimed value to blame on chance.</li>
+<li>Measure the gap in standard errors (the test statistic), then compare it with a critical value, or compute the p-value.</li>
+<li>You either reject <span class="tex">{\color{#0072B2}H_0}</span> or fail to reject it; you never prove it.</li>
+</ul>
+<p><img src="figures/p_value_method.png" alt="Normal curves with p-value areas shaded beyond the test statistics" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Null and alternative hypotheses.</strong></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span> holds the equality (<span class="tex">=</span>, <span class="tex">\le</span>, <span class="tex">\ge</span>) and gets the benefit of the doubt.</li>
+<li><span class="tex">{\color{#D55E00}H_a}</span> is the claim being tested (<span class="tex">\ne</span>, <span class="tex">&lt;</span>, <span class="tex">&gt;</span>).</li>
+<li>Hypotheses are about parameters (<span class="tex">\mu</span>, <span class="tex">p</span>), never sample values.</li>
+</ul>
+<p><em>(Lesson 10.1)</em></p>
+<p><img src="figures/hypotheses_number_lines.png" alt="Number lines showing the values covered by H0 and Ha for the four examples" loading="lazy"></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span> and <span class="tex">{\color{#D55E00}H_a}</span> always cover every possible value between them.</li>
+<li><span class="tex">{\color{#0072B2}H_0}</span> holds the boundary value (the equality).</li>
+<li>With "≠", <span class="tex">{\color{#0072B2}H_0}</span> is a single point and <span class="tex">{\color{#D55E00}H_a}</span> is everything else.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Type I and Type II errors.</strong></p>
+<ul>
+<li>Type I = false alarm (rejecting a true <span class="tex">{\color{#0072B2}H_0}</span>), probability <span class="tex">\alpha</span>.</li>
+<li>Type II = missed detection, probability <span class="tex">\beta</span>.</li>
+<li>Power <span class="tex">= 1 - \beta</span>.</li>
+</ul>
+<p><em>(Lesson 10.2)</em></p>
+<p><img src="figures/type_i_and_type_ii_errors.png" alt="Decision table of the four outcomes and two overlapping normal curves showing alpha, beta and power" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. One- and two-tailed tests.</strong></p>
+<ul>
+<li><span class="tex">\ne</span> → two tails (split <span class="tex">\alpha</span>);</li>
+<li><span class="tex">&lt;</span> → left tail;</li>
+<li><span class="tex">&gt;</span> → right tail.</li>
+</ul>
+<p><em>(Lesson 10.3)</em></p>
+<p><img src="figures/one_and_two_tailed_tests.png" alt="Three normal curves with the rejection region on both sides, the left side, and the right side" loading="lazy"></p>
+<p>The sign in <span class="tex">{\color{#D55E00}H_a}</span> decides where α goes: split between both tails for ≠, all in the left tail for &lt;, and all in the right tail for &gt;.</p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. The test statistic.</strong> (sample value − hypothesized value) ÷ standard error:</p>
+<p><span class="tex d">z\text{ or }t = \frac{\bar x - \mu_0}{s/\sqrt n}, \qquad z = \frac{\hat p - p_0}{\sqrt{p_0q_0/n}}</span></p>
+<p>Use <span class="tex">t</span> (<span class="tex">n - 1</span> df) for small samples with unknown <span class="tex">\sigma</span>. <em>(Lessons 10.4-10.5, 10.7)</em></p>
+<p><img src="figures/same_gap_different_z.png" alt="Two sampling distributions of the mean under H0: mu = 100. With n = 25 the curve is wide and x-bar = 98 gives z = -1, fail to reject. With n = 400 the curve is narrow and x-bar = 98 gives z = -4, reject" loading="lazy"></p>
+<ul>
+<li>Top: with 25 bags, sample means spread widely around 100, so 98 is well inside the fail-to-reject region.</li>
+<li>Bottom: with 400 bags, sample means bunch tightly around 100, so 98 is far beyond the critical value.</li>
+<li>The gap is 2 g in both cases.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. The p-value method.</strong></p>
+<ul>
+<li>The p-value is the probability, if <span class="tex">{\color{#0072B2}H_0}</span> is true, of a result at least as extreme as the one observed.</li>
+<li>Reject when <span class="tex">p &lt; \alpha</span>.</li>
+<li>Double the one-tail area for a two-tailed test.</li>
+<li>The p-value method always agrees with the critical-value method.</li>
+</ul>
+<p><em>(Lesson 10.6)</em></p>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula / value</th></tr></thead>
+<tbody>
+<tr><td>significance level</td><td><span class="tex">\alpha = 1 - \text{CL}</span></td></tr>
+<tr><td>mean test</td><td><span class="tex">(\bar x - \mu_0)/(s/\sqrt n)</span></td></tr>
+<tr><td>proportion test</td><td><span class="tex">(\hat p - p_0)/\sqrt{p_0q_0/n}</span></td></tr>
+<tr><td>two-tailed critical <span class="tex">z</span></td><td>10% ±1.645, 5% ±1.96, 1% ±2.575</td></tr>
+<tr><td>one-tailed critical <span class="tex">z</span></td><td>10% 1.28, 5% 1.645, 1% 2.33</td></tr>
+<tr><td>decision</td><td>reject <span class="tex">{\color{#0072B2}H_0}</span> if <span class="tex">p &lt; \alpha</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>A coin lands heads 60 times in 100 tosses.</p>
+<p>Test <span class="tex">{\color{#0072B2}H_0}: p = 0.5</span> against <span class="tex">{\color{#D55E00}H_a}: p \ne 0.5</span> at <span class="tex">\alpha = 0.05</span>.</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li><span class="tex">z = 0.1/\sqrt{0.25/100} = 0.1/0.05 = 2.0 &gt; 1.96</span></li>
+<li>So reject <span class="tex">{\color{#0072B2}H_0}</span> (p-value 0.046).</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 11 compares two groups: two means, two proportions and paired samples.</p>
+</section>
+</template>
+<template data-k="hypothesis_testing_null_and_alternative_hypotheses">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=wiYJWyfdGg4">Hypothesis Testing - Null and Alternative Hypotheses</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-one-sample.html">10 - Hypothesis Testing - 1 Sample</a></p>
+</blockquote>
+<section data-u="the-two-hypotheses">
+<h2>The two hypotheses</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th>Null hypothesis <span class="tex">{\color{#0072B2}H_0}</span></th><th>Alternative hypothesis <span class="tex">{\color{#D55E00}H_a}</span> (or <span class="tex">{\color{#D55E00}H_1}</span>)</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>The <strong>status quo</strong>: the currently accepted value or claim</td><td>The <strong>challenger</strong>: what the researcher is trying to show</td></tr>
+<tr><td>Sign</td><td>Contains the <strong>equality</strong>: <span class="tex">=</span>, <span class="tex">\le</span>, <span class="tex">\ge</span></td><td><strong>Strict</strong> inequality: <span class="tex">\ne</span>, <span class="tex">&lt;</span>, <span class="tex">&gt;</span></td></tr>
+</tbody></table></div>
+<p>The researcher tries to gather enough evidence to <strong>reject</strong> <span class="tex">{\color{#0072B2}H_0}</span> in favor of <span class="tex">{\color{#D55E00}H_a}</span>.</p>
+<blockquote>
+<p><strong>Careful wording:</strong> if the evidence isn't strong enough, we <strong>fail to reject</strong> <span class="tex">{\color{#0072B2}H_0}</span>. That doesn't prove <span class="tex">{\color{#0072B2}H_0}</span> is true, or even that it is "likely" true. It only means the data didn't rule it out.</p>
+</blockquote>
+</section>
+<section data-u="steps">
+<h2>Steps</h2>
+<ol>
+<li><strong>Mean or proportion?</strong>
+<ul>
+<li>"average", "mean" → population mean <span class="tex">\mu</span></li>
+<li>"percent", "proportion", "fraction" → population proportion <span class="tex">p</span>, written as a decimal (80% → 0.80)</li>
+</ul></li>
+<li><strong>Find the accepted value</strong> (the status quo) and write <span class="tex">{\color{#0072B2}H_0}</span> with the equality.</li>
+<li><strong>Find what the researcher suspects</strong> and write <span class="tex">{\color{#D55E00}H_a}</span> with the strict inequality. Together, <span class="tex">{\color{#0072B2}H_0}</span> and <span class="tex">{\color{#D55E00}H_a}</span> cover every possibility.</li>
+</ol>
+<div class="wide"><table>
+<thead><tr><th>Wording</th><th><span class="tex">{\color{#0072B2}H_0}</span></th><th><span class="tex">{\color{#D55E00}H_a}</span></th></tr></thead>
+<tbody>
+<tr><td>"is different from", "is not"</td><td><span class="tex">=</span></td><td><span class="tex">\ne</span></td></tr>
+<tr><td>"at least", "no less than"</td><td><span class="tex">\ge</span></td><td><span class="tex">&lt;</span></td></tr>
+<tr><td>"at most", "no more than"</td><td><span class="tex">\le</span></td><td><span class="tex">&gt;</span></td></tr>
+</tbody></table></div>
+<p>If the problem tells you the researcher's <strong>suspicion</strong> instead of the accepted claim, start with <span class="tex">{\color{#D55E00}H_a}</span> and give <span class="tex">{\color{#0072B2}H_0}</span> the opposite sign:</p>
+<div class="wide"><table>
+<thead><tr><th>Suspicion</th><th><span class="tex">{\color{#D55E00}H_a}</span></th><th><span class="tex">{\color{#0072B2}H_0}</span></th></tr></thead>
+<tbody>
+<tr><td>"less than", "below", "has gone down"</td><td><span class="tex">&lt;</span></td><td><span class="tex">\ge</span></td></tr>
+<tr><td>"more than", "above", "has gone up"</td><td><span class="tex">&gt;</span></td><td><span class="tex">\le</span></td></tr>
+<tr><td>"different", "has changed"</td><td><span class="tex">\ne</span></td><td><span class="tex">=</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="why-the-signs-go-this-way">
+<h2>Why the signs go this way</h2>
+
+<div class="pt" data-u="why-the-signs-go-this-way/p1">
+<p><strong>1. <span class="tex">{\color{#0072B2}H_0}</span> gets the equality because the math needs one exact number.</strong></p>
+<p>A test starts by assuming <span class="tex">{\color{#0072B2}H_0}</span> is true, then asks: "If that were true, how surprising is my sample?"</p>
+<p>To measure "how surprising" you need one specific value to plug into the formula.</p>
+<ul>
+<li><span class="tex">\mu = 10</span> gives you 10, so you can calculate.</li>
+<li><span class="tex">\mu &lt; 10</span> doesn't. Is it 9.9? 7? 2? You can't compute anything from that.</li>
+</ul>
+<p>So the exact number (the equality) always lives in <span class="tex">{\color{#0072B2}H_0}</span>.</p>
+<p>Even when <span class="tex">{\color{#0072B2}H_0}</span> is <span class="tex">\ge</span> or <span class="tex">\le</span>, the calculation uses the boundary value, the "=" part.</p>
+<p><strong>Why is the boundary enough?</strong> Take <span class="tex">{\color{#0072B2}H_0}: \mu \ge 10</span>, and suppose the sample mean is 9.</p>
+<ul>
+<li>Compared with the boundary 10, the sample is 1 too low. Compared with 10.5 it is 1.5 too low, and compared with 12 it is 3 too low.</li>
+<li>So the boundary is the value in <span class="tex">{\color{#0072B2}H_0}</span> that fits the sample best. If even 10 does not fit, all the larger values fit even worse, and the whole of <span class="tex">{\color{#0072B2}H_0}</span> is rejected.</li>
+</ul>
+</div>
+<div class="pt" data-u="why-the-signs-go-this-way/p2">
+<p><strong>2. <span class="tex">{\color{#0072B2}H_0}</span> gets the benefit of the doubt.</strong></p>
+<p>Think of a courtroom:</p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span> = <strong>innocent</strong> (the default, believed until proven otherwise)</li>
+<li><span class="tex">{\color{#D55E00}H_a}</span> = <strong>guilty</strong> (what the prosecutor has to prove)</li>
+</ul>
+<p>The researcher is the prosecutor.</p>
+<p>The burden of proof is on <span class="tex">{\color{#D55E00}H_a}</span>, so <span class="tex">{\color{#D55E00}H_a}</span> gets the strict claim (<span class="tex">\ne</span>, <span class="tex">&lt;</span>, <span class="tex">&gt;</span>).</p>
+</div>
+<div class="pt" data-u="why-the-signs-go-this-way/p3">
+<p><strong>3. Together they cover every possibility, with no overlap.</strong></p>
+<p>That's why they come in fixed pairs:</p>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">{\color{#0072B2}H_0}</span></th><th><span class="tex">{\color{#D55E00}H_a}</span></th><th>Together</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">=</span></td><td><span class="tex">\ne</span></td><td>equal or not equal → everything</td></tr>
+<tr><td><span class="tex">\ge</span></td><td><span class="tex">&lt;</span></td><td>at least, or below → everything</td></tr>
+<tr><td><span class="tex">\le</span></td><td><span class="tex">&gt;</span></td><td>at most, or above → everything</td></tr>
+</tbody></table></div>
+<p><strong>Example.</strong></p>
+<ul>
+<li>A company says its battery lasts <strong>at least 10 hours</strong>.</li>
+<li>You suspect it's less.</li>
+</ul>
+<p><span class="tex d">{\color{#0072B2}H_0}: \mu \ge 10 \qquad {\color{#D55E00}H_a}: \mu &lt; 10</span></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span> is the company's claim (status quo, includes the "=").</li>
+<li><span class="tex">{\color{#D55E00}H_a}</span> is your suspicion (strict).</li>
+</ul>
+</div>
+</section>
+<section data-u="what-fail-to-reject-means">
+<h2>What "fail to reject" means</h2>
+<p><strong>"Fail to reject <span class="tex">{\color{#0072B2}H_0}</span>" = "not enough evidence to say <span class="tex">{\color{#0072B2}H_0}</span> is wrong." It does NOT mean "<span class="tex">{\color{#0072B2}H_0}</span> is right."</strong></p>
+<ul>
+<li><strong>Courtroom:</strong> the jury says "not guilty", never "innocent". Maybe the person really is innocent, or maybe the prosecutor just didn't have enough evidence. The verdict only says the case wasn't proven.</li>
+<li><strong>Lost keys:</strong> you search your room for 30 seconds and don't find your keys. That doesn't prove they aren't there. You just didn't find them. Maybe you didn't look long enough, which in statistics is like having too small a sample.</li>
+<li><strong>Battery:</strong> you test 5 batteries and get an average of 9.8 hours. That's a bit below 10, but with only 5 batteries it could easily be random luck. So you fail to reject <span class="tex">{\color{#0072B2}H_0}</span>. You haven't proven the batteries last 10+ hours. You just can't call the company a liar yet.</li>
+</ul>
+<p><strong>The battery with numbers.</strong> Say one battery has a standard deviation of <span class="tex">\sigma = 0.5</span> hours. For the mean of 5 batteries (Lesson 8.4):</p>
+<p><span class="tex d">z = \frac{\bar x - \mu}{\sigma/\sqrt n} = \frac{9.8 - 10}{0.5/\sqrt5} = \frac{-0.2}{0.2236} \approx -0.89, \qquad P(Z &lt; -0.89) \approx 0.187.</span></p>
+<p>So even if the true mean is exactly 10 hours, about 19% of all samples of 5 batteries give 9.8 hours or less. That is not surprising at all.</p>
+<div class="wide"><table>
+<thead><tr><th>Decision</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span></strong></td><td>Strong evidence. <span class="tex">{\color{#0072B2}H_0}</span> looks wrong, so we side with <span class="tex">{\color{#D55E00}H_a}</span>.</td></tr>
+<tr><td><strong>Fail to reject <span class="tex">{\color{#0072B2}H_0}</span></strong></td><td>Not enough evidence. We can't say <span class="tex">{\color{#0072B2}H_0}</span> is wrong. (Never say "accept <span class="tex">{\color{#0072B2}H_0}</span>".)</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="only-two-decisions-reject-or-fail-to-reject">
+<h2>Only two decisions: reject or fail to reject</h2>
+<p>There are only <strong>two</strong> possible decisions about <span class="tex">{\color{#0072B2}H_0}</span>.</p>
+<ul>
+<li>"Accept <span class="tex">{\color{#0072B2}H_0}</span>" is <strong>not</strong> a third option; it's just a wrong way of saying "fail to reject".</li>
+<li>A test can only collect evidence <strong>against</strong> <span class="tex">{\color{#0072B2}H_0}</span>, never evidence <strong>for</strong> it.</li>
+</ul>
+<p>The courtroom has the same two verdicts:</p>
+<ul>
+<li><strong>Guilty</strong> = reject <span class="tex">{\color{#0072B2}H_0}</span></li>
+<li><strong>Not guilty</strong> = fail to reject <span class="tex">{\color{#0072B2}H_0}</span></li>
+</ul>
+<p>There's no "innocent" verdict, just as there's no "accept <span class="tex">{\color{#0072B2}H_0}</span>".</p>
+<p><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span> means you support <span class="tex">{\color{#D55E00}H_a}</span>.</strong></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span> and <span class="tex">{\color{#D55E00}H_a}</span> cover every possibility with no overlap.</li>
+<li>If you have strong evidence that <span class="tex">{\color{#0072B2}H_0}</span> is wrong, the only option left is <span class="tex">{\color{#D55E00}H_a}</span>.</li>
+<li>It doesn't work the other way: failing to reject <span class="tex">{\color{#0072B2}H_0}</span> says nothing in favor of <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Decision</th><th>What you can say about <span class="tex">{\color{#D55E00}H_a}</span></th></tr></thead>
+<tbody>
+<tr><td><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span></strong></td><td>Enough evidence to <strong>support <span class="tex">{\color{#D55E00}H_a}</span></strong></td></tr>
+<tr><td><strong>Fail to reject <span class="tex">{\color{#0072B2}H_0}</span></strong></td><td>Not enough evidence to support <span class="tex">{\color{#D55E00}H_a}</span> (and <span class="tex">{\color{#0072B2}H_0}</span> is not proven true)</td></tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Small caution:</strong> "support <span class="tex">{\color{#D55E00}H_a}</span>" or "conclude <span class="tex">{\color{#D55E00}H_a}</span>" is safer wording than "accept <span class="tex">{\color{#D55E00}H_a}</span>", because rejecting <span class="tex">{\color{#0072B2}H_0}</span> isn't 100% proof. There's a small chance you rejected <span class="tex">{\color{#0072B2}H_0}</span> when it was actually true. That's a <strong>Type I error</strong>, and its chance is <span class="tex">\alpha</span> (for example 5%). See Lesson 10.2.</p>
+</blockquote>
+<p><img src="figures/decision_tree.png" alt="Decision tree: assume H0, ask whether the evidence against it is strong enough; yes leads to reject H0 and support Ha, no leads to fail to reject H0; &quot;accept H0&quot; is never an option" loading="lazy"></p>
+<p><strong>Exam-friendly wording:</strong></p>
+<ul>
+<li>✅ "Reject <span class="tex">{\color{#0072B2}H_0}</span>. There is sufficient evidence to support the claim that <span class="tex">\mu &lt; 10</span>."</li>
+<li>✅ "Fail to reject <span class="tex">{\color{#0072B2}H_0}</span>. There is not enough evidence to support the claim that <span class="tex">\mu &lt; 10</span>."</li>
+<li>❌ "Accept <span class="tex">{\color{#0072B2}H_0}</span>." (Some older textbooks use it, but most teachers mark it wrong.)</li>
+</ul>
+</section>
+<section data-u="examples">
+<h2>Examples</h2>
+<p><strong>1. Calculator mass.</strong></p>
+<ul>
+<li>Company XYZ's calculators average <strong>450 g</strong>.</li>
+<li>An engineer thinks the average is different and weighs 50 calculators.</li>
+</ul>
+<p><span class="tex d">{\color{#0072B2}H_0}: \mu = 450 \qquad {\color{#D55E00}H_a}: \mu \ne 450</span>
+("Average" means a mean.)</p>
+<p><strong>2. Graduation rate.</strong></p>
+<ul>
+<li>Teachers believe <strong>at least 80%</strong> of students graduate.</li>
+<li>A student disagrees.</li>
+</ul>
+<p><span class="tex d">{\color{#0072B2}H_0}: p \ge 0.80 \qquad {\color{#D55E00}H_a}: p &lt; 0.80</span>
+("Percent" means a proportion.
+"At least 80%" means 80% or more.)</p>
+<p><strong>3. GPA.</strong></p>
+<ul>
+<li>A teacher wants to test whether the mean GPA is <strong>different from 2.7</strong>.</li>
+<li>Here it is easier to start with <span class="tex">{\color{#D55E00}H_a}</span>, the teacher's claim.</li>
+</ul>
+<p><span class="tex d">{\color{#0072B2}H_0}: \mu = 2.7 \qquad {\color{#D55E00}H_a}: \mu \ne 2.7</span></p>
+<p><strong>4. Vehicle ownership.</strong></p>
+<ul>
+<li>The share of residents who own a vehicle is <strong>no more than 75%</strong>.</li>
+<li>A researcher disagrees and surveys 100 residents.</li>
+</ul>
+<p><span class="tex d">{\color{#0072B2}H_0}: p \le 0.75 \qquad {\color{#D55E00}H_a}: p &gt; 0.75</span>
+("No more than" means ≤.
+Surveying 100 residents gives the sample size, which is not part of either hypothesis.)</p>
+<p><img src="figures/hypotheses_number_lines.png" alt="Number lines showing the values covered by H0 and Ha for the four examples" loading="lazy"></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span> and <span class="tex">{\color{#D55E00}H_a}</span> always cover every possible value between them.</li>
+<li><span class="tex">{\color{#0072B2}H_0}</span> holds the boundary value (the equality).</li>
+<li>With "≠", <span class="tex">{\color{#0072B2}H_0}</span> is a single point and <span class="tex">{\color{#D55E00}H_a}</span> is everything else.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span> = status quo with the equality (<span class="tex">=</span>, <span class="tex">\le</span>, <span class="tex">\ge</span>). <span class="tex">{\color{#D55E00}H_a}</span> = the claim being tested, with a strict sign (<span class="tex">\ne</span>, <span class="tex">&lt;</span>, <span class="tex">&gt;</span>).</li>
+<li>Hypotheses are about <strong>population parameters</strong> (<span class="tex">\mu</span> or <span class="tex">p</span>), never about sample values like <span class="tex">\bar x</span> or <span class="tex">\hat p</span>.</li>
+<li>Translate the wording carefully: "at least" → <span class="tex">\ge</span>, "no more than" → <span class="tex">\le</span>, "different" → <span class="tex">\ne</span>.</li>
+<li><span class="tex">{\color{#0072B2}H_0}</span> holds the equality because the test needs one exact value to calculate with, and <span class="tex">{\color{#0072B2}H_0}</span> gets the benefit of the doubt (like "innocent until proven guilty").</li>
+<li>"Fail to reject <span class="tex">{\color{#0072B2}H_0}</span>" means "not proven wrong", not "proven right". Never say "accept <span class="tex">{\color{#0072B2}H_0}</span>".</li>
+<li>Only two decisions exist: <strong>reject <span class="tex">{\color{#0072B2}H_0}</span></strong> (→ support <span class="tex">{\color{#D55E00}H_a}</span>) or <strong>fail to reject <span class="tex">{\color{#0072B2}H_0}</span></strong> (→ not enough evidence for <span class="tex">{\color{#D55E00}H_a}</span>).</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_identify_type_i_and_type_ii_errors">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=9yQm9F2_yIk">How To Identify Type I and Type II Errors In Statistics</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-one-sample.html">10 - Hypothesis Testing - 1 Sample</a></p>
+</blockquote>
+<section data-u="definitions">
+<h2>Definitions</h2>
+<div class="wide"><table>
+<thead><tr><th>Error</th><th>What happens</th><th>Probability</th></tr></thead>
+<tbody>
+<tr><td><strong>Type I</strong></td><td><strong>Reject</strong> <span class="tex">{\color{#0072B2}H_0}</span> when <span class="tex">{\color{#0072B2}H_0}</span> is actually <strong>true</strong></td><td><span class="tex">\alpha</span> (the significance level)</td></tr>
+<tr><td><strong>Type II</strong></td><td><strong>Fail to reject</strong> <span class="tex">{\color{#0072B2}H_0}</span> when <span class="tex">{\color{#0072B2}H_0}</span> is actually <strong>false</strong></td><td><span class="tex">\beta</span></td></tr>
+<tr><td><em>(correct)</em> Power</td><td>Reject <span class="tex">{\color{#0072B2}H_0}</span> when it is false</td><td><span class="tex">1 - \beta</span>, the <strong>power of the test</strong></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="decision-table">
+<h2>Decision table</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th><span class="tex">{\color{#0072B2}H_0}</span> is <strong>true</strong></th><th><span class="tex">{\color{#0072B2}H_0}</span> is <strong>false</strong></th></tr></thead>
+<tbody>
+<tr><td><strong>Reject</strong> <span class="tex">{\color{#0072B2}H_0}</span></td><td>❌ <strong>Type I error</strong> (<span class="tex">\alpha</span>)</td><td>✅ Correct (power <span class="tex">= 1 - \beta</span>)</td></tr>
+<tr><td><strong>Fail to reject</strong> <span class="tex">{\color{#0072B2}H_0}</span></td><td>✅ Correct</td><td>❌ <strong>Type II error</strong> (<span class="tex">\beta</span>)</td></tr>
+</tbody></table></div>
+<p>We can't control whether <span class="tex">{\color{#0072B2}H_0}</span> is true. We only control the decision.</p>
+<p>(The video sometimes says "accept <span class="tex">{\color{#0072B2}H_0}</span>"; the standard wording is "fail to reject <span class="tex">{\color{#0072B2}H_0}</span>".)</p>
+<p><img src="figures/type_i_and_type_ii_errors.png" alt="Decision table of the four outcomes and two overlapping normal curves showing alpha, beta and power" loading="lazy"></p>
+<ul>
+<li>Left: the four combinations of decision and truth, each tagged with its confusion-matrix name (TP, TN, FP, FN).</li>
+<li>Right:
+<ul>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is true, the red tail beyond the critical value (α) is the chance of a false alarm.</li>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is false, the orange area left of the critical value (β) is the chance of missing the effect, and the green area is the power.</li>
+</ul></li>
+</ul>
+</section>
+<section data-u="and-power-in-numbers">
+<h2>α, β and power in numbers</h2>
+<p>A bag of chips should weigh 100 g. We ask whether the machine puts in too much: <span class="tex">{\color{#0072B2}H_0}: \mu \le 100</span> and <span class="tex">{\color{#D55E00}H_a}: \mu &gt; 100</span>. We know <span class="tex">\sigma = 10</span> g and weigh <span class="tex">n = 25</span> bags. We accept a false-alarm risk of <span class="tex">\alpha = 0.05</span>. What is <span class="tex">\beta</span> if the true mean is really 105 g?</p>
+<p><strong>Finding β, step by step.</strong> For a sample mean we use the z-score of Lesson 8.4:</p>
+<p><span class="tex d">z = \frac{\bar x - \mu}{\sigma/\sqrt n}.</span></p>
+<p><em>Step 1. Find the standard error.</em></p>
+<p><span class="tex d">\frac{\sigma}{\sqrt n} = \frac{10}{\sqrt{25}} = 2.</span></p>
+<p><em>Step 2. Find the cutoff, with <span class="tex">{\color{#0072B2}H_0}</span> true.</em> The right tail must be 0.05, so the left area is 0.95 and <span class="tex">z = 1.645</span>. Solve the z-score for <span class="tex">\bar x</span>, with <span class="tex">\mu = 100</span>:</p>
+<p><span class="tex d">\bar x_{\text{cut}} = 100 + 1.645(2) = 103.29.</span></p>
+<p>We reject <span class="tex">{\color{#0072B2}H_0}</span> when the sample mean is above 103.29 g.</p>
+<p><em>Step 3. Go to the other world.</em> Now the true mean is 105. The same cutoff has another z-score there:</p>
+<p><span class="tex d">z = \frac{103.29 - 105}{2} = -0.855.</span></p>
+<p><em>Step 4. Find <span class="tex">\beta</span>.</em> We miss the effect when <span class="tex">\bar x</span> lands below the cutoff:</p>
+<p><span class="tex d">\beta = P(Z &lt; -0.855) \approx 0.196.</span></p>
+<p><em>Step 5. Find the power.</em></p>
+<p><span class="tex d">\boxed{1 - \beta \approx 0.804}</span></p>
+<p>So if the bags really weigh 105 g on average, this test notices it about 80% of the time and misses it about 20% of the time.</p>
+<p><strong>The two errors pull against each other.</strong> The same calculation with one thing changed:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">\alpha</span></th><th class="right"><span class="tex">n</span></th><th class="right">Cutoff</th><th class="right"><span class="tex">\beta</span></th><th class="right">Power</th></tr></thead>
+<tbody>
+<tr><td class="right">0.05</td><td class="right">25</td><td class="right">103.29</td><td class="right">0.196</td><td class="right">0.804</td></tr>
+<tr><td class="right">0.01</td><td class="right">25</td><td class="right">104.66</td><td class="right">0.433</td><td class="right">0.567</td></tr>
+<tr><td class="right">0.05</td><td class="right">100</td><td class="right">101.645</td><td class="right">0.0004</td><td class="right">0.9996</td></tr>
+</tbody></table></div>
+<ul>
+<li>A smaller <span class="tex">\alpha</span> moves the cutoff to the right. There are fewer false alarms, but more real effects are missed.</li>
+<li>Only more data makes both small, because the standard error shrinks.</li>
+<li><span class="tex">\alpha</span> is one number that you choose. <span class="tex">\beta</span> depends on how large the true effect is: a true mean of 101 g is much harder to notice than 105 g. Chapter 15 continues from here.</li>
+</ul>
+</section>
+<section data-u="same-idea-as-a-confusion-matrix-tp-tn-fp-fn">
+<h2>Same idea as a confusion matrix (TP, TN, FP, FN)</h2>
+<p>The decision table is the same thing as a <strong>confusion matrix</strong> (used for medical tests and machine learning).</p>
+<p>Just treat:</p>
+<ul>
+<li><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span></strong> as a <strong>positive</strong> result: the test raises an alarm, "something is going on".</li>
+<li><strong><span class="tex">{\color{#0072B2}H_0}</span> false</strong> as <strong>actually positive</strong>: the effect is really there.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th></th><th><span class="tex">{\color{#0072B2}H_0}</span> true (actually <strong>negative</strong>)</th><th><span class="tex">{\color{#0072B2}H_0}</span> false (actually <strong>positive</strong>)</th></tr></thead>
+<tbody>
+<tr><td><strong>Reject</strong> <span class="tex">{\color{#0072B2}H_0}</span> (test says <strong>positive</strong>)</td><td><strong>False Positive (FP)</strong> = Type I error</td><td><strong>True Positive (TP)</strong> = correct (power)</td></tr>
+<tr><td><strong>Fail to reject</strong> <span class="tex">{\color{#0072B2}H_0}</span> (test says <strong>negative</strong>)</td><td><strong>True Negative (TN)</strong> = correct</td><td><strong>False Negative (FN)</strong> = Type II error</td></tr>
+</tbody></table></div>
+<p>How to read the names:</p>
+<ul>
+<li>The second word (<strong>Positive</strong> / <strong>Negative</strong>) is what the test said.</li>
+<li>The first word (<strong>True</strong> / <strong>False</strong>) says whether the test was right.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Hypothesis-testing name</th><th>Confusion-matrix name</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>Type I error</td><td>False Positive (false alarm)</td><td><span class="tex">\alpha = \dfrac{FP}{FP + TN}</span>, the <strong>false positive rate</strong></td></tr>
+<tr><td>Type II error</td><td>False Negative (missed detection)</td><td><span class="tex">\beta = \dfrac{FN}{FN + TP}</span>, the <strong>false negative rate</strong></td></tr>
+<tr><td>Power</td><td>True Positive</td><td><span class="tex">1 - \beta = \dfrac{TP}{TP + FN}</span>, the <strong>sensitivity</strong> (also called <strong>recall</strong>)</td></tr>
+<tr><td>Correctly keeping <span class="tex">{\color{#0072B2}H_0}</span></td><td>True Negative</td><td><span class="tex">1 - \alpha = \dfrac{TN}{TN + FP}</span>, the <strong>specificity</strong></td></tr>
+</tbody></table></div>
+<div class="pt" data-u="same-idea-as-a-confusion-matrix-tp-tn-fp-fn/the-four-rates-with-numbers">
+<p><strong>The four rates with numbers.</strong> A test is given to 1,000 people. 900 are healthy (<span class="tex">{\color{#0072B2}H_0}</span> true) and 100 are sick (<span class="tex">{\color{#0072B2}H_0}</span> false):</p>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Healthy (900)</th><th class="right">Sick (100)</th></tr></thead>
+<tbody>
+<tr><td><strong>Test positive</strong></td><td class="right">FP = 45</td><td class="right">TP = 80</td></tr>
+<tr><td><strong>Test negative</strong></td><td class="right">TN = 855</td><td class="right">FN = 20</td></tr>
+</tbody></table></div>
+<p><span class="tex d">\alpha = \frac{FP}{FP + TN} = \frac{45}{45 + 855} = \frac{45}{900} = 0.05</span></p>
+<p><span class="tex d">\beta = \frac{FN}{FN + TP} = \frac{20}{20 + 80} = \frac{20}{100} = 0.20</span></p>
+<p><span class="tex d">\text{power} = \frac{TP}{TP + FN} = \frac{80}{100} = 0.80, \qquad \text{specificity} = \frac{TN}{TN + FP} = \frac{855}{900} = 0.95</span></p>
+<ul>
+<li>Each rate stays inside <strong>one column</strong>: it divides by everybody with the same truth.</li>
+<li>So the two rates of one column add up to 1: <span class="tex">0.05 + 0.95 = 1</span> and <span class="tex">0.20 + 0.80 = 1</span>.</li>
+<li><span class="tex">\alpha = 0.05</span> does <strong>not</strong> mean that only 5% of the positive results are wrong. Here <span class="tex">45 + 80 = 125</span> people test positive, and <span class="tex">45/125 = 36\%</span> of them are healthy. That question goes along a row, and it needs Bayes' theorem (Lesson 5.11).</li>
+</ul>
+</div>
+<div class="pt" data-u="same-idea-as-a-confusion-matrix-tp-tn-fp-fn/medical-test-example">
+<p><strong>Medical test example.</strong> <span class="tex">{\color{#0072B2}H_0}</span>: <em>the patient does not have the disease.</em></p>
+<p>A positive test result = reject <span class="tex">{\color{#0072B2}H_0}</span>.</p>
+<ul>
+<li><strong>False positive (Type I):</strong> a healthy person is told they're sick.</li>
+<li><strong>False negative (Type II):</strong> a sick person is told they're healthy.</li>
+</ul>
+<blockquote>
+<p><strong>Memory trick: the boy who cried wolf.</strong> First the villagers believe him when there is no wolf: a <strong>false positive</strong> (Type I). Later they ignore him when the wolf is real: a <strong>false negative</strong> (Type II).</p>
+</blockquote>
+<p><em>Note:</em></p>
+<ul>
+<li>In machine learning, the confusion matrix often puts the <strong>actual</strong> values in the rows and the <strong>predicted</strong> values in the columns, the opposite of the table above.</li>
+<li>The four names stay the same; only the layout flips.</li>
+</ul>
+</div>
+</section>
+<section data-u="how-to-identify-the-error-type">
+<h2>How to identify the error type</h2>
+<ol>
+<li>Mark each scenario as a <strong>good</strong> decision or a <strong>bad</strong> decision (an error).</li>
+<li>For each error, ask whether the facts make <strong><span class="tex">{\color{#0072B2}H_0}</span> true or false</strong>:
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}</span> true but rejected → <strong>Type I</strong></li>
+<li><span class="tex">{\color{#0072B2}H_0}</span> false but not rejected → <strong>Type II</strong></li>
+</ul></li>
+</ol>
+</section>
+<section data-u="example-1-is-john-s-car-safe">
+<h2>Example 1 - is John's car safe?</h2>
+<p><span class="tex">{\color{#0072B2}H_0}</span>: <em>John's used car is safe to drive.</em></p>
+<div class="wide"><table>
+<thead><tr><th>Choice</th><th>Situation</th><th>Good or bad?</th><th>Error</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Thinks the car is safe, but it is <strong>not</strong> safe</td><td>Bad</td><td><span class="tex">{\color{#0072B2}H_0}</span> false, not rejected → <strong>Type II</strong></td></tr>
+<tr><td>B</td><td>Thinks the car is safe, and it <strong>is</strong> safe</td><td>Good</td><td>—</td></tr>
+<tr><td>C</td><td>Thinks it may not be safe, and it is <strong>not</strong> safe</td><td>Good</td><td>—</td></tr>
+<tr><td>D</td><td>Thinks it may not be safe, but it <strong>is</strong> safe</td><td>Bad</td><td><span class="tex">{\color{#0072B2}H_0}</span> true, rejected → <strong>Type I</strong></td></tr>
+</tbody></table></div>
+<p><strong>Which error is worse?</strong></p>
+<ul>
+<li>The Type II error (A): he drives an unsafe car and could be badly hurt.</li>
+<li>The Type I error (D) only means he stays home unnecessarily.</li>
+</ul>
+</section>
+<section data-u="example-2-a-criminal-trial">
+<h2>Example 2 - a criminal trial</h2>
+<p><span class="tex">{\color{#0072B2}H_0}</span>: <em>The defendant is innocent</em> (presumed innocent).</p>
+<div class="wide"><table>
+<thead><tr><th>Choice</th><th>Situation</th><th>Good or bad?</th><th>Error</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Jury says <strong>guilty</strong>, but he is <strong>innocent</strong></td><td>Bad</td><td><span class="tex">{\color{#0072B2}H_0}</span> true, rejected → <strong>Type I</strong></td></tr>
+<tr><td>B</td><td>Jury says guilty, and he is <strong>not</strong> innocent</td><td>Good</td><td>—</td></tr>
+<tr><td>C</td><td>Jury says <strong>not guilty</strong>, but he is <strong>not</strong> innocent</td><td>Bad</td><td><span class="tex">{\color{#0072B2}H_0}</span> false, not rejected → <strong>Type II</strong></td></tr>
+<tr><td>D</td><td>Jury says not guilty, and he <strong>is</strong> innocent</td><td>Good</td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Which error is worse?</strong></p>
+<ul>
+<li>Usually the Type I error: an innocent person goes to prison.</li>
+<li>Letting a guilty person go free (Type II) is also bad, but courts are designed to avoid convicting the innocent.</li>
+<li>This is partly a judgment call.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Type I = <strong>false alarm</strong>: rejecting a true <span class="tex">{\color{#0072B2}H_0}</span>, probability <span class="tex">\alpha</span>.</li>
+<li>Type II = <strong>missed detection</strong>: failing to reject a false <span class="tex">{\color{#0072B2}H_0}</span>, probability <span class="tex">\beta</span>.</li>
+<li>Power = <span class="tex">1 - \beta</span>, the probability of correctly rejecting a false <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>Confusion-matrix names: Type I = <strong>False Positive</strong>, Type II = <strong>False Negative</strong>, power = <strong>True Positive</strong> rate (sensitivity), <span class="tex">1 - \alpha</span> = <strong>True Negative</strong> rate (specificity).</li>
+<li>Which error is "worse" depends on the real-world consequences in context.</li>
+</ul>
+</section>
+</template>
+<template data-k="one_tailed_and_two_tailed_tests">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=XHPIEp-3yC0">One Tailed and Two Tailed Tests, Critical Values, &amp; Significance Level</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-one-sample.html">10 - Hypothesis Testing - 1 Sample</a></p>
+</blockquote>
+<section data-u="the-big-picture-how-far-is-too-far">
+<h2>The big picture: how far is "too far"?</h2>
+<ul>
+<li>In Lesson 10.1 we wrote <span class="tex">{\color{#0072B2}H_0}</span> and <span class="tex">{\color{#D55E00}H_a}</span>.</li>
+<li>In Lesson 10.2 we saw that we might make a wrong decision.</li>
+<li>This lesson answers the next question: <strong>how far does the sample have to be from <span class="tex">{\color{#0072B2}H_0}</span> before we reject it?</strong></li>
+</ul>
+<div class="pt" data-u="the-big-picture-how-far-is-too-far/p1">
+<p><strong>1. Start by pretending <span class="tex">{\color{#0072B2}H_0}</span> is true.</strong></p>
+<ul>
+<li>If the true mean really is <span class="tex">\mu_0</span>, sample means still bounce around it by random chance.</li>
+<li>When we convert the sample mean to a z-score (the <strong>test statistic</strong>, Lesson 10.4), those scores follow the standard normal curve, centered at 0.</li>
+</ul>
+<p>(<span class="tex">\mu_0</span>, read "mu zero", is the number that <span class="tex">{\color{#0072B2}H_0}</span> claims, for example 100 g.)</p>
+</div>
+<div class="pt" data-u="the-big-picture-how-far-is-too-far/p2">
+<p><strong>2. Near the middle = normal. Far out in a tail = surprising.</strong></p>
+<ul>
+<li>Most samples land close to 0.</li>
+<li>A z-score far out in a tail would be very rare <strong>if <span class="tex">{\color{#0072B2}H_0}</span> were true</strong>.</li>
+<li>So if we get one, we doubt <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-how-far-is-too-far/p3">
+<p><strong>3. Draw a line: the critical value.</strong></p>
+<ul>
+<li>We need a cutoff for "far enough".</li>
+<li>That cutoff is the <strong>critical value</strong>, and the tail area beyond it is the <strong>rejection region</strong>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-how-far-is-too-far/p4">
+<p><strong>4. The tail area is <span class="tex">\alpha</span>, your false-alarm risk.</strong></p>
+<ul>
+<li>Even when <span class="tex">{\color{#0072B2}H_0}</span> is true, a sample lands in the rejection region <span class="tex">\alpha</span> of the time (for example 5%).</li>
+<li>Those are exactly the Type I errors from Lesson 10.2.</li>
+<li>So <strong>you choose <span class="tex">\alpha</span> first</strong>, and it sets where the line goes.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-how-far-is-too-far/p5">
+<p><strong>5. Which tail counts depends on <span class="tex">{\color{#D55E00}H_a}</span>.</strong></p>
+<p>Only results that point <strong>toward</strong> <span class="tex">{\color{#D55E00}H_a}</span> count as evidence.</p>
+<ul>
+<li>Chip bags, <span class="tex">{\color{#D55E00}H_a}: \mu &lt; 100</span> (bags are underfilled). A very <strong>light</strong> sample is evidence. A very heavy sample isn't evidence of underfilling, so only the <strong>left</strong> tail counts.</li>
+<li><span class="tex">{\color{#D55E00}H_a}: \mu \ne 100</span> (just "different"). Too light <strong>or</strong> too heavy are both evidence, so <strong>both</strong> tails count. The total risk must still be <span class="tex">\alpha</span>, so it is <strong>split</strong>: <span class="tex">\alpha/2</span> in each tail.</li>
+</ul>
+<p><strong>Why the critical values differ.</strong></p>
+<ul>
+<li>Splitting <span class="tex">\alpha</span> pushes each line further out: <span class="tex">\pm 1.96</span> for two-tailed, versus <span class="tex">1.645</span> for one-tailed (both at <span class="tex">\alpha = 0.05</span>).</li>
+<li>So a one-tailed test rejects more easily in its chosen direction, but can't detect anything in the other direction.</li>
+</ul>
+<p><img src="figures/how_far_is_too_far.png" alt="Left: standard normal curve under H0 with critical values ±1.96, an ordinary sample at z = −1.0 and a surprising one at z = 2.4. Right: the same z = 1.8 fails to reject in a two-tailed test but rejects in a right-tailed test" loading="lazy"></p>
+<p>Left:</p>
+<ul>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is true, 95% of samples land in the middle.</li>
+<li>Sample A is ordinary, so we fail to reject.</li>
+<li>Sample B is out in a tail, so we reject.</li>
+<li>The red tails still catch 5% of samples even when <span class="tex">{\color{#0072B2}H_0}</span> is true: that's <span class="tex">\alpha</span>, the Type I error rate.</li>
+</ul>
+<p>Right: the same sample <span class="tex">z = 1.8</span> is not far enough for a two-tailed test (line at 1.96) but is far enough for a right-tailed test (line at 1.645).</p>
+<blockquote>
+<p><strong>Pick the direction before looking at the data.</strong> It comes from the research question (the wording of <span class="tex">{\color{#D55E00}H_a}</span>), not from which way the sample happened to go. Choosing the tail after seeing the data quietly doubles your real false-alarm risk.</p>
+</blockquote>
+<p>Why it doubles: whoever waits for the data uses the cutoff 1.645 when the sample is high and <span class="tex">-1.645</span> when it is low. If <span class="tex">{\color{#0072B2}H_0}</span> is true, that gives a false alarm in 5% of the samples on the right and in 5% on the left, together 10%.</p>
+<p><strong>Where this lesson fits in a full test:</strong></p>
+<ol>
+<li>Write <span class="tex">{\color{#0072B2}H_0}</span> and <span class="tex">{\color{#D55E00}H_a}</span> (Lesson 10.1).</li>
+<li>Choose <span class="tex">\alpha</span> (often 0.05).</li>
+<li><strong>Use the sign in <span class="tex">{\color{#D55E00}H_a}</span> to pick the tail(s) and find the critical value(s).</strong> ← this lesson</li>
+<li>Compute the test statistic from the sample (Lesson 10.4).</li>
+<li>Compare: in the rejection region → reject <span class="tex">{\color{#0072B2}H_0}</span>. Otherwise → fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ol>
+<p><strong>Where 1.96 and 1.645 come from.</strong> They are z-table lookups.</p>
+<ul>
+<li>For two-tailed at <span class="tex">\alpha = 0.05</span>, the area to the left of the cutoff is <span class="tex">1 - 0.025 = 0.975</span>, so <span class="tex">z = 1.96</span>.</li>
+<li>For one-tailed, it is <span class="tex">1 - 0.05 = 0.95</span>, so <span class="tex">z = 1.645</span>.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">\alpha</span></th><th>Two-tailed critical <span class="tex">z</span></th><th>One-tailed critical <span class="tex">z</span></th></tr></thead>
+<tbody>
+<tr><td>0.10</td><td><span class="tex">\pm 1.645</span></td><td><span class="tex">1.28</span></td></tr>
+<tr><td>0.05</td><td><span class="tex">\pm 1.96</span></td><td><span class="tex">1.645</span></td></tr>
+<tr><td>0.01</td><td><span class="tex">\pm 2.576</span></td><td><span class="tex">2.33</span></td></tr>
+</tbody></table></div>
+<p>(For a left-tailed test, the one-tailed value is negative: for example <span class="tex">-1.645</span>.)</p>
+<p><strong>How every number in this table is found.</strong> The area to the left of the positive cutoff is <span class="tex">1 - \alpha/2</span> for two tails and <span class="tex">1 - \alpha</span> for one tail. Look that area up inside the z-table:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">\alpha</span></th><th class="right">Two-tailed: left area</th><th class="right"><span class="tex">z</span></th><th class="right">One-tailed: left area</th><th class="right"><span class="tex">z</span></th></tr></thead>
+<tbody>
+<tr><td class="right">0.10</td><td class="right"><span class="tex">1 - 0.05 = 0.95</span></td><td class="right">1.645</td><td class="right"><span class="tex">1 - 0.10 = 0.90</span></td><td class="right">1.28</td></tr>
+<tr><td class="right">0.05</td><td class="right"><span class="tex">1 - 0.025 = 0.975</span></td><td class="right">1.96</td><td class="right"><span class="tex">1 - 0.05 = 0.95</span></td><td class="right">1.645</td></tr>
+<tr><td class="right">0.01</td><td class="right"><span class="tex">1 - 0.005 = 0.995</span></td><td class="right">2.576</td><td class="right"><span class="tex">1 - 0.01 = 0.99</span></td><td class="right">2.33</td></tr>
+</tbody></table></div>
+<ul>
+<li>The same z can belong to two tests: 1.645 is the cutoff for two tails at 0.10 and for one tail at 0.05.</li>
+<li>For 0.995 a table gives about 2.575 (Lesson 9.2), a computer gives 2.576. Both are used.</li>
+</ul>
+</div>
+</section>
+<section data-u="vocabulary">
+<h2>Vocabulary</h2>
+<div class="wide"><table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Rejection region</strong></td><td>The shaded tail area(s). If the test statistic lands here, reject <span class="tex">{\color{#0072B2}H_0}</span></td></tr>
+<tr><td><strong>Fail-to-reject region</strong></td><td>The unshaded middle. If the statistic lands here, keep <span class="tex">{\color{#0072B2}H_0}</span></td></tr>
+<tr><td><strong>Critical value(s)</strong></td><td>The z (or t) value(s) separating the two regions</td></tr>
+<tr><td><strong>Confidence level</strong> <span class="tex">c</span></td><td>The area of the fail-to-reject region</td></tr>
+<tr><td><strong>Significance level</strong> <span class="tex">\alpha</span></td><td>The total area of the rejection region: <span class="tex">\alpha = 1 - c</span></td></tr>
+<tr><td><strong>Calculated value</strong> <span class="tex">z_c</span></td><td>The <strong>test statistic</strong> computed from the sample (see Lesson 10.4)</td></tr>
+</tbody></table></div>
+<p><strong>Decision:</strong></p>
+<ul>
+<li>If <span class="tex">z_c</span> falls in the rejection region (beyond the critical value), <strong>reject <span class="tex">{\color{#0072B2}H_0}</span></strong>.</li>
+<li>Otherwise, <strong>fail to reject <span class="tex">{\color{#0072B2}H_0}</span></strong>.</li>
+</ul>
+</section>
+<section data-u="which-test-read-the-sign-in-d55e00-h-a">
+<h2>Which test? Read the sign in <span class="tex">{\color{#D55E00}H_a}</span></h2>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">{\color{#D55E00}H_a}</span></th><th>Test</th><th>Rejection region</th><th>At 95% (<span class="tex">\alpha = 0.05</span>)</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu \ne \mu_0</span></td><td><strong>Two-tailed</strong></td><td>Both tails, <span class="tex">\alpha/2</span> each</td><td>0.025 in each tail, critical <span class="tex">z = \pm 1.96</span></td></tr>
+<tr><td><span class="tex">\mu &lt; \mu_0</span></td><td><strong>Left-tailed</strong></td><td>Left tail only, area <span class="tex">\alpha</span></td><td>0.05 on the left, critical <span class="tex">z = -1.645</span></td></tr>
+<tr><td><span class="tex">\mu &gt; \mu_0</span></td><td><strong>Right-tailed</strong></td><td>Right tail only, area <span class="tex">\alpha</span></td><td>0.05 on the right, critical <span class="tex">z = +1.645</span></td></tr>
+</tbody></table></div>
+<pre><code> Two-tailed:      ███|                 |███      (α/2 each side)
+ Left-tailed:  █████|                           (α on the left)
+ Right-tailed:                         |█████   (α on the right)
+                    -z       mean       +z
+</code></pre>
+<p>The <strong>arrow</strong> in <span class="tex">{\color{#D55E00}H_a}</span> points to the tail: <span class="tex">&lt;</span> → left, <span class="tex">&gt;</span> → right, <span class="tex">\ne</span> → both.</p>
+<p><img src="figures/one_and_two_tailed_tests.png" alt="Three normal curves with the rejection region on both sides, the left side, and the right side" loading="lazy"></p>
+<p>The sign in <span class="tex">{\color{#D55E00}H_a}</span> decides where α goes: split between both tails for ≠, all in the left tail for &lt;, and all in the right tail for &gt;.</p>
+<p><strong>One sample, three tests.</strong> Suppose the test statistic is <span class="tex">z_c = -1.8</span> and <span class="tex">\alpha = 0.05</span>:</p>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">{\color{#D55E00}H_a}</span></th><th>Reject when</th><th>Is it so for <span class="tex">-1.8</span>?</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">\mu \ne \mu_0</span></td><td><span class="tex">z_c &lt; -1.96</span> or <span class="tex">z_c &gt; 1.96</span></td><td>no, <span class="tex">-1.96 &lt; -1.8 &lt; 1.96</span></td><td>fail to reject <span class="tex">{\color{#0072B2}H_0}</span></td></tr>
+<tr><td><span class="tex">\mu &lt; \mu_0</span></td><td><span class="tex">z_c &lt; -1.645</span></td><td>yes, <span class="tex">-1.8 &lt; -1.645</span></td><td><strong>reject</strong> <span class="tex">{\color{#0072B2}H_0}</span></td></tr>
+<tr><td><span class="tex">\mu &gt; \mu_0</span></td><td><span class="tex">z_c &gt; 1.645</span></td><td>no, the sample points the other way</td><td>fail to reject <span class="tex">{\color{#0072B2}H_0}</span></td></tr>
+</tbody></table></div>
+<ul>
+<li>Careful with negative numbers: <span class="tex">-1.8</span> is <strong>smaller</strong> than <span class="tex">-1.645</span>, because it lies further left.</li>
+</ul>
+</section>
+<section data-u="example-potato-chip-bags">
+<h2>Example - potato-chip bags</h2>
+<p>A company says its chip bags average <strong>100 g</strong>.</p>
+<ul>
+<li>An employee thinks the mean is <strong>not</strong> 100 g:
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}: \mu = 100</span>, <span class="tex">{\color{#D55E00}H_a}: \mu \ne 100</span> → <strong>two-tailed</strong>.</li>
+<li>At 95% confidence, <span class="tex">\alpha = 0.05</span> is split into 0.025 per tail, and 0.95 is in the middle.</li>
+</ul></li>
+<li>If instead <span class="tex">{\color{#D55E00}H_a}: \mu &lt; 100</span> → <strong>left-tailed</strong>, with all 0.05 in the left tail.</li>
+<li>If instead <span class="tex">{\color{#D55E00}H_a}: \mu &gt; 100</span> → <strong>right-tailed</strong>, with all 0.05 in the right tail.</li>
+</ul>
+<p><strong>The cutoffs in grams.</strong> To see them on the scale of the bags, take <span class="tex">\sigma = 10</span> g and <span class="tex">n = 25</span> bags, so the standard error is <span class="tex">10/\sqrt{25} = 2</span> g. Each cutoff lies <span class="tex">z</span> standard errors from 100:</p>
+<p><span class="tex d">\bar x_{\text{cut}} = \mu_0 + z\,\frac{\sigma}{\sqrt n}.</span></p>
+<div class="wide"><table>
+<thead><tr><th>Test</th><th>Cutoff in grams</th><th>Reject <span class="tex">{\color{#0072B2}H_0}</span> when the sample mean is</th></tr></thead>
+<tbody>
+<tr><td>two-tailed</td><td><span class="tex">100 \pm 1.96(2) = 96.08</span> and <span class="tex">103.92</span></td><td>below 96.08 g or above 103.92 g</td></tr>
+<tr><td>left-tailed</td><td><span class="tex">100 - 1.645(2) = 96.71</span></td><td>below 96.71 g</td></tr>
+<tr><td>right-tailed</td><td><span class="tex">100 + 1.645(2) = 103.29</span></td><td>above 103.29 g</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">\alpha = 1 - c</span> is the significance level, the size of the rejection region.</li>
+<li><span class="tex">\ne</span> → two tails (split <span class="tex">\alpha</span>). <span class="tex">&lt;</span> → left tail. <span class="tex">&gt;</span> → right tail.</li>
+<li>Compare the calculated statistic with the critical value(s) to decide.</li>
+</ul>
+</section>
+</template>
+<template data-k="test_statistic_for_means_and_population_proportions">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=Hag0GW9B6EY">Test Statistic For Means and Population Proportions</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-one-sample.html">10 - Hypothesis Testing - 1 Sample</a></p>
+</blockquote>
+<section data-u="the-big-picture-turning-a-sample-into-one-number">
+<h2>The big picture: turning a sample into one number</h2>
+<ul>
+<li>In Lesson 10.3 we drew the line: the <strong>critical value</strong> (like <span class="tex">\pm 1.96</span>) that separates "ordinary" from "surprising".</li>
+<li>This lesson answers the other half: <strong>where does our sample land on that same scale?</strong></li>
+</ul>
+<div class="pt" data-u="the-big-picture-turning-a-sample-into-one-number/p1">
+<p><strong>1. The problem: different units.</strong></p>
+<ul>
+<li>Say <span class="tex">{\color{#0072B2}H_0}: \mu = 100</span> g and our sample of chip bags averages <span class="tex">\bar x = 98</span> g.</li>
+<li>We can't compare "98 grams" with "1.96" directly. They're on different scales.</li>
+<li>We need to convert the sample into a z-score (or t-score), the same scale as the critical value.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-turning-a-sample-into-one-number/p2">
+<p><strong>2. The idea: count standard errors.</strong></p>
+<p>The <strong>test statistic</strong> answers one question: <em>how many standard errors is the sample away from what <span class="tex">{\color{#0072B2}H_0}</span> claims?</em></p>
+<p><span class="tex d">\text{test statistic} = \frac{\text{what we got} - \text{what } {\color{#0072B2}H_0} \text{ claims}}{\text{standard error}}</span></p>
+<ul>
+<li>The <strong>top</strong> is the gap: how far the sample is from the claim (<span class="tex">98 - 100 = -2</span> g).</li>
+<li>The <strong>bottom</strong> is the <strong>standard error (SE)</strong>: how much sample results normally wobble by chance alone. For a mean, <span class="tex">SE = \sigma/\sqrt n</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-turning-a-sample-into-one-number/p3">
+<p><strong>3. Why divide by the standard error?</strong></p>
+<p>Because a 2 g gap can be ordinary or shocking, depending on how much sample means normally wobble.</p>
+<ul>
+<li>With <span class="tex">n = 25</span> bags (<span class="tex">\sigma = 10</span>): <span class="tex">SE = \sigma/\sqrt n = 10/\sqrt{25} = 2</span>, so <span class="tex">z = \dfrac{\bar x - \mu}{SE} = -2/2 = -1.0</span>. That's a normal wobble → fail to reject.</li>
+<li>With <span class="tex">n = 400</span> bags: <span class="tex">SE = \sigma/\sqrt n = 10/\sqrt{400} = 0.5</span>, so <span class="tex">z = \dfrac{\bar x - \mu}{SE} = -2/0.5 = -4.0</span>. That's way out in the tail → reject.</li>
+</ul>
+<p>Same gap, different verdict.</p>
+<p>Bigger samples wobble less (<span class="tex">\sqrt n</span> is in the denominator), so the same gap becomes more convincing.</p>
+<p><img src="figures/same_gap_different_z.png" alt="Two sampling distributions of the mean under H0: mu = 100. With n = 25 the curve is wide and x-bar = 98 gives z = -1, fail to reject. With n = 400 the curve is narrow and x-bar = 98 gives z = -4, reject" loading="lazy"></p>
+<ul>
+<li>Top: with 25 bags, sample means spread widely around 100, so 98 is well inside the fail-to-reject region.</li>
+<li>Bottom: with 400 bags, sample means bunch tightly around 100, so 98 is far beyond the critical value.</li>
+<li>The gap is 2 g in both cases.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-turning-a-sample-into-one-number/p4">
+<p><strong>4. Why use <span class="tex">{\color{#0072B2}H_0}</span>'s value in the formula?</strong></p>
+<ul>
+<li>The test pretends <span class="tex">{\color{#0072B2}H_0}</span> is true (Lesson 10.3), so we measure the distance <strong>from <span class="tex">{\color{#0072B2}H_0}</span>'s claim</strong>.</li>
+<li>That's why <span class="tex">\mu</span> (or <span class="tex">p</span>) in every formula below is the hypothesized value, not something from the sample.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-turning-a-sample-into-one-number/p5">
+<p><strong>5. z or t?</strong></p>
+<ul>
+<li>If you know the population <span class="tex">\sigma</span>, the statistic follows the normal curve: use <strong>z</strong>.</li>
+<li>If you have to estimate it with the sample's <span class="tex">s</span>, that estimate adds extra uncertainty, especially for small samples.</li>
+<li>The <strong>t-distribution</strong> accounts for this.</li>
+<li>It has fatter tails, so its critical values are a bit larger than z's.</li>
+</ul>
+<p><strong>Where this lesson fits in a full test:</strong></p>
+<ol>
+<li>Write <span class="tex">{\color{#0072B2}H_0}</span> and <span class="tex">{\color{#D55E00}H_a}</span> (Lesson 10.1).</li>
+<li>Choose <span class="tex">\alpha</span>.</li>
+<li>Use the sign in <span class="tex">{\color{#D55E00}H_a}</span> to find the critical value(s) (Lesson 10.3).</li>
+<li><strong>Compute the test statistic from the sample.</strong> ← this lesson</li>
+<li>Compare: beyond the critical value → reject <span class="tex">{\color{#0072B2}H_0}</span>. Otherwise → fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ol>
+<blockquote>
+<p><strong>Same building blocks as confidence intervals (Chapter 9).</strong> A confidence interval is <em>estimate ± critical value × SE</em>. A test statistic is <em>(estimate − claim) ÷ SE</em>. Same three pieces, rearranged.</p>
+</blockquote>
+<p><strong>A test and an interval agree.</strong> Take a two-tailed test at <span class="tex">\alpha = 0.05</span>. We write <span class="tex">\lvert\bar x - \mu_0\rvert</span> for the size of the gap without its sign. We reject <span class="tex">{\color{#0072B2}H_0}: \mu = \mu_0</span> when</p>
+<p><span class="tex d">\frac{\lvert\bar x - \mu_0\rvert}{SE} &gt; 1.96.</span></p>
+<p><em>Step 1. Multiply by the standard error.</em></p>
+<p><span class="tex d">\lvert\bar x - \mu_0\rvert &gt; 1.96\,SE.</span></p>
+<p><em>Step 2. Read the right side.</em> <span class="tex">1.96\,SE</span> is the margin of error of the 95% confidence interval. So <span class="tex">\mu_0</span> lies further from <span class="tex">\bar x</span> than the interval reaches:</p>
+<p><span class="tex d">\boxed{\text{reject } {\color{#0072B2}H_0} \iff \mu_0 \text{ is outside the 95\% interval } \bar x \pm 1.96\,SE}</span></p>
+<p>(The sign <span class="tex">\iff</span> means "exactly when".) Check it with the chip bags, <span class="tex">\bar x = 98</span> and <span class="tex">\mu_0 = 100</span>:</p>
+<ul>
+<li><span class="tex">n = 25</span>: <span class="tex">98 \pm 1.96(2)</span> runs from 94.08 to 101.92. It contains 100 → fail to reject ✓.</li>
+<li><span class="tex">n = 400</span>: <span class="tex">98 \pm 1.96(0.5)</span> runs from 97.02 to 98.98. It does not contain 100 → reject ✓.</li>
+</ul>
+</div>
+</section>
+<section data-u="the-decision-rule">
+<h2>The decision rule</h2>
+<ol>
+<li>Find the <strong>critical value(s)</strong> from the significance level and the type of test. For a two-tailed test at 95%, <span class="tex">\pm 1.96</span>.</li>
+<li>Compute the <strong>test statistic</strong> <span class="tex">z_c</span> (or <span class="tex">t</span>) from the sample.</li>
+<li>Statistic in the rejection region → <strong>reject <span class="tex">{\color{#0072B2}H_0}</span></strong>. Statistic in the fail-to-reject region → <strong>fail to reject <span class="tex">{\color{#0072B2}H_0}</span></strong>.</li>
+</ol>
+<p><em>Example:</em></p>
+<ul>
+<li><span class="tex">{\color{#0072B2}H_0}: \mu = 50</span> vs <span class="tex">{\color{#D55E00}H_a}: \mu \ne 50</span> at 95% has critical values <span class="tex">\pm 1.96</span>.</li>
+<li>A calculated <span class="tex">z_c</span> beyond 1.96 (or below −1.96) means reject.</li>
+</ul>
+<p><img src="figures/decision_rule.png" alt="Two normal curves with critical values ±1.96, one test statistic in the middle and one in the right tail" loading="lazy"></p>
+<p>Compute the test statistic, then see which region it lands in.</p>
+<ul>
+<li>Between −1.96 and 1.96, fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>Beyond either critical value, reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ul>
+</section>
+<section data-u="test-statistic-for-a-mean">
+<h2>Test statistic for a mean</h2>
+<div class="wide"><table>
+<thead><tr><th>Sample size</th><th><span class="tex">\sigma</span> known?</th><th>Distribution</th><th>Test statistic</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">n &lt; 30</span></td><td><strong>No</strong> (only <span class="tex">s</span>)</td><td><strong>t</strong>, df <span class="tex">= n - 1</span></td><td><span class="tex">t = \dfrac{\bar x - \mu}{s/\sqrt n}</span></td></tr>
+<tr><td><span class="tex">n &lt; 30</span></td><td>Yes</td><td>z</td><td><span class="tex">z = \dfrac{\bar x - \mu}{\sigma/\sqrt n}</span></td></tr>
+<tr><td><span class="tex">n \ge 30</span></td><td>No (use <span class="tex">s</span>)</td><td>z (approximately normal)</td><td><span class="tex">z = \dfrac{\bar x - \mu}{s/\sqrt n}</span></td></tr>
+<tr><td><span class="tex">n \ge 30</span></td><td>Yes</td><td>z</td><td><span class="tex">z = \dfrac{\bar x - \mu}{\sigma/\sqrt n}</span></td></tr>
+</tbody></table></div>
+<p>Here <span class="tex">\mu</span> is the value claimed in <span class="tex">{\color{#0072B2}H_0}</span>.</p>
+<blockquote>
+<p>Many textbooks use the t-distribution <strong>whenever <span class="tex">\sigma</span> is unknown</strong>, whatever the sample size. For <span class="tex">n \ge 30</span>, <span class="tex">t</span> and <span class="tex">z</span> give nearly the same answer, so the video's rule is a common shortcut.</p>
+</blockquote>
+<p><strong>All four rows with numbers.</strong> Test <span class="tex">{\color{#0072B2}H_0}: \mu = 50</span> against <span class="tex">{\color{#D55E00}H_a}: \mu \ne 50</span> at <span class="tex">\alpha = 0.05</span>. The sample mean is <span class="tex">\bar x = 54</span>, and the standard deviation is 6 each time:</p>
+<div class="wide"><table>
+<thead><tr><th>Row</th><th>What we know</th><th>Test statistic</th><th>Critical values</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span class="tex">n = 9</span>, <span class="tex">s = 6</span></td><td><span class="tex">t = \dfrac{54 - 50}{6/\sqrt9} = \dfrac42 = 2.0</span></td><td><span class="tex">t</span> with df 8: <span class="tex">\pm 2.306</span></td><td>fail to reject</td></tr>
+<tr><td>2</td><td><span class="tex">n = 9</span>, <span class="tex">\sigma = 6</span></td><td><span class="tex">z = \dfrac{54 - 50}{6/\sqrt9} = \dfrac42 = 2.0</span></td><td><span class="tex">z</span>: <span class="tex">\pm 1.96</span></td><td>reject</td></tr>
+<tr><td>3</td><td><span class="tex">n = 36</span>, <span class="tex">s = 6</span></td><td><span class="tex">z = \dfrac{54 - 50}{6/\sqrt{36}} = \dfrac41 = 4.0</span></td><td><span class="tex">z</span>: <span class="tex">\pm 1.96</span></td><td>reject</td></tr>
+<tr><td>4</td><td><span class="tex">n = 36</span>, <span class="tex">\sigma = 6</span></td><td><span class="tex">z = \dfrac{54 - 50}{6/\sqrt{36}} = \dfrac41 = 4.0</span></td><td><span class="tex">z</span>: <span class="tex">\pm 1.96</span></td><td>reject</td></tr>
+</tbody></table></div>
+<ul>
+<li>Rows 1 and 2 have the same statistic but different decisions. In row 1 the spread is only estimated from 9 values, so the test asks for a larger gap.</li>
+<li>With <span class="tex">n &lt; 30</span>, both rows also need data that are roughly normal. With <span class="tex">n \ge 30</span> the central limit theorem takes care of that (Lesson 8.4).</li>
+</ul>
+</section>
+<section data-u="test-statistic-for-a-proportion">
+<h2>Test statistic for a proportion</h2>
+<p><span class="tex d">z = \frac{\hat p - p}{\sqrt{\dfrac{pq}{n}}}, \qquad q = 1 - p</span></p>
+<ul>
+<li><span class="tex">\hat p</span> = sample proportion (<span class="tex">x/n</span>)</li>
+<li><span class="tex">p</span> = the proportion claimed in <span class="tex">{\color{#0072B2}H_0}</span> (sometimes written <span class="tex">p_0</span>). Use this hypothesized value under the square root, not <span class="tex">\hat p</span>.</li>
+</ul>
+<p><strong>Where does this formula come from?</strong> It is the same rule, (estimate − claim) ÷ standard error. A proportion is the mean of 1s (yes) and 0s (no). One such answer has variance <span class="tex">pq</span>, so the mean of <span class="tex">n</span> answers has standard error <span class="tex">\sqrt{pq/n}</span> (Lesson 9.4 derives this).</p>
+<p><strong>Why <span class="tex">p</span> and not <span class="tex">\hat p</span> under the root?</strong> The test pretends that <span class="tex">{\color{#0072B2}H_0}</span> is true. Then <span class="tex">p</span> is known, and the spread follows from it. A confidence interval has no claimed value, so there we must use <span class="tex">\hat p</span>.</p>
+<p><strong>A coin test.</strong> Is a coin fair? It shows 60 heads in <span class="tex">n = 100</span> flips. <span class="tex">{\color{#0072B2}H_0}: p = 0.5</span> and <span class="tex">{\color{#D55E00}H_a}: p \ne 0.5</span>, with <span class="tex">\alpha = 0.05</span>:</p>
+<p><span class="tex d">z = \frac{\hat p - p}{\sqrt{pq/n}}.</span></p>
+<p><em>Step 1. Find the sample proportion.</em></p>
+<p><span class="tex d">\hat p = \frac{60}{100} = 0.60.</span></p>
+<p><em>Step 2. Find the standard error from the claim.</em> With <span class="tex">p = 0.5</span> and <span class="tex">q = 0.5</span>:</p>
+<p><span class="tex d">\sqrt{\frac{pq}{n}} = \sqrt{\frac{0.5 \times 0.5}{100}} = \sqrt{0.0025} = 0.05.</span></p>
+<p><em>Step 3. Divide the gap by it.</em></p>
+<p><span class="tex d">\boxed{z = \frac{0.60 - 0.50}{0.05} = 2.0}</span></p>
+<p><em>Step 4. Compare.</em> <span class="tex">2.0 &gt; 1.96</span>, so we reject <span class="tex">{\color{#0072B2}H_0}</span>. 60 heads lie 2 standard errors from what a fair coin gives on average.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Test statistic = (sample value − hypothesized value) ÷ standard error = "how many standard errors from <span class="tex">{\color{#0072B2}H_0}</span>".</li>
+<li>The same gap is more convincing with a bigger sample, because the standard error shrinks like <span class="tex">1/\sqrt n</span>.</li>
+<li>Mean: use <span class="tex">t</span> with <span class="tex">s</span> when <span class="tex">n &lt; 30</span> and <span class="tex">\sigma</span> is unknown. Otherwise use <span class="tex">z</span>.</li>
+<li>Proportion: <span class="tex">z = (\hat p - p)/\sqrt{pq/n}</span>, with <span class="tex">p</span> from <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>Compare with the critical value(s) to reject or fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="hypothesis_testing_problems_z_test_and_t_statistics">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=zJ8e_wAWUzE">Hypothesis Testing Problems - Z Test &amp; T Statistics - One &amp; Two Tailed Tests</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-one-sample.html">10 - Hypothesis Testing - 1 Sample</a></p>
+</blockquote>
+<section data-u="procedure-critical-value-method">
+<h2>Procedure (critical-value method)</h2>
+<ol>
+<li>State <span class="tex">{\color{#0072B2}H_0}</span> (status quo, with the equality) and <span class="tex">{\color{#D55E00}H_a}</span> (the claim being tested).</li>
+<li>Decide on the tails from <span class="tex">{\color{#D55E00}H_a}</span>: <span class="tex">\ne</span> → two-tailed, <span class="tex">&lt;</span> → left, <span class="tex">&gt;</span> → right.</li>
+<li>Find the <strong>critical value</strong> from <span class="tex">\alpha</span> (<span class="tex">z</span>-table, or <span class="tex">t</span>-table with df <span class="tex">= n - 1</span>).</li>
+<li>Compute the <strong>test statistic</strong>: <span class="tex">\dfrac{\bar x - \mu_0}{s/\sqrt n}</span>, treated as <span class="tex">z</span> if <span class="tex">n \ge 30</span> or as <span class="tex">t</span> if <span class="tex">n &lt; 30</span> and <span class="tex">\sigma</span> is unknown.</li>
+<li>If the statistic is in the rejection region, <strong>reject <span class="tex">{\color{#0072B2}H_0}</span></strong>. Otherwise, <strong>fail to reject <span class="tex">{\color{#0072B2}H_0}</span></strong>.</li>
+</ol>
+</section>
+<section data-u="example-1-two-tailed-z-test-a-bottling-machine">
+<h2>Example 1 - two-tailed z-test (a bottling machine)</h2>
+<ul>
+<li>A machine is supposed to dispense <strong>80 mL</strong>.</li>
+<li>An employee thinks the mean is not 80 mL.</li>
+<li>A sample of <strong>40</strong> bottles has <span class="tex">\bar x = 78</span> mL and <span class="tex">s = 2.5</span> mL.</li>
+</ul>
+<p><strong>(a) Hypotheses</strong>
+<span class="tex d">{\color{#0072B2}H_0}: \mu = 80 \qquad {\color{#D55E00}H_a}: \mu \ne 80</span></p>
+<p><strong>(b) Is there evidence at 95% confidence that the machine is off?</strong></p>
+<ul>
+<li><p><span class="tex">{\color{#D55E00}H_a}</span> uses <span class="tex">\ne</span>, so this is <strong>two-tailed</strong>: 0.025 in each tail, critical values <span class="tex">z = \pm 1.96</span>.</p></li>
+<li><p><span class="tex">n = 40 \ge 30</span>, so use <span class="tex">z</span> (with <span class="tex">s</span> in place of <span class="tex">\sigma</span>).</p></li>
+<li><p>Standard error first: <span class="tex">\sqrt{40} \approx 6.3246</span>, so <span class="tex">s/\sqrt n = 2.5/6.3246 \approx 0.39528</span> mL.</p></li>
+</ul>
+<p><span class="tex d">z = \frac{\bar x - \mu}{s/\sqrt n} = \frac{78 - 80}{2.5/\sqrt{40}} = \frac{-2}{0.39528} \approx -5.06</span></p>
+<ul>
+<li><span class="tex">-5.06 &lt; -1.96</span>, so the statistic is far into the left rejection region.</li>
+<li><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>At the 5% significance level there is strong evidence that the machine does not dispense 80 mL on average.</p>
+<p><strong>The same decision in mL.</strong> The cutoffs lie 1.96 standard errors from 80:</p>
+<p><span class="tex d">80 \pm 1.96(0.39528) = 80 \pm 0.775 \;\Rightarrow\; 79.23 \text{ and } 80.77.</span></p>
+<p>If the machine is right, 95% of all samples of 40 bottles have a mean between these two values. 78 mL is far outside.</p>
+<p><img src="figures/z_and_t_test_examples.png" alt="Two-tailed z-test and left-tailed t-test with the test statistics in the rejection regions" loading="lazy"></p>
+<p>Both worked examples.</p>
+<ul>
+<li>The bottling statistic (−5.06) is so extreme it lies off the chart.</li>
+<li>The battery test uses a t-distribution with 9 degrees of freedom, so its left critical value is −2.821, not a z value.</li>
+</ul>
+</section>
+<section data-u="example-2-left-tailed-t-test-car-batteries">
+<h2>Example 2 - left-tailed t-test (car batteries)</h2>
+<ul>
+<li>The company says its batteries last <strong>2 or more years</strong> on average.</li>
+<li>An engineer thinks it's less.</li>
+<li>A sample of <strong>10</strong> batteries has <span class="tex">\bar x = 1.8</span> years and <span class="tex">s = 0.15</span> years.</li>
+</ul>
+<p><strong>(a) Hypotheses</strong>
+<span class="tex d">{\color{#0072B2}H_0}: \mu \ge 2 \qquad {\color{#D55E00}H_a}: \mu &lt; 2</span></p>
+<p><strong>(b) Test at 99% confidence</strong></p>
+<ul>
+<li><p><span class="tex">{\color{#D55E00}H_a}</span> uses <span class="tex">&lt;</span>, so this is <strong>left-tailed</strong>, with <span class="tex">\alpha = 0.01</span> entirely in the left tail.</p></li>
+<li><p><span class="tex">n = 10 &lt; 30</span> and <span class="tex">\sigma</span> is unknown, so use the <strong>t-distribution</strong> with df <span class="tex">= 10 - 1 = 9</span>.</p></li>
+<li><p>One-tail t-table, df = 9, <span class="tex">\alpha = 0.01</span>: <span class="tex">t = 2.821</span>, so the critical value is <strong><span class="tex">-2.821</span></strong> (left side).</p></li>
+<li><p><span class="tex">\mu = 2</span> in the formula is the boundary value of <span class="tex">{\color{#0072B2}H_0}: \mu \ge 2</span> (Lesson 10.1).</p></li>
+<li><p>Standard error first: <span class="tex">\sqrt{10} \approx 3.1623</span>, so <span class="tex">s/\sqrt n = 0.15/3.1623 \approx 0.047434</span> years.</p></li>
+</ul>
+<p><span class="tex d">t = \frac{\bar x - \mu}{s/\sqrt n} = \frac{1.8 - 2}{0.15/\sqrt{10}} = \frac{-0.2}{0.047434} \approx -4.22</span></p>
+<ul>
+<li><span class="tex">-4.22 &lt; -2.821</span>, which is in the rejection region.</li>
+<li><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>At the 1% significance level there is enough evidence that the mean battery life is less than 2 years.</p>
+<p><strong>The same decision in years.</strong> The cutoff is <span class="tex">2 - 2.821(0.047434) \approx 1.866</span> years. The sample mean 1.8 lies below it.</p>
+<blockquote>
+<p><strong>Wording:</strong> the video sometimes says "accept the null hypothesis". The standard phrasing is <strong>"fail to reject <span class="tex">{\color{#0072B2}H_0}</span>"</strong>. Not rejecting doesn't prove <span class="tex">{\color{#0072B2}H_0}</span> is true.</p>
+</blockquote>
+</section>
+<section data-u="example-3-right-tailed-t-test-waiting-time">
+<h2>Example 3 - right-tailed t-test (waiting time)</h2>
+<ul>
+<li>A clinic says that patients wait <strong>at most 5 minutes</strong> on average.</li>
+<li>A patient thinks it is more.</li>
+<li>A sample of <strong>16</strong> waiting times has <span class="tex">\bar x = 5.4</span> minutes and <span class="tex">s = 1.0</span> minute. The times are roughly normal.</li>
+</ul>
+<p><strong>(a) Hypotheses</strong></p>
+<p><span class="tex d">{\color{#0072B2}H_0}: \mu \le 5 \qquad {\color{#D55E00}H_a}: \mu &gt; 5</span></p>
+<p><strong>(b) The test at 95% confidence.</strong> <span class="tex">\sigma</span> is unknown and <span class="tex">n = 16 &lt; 30</span>, so we use</p>
+<p><span class="tex d">t = \frac{\bar x - \mu}{s/\sqrt n}.</span></p>
+<p><em>Step 1. Choose the tail.</em> <span class="tex">{\color{#D55E00}H_a}</span> uses <span class="tex">&gt;</span>, so all of <span class="tex">\alpha = 0.05</span> is in the right tail.</p>
+<p><em>Step 2. Find the critical value.</em> df <span class="tex">= 16 - 1 = 15</span>. The t-table gives, for the one-tail area 0.05,</p>
+<p><span class="tex d">t_{15,\,0.05} = 1.753.</span></p>
+<p><em>Step 3. Find the standard error.</em></p>
+<p><span class="tex d">\frac{s}{\sqrt n} = \frac{1.0}{\sqrt{16}} = \frac{1.0}{4} = 0.25.</span></p>
+<p><em>Step 4. Compute the test statistic.</em></p>
+<p><span class="tex d">t = \frac{5.4 - 5}{0.25} = \frac{0.4}{0.25} = 1.6.</span></p>
+<p><em>Step 5. Decide.</em> The statistic is not beyond the critical value:</p>
+<p><span class="tex d">\boxed{1.6 &lt; 1.753 \;\Rightarrow\; \text{fail to reject } {\color{#0072B2}H_0}}</span></p>
+<ul>
+<li>At the 5% level there is not enough evidence that the mean waiting time is more than 5 minutes.</li>
+<li>This does not prove that the clinic is right. The sample mean is above 5, but 16 patients are too few to be sure. The cutoff here is <span class="tex">5 + 1.753(0.25) \approx 5.44</span> minutes.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+
+</section>
+<section data-u="key-takeaways-2">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">{\color{#D55E00}H_a}</span> decides the tails. <span class="tex">n</span> and whether <span class="tex">\sigma</span> is known decide <span class="tex">z</span> or <span class="tex">t</span>.</li>
+<li>Test statistic = (sample mean − hypothesized mean) ÷ (SD / √n).</li>
+<li>If the statistic is beyond the critical value, reject <span class="tex">{\color{#0072B2}H_0}</span>. Otherwise, fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>A 95% (99%) "confidence level" in a test corresponds to <span class="tex">\alpha = 0.05</span> (0.01).</li>
+</ul>
+</section>
+</template>
+<template data-k="p_value_method_for_hypothesis_testing">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=8Aw45HN5lnA">P-Value Method For Hypothesis Testing</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-one-sample.html">10 - Hypothesis Testing - 1 Sample</a></p>
+</blockquote>
+<section data-u="two-ways-to-make-the-decision">
+<h2>Two ways to make the decision</h2>
+<div class="wide"><table>
+<thead><tr><th></th><th>Traditional (critical-value) method</th><th><strong>P-value method</strong></th></tr></thead>
+<tbody>
+<tr><td>Compare</td><td>calculated <span class="tex">z</span> <strong>vs</strong> critical <span class="tex">z</span></td><td><strong>p-value vs <span class="tex">\alpha</span></strong></td></tr>
+<tr><td>Reject <span class="tex">{\color{#0072B2}H_0}</span> when</td><td><span class="tex">z</span> is in the rejection region</td><td><span class="tex">p\text{-value} &lt; \alpha</span></td></tr>
+<tr><td>Fail to reject when</td><td><span class="tex">z</span> is in the fail-to-reject region</td><td><span class="tex">p\text{-value} \ge \alpha</span></td></tr>
+</tbody></table></div>
+<div class="pt" data-u="two-ways-to-make-the-decision/significance-level">
+<p><strong>Significance level:</strong> <span class="tex">\alpha = 1 - \text{confidence level}</span>.</p>
+<p><strong>p-value</strong> = the area in the tail(s) beyond the calculated test statistic:</p>
+<div class="wide"><table>
+<thead><tr><th>Test</th><th>p-value</th></tr></thead>
+<tbody>
+<tr><td>Left-tailed</td><td>area to the <strong>left</strong> of <span class="tex">z</span></td></tr>
+<tr><td>Right-tailed</td><td>area to the <strong>right</strong> of <span class="tex">z</span></td></tr>
+<tr><td>Two-tailed</td><td><strong>2 ×</strong> the area in the tail beyond <span class="tex">\lvert z\rvert</span></td></tr>
+</tbody></table></div>
+<p>(<span class="tex">\lvert z\rvert</span> is the size of <span class="tex">z</span> without its sign, so <span class="tex">\lvert-2.31\rvert = 2.31</span>.)</p>
+<p><strong>What the p-value tells you.</strong> Pretend that <span class="tex">{\color{#0072B2}H_0}</span> is true. The p-value is the chance of a sample that is at least as far from <span class="tex">{\color{#0072B2}H_0}</span>, in the direction of <span class="tex">{\color{#D55E00}H_a}</span>, as the one we got.</p>
+<ul>
+<li>Small p-value: such a sample would be rare if <span class="tex">{\color{#0072B2}H_0}</span> were true, so we doubt <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>It is <strong>not</strong> the probability that <span class="tex">{\color{#0072B2}H_0}</span> is true. It is calculated as if <span class="tex">{\color{#0072B2}H_0}</span> were true.</li>
+</ul>
+</div>
+<div class="pt" data-u="two-ways-to-make-the-decision/why-double-it-for-two-tails">
+<p><strong>Why double it for two tails?</strong> With <span class="tex">{\color{#D55E00}H_a}: \mu \ne \mu_0</span>, a sample equally far away on the other side would count as evidence too. The curve is symmetric, so that second tail has the same area.</p>
+<p><strong>Why do both methods always agree?</strong> Take a right-tailed test. The area to the right of the critical value is <span class="tex">\alpha</span>. The area to the right of the calculated <span class="tex">z</span> is the p-value.</p>
+<ul>
+<li>If <span class="tex">z</span> lies beyond the critical value, less area is left beyond it, so the p-value is smaller than <span class="tex">\alpha</span>. Both methods reject.</li>
+<li>If <span class="tex">z</span> lies before the critical value, more area is left beyond it, so the p-value is larger than <span class="tex">\alpha</span>. Neither method rejects.</li>
+</ul>
+<p><strong>All three kinds of test for one number.</strong> Suppose <span class="tex">z = 1.8</span> and <span class="tex">\alpha = 0.05</span>. The table gives a left area of 0.96407:</p>
+<div class="wide"><table>
+<thead><tr><th>Test</th><th>p-value</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>right-tailed</td><td><span class="tex">1 - 0.96407 = 0.0359</span></td><td>below 0.05 → reject <span class="tex">{\color{#0072B2}H_0}</span></td></tr>
+<tr><td>left-tailed</td><td><span class="tex">0.96407</span></td><td>above 0.05 → fail to reject <span class="tex">{\color{#0072B2}H_0}</span></td></tr>
+<tr><td>two-tailed</td><td><span class="tex">2 \times 0.03593 = 0.0719</span></td><td>above 0.05 → fail to reject <span class="tex">{\color{#0072B2}H_0}</span></td></tr>
+</tbody></table></div>
+<p><strong>And for a t-test?</strong> The p-value is the same kind of area, but under the t curve. A t-table has only a few columns, so by hand you get a range. In Lesson 10.5, Example 3, <span class="tex">t = 1.6</span> with df 15:</p>
+<ul>
+<li>The row for df 15 has 1.341 (one-tail area 0.10) and 1.753 (one-tail area 0.05).</li>
+<li>1.6 lies between them, so the p-value lies between 0.05 and 0.10. That is enough: it is above 0.05, so we fail to reject <span class="tex">{\color{#0072B2}H_0}</span>. A computer gives 0.065.</li>
+</ul>
+</div>
+</section>
+<section data-u="example-1-two-tailed-town-weights">
+<h2>Example 1 - two-tailed (town weights)</h2>
+<ul>
+<li>Town XYZ's mean weight is claimed to be <strong>168 lb</strong>.</li>
+<li>A nutritionist thinks it is different.</li>
+<li>A sample of <strong>36</strong> people has <span class="tex">\bar x = 169.5</span> lb and <span class="tex">s = 3.9</span> lb.</li>
+</ul>
+<p><strong>(a)</strong>
+<span class="tex d">{\color{#0072B2}H_0}: \mu = 168 \qquad {\color{#D55E00}H_a}: \mu \ne 168</span></p>
+<p><strong>(b) Test at 95% confidence</strong> (<span class="tex">\alpha = 0.05</span>), two-tailed, <span class="tex">n \ge 30</span> so use <span class="tex">z</span>:</p>
+<p><span class="tex d">z = \frac{\bar x - \mu}{s/\sqrt n} = \frac{169.5 - 168}{3.9/\sqrt{36}} = \frac{1.5}{0.65} \approx 2.31</span></p>
+<p>(The bottom is the standard error: <span class="tex">\sqrt{36} = 6</span> and <span class="tex">3.9/6 = 0.65</span> lb.)</p>
+<p><strong>Traditional method:</strong></p>
+<ul>
+<li>The critical values are <span class="tex">\pm 1.96</span> (left area 0.975).</li>
+<li><span class="tex">2.31 &gt; 1.96</span>, so it is in the rejection region → <strong>reject <span class="tex">{\color{#0072B2}H_0}</span></strong>.</li>
+</ul>
+<p><strong>P-value method:</strong></p>
+<ul>
+<li>The table gives a left area of 0.98956 for <span class="tex">z = 2.31</span>.</li>
+<li>Right tail: <span class="tex">P(z &gt; 2.31) = 1 - P(z &lt; 2.31) = 1 - 0.98956 = 0.01044</span>.</li>
+<li>Two-tailed p-value: <span class="tex">2 \times P(z &gt; |z_c|) = 2 \times 0.01044 = 0.02088</span>.</li>
+<li><span class="tex">0.02088 &lt; 0.05</span> → <strong>reject <span class="tex">{\color{#0072B2}H_0}</span></strong>.</li>
+</ul>
+<p><strong>In words:</strong> if the mean weight really were 168 lb, only about 2% of all samples of 36 people would have a mean 1.5 lb or more away from it, on either side.</p>
+<p>At the 5% level there is enough evidence that the mean weight is not 168 lb.</p>
+<p><img src="figures/p_value_method.png" alt="Normal curves with p-value areas shaded beyond the test statistics" loading="lazy"></p>
+<ul>
+<li>The p-value (dark red) is the tail area beyond the test statistic.</li>
+<li>For a two-tailed test, both tails count.</li>
+<li>In both examples the p-value is smaller than α (the light red region), so <span class="tex">{\color{#0072B2}H_0}</span> is rejected.</li>
+</ul>
+</section>
+<section data-u="example-2-left-tailed-car-warranty">
+<h2>Example 2 - left-tailed (car warranty)</h2>
+<ul>
+<li>A factory gives a <strong>5-year</strong> warranty on the engine and transmission.</li>
+<li>An engineer believes failures happen <strong>in less than 5 years</strong>.</li>
+<li>A sample of <strong>40</strong> cars has <span class="tex">\bar x = 4.8</span> years and <span class="tex">s = 0.5</span> years.</li>
+</ul>
+<p><strong>(a)</strong>
+<span class="tex d">{\color{#0072B2}H_0}: \mu \ge 5 \qquad {\color{#D55E00}H_a}: \mu &lt; 5</span></p>
+<p><strong>(b) Is there evidence at the 2% significance level (<span class="tex">\alpha = 0.02</span>, 98% confidence) to revise the warranty?</strong></p>
+<p>This is left-tailed (shade the left only), and <span class="tex">n = 40 \ge 30</span> so use <span class="tex">z</span>:</p>
+<p><span class="tex d">z = \frac{\bar x - \mu}{s/\sqrt n} = \frac{4.8 - 5}{0.5/\sqrt{40}} = \frac{-0.2}{0.07906} \approx -2.53</span></p>
+<ul>
+<li>The p-value is the area to the left of −2.53 = <strong>0.0057</strong>.</li>
+<li>In the table: row <span class="tex">-2.5</span>, column 0.03. No doubling, because the test has only one tail.</li>
+<li>Check with the critical value: a left area of 0.02 gives <span class="tex">z \approx -2.05</span>, and <span class="tex">-2.53 &lt; -2.05</span>, so the traditional method rejects too.</li>
+<li><span class="tex">0.0057 &lt; 0.02</span> → <strong>reject <span class="tex">{\color{#0072B2}H_0}</span></strong>.</li>
+</ul>
+<p>There is enough evidence that the mean time to failure is under 5 years, so the warranty should be revised.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>p-value = the probability, assuming <span class="tex">{\color{#0072B2}H_0}</span> is true, of a result at least as extreme as the one observed.</li>
+<li><strong>Small p-value (&lt; α) → reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong> Large p-value (≥ α) → fail to reject.</li>
+<li>For a two-tailed test, <strong>double</strong> the one-tail area.</li>
+<li>The p-value method and the critical-value method always give the same decision.</li>
+</ul>
+</section>
+</template>
+<template data-k="hypothesis_testing_solving_problems_with_proportions">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=76VruarGn2Q">Hypothesis Testing - Solving Problems With Proportions</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/hypothesis-testing-with-one-sample.html">10 - Hypothesis Testing - 1 Sample</a></p>
+</blockquote>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Sample proportion</td><td><span class="tex">\hat p = \dfrac{x}{n}</span></td></tr>
+<tr><td>Hypothesized proportion (from <span class="tex">{\color{#0072B2}H_0}</span>)</td><td><span class="tex">p_0</span>, with <span class="tex">q_0 = 1 - p_0</span></td></tr>
+<tr><td>Test statistic</td><td><span class="tex">z = \dfrac{\hat p - p_0}{\sqrt{\dfrac{p_0 q_0}{n}}}</span></td></tr>
+</tbody></table></div>
+<p>"Percent" in the problem means you are testing a <strong>proportion</strong> <span class="tex">p</span>, not a mean <span class="tex">\mu</span>.</p>
+<p><strong>Where the formula comes from.</strong> It is (estimate − claim) ÷ standard error, as in Lesson 10.4.</p>
+<ul>
+<li>Count each yes as 1 and each no as 0. Then <span class="tex">\hat p</span> is the mean of <span class="tex">n</span> such numbers.</li>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is true, one answer has mean <span class="tex">p_0</span> and variance <span class="tex">p_0q_0</span>. So the mean of <span class="tex">n</span> answers has standard error <span class="tex">\sqrt{p_0q_0/n}</span> (Lesson 9.4 derives this).</li>
+<li>We use <span class="tex">p_0</span> and not <span class="tex">\hat p</span> under the root, because the whole test is calculated as if <span class="tex">{\color{#0072B2}H_0}</span> were true.</li>
+</ul>
+<p><strong>Before you use z,</strong> check that the sample is large enough for a normal curve: <span class="tex">n\,p_0q_0 \ge 10</span> (the rule of Lesson 9.4, with the claimed value).</p>
+<p><strong>The steps</strong> are the same every time: hypotheses, <span class="tex">\hat p</span>, check, critical value, <span class="tex">z</span>, decision.</p>
+</section>
+<section data-u="example-1-two-tailed-cell-phone-ownership">
+<h2>Example 1 - two-tailed (cell-phone ownership)</h2>
+<ul>
+<li>A tech company says <strong>70%</strong> of residents own a cell phone.</li>
+<li>A marketing manager thinks it is different.</li>
+<li>In a survey of <strong>200</strong>, <strong>130</strong> said yes.</li>
+</ul>
+<p><strong>(a)</strong>
+<span class="tex d">{\color{#0072B2}H_0}: p = 0.70 \qquad {\color{#D55E00}H_a}: p \ne 0.70</span></p>
+<p><strong>(b) At 95% confidence, is there enough evidence to reject <span class="tex">{\color{#0072B2}H_0}</span>?</strong></p>
+<ul>
+<li><span class="tex">\hat p = \dfrac{x}{n} = \dfrac{130}{200} = 0.65</span></li>
+<li><span class="tex">p_0 = 0.70</span></li>
+<li><span class="tex">q_0 = 1 - p_0 = 0.30</span></li>
+<li><span class="tex">\ne</span>, so two-tailed: 0.025 per tail, critical values <span class="tex">\pm 1.96</span></li>
+<li>Check: <span class="tex">n\,p_0q_0 = 200(0.70)(0.30) = 42 \ge 10</span> ✓</li>
+<li>Standard error: <span class="tex">\sqrt{0.70 \times 0.30/200} = \sqrt{0.21/200} = \sqrt{0.00105} \approx 0.0324</span></li>
+</ul>
+<p><span class="tex d">z = \frac{\hat p - p_0}{\sqrt{\dfrac{p_0 q_0}{n}}} = \frac{0.65 - 0.70}{\sqrt{\dfrac{0.70 \times 0.30}{200}}} = \frac{-0.05}{\sqrt{0.00105}} = \frac{-0.05}{0.0324} \approx -1.54</span></p>
+<ul>
+<li><span class="tex">-1.96 &lt; -1.54 &lt; 1.96</span>, which is in the fail-to-reject region.</li>
+<li><strong>Fail to reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>At the 5% level there is not enough evidence that the proportion differs from 70%.</p>
+<p><strong>With the p-value (Lesson 10.6).</strong> The left area of <span class="tex">z = -1.54</span> is 0.06178. The test has two tails, so double it: <span class="tex">2 \times 0.06178 = 0.1236</span>. This is above 0.05, the same decision. In words: if 70% is true, about 12% of all surveys of 200 people miss it by 5 points or more.</p>
+<p><img src="figures/proportion_tests.png" alt="Two proportion tests: z = −1.54 inside the middle region and z = 2.58 in the right tail" loading="lazy"></p>
+<ul>
+<li>Example 1 stays in the fail-to-reject region.</li>
+<li>Example 2 is right-tailed, so all 10% of α sits in one tail and the critical value is 1.28.</li>
+<li>The dashed 1.645 is the value you would get by wrongly splitting α between two tails.</li>
+</ul>
+</section>
+<section data-u="example-2-right-tailed-vehicle-ownership">
+<h2>Example 2 - right-tailed (vehicle ownership)</h2>
+<ul>
+<li>A car company says <strong>60% or less</strong> of residents own a vehicle.</li>
+<li>A sales manager disagrees.</li>
+<li>In a survey of <strong>250</strong>, <strong>170</strong> said yes.</li>
+</ul>
+<p><strong>(a)</strong>
+<span class="tex d">{\color{#0072B2}H_0}: p \le 0.60 \qquad {\color{#D55E00}H_a}: p &gt; 0.60</span></p>
+<p><strong>(b) At the 10% significance level, is there enough evidence?</strong></p>
+<ul>
+<li><span class="tex">\hat p = \dfrac{x}{n} = \dfrac{170}{250} = 0.68</span></li>
+<li><span class="tex">p_0 = 0.60</span></li>
+<li><span class="tex">q_0 = 1 - p_0 = 0.40</span></li>
+<li><span class="tex">&gt;</span>, so this is a <strong>right-tailed</strong> test with <strong>all</strong> of <span class="tex">\alpha = 0.10</span> in the right tail.</li>
+<li>Critical value: the left area is <span class="tex">1 - 0.10 = 0.90</span>, which gives <strong><span class="tex">z = 1.28</span></strong>.</li>
+<li>Check: <span class="tex">n\,p_0q_0 = 250(0.60)(0.40) = 60 \ge 10</span> ✓</li>
+<li>Standard error: <span class="tex">\sqrt{0.60 \times 0.40/250} = \sqrt{0.24/250} = \sqrt{0.00096} \approx 0.03098</span></li>
+</ul>
+<p><span class="tex d">z = \frac{\hat p - p_0}{\sqrt{\dfrac{p_0 q_0}{n}}} = \frac{0.68 - 0.60}{\sqrt{\dfrac{0.60 \times 0.40}{250}}} = \frac{0.08}{\sqrt{0.00096}} = \frac{0.08}{0.03098} \approx 2.58</span></p>
+<ul>
+<li><span class="tex">2.58 &gt; 1.28</span>, which is in the rejection region.</li>
+<li><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span>.</strong></li>
+</ul>
+<p>At the 10% level there is enough evidence that more than 60% of residents own a vehicle.</p>
+<p><strong>With the p-value.</strong> The left area of <span class="tex">z = 2.58</span> is 0.99506, so the right tail is <span class="tex">1 - 0.99506 = 0.0049</span>. This is below 0.10, the same decision.</p>
+<blockquote>
+<p><strong>Correction to the video:</strong> the video splits <span class="tex">\alpha = 0.10</span> into 5% in each tail and uses a critical value of 1.645. That split is only for <strong>two-tailed</strong> tests. For this <strong>right-tailed</strong> test the whole 10% is in one tail, so the critical value is <strong>1.28</strong>. Here the conclusion is the same, because 2.58 exceeds both.</p>
+</blockquote>
+</section>
+<section data-u="example-3-left-tailed-graduation-rate">
+<h2>Example 3 - left-tailed (graduation rate)</h2>
+<ul>
+<li>Teachers say that <strong>at least 80%</strong> of students graduate (Lesson 10.1).</li>
+<li>A student thinks it is less.</li>
+<li>In a sample of <strong>100</strong> former students, <strong>74</strong> graduated.</li>
+</ul>
+<p><strong>(a) Hypotheses</strong></p>
+<p><span class="tex d">{\color{#0072B2}H_0}: p \ge 0.80 \qquad {\color{#D55E00}H_a}: p &lt; 0.80</span></p>
+<p><strong>(b) The test at the 5% significance level.</strong> We start from the test statistic for a proportion:</p>
+<p><span class="tex d">z = \frac{\hat p - p_0}{\sqrt{\dfrac{p_0 q_0}{n}}}.</span></p>
+<p><em>Step 1. Collect the numbers.</em> The boundary value of <span class="tex">{\color{#0072B2}H_0}</span> is 0.80:</p>
+<p><span class="tex d">\hat p = \frac{74}{100} = 0.74, \qquad p_0 = 0.80, \qquad q_0 = 0.20.</span></p>
+<p><em>Step 2. Check the size of the sample.</em></p>
+<p><span class="tex d">n\,p_0q_0 = 100(0.80)(0.20) = 16 \ge 10 \;✓</span></p>
+<p><em>Step 3. Find the critical value.</em> <span class="tex">{\color{#D55E00}H_a}</span> uses <span class="tex">&lt;</span>, so all of <span class="tex">\alpha = 0.05</span> is in the left tail:</p>
+<p><span class="tex d">z = -1.645.</span></p>
+<p><em>Step 4. Find the standard error.</em></p>
+<p><span class="tex d">\sqrt{\frac{0.80 \times 0.20}{100}} = \sqrt{0.0016} = 0.04.</span></p>
+<p><em>Step 5. Compute the test statistic.</em></p>
+<p><span class="tex d">z = \frac{0.74 - 0.80}{0.04} = \frac{-0.06}{0.04} = -1.5.</span></p>
+<p><em>Step 6. Decide.</em> <span class="tex">-1.5</span> is not as far left as <span class="tex">-1.645</span>:</p>
+<p><span class="tex d">\boxed{-1.5 &gt; -1.645 \;\Rightarrow\; \text{fail to reject } {\color{#0072B2}H_0}}</span></p>
+<ul>
+<li>The p-value is the left area of <span class="tex">-1.5</span>, which is 0.0668. It is above 0.05, the same decision.</li>
+<li>At the 5% level there is not enough evidence that fewer than 80% graduate, even though the sample has only 74%.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+
+</section>
+<section data-u="key-takeaways-2">
+<h2>Key takeaways</h2>
+<ul>
+<li>Proportion test: <span class="tex">z = (\hat p - p_0)/\sqrt{p_0q_0/n}</span>, using the <strong>null</strong> value <span class="tex">p_0</span> in the standard error.</li>
+<li>Two-tailed: split <span class="tex">\alpha</span> between the tails. One-tailed: put all of <span class="tex">\alpha</span> in one tail.</li>
+<li>Critical z values: two-tailed 10% → ±1.645, 5% → ±1.96. One-tailed 10% → 1.28, 5% → 1.645.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample","play":true,"short":[{"k":"s/hypothesis_testing_1_sample","no":"0.10","t":"Hypothesis Testing: One Sample","f":"0-10-hypothesis_testing_1_sample","s":[{"i":"the-one-idea","t":"The one idea","h":"ace46748"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Null and alternative hypotheses","h":"7cab1efb"},{"i":"the-fundamental-concepts/p2","t":"2. Type I and Type II errors","h":"dda66e35"},{"i":"the-fundamental-concepts/p3","t":"3. One- and two-tailed tests","h":"94144c9a"},{"i":"the-fundamental-concepts/p4","t":"4. The test statistic","h":"f51b9840"},{"i":"the-fundamental-concepts/p5","t":"5. The p-value method","h":"ec9cd7cf"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"4fe7e418"},{"i":"quick-check","t":"Quick check","h":"05f469ea"},{"i":"where-it-leads","t":"Where it leads","h":"ddebc34d"}]}],"detailed":[{"k":"hypothesis_testing_null_and_alternative_hypotheses","no":"10.1","t":"Hypothesis Testing - Null and Alternative Hypotheses","f":"10-1-hypothesis_testing_null_and_alternative_hypotheses","s":[{"i":"the-two-hypotheses","t":"The two hypotheses","h":"37ba25be"},{"i":"steps","t":"Steps","h":"d9a989d0"},{"i":"why-the-signs-go-this-way","t":"Why the signs go this way","p":[{"i":"why-the-signs-go-this-way/p1","t":"1. <span class=\"tex\">{\\color{#0072B2}H_0}<\/span> gets the equality because the math needs one exact number","h":"cb22f498"},{"i":"why-the-signs-go-this-way/p2","t":"2. <span class=\"tex\">{\\color{#0072B2}H_0}<\/span> gets the benefit of the doubt","h":"5b3c4b14"},{"i":"why-the-signs-go-this-way/p3","t":"3. Together they cover every possibility, with no overlap","h":"60713964"}]},{"i":"what-fail-to-reject-means","t":"What \"fail to reject\" means","h":"f0a99713"},{"i":"only-two-decisions-reject-or-fail-to-reject","t":"Only two decisions: reject or fail to reject","h":"12e0d799"},{"i":"examples","t":"Examples","h":"9461b591"},{"i":"key-takeaways","t":"Key takeaways","h":"1d8c299b"}]},{"k":"how_to_identify_type_i_and_type_ii_errors","no":"10.2","t":"How to Identify Type I and Type II Errors","f":"10-2-how_to_identify_type_i_and_type_ii_errors","s":[{"i":"definitions","t":"Definitions","h":"45d3961b"},{"i":"decision-table","t":"Decision table","h":"5f2c2e20"},{"i":"and-power-in-numbers","t":"α, β and power in numbers","h":"ceb3dc2d"},{"i":"same-idea-as-a-confusion-matrix-tp-tn-fp-fn","t":"Same idea as a confusion matrix (TP, TN, FP, FN)","p":[{"i":"same-idea-as-a-confusion-matrix-tp-tn-fp-fn/the-four-rates-with-numbers","t":"The four rates with numbers","h":"66938401"},{"i":"same-idea-as-a-confusion-matrix-tp-tn-fp-fn/medical-test-example","t":"Medical test example","h":"5668b8b3"}]},{"i":"how-to-identify-the-error-type","t":"How to identify the error type","h":"0ac58aa4"},{"i":"example-1-is-john-s-car-safe","t":"Example 1 - is John's car safe?","h":"2243fb2c"},{"i":"example-2-a-criminal-trial","t":"Example 2 - a criminal trial","h":"2e63db6a"},{"i":"key-takeaways","t":"Key takeaways","h":"81b00db6"}]},{"k":"one_tailed_and_two_tailed_tests","no":"10.3","t":"One Tailed and Two Tailed Tests","f":"10-3-one_tailed_and_two_tailed_tests","s":[{"i":"the-big-picture-how-far-is-too-far","t":"The big picture: how far is \"too far\"?","p":[{"i":"the-big-picture-how-far-is-too-far/p1","t":"1. Start by pretending <span class=\"tex\">{\\color{#0072B2}H_0}<\/span> is true","h":"148b56b2"},{"i":"the-big-picture-how-far-is-too-far/p2","t":"2. Near the middle = normal. Far out in a tail = surprising","h":"c1c2369a"},{"i":"the-big-picture-how-far-is-too-far/p3","t":"3. Draw a line: the critical value","h":"fa6e8e67"},{"i":"the-big-picture-how-far-is-too-far/p4","t":"4. The tail area is <span class=\"tex\">\\alpha<\/span>, your false-alarm risk","h":"462c5060"},{"i":"the-big-picture-how-far-is-too-far/p5","t":"5. Which tail counts depends on <span class=\"tex\">{\\color{#D55E00}H_a}<\/span>","h":"03f559a5"}]},{"i":"vocabulary","t":"Vocabulary","h":"8def7923"},{"i":"which-test-read-the-sign-in-d55e00-h-a","t":"Which test? Read the sign in <span class=\"tex\">{\\color{#D55E00}H_a}<\/span>","h":"53760efe"},{"i":"example-potato-chip-bags","t":"Example - potato-chip bags","h":"be782013"},{"i":"key-takeaways","t":"Key takeaways","h":"dc422482"}]},{"k":"test_statistic_for_means_and_population_proportions","no":"10.4","t":"Test Statistic for Means and Population Proportions","f":"10-4-test_statistic_for_means_and_population_proportions","s":[{"i":"the-big-picture-turning-a-sample-into-one-number","t":"The big picture: turning a sample into one number","p":[{"i":"the-big-picture-turning-a-sample-into-one-number/p1","t":"1. The problem: different units","h":"66334a11"},{"i":"the-big-picture-turning-a-sample-into-one-number/p2","t":"2. The idea: count standard errors","h":"16cb4046"},{"i":"the-big-picture-turning-a-sample-into-one-number/p3","t":"3. Why divide by the standard error?","h":"08e64187"},{"i":"the-big-picture-turning-a-sample-into-one-number/p4","t":"4. Why use <span class=\"tex\">{\\color{#0072B2}H_0}<\/span>'s value in the formula?","h":"fa03e3d4"},{"i":"the-big-picture-turning-a-sample-into-one-number/p5","t":"5. z or t?","h":"2b712eb8"}]},{"i":"the-decision-rule","t":"The decision rule","h":"8c545a3b"},{"i":"test-statistic-for-a-mean","t":"Test statistic for a mean","h":"cbc01ce0"},{"i":"test-statistic-for-a-proportion","t":"Test statistic for a proportion","h":"8ad9e0f1"},{"i":"key-takeaways","t":"Key takeaways","h":"402179b0"}]},{"k":"hypothesis_testing_problems_z_test_and_t_statistics","no":"10.5","t":"Hypothesis Testing Problems - Z Test and T Statistics","f":"10-5-hypothesis_testing_problems_z_test_and_t_statistics","s":[{"i":"procedure-critical-value-method","t":"Procedure (critical-value method)","h":"d99dfd14"},{"i":"example-1-two-tailed-z-test-a-bottling-machine","t":"Example 1 - two-tailed z-test (a bottling machine)","h":"d45a8bd2"},{"i":"example-2-left-tailed-t-test-car-batteries","t":"Example 2 - left-tailed t-test (car batteries)","h":"fc80eb98"},{"i":"example-3-right-tailed-t-test-waiting-time","t":"Example 3 - right-tailed t-test (waiting time)","h":"6a450831"},{"i":"key-takeaways","t":"Key takeaways","h":"00000000"},{"i":"key-takeaways-2","t":"Key takeaways","h":"8cbe934b"}]},{"k":"p_value_method_for_hypothesis_testing","no":"10.6","t":"P-Value Method for Hypothesis Testing","f":"10-6-p_value_method_for_hypothesis_testing","s":[{"i":"two-ways-to-make-the-decision","t":"Two ways to make the decision","p":[{"i":"two-ways-to-make-the-decision/significance-level","t":"Significance level","h":"ec77d8d7"},{"i":"two-ways-to-make-the-decision/why-double-it-for-two-tails","t":"Why double it for two tails?","h":"907c8c00"}]},{"i":"example-1-two-tailed-town-weights","t":"Example 1 - two-tailed (town weights)","h":"d133d08e"},{"i":"example-2-left-tailed-car-warranty","t":"Example 2 - left-tailed (car warranty)","h":"42af1f47"},{"i":"key-takeaways","t":"Key takeaways","h":"e61a153e"}]},{"k":"hypothesis_testing_solving_problems_with_proportions","no":"10.7","t":"Hypothesis Testing - Solving Problems with Proportions","f":"10-7-hypothesis_testing_solving_problems_with_proportions","s":[{"i":"formulas","t":"Formulas","h":"232abbaa"},{"i":"example-1-two-tailed-cell-phone-ownership","t":"Example 1 - two-tailed (cell-phone ownership)","h":"5c1a2960"},{"i":"example-2-right-tailed-vehicle-ownership","t":"Example 2 - right-tailed (vehicle ownership)","h":"15c196f2"},{"i":"example-3-left-tailed-graduation-rate","t":"Example 3 - left-tailed (graduation rate)","h":"2ba06009"},{"i":"key-takeaways","t":"Key takeaways","h":"00000000"},{"i":"key-takeaways-2","t":"Key takeaways","h":"d3a5526b"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

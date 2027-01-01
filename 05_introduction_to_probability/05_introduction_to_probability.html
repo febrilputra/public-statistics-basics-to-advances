@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Introduction to Probability | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/introduction_to_probability">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 5 - Introduction to Probability</a> (Lessons 5.1-5.11) · <strong>Previous:</strong> <a href="../04_measures_of_position/04_measures_of_position.html#0.4">Short course 4</a> · <strong>Next:</strong> <a href="../06_discrete_probability_distributions/06_discrete_probability_distributions.html#0.6">Short course 6</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<p>Probability is the long-run share of times an outcome happens, a number from 0 to 1.</p>
+<p>A few rules cover almost everything:</p>
+<ul>
+<li>"or" means add (minus the overlap);</li>
+<li>"and" means multiply (using a conditional probability unless the events are independent);</li>
+<li>"not" means subtract from 1;</li>
+<li>Bayes' theorem turns a conditional probability around.</li>
+</ul>
+<p><img src="figures/intersection_union_complement.png" alt="Three Venn diagrams shading A and B, A or B, and the complement of A" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. Basic probability.</strong></p>
+<ul>
+<li>With equally likely outcomes, <span class="tex">P(A)</span> = favorable ÷ total.</li>
+<li>List the sample space.</li>
+<li>A tree diagram helps for multi-step experiments.</li>
+<li>Read the wording: "at least", "at most", "exactly".</li>
+</ul>
+<p><em>(Lesson 5.1)</em></p>
+<p><img src="figures/three_coin_tree.png" alt="Tree diagram of three coin flips with the 8 outcomes and which ones count for each question" loading="lazy"></p>
+<p>Every path through the tree is one of the 8 equally likely outcomes.</p>
+<p>Count the ticks:</p>
+<ul>
+<li>4 outcomes have at least two tails (4/8 = 1/2);</li>
+<li>3 have exactly one tail (3/8).</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Complements, unions and the addition rule.</strong></p>
+<p><span class="tex">P(A') = 1 - P(A)</span>, often the fastest route for "at least one".</p>
+<p>For "or":</p>
+<p><span class="tex d">P(A \cup B) = P(A) + P(B) - P(A \cap B)</span></p>
+<p>For mutually exclusive events the overlap is 0.</p>
+<p><em>(Lessons 5.2-5.3, 5.6)</em></p>
+<p><img src="figures/venn_union.png" alt="Venn diagrams of A and B (separate) and B and C (overlapping) with the unions shaded" loading="lazy"></p>
+<ul>
+<li>In the left diagram the circles don't touch, so <span class="tex">P(A \cup B)</span> is just <span class="tex">\tfrac49 + \tfrac39</span>.</li>
+<li>In the right diagram 7 and 8 sit in both circles.</li>
+<li>Adding <span class="tex">\tfrac39</span> and <span class="tex">\tfrac49</span> would count them twice, so <span class="tex">P(B \cap C) = \tfrac29</span> is subtracted once.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. Conditional probability.</strong></p>
+<ul>
+<li><span class="tex">P(A \mid B) = P(A \cap B)/P(B)</span>: the "given" event becomes the new denominator.</li>
+<li>In a contingency table, use one row or column total.</li>
+<li><span class="tex">P(A \mid B)</span> and <span class="tex">P(B \mid A)</span> usually differ.</li>
+</ul>
+<p><em>(Lesson 5.4)</em></p>
+<p><img src="figures/conditional_venn.png" alt="Venn diagrams of algebra and chemistry students with the given group shaded" loading="lazy"></p>
+<p>The given group shrinks the sample space.</p>
+<ul>
+<li>P(chemistry | algebra) only looks at the 150 algebra students.</li>
+<li>P(algebra | chemistry) only looks at the 80 chemistry students.</li>
+<li>So the same overlap of 30 gives two different answers.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Independence and the multiplication rule.</strong></p>
+<ul>
+<li>"And" means multiply: <span class="tex">P(A \cap B) = P(A)\,P(B \mid A)</span>.</li>
+<li>With replacement the events are independent and probabilities stay the same.</li>
+<li>Without replacement, update the counts.</li>
+<li>Independent is not the same as mutually exclusive.</li>
+</ul>
+<p><em>(Lessons 5.5, 5.7-5.8)</em></p>
+<p><img src="figures/with_without_replacement.png" alt="Bags of marbles before and after the first draw, with and without replacement" loading="lazy"></p>
+<ul>
+<li>With replacement the second bag is identical to the first, so the draws are independent.</li>
+<li>Without replacement one marble is missing, so the second probability uses 24 marbles.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. Expected value.</strong> <span class="tex">E(X) = \sum x\,p</span>, with losses as negatives: the average over many trials. <em>(Lesson 5.9)</em></p>
+<p><img src="figures/expected_value_area.png" alt="Rectangles of width probability and height value for both expected value examples" loading="lazy"></p>
+<ul>
+<li>Each outcome becomes a rectangle with area x times p.</li>
+<li>Positive areas (green) minus negative areas (red) give E(X).</li>
+<li>The dashed line at E(X) is the average height over the whole width.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p6">
+<p><strong>6. Trees and Bayes' theorem.</strong></p>
+<p>Multiply along branches, add across them.</p>
+<p>Bayes:</p>
+<p><span class="tex d">P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B \mid A)P(A) + P(B \mid A')P(A')}</span></p>
+<p>A positive test for a rare condition is often a false alarm.</p>
+<p><em>(Lessons 5.10-5.11)</em></p>
+<p><img src="figures/bayes_tree_and_counts.png" alt="Bayes tree for the screening test and bars of 10,000 men and of the positive tests" loading="lazy"></p>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>complement</td><td><span class="tex">P(A') = 1 - P(A)</span></td></tr>
+<tr><td>addition rule</td><td><span class="tex">P(A \cup B) = P(A) + P(B) - P(A \cap B)</span></td></tr>
+<tr><td>conditional</td><td><span class="tex">P(A \mid B) = P(A \cap B)/P(B)</span></td></tr>
+<tr><td>multiplication rule</td><td><span class="tex">P(A \cap B) = P(A)P(B \mid A)</span></td></tr>
+<tr><td>independence</td><td><span class="tex">P(A \cap B) = P(A)P(B)</span></td></tr>
+<tr><td>expected value</td><td><span class="tex">E(X) = \sum xp</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>A condition affects 1% of people.</p>
+<p>A test catches 90% of cases but also gives 5% false positives.</p>
+<p>If you test positive, what is the chance you have the condition?</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li><span class="tex">P(+) = 0.009 + 0.0495 = 0.0585</span></li>
+<li>So <span class="tex">P(\text{condition} \mid +) = 0.009/0.0585 = 0.15</span>: only 15%.</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 6 gives probabilities for whole families of counts: the binomial, geometric and Poisson distributions.</p>
+</section>
+</template>
+<template data-k="introduction_to_probability">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=SkidyDQuupA">Introduction to Probability, Basic Overview - Sample Space, &amp; Tree Diagrams</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="probability-of-an-event">
+<h2>Probability of an event</h2>
+<p><span class="tex d">P(A) = \frac{\text{number of favorable outcomes (outcomes in } A)}{\text{total number of possible outcomes}}</span></p>
+<p>This counting formula works when all outcomes are <strong>equally likely</strong>.</p>
+<h3>Range of values</h3>
+<p><span class="tex d">0 \le P(A) \le 1</span></p>
+<p><strong>Why?</strong> With <span class="tex">N</span> possible outcomes, the number of favourable ones is at least 0 and at most <span class="tex">N</span>. Divide by <span class="tex">N</span>: the smallest value is <span class="tex">\dfrac{0}{N} = 0</span> and the largest is <span class="tex">\dfrac{N}{N} = 1</span>.</p>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">P(A)</span></th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Impossible, it never happens</td></tr>
+<tr><td>1</td><td>Certain, it always happens (100%)</td></tr>
+<tr><td>0.3</td><td>30% chance: about 3 times in 10 tries, or 30 in 100</td></tr>
+</tbody></table></div>
+<p><em>Example:</em> if 20% of a city's residents drive a blue car, then:</p>
+<ul>
+<li>picking 100 people at random should give <strong>about 20</strong> blue-car drivers;</li>
+<li>picking 1,000 should give about 200.</li>
+</ul>
+</section>
+<section data-u="sample-space-and-tree-diagrams">
+<h2>Sample space and tree diagrams</h2>
+<p>The <strong>sample space</strong> <span class="tex">S</span> is the set of <strong>all possible outcomes</strong>.</p>
+<p><strong>One coin:</strong> <span class="tex">S = \{H, T\}</span></p>
+<p><strong>Two coins:</strong> use a tree diagram.</p>
+<pre><code>        H ── HH
+     H &lt;
+        T ── HT
+start
+        H ── TH
+     T &lt;
+        T ── TT
+</code></pre>
+<p><span class="tex">S = \{HH, HT, TH, TT\}</span>, so 4 outcomes.</p>
+<p><strong>Three coins:</strong></p>
+<p><span class="tex">S = \{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\}</span>, so <span class="tex">2^3 = 8</span> outcomes.</p>
+<blockquote>
+<p>In general, flipping <span class="tex">n</span> coins gives <span class="tex">2^n</span> equally likely outcomes.</p>
+</blockquote>
+<p><strong>Why <span class="tex">2^n</span>?</strong> Each new coin splits every path of the tree in two, so the number of outcomes doubles each time: 2, then <span class="tex">2 \cdot 2 = 4</span>, then <span class="tex">2 \cdot 2 \cdot 2 = 8</span>. After <span class="tex">n</span> coins there are <span class="tex">n</span> factors of 2.</p>
+<p><strong>Why must the outcomes be equally likely?</strong> Flip two coins and count the heads. The result is 0, 1 or 2, so you may think that each has probability <span class="tex">\tfrac13</span>. That is wrong:</p>
+<ul>
+<li>"1 head" happens in two ways, <span class="tex">HT</span> and <span class="tex">TH</span>. "0 heads" and "2 heads" happen in one way each.</li>
+<li>The four outcomes <span class="tex">HH, HT, TH, TT</span> are equally likely, so count those: <span class="tex">P(0) = \tfrac14</span>, <span class="tex">P(1) = \tfrac24</span>, <span class="tex">P(2) = \tfrac14</span>.</li>
+</ul>
+</section>
+<section data-u="example-1-coins">
+<h2>Example 1 - coins</h2>
+<p><strong>(a) Two coins: P(at least one head)?</strong>
+Favorable: <span class="tex">\{HH, HT, TH\}</span>, which is 3 of 4 outcomes.
+<span class="tex d">P = \frac{\text{favorable outcomes}}{\text{total outcomes}} = \frac34 = 0.75 = 75\%</span></p>
+<p><strong>(b) Three coins: P(at least two tails)?</strong>
+Favorable: <span class="tex">\{HTT, THT, TTH, TTT\}</span>, which is 4 of 8.
+<span class="tex d">P = \frac{\text{favorable outcomes}}{\text{total outcomes}} = \frac48 = \frac12 = 50\%</span></p>
+<p><strong>(c) Three coins: P(exactly one tail)?</strong>
+Favorable: <span class="tex">\{HHT, HTH, THH\}</span>, which is 3 of 8.
+<span class="tex d">P = \frac{\text{favorable outcomes}}{\text{total outcomes}} = \frac38 = 0.375 = 37.5\%</span></p>
+<p><img src="figures/three_coin_tree.png" alt="Tree diagram of three coin flips with the 8 outcomes and which ones count for each question" loading="lazy"></p>
+<p>Every path through the tree is one of the 8 equally likely outcomes.</p>
+<p>Count the ticks:</p>
+<ul>
+<li>4 outcomes have at least two tails (4/8 = 1/2);</li>
+<li>3 have exactly one tail (3/8).</li>
+</ul>
+</section>
+<section data-u="example-2-one-six-sided-die">
+<h2>Example 2 - one six-sided die</h2>
+<p><span class="tex">S = \{1, 2, 3, 4, 5, 6\}</span></p>
+<div class="wide"><table>
+<thead><tr><th>Event</th><th>Favorable outcomes</th><th>Probability <span class="tex">= \frac{\text{favorable}}{6}</span></th></tr></thead>
+<tbody>
+<tr><td>(a) a 2</td><td>{2}</td><td><span class="tex">\tfrac16 \approx 0.167</span> (16.7%)</td></tr>
+<tr><td>(b) a 3 or a 5</td><td>{3, 5}</td><td><span class="tex">\tfrac26 = \tfrac13 \approx 33.3\%</span></td></tr>
+<tr><td>(c) <strong>at most</strong> 4 (<span class="tex">x \le 4</span>)</td><td>{1, 2, 3, 4}</td><td><span class="tex">\tfrac46 = \tfrac23 \approx 66.7\%</span></td></tr>
+<tr><td>(d) <strong>greater than</strong> 3 (<span class="tex">x &gt; 3</span>, so 3 is excluded)</td><td>{4, 5, 6}</td><td><span class="tex">\tfrac36 = \tfrac12 = 50\%</span></td></tr>
+<tr><td>(e) at most 5 (<span class="tex">x \le 5</span>)</td><td>{1, 2, 3, 4, 5}</td><td><span class="tex">\tfrac56 \approx 83.3\%</span></td></tr>
+</tbody></table></div>
+<p><img src="figures/die_events.png" alt="Six die faces with the favorable outcomes highlighted for five events" loading="lazy"></p>
+<p>The favorable faces for each die question.</p>
+<p>Note how:</p>
+<ul>
+<li>"at most 4" includes 4;</li>
+<li>"greater than 3" leaves 3 out.</li>
+</ul>
+<p><strong>The five phrases, all with the number 4 on one die:</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Phrase</th><th>Symbol</th><th>Is 4 included?</th><th>Outcomes</th><th>Probability</th></tr></thead>
+<tbody>
+<tr><td>exactly 4</td><td><span class="tex">x = 4</span></td><td>yes</td><td>{4}</td><td><span class="tex">\tfrac16</span></td></tr>
+<tr><td>at least 4 (4 or more)</td><td><span class="tex">x \ge 4</span></td><td>yes</td><td>{4, 5, 6}</td><td><span class="tex">\tfrac36</span></td></tr>
+<tr><td>more than 4</td><td><span class="tex">x &gt; 4</span></td><td>no</td><td>{5, 6}</td><td><span class="tex">\tfrac26</span></td></tr>
+<tr><td>at most 4 (4 or fewer)</td><td><span class="tex">x \le 4</span></td><td>yes</td><td>{1, 2, 3, 4}</td><td><span class="tex">\tfrac46</span></td></tr>
+<tr><td>fewer than 4</td><td><span class="tex">x &lt; 4</span></td><td>no</td><td>{1, 2, 3}</td><td><span class="tex">\tfrac36</span></td></tr>
+</tbody></table></div>
+<p>"At least 4" and "fewer than 4" together are all six faces: <span class="tex">\tfrac36 + \tfrac36 = 1</span>. So are "more than 4" and "at most 4": <span class="tex">\tfrac26 + \tfrac46 = 1</span>.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">P(A)</span> = favorable ÷ total, when the outcomes are equally likely.</li>
+<li>Every probability is between 0 and 1. Multiply by 100 for a percentage.</li>
+<li>List the <strong>sample space</strong>; a <strong>tree diagram</strong> helps for multi-step experiments.</li>
+<li>Read the wording carefully: "at least", "at most", "greater than" (strict), "exactly".</li>
+</ul>
+</section>
+</template>
+<template data-k="probability_formulas">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=bddckR734aM">Probability Formulas, Symbols &amp; Notations - Marginal, Joint, &amp; Conditional Probabilities</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<p>This lesson collects the main probability formulas and symbols in one place.</p>
+<p>All examples use this setup:</p>
+<ul>
+<li>Sample space <span class="tex">S = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}</span></li>
+<li><span class="tex">A = \{1, 2, 3, 4\}</span>, <span class="tex">\quad B = \{6, 7, 8\}</span>, <span class="tex">\quad C = \{1, 7, 8, 9\}</span></li>
+</ul>
+<section data-u="1-marginal-probability-a-single-event">
+<h2>1. Marginal probability - a single event</h2>
+<p>The probability of <strong>one</strong> event, regardless of any others:</p>
+<p><span class="tex d">P(A) = \frac{\text{favorable outcomes}}{\text{total outcomes}}</span></p>
+<ul>
+<li><span class="tex">n(A)</span> is the number of elements in <span class="tex">A</span>. Here <span class="tex">n(A) = 4</span> and <span class="tex">n(S) = 9</span>, and all 9 numbers are equally likely.</li>
+<li><span class="tex">P(A) = \tfrac{n(A)}{n(S)} = \tfrac49 \approx 0.444</span> (44.4%)</li>
+<li><span class="tex">P(B) = \tfrac{n(B)}{n(S)} = \tfrac39 = \tfrac13 \approx 0.333</span> (33.3%)</li>
+<li><span class="tex">P(C) = \tfrac{n(C)}{n(S)} = \tfrac49 \approx 0.444</span> (44.4%)</li>
+</ul>
+</section>
+<section data-u="2-union-and-intersection-symbols">
+<h2>2. Union and intersection symbols</h2>
+<div class="wide"><table>
+<thead><tr><th>Symbol</th><th>Name</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">A \cup B</span></td><td>Union</td><td>Everything in <span class="tex">A</span> <strong>or</strong> <span class="tex">B</span> (or both), listed once</td><td><span class="tex">B \cup C = \{1, 6, 7, 8, 9\}</span></td></tr>
+<tr><td><span class="tex">A \cap B</span></td><td>Intersection</td><td>Only what is in <strong>both</strong> <span class="tex">A</span> <strong>and</strong> <span class="tex">B</span></td><td><span class="tex">B \cap C = \{7, 8\}</span></td></tr>
+</tbody></table></div>
+<p><span class="tex">A \cap B = \varnothing</span> (no shared elements), so <span class="tex">A</span> and <span class="tex">B</span> are <strong>mutually exclusive</strong>.</p>
+<p>The symbol <span class="tex">\varnothing</span> is the <strong>empty set</strong>, a set with nothing in it.</p>
+</section>
+<section data-u="3-union-probability-p-a-b-addition-rule">
+<h2>3. Union probability - <span class="tex">P(A \cup B)</span> (addition rule)</h2>
+<p><span class="tex">P(A \cup B)</span> is read "the probability of <span class="tex">A</span> <strong>or</strong> <span class="tex">B</span>" (at least one of them happens).</p>
+<p><span class="tex d">\begin{aligned}
+\text{Words:}\quad &amp; P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) \\
+\text{Symbols:}\quad &amp; P(A \cup B) = P(A) + P(B) - P(A \cap B)
+\end{aligned}</span></p>
+<p>The subtraction stops the overlap <span class="tex">A \cap B</span> from being counted <strong>twice</strong>.</p>
+<div class="pt" data-u="3-union-probability-p-a-b-addition-rule/where-the-addition-rule-comes-from">
+<p><strong>Where the addition rule comes from.</strong> Start from the counting formula for the union:</p>
+<p><span class="tex d">P(A \cup B) = \frac{n(A \cup B)}{n(S)}</span></p>
+<p><em>Step 1. Split the union into three separate pieces.</em> Let <span class="tex">a</span> elements be only in <span class="tex">A</span>, <span class="tex">b</span> only in <span class="tex">B</span>, and <span class="tex">c</span> in both. So <span class="tex">c = n(A \cap B)</span>:</p>
+<p><span class="tex d">n(A \cup B) = a + b + c.</span></p>
+<p><em>Step 2. Add the two events.</em> <span class="tex">A</span> has <span class="tex">a + c</span> elements and <span class="tex">B</span> has <span class="tex">b + c</span> elements:</p>
+<p><span class="tex d">n(A) + n(B) = (a + c) + (b + c) = a + b + 2c.</span></p>
+<p><em>Step 3. Take one copy of the overlap away.</em> The overlap was counted twice, and we need it once:</p>
+<p><span class="tex d">n(A) + n(B) - n(A \cap B) = a + b + c = n(A \cup B).</span></p>
+<p><em>Step 4. Divide every term by <span class="tex">n(S)</span>.</em> Each count becomes a probability:</p>
+<p><span class="tex d">\boxed{P(A \cup B) = P(A) + P(B) - P(A \cap B)}</span></p>
+<p><strong>Mutually exclusive events</strong> can't happen together, so <span class="tex">A \cap B = \varnothing</span> and <span class="tex">P(A \cap B) = 0</span>:</p>
+<p><span class="tex d">\begin{aligned}
+\text{Words:}\quad &amp; P(A \text{ or } B) = P(A) + P(B) \\
+\text{Symbols:}\quad &amp; P(A \cup B) = P(A) + P(B)
+\end{aligned}</span></p>
+</div>
+<div class="pt" data-u="3-union-probability-p-a-b-addition-rule/example-a-b-mutually-exclusive">
+<p><strong>Example - <span class="tex">A \cup B</span> (mutually exclusive):</strong> <span class="tex">A \cup B = \{1, 2, 3, 4, 6, 7, 8\}</span></p>
+<p><span class="tex d">P(A \cup B) = P(A) + P(B) = \frac49 + \frac39 = \frac79 \approx 0.778</span></p>
+<p><strong>Example - <span class="tex">B \cup C</span> (they overlap at 7 and 8):</strong> <span class="tex">B \cap C = \{7, 8\}</span>, so <span class="tex">P(B \cap C) = \tfrac29</span></p>
+<p><span class="tex d">P(B \cup C) = P(B) + P(C) - P(B \cap C) = \frac39 + \frac49 - \frac29 = \frac59</span></p>
+<ul>
+<li>Check by listing: <span class="tex">B \cup C = \{1, 6, 7, 8, 9\}</span> has 5 elements → <span class="tex">\tfrac59</span> ✓.</li>
+<li>Without subtracting <span class="tex">\tfrac29</span>, the 7 and 8 would be counted twice.</li>
+</ul>
+<p><strong>Venn diagrams:</strong></p>
+<pre><code>  A and B (mutually exclusive)          B and C (overlapping)
+   ┌───────┐   ┌───────┐              ┌───────┬───┬───────┐
+   │1 2 3 4│   │ 6 7 8 │              │   6   │7 8│ 1  9  │
+   └───────┘   └───────┘              └───────┴───┴───────┘
+       A           B                      B only  B∩C  C only
+</code></pre>
+<p><img src="figures/venn_union.png" alt="Venn diagrams of A and B (separate) and B and C (overlapping) with the unions shaded" loading="lazy"></p>
+<ul>
+<li>In the left diagram the circles don't touch, so <span class="tex">P(A \cup B)</span> is just <span class="tex">\tfrac49 + \tfrac39</span>.</li>
+<li>In the right diagram 7 and 8 sit in both circles.</li>
+<li>Adding <span class="tex">\tfrac39</span> and <span class="tex">\tfrac49</span> would count them twice, so <span class="tex">P(B \cap C) = \tfrac29</span> is subtracted once.</li>
+</ul>
+<blockquote>
+<p><strong>Word cue:</strong> "<strong>or</strong>" → <span class="tex">\cup</span> → <strong>addition</strong> rule. "<strong>and</strong>" → <span class="tex">\cap</span> → <strong>multiplication</strong> rule.</p>
+</blockquote>
+</div>
+</section>
+<section data-u="4-joint-probability-p-a-b-multiplication-rule">
+<h2>4. Joint probability - <span class="tex">P(A \cap B)</span> (multiplication rule)</h2>
+<p><span class="tex">P(A \cap B)</span> is read "the probability of <span class="tex">A</span> <strong>and</strong> <span class="tex">B</span>" (both happen):</p>
+<p><span class="tex d">\begin{aligned}
+\text{Words:}\quad &amp; P(A \text{ and } B) = P(A \text{ given } B)\,P(B) = P(B \text{ given } A)\,P(A) \\
+\text{Symbols:}\quad &amp; P(A \cap B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A)
+\end{aligned}</span></p>
+<p>The bar <span class="tex">\mid</span> is read "given". <span class="tex">P(A \mid B)</span> is the probability of <span class="tex">A</span> when we already know that <span class="tex">B</span> happened (section 5 below).</p>
+<p><strong>Example - <span class="tex">B</span> and <span class="tex">C</span>.</strong> The set <span class="tex">C = \{1, 7, 8, 9\}</span> has 4 elements, and 2 of them (7 and 8) are in <span class="tex">B</span>. So <span class="tex">P(B \mid C) = \tfrac24</span>:</p>
+<p><span class="tex d">P(B \cap C) = P(B \mid C)\,P(C) = \frac24 \cdot \frac49 = \frac29</span></p>
+<ul>
+<li>The same from the other side: <span class="tex">B</span> has 3 elements, and 2 of them are in <span class="tex">C</span>. So <span class="tex">P(C \mid B)\,P(B) = \tfrac23 \cdot \tfrac39 = \tfrac29</span> ✓.</li>
+<li><strong>Why multiply?</strong> Of all draws, the part <span class="tex">\tfrac49</span> lands in <span class="tex">C</span>. Of that part, <span class="tex">\tfrac24</span> is also in <span class="tex">B</span>. A part of a part is a product.</li>
+</ul>
+<p><strong>Independent events</strong> (one does not affect the other): <span class="tex">P(A \mid B) = P(A)</span> and <span class="tex">P(B \mid A) = P(B)</span>, so</p>
+<p><span class="tex d">\begin{aligned}
+\text{Words:}\quad &amp; P(A \text{ and } B) = P(A)\,P(B) \\
+\text{Symbols:}\quad &amp; P(A \cap B) = P(A)\,P(B)
+\end{aligned}</span></p>
+<p>This is the multiplication rule with <span class="tex">P(A)</span> written in the place of <span class="tex">P(A \mid B)</span>.</p>
+<p><strong>Example - test two pairs with the product.</strong> The events are independent when the product equals <span class="tex">P(\text{both})</span>.</p>
+<ul>
+<li><span class="tex">E = \{1, 2, 3\}</span> and <span class="tex">F = \{1, 4, 7\}</span> share only the 1. The product is <span class="tex">P(E)P(F) = \tfrac39 \cdot \tfrac39 = \tfrac19</span>, and <span class="tex">P(E \cap F) = \tfrac19</span> too. They are <strong>independent</strong>. In <span class="tex">F</span>, one of 3 numbers is in <span class="tex">E</span>; in all of <span class="tex">S</span>, 3 of 9 are. Both are <span class="tex">\tfrac13</span>, so knowing <span class="tex">F</span> tells nothing about <span class="tex">E</span>.</li>
+<li>For <span class="tex">B</span> and <span class="tex">C</span> the product is <span class="tex">\tfrac39 \cdot \tfrac49 = \tfrac{12}{81}</span>, but <span class="tex">P(B \cap C) = \tfrac29 = \tfrac{18}{81}</span>. They are <strong>dependent</strong>.</li>
+</ul>
+<div class="pt" data-u="4-joint-probability-p-a-b-multiplication-rule/independent-or-dependent">
+<h3>Independent or dependent?</h3>
+<div class="wide"><table>
+<thead><tr><th>Situation</th><th>Type</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Draw a red marble, <strong>put it back</strong>, then draw a blue one</td><td><strong>Independent</strong></td><td>Replacing the marble restores the bag</td></tr>
+<tr><td>Draw a red marble, <strong>keep it</strong>, then draw a blue one</td><td><strong>Dependent</strong></td><td>The bag now has one fewer marble, so the second probability changes</td></tr>
+<tr><td>Toss a coin twice</td><td><strong>Independent</strong></td><td>The first toss doesn't affect the second</td></tr>
+</tbody></table></div>
+</div>
+<div class="pt" data-u="4-joint-probability-p-a-b-multiplication-rule/notation-warning-p-a-b-vs-p-ab">
+<h3>Notation warning: <span class="tex">P(A \cap B)</span> vs <span class="tex">P(AB)</span></h3>
+<ul>
+<li><span class="tex">P(A \cap B) = P(B \cap A)</span>: both happen, no order implied.</li>
+<li>Some books write <span class="tex">P(AB)</span> for "<strong><span class="tex">A</span> first, then <span class="tex">B</span></strong>" and <span class="tex">P(BA)</span> for "<strong><span class="tex">B</span> first, then <span class="tex">A</span></strong>". These are <strong>not always equal</strong>.</li>
+<li>Read the context: are the events <strong>simultaneous</strong>, or does one come <strong>before</strong> the other?</li>
+</ul>
+<p><strong>Example where the order matters.</strong> A bag holds 1 red and 1 blue marble. A red marble is kept when it is drawn. A blue one is put back.</p>
+<ul>
+<li>Red, then blue: <span class="tex">\tfrac12</span> for red. Now only the blue one is left, so blue is certain: <span class="tex">\tfrac12 \cdot 1 = \tfrac12</span>.</li>
+<li>Blue, then red: <span class="tex">\tfrac12</span> for blue. It goes back, so red has <span class="tex">\tfrac12</span> again: <span class="tex">\tfrac12 \cdot \tfrac12 = \tfrac14</span>.</li>
+</ul>
+</div>
+</section>
+<section data-u="5-conditional-probability-a-given-b">
+<h2>5. Conditional probability - "A given B"</h2>
+<p><span class="tex">P(A \mid B)</span> is the probability of <span class="tex">A</span> <strong>given that <span class="tex">B</span> has already happened</strong>:</p>
+<p><span class="tex d">\begin{aligned}
+\text{Words:}\quad &amp; P(A \text{ given } B) = \frac{P(A \text{ and } B)}{P(B)}, \qquad P(B \text{ given } A) = \frac{P(A \text{ and } B)}{P(A)} \\[4pt]
+\text{Symbols:}\quad &amp; P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \qquad P(B \mid A) = \frac{P(A \cap B)}{P(A)}
+\end{aligned}</span></p>
+<p>Conditional = joint ÷ marginal.</p>
+<p>Lesson 5.4 shows where this formula comes from.</p>
+<p><strong>Example - <span class="tex">B</span> given <span class="tex">C</span>.</strong> We know <span class="tex">P(B \cap C) = \tfrac29</span> and <span class="tex">P(C) = \tfrac49</span>:</p>
+<p><span class="tex d">P(B \mid C) = \frac{P(B \cap C)}{P(C)} = \frac{2/9}{4/9} = \frac24 = \frac12</span></p>
+<p>The ninths cancel, because 2 ninths divided by 4 ninths is <span class="tex">2 \div 4</span>. It is the same <span class="tex">\tfrac24</span> that we counted in section 4 ✓.</p>
+</section>
+<section data-u="6-bayes-theorem">
+<h2>6. Bayes' theorem</h2>
+<p>Replacing <span class="tex">P(A \cap B)</span> with <span class="tex">P(B \mid A)\,P(A)</span> from the multiplication rule gives</p>
+<p><span class="tex d">P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}</span></p>
+<p>It is the conditional probability formula with the joint probability rewritten.</p>
+<p><strong>Example - turn <span class="tex">P(B \mid C)</span> around.</strong> We know <span class="tex">P(B \mid C) = \tfrac12</span>, <span class="tex">P(C) = \tfrac49</span> and <span class="tex">P(B) = \tfrac39</span>. We want <span class="tex">P(C \mid B)</span>:</p>
+<p><span class="tex d">P(C \mid B) = \frac{P(B \mid C)\,P(C)}{P(B)} = \frac{\frac12 \cdot \frac49}{\frac39} = \frac{2/9}{3/9} = \frac23</span></p>
+<p>Check by counting: 2 of the 3 elements of <span class="tex">B</span> (7 and 8) are in <span class="tex">C</span>, so <span class="tex">\tfrac23</span> ✓.</p>
+</section>
+<section data-u="7-negation-complement-probability">
+<h2>7. Negation (complement) probability</h2>
+<p><span class="tex d">\begin{aligned}
+\text{Words:}\quad &amp; P(\text{not } A) = 1 - P(A) \\
+\text{Symbols:}\quad &amp; P(A') = 1 - P(A)
+\end{aligned}</span></p>
+<p><span class="tex">P(A')</span> is read "the probability of <strong>not</strong> <span class="tex">A</span>".</p>
+<p>The complement is also written <span class="tex">A^c</span> (the most common form in textbooks), <span class="tex">\bar A</span> or <span class="tex">\sim A</span>.</p>
+<ul>
+<li><span class="tex">P(A') = 1 - P(A) = 1 - \tfrac49 = \tfrac59</span>. Check: <span class="tex">S</span> has 5 elements outside <span class="tex">A</span> (5, 6, 7, 8, 9) ✓</li>
+<li>If <span class="tex">P(B) = 0.35</span>, then <span class="tex">P(B') = 1 - P(B) = 1 - 0.35 = 0.65</span>, a 65% chance that <span class="tex">B</span> does not occur.</li>
+</ul>
+<p>This works because the total probability of all outcomes is 1.</p>
+<p>In symbols: <span class="tex">A</span> and <span class="tex">A'</span> have nothing in common, and together they are all of <span class="tex">S</span>. So the addition rule gives <span class="tex">P(A) + P(A') = P(S) = 1</span>. Subtract <span class="tex">P(A)</span> on both sides.</p>
+</section>
+<section data-u="formula-summary">
+<h2>Formula summary</h2>
+<div class="wide"><table>
+<thead><tr><th>Type</th><th>Words</th><th>Symbols</th></tr></thead>
+<tbody>
+<tr><td>Marginal</td><td><span class="tex">P(A) = \dfrac{\text{favorable}}{\text{total}}</span></td><td>(same)</td></tr>
+<tr><td>Union (or)</td><td><span class="tex">P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)</span></td><td><span class="tex">P(A \cup B) = P(A) + P(B) - P(A \cap B)</span></td></tr>
+<tr><td>Union, mutually exclusive</td><td><span class="tex">P(A \text{ or } B) = P(A) + P(B)</span></td><td><span class="tex">P(A \cup B) = P(A) + P(B)</span></td></tr>
+<tr><td>Joint (and)</td><td><span class="tex">P(A \text{ and } B) = P(A \text{ given } B)P(B) = P(B \text{ given } A)P(A)</span></td><td><span class="tex">P(A \cap B) = P(A \mid B)P(B) = P(B \mid A)P(A)</span></td></tr>
+<tr><td>Joint, independent</td><td><span class="tex">P(A \text{ and } B) = P(A)P(B)</span></td><td><span class="tex">P(A \cap B) = P(A)P(B)</span></td></tr>
+<tr><td>Conditional</td><td><span class="tex">P(A \text{ given } B) = \dfrac{P(A \text{ and } B)}{P(B)}</span></td><td><span class="tex">P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}</span></td></tr>
+<tr><td>Bayes</td><td><span class="tex">P(A \text{ given } B) = \dfrac{P(B \text{ given } A)P(A)}{P(B)}</span></td><td><span class="tex">P(A \mid B) = \dfrac{P(B \mid A)P(A)}{P(B)}</span></td></tr>
+<tr><td>Complement</td><td><span class="tex">P(\text{not } A) = 1 - P(A)</span></td><td><span class="tex">P(A') = 1 - P(A)</span></td></tr>
+</tbody></table></div>
+</section>
+</template>
+<template data-k="probability_of_complementary_events">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=0T-CaQCiSf4">Probability of Complementary Events &amp; Sample Space</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="setup-rolling-one-six-sided-die">
+<h2>Setup - rolling one six-sided die</h2>
+<ul>
+<li>Sample space <span class="tex">S = \{1, 2, 3, 4, 5, 6\}</span></li>
+<li><span class="tex">A</span> = numbers <strong>at most 4</strong> = <span class="tex">\{1, 2, 3, 4\}</span></li>
+<li><span class="tex">B = \{3, 4, 5\}</span></li>
+</ul>
+</section>
+<section data-u="1-p-a-and-b-intersection">
+<h2>1. <span class="tex">P(A \text{ and } B)</span> - intersection</h2>
+<p><span class="tex">A \cap B = \{3, 4\}</span> (the outcomes in <strong>both</strong> sets)</p>
+<p><span class="tex d">P(A \text{ and } B) = \frac{n(A \cap B)}{n(S)} = \frac26 = \frac13 \approx 0.33</span></p>
+</section>
+<section data-u="2-p-a-or-b-union">
+<h2>2. <span class="tex">P(A \text{ or } B)</span> - union</h2>
+<p><span class="tex">A \cup B = \{1, 2, 3, 4, 5\}</span> (the outcomes in <strong>either</strong> set; only 6 is missing)</p>
+<p><span class="tex d">P(A \text{ or } B) = \frac{n(A \cup B)}{n(S)} = \frac56 \approx 0.833 = 83.3\%</span></p>
+</section>
+<section data-u="3-p-a-complement">
+<h2>3. <span class="tex">P(A')</span> - complement</h2>
+<p>The <strong>complement</strong> <span class="tex">A'</span> is everything in <span class="tex">S</span> that is <strong>not</strong> in <span class="tex">A</span>: <span class="tex">A' = \{5, 6\}</span></p>
+<p><span class="tex d">P(A') = \frac{n(A')}{n(S)} = \frac26 = \frac13</span></p>
+</section>
+<section data-u="4-p-a-and-the-complement-rule">
+<h2>4. <span class="tex">P(A)</span> and the complement rule</h2>
+<p><span class="tex d">P(A) = \frac{n(A)}{n(S)} = \frac46 = \frac23</span></p>
+<p><span class="tex d">P(A) + P(A') = \frac23 + \frac13 = 1</span></p>
+<p>An event and its complement together cover the whole sample space, so their probabilities add to 1:</p>
+<p><span class="tex d">\boxed{P(A') = 1 - P(A)}</span></p>
+<p><strong>The same with counts, for any event.</strong> Every outcome is either in <span class="tex">A</span> or not in <span class="tex">A</span>, so the two counts add up to all outcomes:</p>
+<p><span class="tex d">n(A) + n(A') = n(S)</span></p>
+<p><em>Step 1. Divide every term by <span class="tex">n(S)</span>.</em></p>
+<p><span class="tex d">\frac{n(A)}{n(S)} + \frac{n(A')}{n(S)} = \frac{n(S)}{n(S)} = 1.</span></p>
+<p><em>Step 2. Read the fractions as probabilities.</em></p>
+<p><span class="tex d">P(A) + P(A') = 1.</span></p>
+<p><em>Step 3. Subtract <span class="tex">P(A)</span> on both sides.</em></p>
+<p><span class="tex d">P(A') = 1 - P(A).</span></p>
+<p><img src="figures/intersection_union_complement.png" alt="Three Venn diagrams shading A and B, A or B, and the complement of A" loading="lazy"></p>
+<p>The same two events shaded three ways.</p>
+<ul>
+<li>The complement A' is everything in S outside A.</li>
+<li>So A and A' together fill the whole box: P(A) + P(A') = 1.</li>
+</ul>
+</section>
+<section data-u="example-marbles">
+<h2>Example - marbles</h2>
+<p>The probability of drawing a <strong>red</strong> marble from a bag is 35%.</p>
+<p>What is the probability of drawing a marble that is <strong>not red</strong>?</p>
+<p><span class="tex d">P(\text{not red}) = 1 - P(\text{red}) = 1 - 0.35 = 0.65 = 65\%</span></p>
+</section>
+<section data-u="example-at-least-one">
+<h2>Example - "at least one"</h2>
+<p>Three coins are flipped. What is the probability of <strong>at least one</strong> head?</p>
+<ul>
+<li>The direct way must add the cases 1 head, 2 heads and 3 heads.</li>
+<li>The opposite of "at least one head" is "no head at all". That is only one outcome of the 8, <span class="tex">TTT</span>, so <span class="tex">P(\text{no head}) = \tfrac18</span>.</li>
+</ul>
+<p><span class="tex d">P(\text{at least one head}) = 1 - P(\text{no head}) = 1 - \frac18 = \frac78 = 87.5\%</span></p>
+<p>Check by listing: <span class="tex">HHH, HHT, HTH, HTT, THH, THT, TTH</span> are 7 of the 8 outcomes ✓.</p>
+<blockquote>
+<p>The opposite of "at least one" is "none", not "all". The opposite of "at least 3" is "at most 2".</p>
+</blockquote>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Intersection (<span class="tex">A</span> and <span class="tex">B</span>) = outcomes in <strong>both</strong>. Union (<span class="tex">A</span> or <span class="tex">B</span>) = outcomes in <strong>at least one</strong>.</li>
+<li>Complement <span class="tex">A'</span> = outcomes <strong>not</strong> in <span class="tex">A</span>.</li>
+<li><span class="tex">P(A) + P(A') = 1</span>, so <span class="tex">P(A') = 1 - P(A)</span>. This is often the fastest route, especially for "at least one" problems.</li>
+</ul>
+</section>
+</template>
+<template data-k="conditional_probability_with_venn_diagrams_and_contingency_tables">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=sqDVrXq_eh0">Conditional Probability With Venn Diagrams &amp; Contingency Tables</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="what-it-means">
+<h2>What it means</h2>
+<p><span class="tex">P(A \mid B)</span> is the probability that <span class="tex">A</span> happens <strong>given that <span class="tex">B</span> has already happened</strong>.</p>
+<p><strong>Formula:</strong>
+<span class="tex d">P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}</span></p>
+<p><strong>Shortcut:</strong> ask <em>"how much of <span class="tex">B</span> is also <span class="tex">A</span>?"</em></p>
+<p><span class="tex d">P(A \mid B) = \frac{\text{count in both } A \text{ and } B}{\text{count in } B}</span></p>
+<p>Once <span class="tex">B</span> is known to have happened, <span class="tex">B</span> becomes the new sample space.</p>
+<p><strong>Where the formula comes from.</strong> Start from the shortcut, with <span class="tex">n(\cdot)</span> for the number of outcomes in a set:</p>
+<p><span class="tex d">P(A \mid B) = \frac{n(A \cap B)}{n(B)}</span></p>
+<p><em>Step 1. Divide the top and the bottom by <span class="tex">n(S)</span>.</em> This does not change the fraction:</p>
+<p><span class="tex d">P(A \mid B) = \frac{n(A \cap B)/n(S)}{n(B)/n(S)}.</span></p>
+<p><em>Step 2. Read the two small fractions as probabilities.</em> Each is a count divided by the total:</p>
+<p><span class="tex d">\boxed{P(A \mid B) = \frac{P(A \cap B)}{P(B)}}</span></p>
+<p><strong>What the division does.</strong> Inside <span class="tex">B</span> the probabilities add up to <span class="tex">P(B)</span> only, not to 1. Dividing by <span class="tex">P(B)</span> stretches them, so that they add up to 1 again. The formula needs <span class="tex">P(B) &gt; 0</span>: you cannot be told that something impossible has happened.</p>
+</section>
+<section data-u="example-1-a-die">
+<h2>Example 1 - a die</h2>
+<ul>
+<li><span class="tex">S = \{1, \dots, 6\}</span></li>
+<li><span class="tex">A</span> = odd = <span class="tex">\{1, 3, 5\}</span></li>
+<li><span class="tex">B = \{3, 4, 5\}</span></li>
+</ul>
+<p><strong>Shortcut:</strong> of the 3 outcomes in <span class="tex">B</span>, two (3 and 5) are in <span class="tex">A</span>:
+<span class="tex d">P(A \mid B) = \frac{n(A \cap B)}{n(B)} = \frac23</span></p>
+<p><strong>Formula:</strong>
+<span class="tex d">P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{2/6}{3/6} = \frac23 \;✓</span></p>
+<p>Multiply the top and the bottom by 6 to remove the small fractions: 2 sixths divided by 3 sixths is <span class="tex">\tfrac23</span>.</p>
+</section>
+<section data-u="example-2-venn-diagram-algebra-and-chemistry">
+<h2>Example 2 - Venn diagram (algebra and chemistry)</h2>
+<p>A school has <strong>500</strong> students.</p>
+<ul>
+<li><strong>150</strong> take algebra (<span class="tex">A</span>).</li>
+<li><strong>80</strong> take chemistry (<span class="tex">C</span>).</li>
+<li><strong>30</strong> take both.</li>
+</ul>
+<p>The four regions of the Venn diagram (two overlapping circles inside a box of 500):</p>
+<div class="wide"><table>
+<thead><tr><th>Region</th><th class="right">Count</th></tr></thead>
+<tbody>
+<tr><td>Algebra only (<span class="tex">A</span> but not <span class="tex">C</span>)</td><td class="right">150 − 30 = <strong>120</strong></td></tr>
+<tr><td>Both (<span class="tex">A \cap C</span>, the overlap)</td><td class="right"><strong>30</strong></td></tr>
+<tr><td>Chemistry only (<span class="tex">C</span> but not <span class="tex">A</span>)</td><td class="right">80 − 30 = <strong>50</strong></td></tr>
+<tr><td>Neither (outside both circles)</td><td class="right">500 − 200 = <strong>300</strong></td></tr>
+<tr><td><strong>Total</strong></td><td class="right"><strong>500</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li>The 30 students in both groups are part of the 150 and also part of the 80. So "only" means: subtract the 30.</li>
+<li>At least one of the two courses: <span class="tex">120 + 30 + 50 = 200</span> students. The rest, <span class="tex">500 - 200 = 300</span>, take neither.</li>
+</ul>
+<p><strong>(a) P(taking algebra)</strong>
+<span class="tex d">P(A) = \frac{n(A)}{n(S)} = \frac{150}{500} = \frac{3}{10} = 0.30</span></p>
+<p><strong>(b) P(chemistry | algebra)</strong>: "how much of <span class="tex">A</span> is also <span class="tex">C</span>?"
+<span class="tex d">P(C \mid A) = \frac{n(C \cap A)}{n(A)} = \frac{30}{150} = \frac15 = 0.20</span>
+20% of the 150 algebra students also take chemistry: <span class="tex">0.20 \times 150 = 30</span> ✓.</p>
+<p>Formula check: <span class="tex">\dfrac{P(C \cap A)}{P(A)} = \dfrac{30/500}{150/500} = \dfrac{30}{150}</span> ✓</p>
+<p><strong>(c) P(algebra | chemistry)</strong>: "how much of <span class="tex">C</span> is also <span class="tex">A</span>?"
+<span class="tex d">P(A \mid C) = \frac{n(A \cap C)}{n(C)} = \frac{30}{80} = \frac38 = 0.375</span></p>
+<blockquote>
+<p><span class="tex">P(C \mid A) \ne P(A \mid C)</span>. The order matters, because the denominator is the "given" group.</p>
+</blockquote>
+<p><img src="figures/conditional_venn.png" alt="Venn diagrams of algebra and chemistry students with the given group shaded" loading="lazy"></p>
+<p>The given group shrinks the sample space.</p>
+<ul>
+<li>P(chemistry | algebra) only looks at the 150 algebra students.</li>
+<li>P(algebra | chemistry) only looks at the 80 chemistry students.</li>
+<li>So the same overlap of 30 gives two different answers.</li>
+</ul>
+</section>
+<section data-u="example-3-contingency-table-birds-in-a-zoo">
+<h2>Example 3 - contingency table (birds in a zoo)</h2>
+<p>200 birds:</p>
+<ul>
+<li>70 male with brown eyes;</li>
+<li>100 female with brown eyes;</li>
+<li>20 male with blue eyes;</li>
+<li>10 female with blue eyes.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Blue eyes</th><th class="right">Brown eyes</th><th class="right"><strong>Total</strong></th></tr></thead>
+<tbody>
+<tr><td><strong>Male</strong></td><td class="right">20</td><td class="right">70</td><td class="right"><strong>90</strong></td></tr>
+<tr><td><strong>Female</strong></td><td class="right">10</td><td class="right">100</td><td class="right"><strong>110</strong></td></tr>
+<tr><td><strong>Total</strong></td><td class="right"><strong>30</strong></td><td class="right"><strong>170</strong></td><td class="right"><strong>200</strong></td></tr>
+</tbody></table></div>
+<p><strong>(a) P(female)</strong>
+<span class="tex d">P(F) = \frac{\text{females}}{\text{total}} = \frac{110}{200} = \frac{11}{20} = 0.55</span></p>
+<p><strong>(b) P(male <em>and</em> brown eyes)</strong>: a joint probability, not a conditional one
+<span class="tex d">P(M \text{ and } Br) = \frac{\text{brown-eyed males}}{\text{total}} = \frac{70}{200} = 0.35</span></p>
+<p><strong>(c) P(female | brown eyes)</strong>: restrict to the 170 brown-eyed birds
+<span class="tex d">P(F \mid Br) = \frac{n(F \text{ and } Br)}{n(Br)} = \frac{100}{170} = \frac{10}{17} \approx 0.588</span>
+So 58.8% of the brown-eyed birds are female.</p>
+<p>Check with the formula: <span class="tex">\dfrac{P(F \text{ and } Br)}{P(Br)} = \dfrac{100/200}{170/200} = \dfrac{100}{170}</span> ✓. The 200 cancels, so with counts you can go straight to <span class="tex">\tfrac{100}{170}</span>.</p>
+<p><strong>(d) P(male | blue eyes)</strong>: restrict to the 30 blue-eyed birds
+<span class="tex d">P(M \mid Bl) = \frac{n(M \text{ and } Bl)}{n(Bl)} = \frac{20}{30} = \frac23 \approx 0.667</span></p>
+<p><strong>(e) P(blue eyes | female)</strong>: restrict to the 110 female birds
+<span class="tex d">P(Bl \mid F) = \frac{n(Bl \text{ and } F)}{n(F)} = \frac{10}{110} = \frac{1}{11} \approx 0.091 = 9.1\%</span></p>
+<blockquote>
+<p><strong>Correction:</strong> the video says 99.1% when converting this answer. <span class="tex">1/11 \approx 0.091</span>, which is <strong>9.1%</strong>.</p>
+</blockquote>
+<p><img src="figures/contingency_conditional.png" alt="Three copies of the bird table, each highlighting a different numerator and denominator" loading="lazy"></p>
+<p>The numerator is always one cell.</p>
+<p>What changes is the denominator:</p>
+<ul>
+<li>the grand total for a joint probability;</li>
+<li>or one row or column total for a conditional probability.</li>
+</ul>
+<p><strong>How to hear the difference in a question:</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Words</th><th>Type</th><th>Denominator</th></tr></thead>
+<tbody>
+<tr><td>"What is the probability that a bird is male <strong>and</strong> has brown eyes?"</td><td>joint</td><td>all 200 birds</td></tr>
+<tr><td>"<strong>Given</strong> that a bird has brown eyes, ..." or "<strong>If</strong> it has brown eyes, ..."</td><td>conditional</td><td>the 170 brown-eyed birds</td></tr>
+<tr><td>"What part <strong>of the</strong> brown-eyed birds is male?"</td><td>conditional</td><td>the 170 brown-eyed birds</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}</span>, or with counts, <span class="tex">\dfrac{n(A \cap B)}{n(B)}</span>.</li>
+<li>The "given" event becomes the <strong>denominator</strong>, the new reduced sample space.</li>
+<li>In a contingency table, a conditional probability uses <strong>one row or column total</strong> as the denominator. A joint probability uses the <strong>grand total</strong>.</li>
+<li><span class="tex">P(A \mid B)</span> and <span class="tex">P(B \mid A)</span> are usually different.</li>
+</ul>
+</section>
+</template>
+<template data-k="probability_of_independent_and_dependent_events">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=lWAdPyvm400">Probability - Independent and Dependent Events</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="notation-a-then-b-as-an-intersection">
+<h2>Notation: "A then B" as an intersection</h2>
+<p>The video says "<span class="tex">P(A</span> then <span class="tex">B)</span>".</p>
+<p>Formally this is an <strong>intersection</strong> ("and"), with the order recorded by subscripts:</p>
+<ul>
+<li><span class="tex">A_1</span> = "<span class="tex">A</span> happens on the 1st draw"</li>
+<li><span class="tex">B_2</span> = "<span class="tex">B</span> happens on the 2nd draw"</li>
+</ul>
+<p><span class="tex d">P(A \text{ then } B) = P(A_1 \cap B_2)</span></p>
+<ul>
+<li>The symbol <span class="tex">\cap</span> means "and".</li>
+<li>Since <span class="tex">A \cap B = B \cap A</span>, the order ("then") comes from the subscripts, not from <span class="tex">\cap</span>.</li>
+</ul>
+<h3>The multiplication rule (general form)</h3>
+<p>From the definition of conditional probability, <span class="tex">P(B \mid A) = \dfrac{P(A \cap B)}{P(A)}</span>, multiplying both sides by <span class="tex">P(A)</span> gives:</p>
+<p><span class="tex d">P(A_1 \cap B_2) = P(A_1) \cdot P(B_2 \mid A_1)</span></p>
+<p>This always holds.</p>
+<p><span class="tex">P(B_2 \mid A_1)</span> reads "the probability of <span class="tex">B</span> on the 2nd draw, <strong>given</strong> <span class="tex">A</span> on the 1st".</p>
+<p><strong>Three draws in a row.</strong> The rule can be used again and again. We want the probability of <span class="tex">A</span>, then <span class="tex">B</span>, then <span class="tex">C</span>:</p>
+<p><span class="tex d">P(A_1 \cap B_2 \cap C_3)</span></p>
+<p><em>Step 1. Take the first two draws as one event.</em> Call it <span class="tex">D = A_1 \cap B_2</span> and use the rule on <span class="tex">D</span> and <span class="tex">C_3</span>:</p>
+<p><span class="tex d">P(D \cap C_3) = P(D) \cdot P(C_3 \mid D).</span></p>
+<p><em>Step 2. Use the rule again on <span class="tex">D</span>.</em></p>
+<p><span class="tex d">P(D) = P(A_1) \cdot P(B_2 \mid A_1).</span></p>
+<p><em>Step 3. Put the second line into the first.</em></p>
+<p><span class="tex d">\boxed{P(A_1 \cap B_2 \cap C_3) = P(A_1) \cdot P(B_2 \mid A_1) \cdot P(C_3 \mid A_1 \cap B_2)}</span></p>
+<p>In words: each new factor is the probability of the next draw, with everything before it already done.</p>
+</section>
+<section data-u="definitions">
+<h2>Definitions</h2>
+<ul>
+<li><strong>Independent events:</strong> the outcome of one does <strong>not</strong> change the probability of the other, i.e. <span class="tex">P(B_2 \mid A_1) = P(B_2)</span>, so the condition drops out:
+<span class="tex d">P(A_1 \cap B_2) = P(A_1) \cdot P(B_2)</span></li>
+<li><strong>Dependent events:</strong> the first outcome <strong>changes</strong> the probability of the second, so the conditional probability must be kept:
+<span class="tex d">P(A_1 \cap B_2) = P(A_1) \cdot P(B_2 \mid A_1)</span></li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Drawing marbles...</th><th>Type</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><strong>with replacement</strong></td><td>Independent</td><td>The marble goes back, so the bag is unchanged</td></tr>
+<tr><td><strong>without replacement</strong></td><td>Dependent</td><td>The bag has one fewer marble (and maybe one fewer of a color)</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="example-a-bag-of-marbles">
+<h2>Example - a bag of marbles</h2>
+<div class="wide"><table>
+<thead><tr><th class="right">Red</th><th class="right">Blue</th><th class="right">Green</th><th class="right">Yellow</th><th class="right"><strong>Total</strong></th></tr></thead>
+<tbody>
+<tr><td class="right">8</td><td class="right">7</td><td class="right">6</td><td class="right">4</td><td class="right"><strong>25</strong></td></tr>
+</tbody></table></div>
+<p>Notation: <span class="tex">R_1</span> = red on draw 1, <span class="tex">G_2</span> = green on draw 2, and so on.</p>
+<p><strong>(a) P(red)</strong>
+<span class="tex d">P(R) = \frac{\text{red}}{\text{total}} = \frac{8}{25} = 0.32 = 32\%</span></p>
+<p><strong>(b) Blue, then green, <em>with</em> replacement</strong> (independent)
+<span class="tex d">P(B_1 \cap G_2) = P(B_1) \cdot P(G_2) = \frac{7}{25} \cdot \frac{6}{25} = \frac{42}{625} = 0.0672 = 6.72\%</span>
+The blue marble is put back, so there are still 25 marbles and 6 green ones on the second draw.</p>
+<p><strong>(c) Yellow, then red, <em>without</em> replacement</strong> (dependent)
+<span class="tex d">P(Y_1 \cap R_2) = P(Y_1) \cdot P(R_2 \mid Y_1) = \frac{4}{25} \cdot \frac{8}{24} = \frac{4}{25} \cdot \frac{1}{3} = \frac{4}{75} \approx 0.0533 = 5.33\%</span>
+After the yellow marble is removed, only <strong>24</strong> marbles are left (still 8 red).</p>
+<p><strong>(d) Two blue, <em>with</em> replacement</strong>
+<span class="tex d">P(B_1 \cap B_2) = P(B_1) \cdot P(B_2) = \frac{7}{25} \cdot \frac{7}{25} = \frac{49}{625} = 0.0784 = 7.84\%</span></p>
+<p><strong>(e) Two green, <em>without</em> replacement</strong>
+<span class="tex d">P(G_1 \cap G_2) = P(G_1) \cdot P(G_2 \mid G_1) = \frac{6}{25} \cdot \frac{5}{24} = \frac{30}{600} = \frac{1}{20} = 0.05 = 5\%</span>
+After one green marble is removed, there are <strong>5 green</strong> out of <strong>24</strong>.</p>
+<p><strong>(f) Three red, <em>without</em> replacement</strong></p>
+<p><span class="tex d">P(R_1 \cap R_2 \cap R_3) = P(R_1) \cdot P(R_2 \mid R_1) \cdot P(R_3 \mid R_1 \cap R_2) = \frac{8}{25} \cdot \frac{7}{24} \cdot \frac{6}{23} = \frac{336}{13800} \approx 0.0243 = 2.4\%</span></p>
+<p>Each red marble that is kept lowers the red count and the total by 1.</p>
+<h3>Why (b) is independent and (c) is dependent</h3>
+<ul>
+<li>In (b), <span class="tex">P(G_2 \mid B_1) = \tfrac{6}{25}</span>, which is exactly <span class="tex">P(G_2)</span> on its own. The first draw had no effect.</li>
+<li>In (c), <span class="tex">P(R_2 \mid Y_1) = \tfrac{8}{24}</span> instead of <span class="tex">P(R_2) = \tfrac{8}{25}</span>. The first draw changed it.</li>
+</ul>
+<p><strong>Red on draw 2, with no news about draw 1.</strong> Why is <span class="tex">P(R_2) = \tfrac{8}{25}</span> when a marble is missing? <span class="tex">P(R_2)</span> is the probability of red on draw 2 when nobody tells us what draw 1 was. Draw 1 was either red or not red (<span class="tex">N</span>), so add the two ways:</p>
+<p><span class="tex d">P(R_2) = P(R_1 \cap R_2) + P(N_1 \cap R_2)</span></p>
+<p><em>Step 1. Red first.</em> Then 7 red marbles are left among 24:</p>
+<p><span class="tex d">P(R_1 \cap R_2) = \frac{8}{25} \cdot \frac{7}{24} = \frac{56}{600}.</span></p>
+<p><em>Step 2. Not red first.</em> There are <span class="tex">25 - 8 = 17</span> such marbles, and all 8 red ones are left:</p>
+<p><span class="tex d">P(N_1 \cap R_2) = \frac{17}{25} \cdot \frac{8}{24} = \frac{136}{600}.</span></p>
+<p><em>Step 3. Add.</em></p>
+<p><span class="tex d">P(R_2) = \frac{56 + 136}{600} = \frac{192}{600} = 0.32 = \frac{8}{25}.</span></p>
+<p>It is the same as for draw 1. Without any news, the second marble is as good as the first one. Only the <strong>news</strong> "the first was yellow" changes <span class="tex">\tfrac{8}{25}</span> to <span class="tex">\tfrac{8}{24}</span>.</p>
+<p><img src="figures/with_without_replacement.png" alt="Bags of marbles before and after the first draw, with and without replacement" loading="lazy"></p>
+<ul>
+<li>With replacement the second bag is identical to the first, so the draws are independent.</li>
+<li>Without replacement one marble is missing, so the second probability uses 24 marbles.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>With replacement → independent:</strong> multiply the unchanged probabilities.</li>
+<li><strong>Without replacement → dependent:</strong> after each draw, reduce the total and (if needed) the count of the color drawn.</li>
+<li>"First … then …" problems use the <strong>multiplication rule</strong>: <span class="tex">P(A_1 \cap B_2) = P(A_1) \cdot P(B_2 \mid A_1)</span>.</li>
+<li>For three or more draws it chains: <span class="tex">P(A_1 \cap B_2 \cap C_3) = P(A_1) \cdot P(B_2 \mid A_1) \cdot P(C_3 \mid A_1 \cap B_2)</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="probability_of_mutually_exclusive_events_with_venn_diagrams">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=X6usGgwXFyU">Probability of Mutually Exclusive Events With Venn Diagrams</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="definition">
+<h2>Definition</h2>
+<p>Events <span class="tex">A</span> and <span class="tex">B</span> are <strong>mutually exclusive</strong> if they <strong>cannot happen at the same time</strong>, meaning they share <strong>no outcomes</strong>:</p>
+<p><span class="tex d">A \cap B = \varnothing \quad\Longleftrightarrow\quad P(A \text{ and } B) = 0</span></p>
+<ul>
+<li><span class="tex">\varnothing</span> is the empty set: no outcome is in both.</li>
+<li>The arrow <span class="tex">\Longleftrightarrow</span> means "says the same as": if one side is true, the other is true too.</li>
+<li>Here it holds because every single outcome has a probability above 0. So a shared outcome would make <span class="tex">P(A \text{ and } B)</span> larger than 0.</li>
+</ul>
+<p><strong>Venn diagram:</strong></p>
+<ul>
+<li>Mutually exclusive events are drawn as <strong>separate, non-overlapping</strong> circles.</li>
+<li>Events that are not mutually exclusive are drawn as <strong>overlapping</strong> circles.</li>
+</ul>
+</section>
+<section data-u="testing-for-mutual-exclusivity">
+<h2>Testing for mutual exclusivity</h2>
+<p>One die, <span class="tex">S = \{1, 2, 3, 4, 5, 6\}</span>:</p>
+<ul>
+<li><span class="tex">A = \{1, 2, 3\}</span>, <span class="tex">\;B = \{5, 6\}</span>, <span class="tex">\;C = \{3, 4, 5\}</span></li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Pair</th><th>Intersection</th><th><span class="tex">P(\text{both})</span></th><th>Mutually exclusive?</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">A</span>, <span class="tex">B</span></td><td><span class="tex">\varnothing</span></td><td>0</td><td><strong>Yes</strong></td></tr>
+<tr><td><span class="tex">A</span>, <span class="tex">C</span></td><td>{3}</td><td>1/6</td><td>No</td></tr>
+<tr><td><span class="tex">B</span>, <span class="tex">C</span></td><td>{5}</td><td>1/6</td><td>No</td></tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Rule:</strong> if <span class="tex">P(A \text{ and } B) = 0</span>, they are mutually exclusive. If it is anything other than 0, they are not.</p>
+</blockquote>
+</section>
+<section data-u="the-addition-rule">
+<h2>The addition rule</h2>
+<p><strong>General (always works):</strong>
+<span class="tex d">P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)</span></p>
+<p><strong>Mutually exclusive (the last term is 0):</strong>
+<span class="tex d">P(A \text{ or } B) = P(A) + P(B)</span></p>
+<p>The general rule is derived step by step in Lesson 5.2.</p>
+<p><strong>Three or more mutually exclusive events:</strong> if no two of them can happen together, nothing is counted twice, so add them all:</p>
+<p><span class="tex d">P(A \text{ or } B \text{ or } C) = P(A) + P(B) + P(C)</span></p>
+<p><em>Example:</em> on one die, <span class="tex">P(1 \text{ or } 3 \text{ or } 6) = \tfrac16 + \tfrac16 + \tfrac16 = \tfrac36 = \tfrac12</span>. Check: <span class="tex">\{1, 3, 6\}</span> is 3 of the 6 outcomes ✓. Tree diagrams (Lesson 5.10) use this rule: different paths can never happen together.</p>
+</section>
+<section data-u="example-1-overlapping-events">
+<h2>Example 1 - overlapping events</h2>
+<ul>
+<li><span class="tex">A = \{1, 2, 3, 4\}</span></li>
+<li><span class="tex">B = \{3, 4, 5\}</span></li>
+<li>They share 3 and 4, so they are <strong>not</strong> mutually exclusive.</li>
+</ul>
+<p>Venn diagram regions:</p>
+<ul>
+<li><span class="tex">A</span> only = {1, 2}</li>
+<li>Both = {3, 4}</li>
+<li><span class="tex">B</span> only = {5}</li>
+<li>Outside both = {6}</li>
+</ul>
+<p><span class="tex d">P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) = \frac46 + \frac36 - \frac26 = \frac56</span></p>
+<ul>
+<li>Without subtracting <span class="tex">\tfrac26</span> you would get <span class="tex">\tfrac76</span>, which is more than 1 and therefore impossible.</li>
+<li>The subtraction removes the double-counted 3 and 4.</li>
+</ul>
+<p><strong>Check:</strong> <span class="tex">A \cup B = \{1, 2, 3, 4, 5\}</span>, which is 5 of 6 outcomes ✓</p>
+<p><strong>Which outcome is counted how often?</strong></p>
+<div class="wide"><table>
+<thead><tr><th>Outcome</th><th class="center">in <span class="tex">P(A)</span></th><th class="center">in <span class="tex">P(B)</span></th><th class="center">in <span class="tex">P(A \text{ and } B)</span>, taken away</th><th class="center">Total</th></tr></thead>
+<tbody>
+<tr><td>1, 2</td><td class="center">1</td><td class="center">0</td><td class="center">0</td><td class="center">1</td></tr>
+<tr><td>3, 4</td><td class="center">1</td><td class="center">1</td><td class="center">−1</td><td class="center">1</td></tr>
+<tr><td>5</td><td class="center">0</td><td class="center">1</td><td class="center">0</td><td class="center">1</td></tr>
+</tbody></table></div>
+<p>Every outcome of the union ends up counted exactly once.</p>
+<p><img src="figures/mutually_exclusive.png" alt="Venn diagrams of overlapping events and of mutually exclusive events" loading="lazy"></p>
+<ul>
+<li>Overlapping circles share outcomes, so the overlap must be subtracted once.</li>
+<li>Separate circles share nothing, so P(A or B) is simply P(A) + P(B).</li>
+</ul>
+</section>
+<section data-u="example-2-mutually-exclusive-events">
+<h2>Example 2 - mutually exclusive events</h2>
+<ul>
+<li><span class="tex">B = \{3, 4, 5\}</span></li>
+<li><span class="tex">C = \{6\}</span></li>
+<li>They share nothing, so they are mutually exclusive and the circles don't overlap.</li>
+</ul>
+<p><span class="tex d">P(B \text{ or } C) = P(B) + P(C) - P(B \text{ and } C) = \frac36 + \frac16 - 0 = \frac46 = \frac23</span></p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Mutually exclusive = no shared outcomes = <span class="tex">P(A \cap B) = 0</span> = non-overlapping circles.</li>
+<li>Use <span class="tex">P(A) + P(B) - P(A \cap B)</span> in general. For mutually exclusive events it simplifies to <span class="tex">P(A) + P(B)</span>.</li>
+<li>A probability above 1 is a sign that an overlap was counted twice.</li>
+</ul>
+</section>
+</template>
+<template data-k="addition_rule_and_multiplication_rule">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=94AmzeR9n2w">Multiplication &amp; Addition Rule - Probability - Mutually Exclusive &amp; Independent Events</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="addition-rule-or">
+<h2>Addition rule - "or"</h2>
+<p><span class="tex d">P(A \text{ or } B) = P(A \cup B) = P(A) + P(B) - P(A \text{ and } B)</span></p>
+<ul>
+<li><strong>Mutually exclusive</strong> events: <span class="tex">P(A \text{ and } B) = 0</span>, so <span class="tex">P(A \text{ or } B) = P(A) + P(B)</span>.</li>
+<li>The general form <strong>always</strong> works.</li>
+</ul>
+</section>
+<section data-u="multiplication-rule-and">
+<h2>Multiplication rule - "and"</h2>
+<p>Start from conditional probability:</p>
+<p><span class="tex d">P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)} \;\Rightarrow\; P(A \text{ and } B) = P(A \mid B)\,P(B)</span></p>
+<p><span class="tex d">P(B \mid A) = \frac{P(A \text{ and } B)}{P(A)} \;\Rightarrow\; P(A \text{ and } B) = P(B \mid A)\,P(A)</span></p>
+<p><strong>Independent</strong> events: <span class="tex">P(A \mid B) = P(A)</span> and <span class="tex">P(B \mid A) = P(B)</span>, so</p>
+<p><span class="tex d">P(A \text{ and } B) = P(A)\,P(B)</span></p>
+<p><strong>Why one test for independence is enough.</strong> Suppose only <span class="tex">P(A \mid B) = P(A)</span> is known. We show that <span class="tex">P(B \mid A) = P(B)</span> follows:</p>
+<p><span class="tex d">P(A \mid B) = P(A)</span></p>
+<p><em>Step 1. Multiply both sides by <span class="tex">P(B)</span>.</em> The left side becomes the joint probability:</p>
+<p><span class="tex d">P(A \text{ and } B) = P(A)\,P(B).</span></p>
+<p><em>Step 2. Divide both sides by <span class="tex">P(A)</span>.</em> The left side becomes the other conditional probability:</p>
+<p><span class="tex d">P(B \mid A) = \frac{P(A \text{ and } B)}{P(A)} = P(B).</span></p>
+<p>So if <span class="tex">B</span> tells nothing about <span class="tex">A</span>, then <span class="tex">A</span> tells nothing about <span class="tex">B</span>. You need to check only one of the three equations.</p>
+<blockquote>
+<p>"<span class="tex">A</span> and <span class="tex">B</span>" means both happen <strong>together</strong>, so <span class="tex">P(A \text{ and } B) = P(B \text{ and } A)</span>. This is not the same as "<span class="tex">A</span> <strong>then</strong> <span class="tex">B</span>", where order can matter.</p>
+</blockquote>
+</section>
+<section data-u="tests">
+<h2>Tests</h2>
+<div class="wide"><table>
+<thead><tr><th>Property</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td><strong>Independent</strong></td><td><span class="tex">P(A \mid B) = P(A)</span>, or equivalently <span class="tex">P(A \text{ and } B) = P(A)P(B)</span></td></tr>
+<tr><td><strong>Mutually exclusive</strong></td><td><span class="tex">P(A \text{ and } B) = 0</span></td></tr>
+</tbody></table></div>
+<p><strong>All the combinations, with an example for each:</strong></p>
+<div class="wide"><table>
+<thead><tr><th></th><th>Example</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Independent, not mutually exclusive</td><td>A coin shows heads (<span class="tex">\tfrac12</span>), a die shows 6 (<span class="tex">\tfrac16</span>)</td><td><span class="tex">P(\text{both}) = \tfrac{1}{12} = \tfrac12 \cdot \tfrac16</span>, and it is not 0</td></tr>
+<tr><td>Mutually exclusive, not independent</td><td>One die shows 1; the same die shows 6</td><td><span class="tex">P(\text{both}) = 0</span>, but <span class="tex">\tfrac16 \cdot \tfrac16 = \tfrac{1}{36}</span></td></tr>
+<tr><td>Neither</td><td>Sarah's courses below</td><td><span class="tex">P(\text{both}) = 0.28</span>: not 0, and not the product 0.21</td></tr>
+<tr><td>Both at once</td><td>Not possible when <span class="tex">P(A)</span> and <span class="tex">P(B)</span> are above 0</td><td><span class="tex">P(\text{both})</span> would have to be 0 and also <span class="tex">P(A)P(B) &gt; 0</span></td></tr>
+</tbody></table></div>
+<p>Mutually exclusive events are strongly <strong>dependent</strong>: when the die shows 1, you know for sure that it does not show 6.</p>
+</section>
+<section data-u="example-sarah-s-course-choices">
+<h2>Example - Sarah's course choices</h2>
+<ul>
+<li><span class="tex">P(A)</span> = P(enrolls in algebra) = 0.30</li>
+<li><span class="tex">P(B)</span> = P(enrolls in biology) = 0.70</li>
+<li><span class="tex">P(A \mid B)</span> = P(algebra | biology) = 0.40</li>
+</ul>
+<p><strong>(a) P(algebra <em>and</em> biology)</strong> - multiplication rule
+<span class="tex d">P(A \text{ and } B) = P(A \mid B)\,P(B) = 0.40 \times 0.70 = 0.28 = 28\%</span></p>
+<p><strong>(b) P(algebra <em>or</em> biology)</strong> - addition rule
+<span class="tex d">P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B) = 0.30 + 0.70 - 0.28 = 0.72 = 72\%</span></p>
+<p><strong>(c) Are the events independent?</strong></p>
+<ul>
+<li><p><span class="tex">P(A \mid B) = 0.40</span> but <span class="tex">P(A) = 0.30</span>.</p></li>
+<li><p>They are not equal, so the events are <strong>not independent</strong>: taking biology makes algebra more likely.</p></li>
+<li><p>The product test says the same: <span class="tex">P(A)\,P(B) = 0.30 \times 0.70 = 0.21</span>, but <span class="tex">P(A \text{ and } B) = 0.28</span>.</p></li>
+<li><p>And from the other side: <span class="tex">P(B \mid A) = \dfrac{P(A \text{ and } B)}{P(A)} = \dfrac{0.28}{0.30} \approx 0.933</span>, which is more than <span class="tex">P(B) = 0.70</span>.</p></li>
+</ul>
+<p><strong>(d) Are the events mutually exclusive?</strong></p>
+<ul>
+<li><span class="tex">P(A \text{ and } B) = 0.28 \ne 0</span>, so they are <strong>not mutually exclusive</strong>.</li>
+<li>She can take both.</li>
+</ul>
+<p><strong>The four regions of the Venn diagram.</strong> Start with the overlap and subtract:</p>
+<ul>
+<li>algebra and biology: <span class="tex">0.28</span></li>
+<li>only algebra: <span class="tex">P(A) - 0.28 = 0.30 - 0.28 = 0.02</span></li>
+<li>only biology: <span class="tex">P(B) - 0.28 = 0.70 - 0.28 = 0.42</span></li>
+<li>neither: <span class="tex">1 - P(A \text{ or } B) = 1 - 0.72 = 0.28</span>. It is a coincidence that this equals the overlap.</li>
+</ul>
+<p><img src="figures/addition_multiplication_rules.png" alt="Venn diagram with probabilities and an area diagram of Sarah&#x27;s course choices" loading="lazy"></p>
+<ul>
+<li>Left: the four regions add up to 1 (0.02 + 0.28 + 0.42 + 0.28).</li>
+<li>Right: the same probabilities as areas.</li>
+<li>Within the biology column, algebra fills 40%, which is higher than the overall 30% (red line).</li>
+<li>So the events are not independent.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>Or → add</strong> (and subtract the overlap). <strong>And → multiply</strong> (use a conditional probability unless the events are independent).</li>
+<li>Independent ≠ mutually exclusive:
+<ul>
+<li>independent: one doesn't affect the other, <span class="tex">P(A \cap B) = P(A)P(B)</span></li>
+<li>mutually exclusive: they can't both happen, <span class="tex">P(A \cap B) = 0</span></li>
+</ul></li>
+</ul>
+</section>
+</template>
+<template data-k="compound_probability_of_independent_events">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=EHU6pVSczb4">Compound Probability of Independent Events - Coins &amp; 52 Playing Cards</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="rule">
+<h2>Rule</h2>
+<p>For <strong>independent</strong> events, multiply:</p>
+<p><span class="tex d">P(A \text{ and } B) = P(A) \cdot P(B)</span></p>
+<p><strong>Why multiply?</strong> Think of 100 people who each flip a coin twice.</p>
+<ul>
+<li>About half of them, 50, get heads first.</li>
+<li>The second flip knows nothing about the first. So half of these 50, which is 25, get heads again.</li>
+<li>Half of a half is <span class="tex">\tfrac12 \cdot \tfrac12 = \tfrac14</span>, and <span class="tex">\tfrac{25}{100} = \tfrac14</span> ✓.</li>
+</ul>
+<p>For more independent events, continue in the same way: <span class="tex">P(A \text{ and } B \text{ and } C) = P(A) \cdot P(B) \cdot P(C)</span>.</p>
+</section>
+<section data-u="example-1-coins">
+<h2>Example 1 - coins</h2>
+<p><strong>(a) Two heads in two flips</strong>
+<span class="tex d">P(HH) = P(H) \cdot P(H) = \frac12 \cdot \frac12 = \frac14</span>
+Check with the sample space <span class="tex">\{HH, HT, TH, TT\}</span>: 1 of 4 outcomes ✓</p>
+<p><strong>(b) Heads, tails, heads, in that order, in three flips</strong>
+<span class="tex d">P(HTH) = P(H) \cdot P(T) \cdot P(H) = \left(\frac12\right)^3 = \frac18</span>
+Only 1 of the 8 outcomes (<span class="tex">HHH, HHT, HTH, HTT, THH, THT, TTH, TTT</span>) matches.</p>
+<p><strong>(c) Two tails and one head, in any order</strong>
+The matching outcomes are <span class="tex">HTT</span>, <span class="tex">THT</span>, <span class="tex">TTH</span>:
+<span class="tex d">P = \frac{\text{favorable outcomes}}{\text{total outcomes}} = \frac38</span></p>
+<p>The same with products: each of the three orders has probability <span class="tex">\left(\tfrac12\right)^3 = \tfrac18</span>. Two different orders cannot happen together, so add them: <span class="tex">\tfrac18 + \tfrac18 + \tfrac18 = \tfrac38</span> ✓.</p>
+<blockquote>
+<p><strong>Does order matter?</strong> In (b) a specific sequence is required, so only one outcome counts. In (c) any arrangement counts, so add up all the matching outcomes.</p>
+</blockquote>
+</section>
+<section data-u="a-standard-52-card-deck">
+<h2>A standard 52-card deck</h2>
+<div class="wide"><table>
+<thead><tr><th>Suit</th><th>Color</th><th>Cards</th></tr></thead>
+<tbody>
+<tr><td>♦ Diamonds</td><td>Red</td><td>A, 2-10, J, Q, K (13)</td></tr>
+<tr><td>♥ Hearts</td><td>Red</td><td>13</td></tr>
+<tr><td>♠ Spades</td><td>Black</td><td>13</td></tr>
+<tr><td>♣ Clubs</td><td>Black</td><td>13</td></tr>
+</tbody></table></div>
+<ul>
+<li>4 suits × 13 = <strong>52</strong> cards; <strong>26 red</strong>, <strong>26 black</strong>; no jokers.</li>
+<li>Each rank (e.g. queen) appears <strong>4</strong> times, once per suit.</li>
+</ul>
+</section>
+<section data-u="example-2-cards">
+<h2>Example 2 - cards</h2>
+<p><strong>(a) P(queen)</strong>
+<span class="tex d">P(\text{queen}) = \frac{\text{queens}}{\text{cards}} = \frac{4}{52} = \frac{1}{13} \approx 0.0769 = 7.69\%</span></p>
+<p><strong>(b) P(black card numbered greater than 3 and at most 9)</strong>
+The numbers are 4, 5, 6, 7, 8, 9 (6 values), and there are two black suits (♠ and ♣):
+<span class="tex d">P = \frac{\text{favorable cards}}{\text{cards}} = \frac{6 \times 2}{52} = \frac{12}{52} = \frac{3}{13}</span></p>
+<p><strong>(c) P(red king first, then a diamond), <em>without</em> replacement</strong></p>
+<p>This is <strong>dependent</strong>: how many diamonds are left depends on <em>which</em> red king was drawn.</p>
+<p>Split it into two cases and add them (the cases are mutually exclusive):</p>
+<div class="wide"><table>
+<thead><tr><th>Case</th><th>First card</th><th>Second card</th><th>Probability</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>King of ♥ (<span class="tex">\tfrac{1}{52}</span>)</td><td>any ♦; all 13 are still there (<span class="tex">\tfrac{13}{51}</span>)</td><td><span class="tex">\tfrac{1}{52} \cdot \tfrac{13}{51} = \tfrac{1}{204}</span></td></tr>
+<tr><td>2</td><td>King of ♦ (<span class="tex">\tfrac{1}{52}</span>)</td><td>any ♦; only 12 are left (<span class="tex">\tfrac{12}{51}</span>)</td><td><span class="tex">\tfrac{1}{52} \cdot \tfrac{12}{51} = \tfrac{1}{221}</span></td></tr>
+</tbody></table></div>
+<p><span class="tex d">P = P(\text{case 1}) + P(\text{case 2}) = \frac{1}{204} + \frac{1}{221} = \frac{13}{2652} + \frac{12}{2652} = \frac{25}{2652} \approx 0.0094</span></p>
+<p>(Common denominator: <span class="tex">2652 = 4 \cdot 3 \cdot 13 \cdot 17</span>.)</p>
+<ul>
+<li>To get the common denominator, multiply the top and the bottom of <span class="tex">\tfrac{1}{204}</span> by 13 and of <span class="tex">\tfrac{1}{221}</span> by 12. Both give <span class="tex">2652</span>, which is also <span class="tex">52 \cdot 51</span>.</li>
+<li><strong>Check by counting:</strong> there are <span class="tex">52 \cdot 51 = 2652</span> ordered pairs of cards. The king of ♥ can be followed by 13 diamonds and the king of ♦ by 12, so <span class="tex">13 + 12 = 25</span> pairs fit ✓.</li>
+</ul>
+<blockquote>
+<p>Writing <span class="tex">P(\text{red king}) \times P(\text{diamond}) = \tfrac{2}{52} \times \tfrac{13}{51}</span> would be <strong>wrong</strong>, because the second probability depends on which king was taken.</p>
+</blockquote>
+<p><img src="figures/cards.png" alt="Card grids highlighting queens and black cards 4 to 9, plus the two cases for a red king then a diamond" loading="lazy"></p>
+<p>Counting favorable cards in the deck.</p>
+<ul>
+<li>For part (c) the number of diamonds left depends on which red king was taken first.</li>
+<li>So the two cases are worked out separately and added.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Independent events: multiply the probabilities. <span class="tex">n</span> fair coin flips in a specific order: <span class="tex">(1/2)^n</span>.</li>
+<li>"In any order" → count all the arrangements that work.</li>
+<li>Without replacement → dependent. If the second probability depends on <em>which</em> first outcome happened, split into cases and add.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_the_expected_value">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=b6VK2VPMXNI">How To Calculate Expected Value</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="formula">
+<h2>Formula</h2>
+<p>The <strong>expected value</strong> is the long-run <strong>average</strong> result per trial:</p>
+<p><span class="tex d">E(X) = \sum x\,P(x) = x_1p_1 + x_2p_2 + \dots + x_np_n</span></p>
+<ul>
+<li><span class="tex">x</span> = the value of each outcome (gains positive, losses <strong>negative</strong>)</li>
+<li><span class="tex">p</span> = its probability, as a <strong>decimal</strong>; all the <span class="tex">p</span>'s add up to 1</li>
+<li><span class="tex">\sum</span> means "add up over all outcomes" (Lesson 18.1).</li>
+</ul>
+<p><strong>Where the formula comes from.</strong> Play <span class="tex">N</span> times, with <span class="tex">N</span> very large. The average result per trial is</p>
+<p><span class="tex d">\text{average} = \frac{\text{total of all results}}{N}</span></p>
+<p><em>Step 1. Count how often each value appears.</em> A probability is the share of trials in the long run. So the value <span class="tex">x_1</span> appears about <span class="tex">Np_1</span> times, <span class="tex">x_2</span> about <span class="tex">Np_2</span> times, and so on.</p>
+<p><em>Step 2. Add up all results.</em> Each value counts as many times as it appears:</p>
+<p><span class="tex d">\text{total} \approx x_1(Np_1) + x_2(Np_2) + \dots + x_n(Np_n).</span></p>
+<p><em>Step 3. Divide by <span class="tex">N</span>.</em> Every term has the factor <span class="tex">N</span>, so it cancels:</p>
+<p><span class="tex d">\boxed{E(X) = x_1p_1 + x_2p_2 + \dots + x_np_n}</span></p>
+<p><strong>Steps:</strong></p>
+<ul>
+<li>make a table of <em>outcome → value → probability</em>;</li>
+<li>multiply each value by its probability;</li>
+<li>add.</li>
+</ul>
+<p><strong>Expected total over <span class="tex">n</span> trials</strong> = <span class="tex">n \times E(X)</span>.</p>
+<p>This is the average per trial times the number of trials.</p>
+<p><strong>A quick example with a die.</strong> Each face has probability <span class="tex">\tfrac16</span>:</p>
+<p><span class="tex d">E(X) = 1\cdot\tfrac16 + 2\cdot\tfrac16 + 3\cdot\tfrac16 + 4\cdot\tfrac16 + 5\cdot\tfrac16 + 6\cdot\tfrac16 = \frac{21}{6} = 3.5</span></p>
+<p>A die never shows 3.5. It is the average of many rolls, not a result of one roll.</p>
+</section>
+<section data-u="example-1-a-casino-game">
+<h2>Example 1 - a casino game</h2>
+<p>Lisa wins <strong>$500</strong> with probability 20%, and otherwise loses <strong>$100</strong>.</p>
+<div class="wide"><table>
+<thead><tr><th>Outcome</th><th class="right">Value <span class="tex">x</span></th><th class="right">Probability <span class="tex">p</span></th><th class="right"><span class="tex">x \cdot p</span></th></tr></thead>
+<tbody>
+<tr><td>Win</td><td class="right">+500</td><td class="right">0.20</td><td class="right">+100</td></tr>
+<tr><td>Lose</td><td class="right">−100</td><td class="right">0.80</td><td class="right">−80</td></tr>
+<tr><td><strong>Total</strong></td><td class="right"></td><td class="right"><strong>1.00</strong></td><td class="right"><strong>+20</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">E(X) = \sum x\,P(x) = 500(0.20) + (-100)(0.80) = 100 - 80 = \$20 \text{ per game}</span></p>
+<ul>
+<li>Over 10 games: <span class="tex">10 \times 20 = \$200</span> expected.</li>
+<li>Over 100 games: <span class="tex">100 \times 20 = \$2{,}000</span> expected.</li>
+</ul>
+<p>(The probability of losing comes from the complement: <span class="tex">1 - 0.20 = 0.80</span>.)</p>
+<p><strong>Check with 100 games.</strong> About 20 wins bring <span class="tex">20 \times 500 = 10{,}000</span> dollars. About 80 losses cost <span class="tex">80 \times 100 = 8{,}000</span> dollars. The total is <span class="tex">+2{,}000</span> dollars, which is 20 dollars per game ✓.</p>
+<p><strong>When is the game fair?</strong> A game is <strong>fair</strong> when <span class="tex">E(X) = 0</span>: in the long run nobody gains. Which loss <span class="tex">L</span> would make Lisa's game fair?</p>
+<p><span class="tex d">E(X) = 500(0.20) - L(0.80) = 0</span></p>
+<p><em>Step 1. Multiply out the first term.</em></p>
+<p><span class="tex d">100 - 0.80L = 0.</span></p>
+<p><em>Step 2. Move the loss to the other side.</em></p>
+<p><span class="tex d">0.80L = 100.</span></p>
+<p><em>Step 3. Divide by 0.80.</em></p>
+<p><span class="tex d">L = \frac{100}{0.80} = \boxed{125}</span></p>
+<p>With a loss of 125 dollars the game is fair. She loses only 100, so the game is good for her. In a real casino <span class="tex">E(X)</span> is negative for the player.</p>
+<p><img src="figures/expected_value_area.png" alt="Rectangles of width probability and height value for both expected value examples" loading="lazy"></p>
+<ul>
+<li>Each outcome becomes a rectangle with area x times p.</li>
+<li>Positive areas (green) minus negative areas (red) give E(X).</li>
+<li>The dashed line at E(X) is the average height over the whole width.</li>
+</ul>
+</section>
+<section data-u="example-2-profit-per-laptop">
+<h2>Example 2 - profit per laptop</h2>
+<p>Company XYZ:</p>
+<ul>
+<li>earns <strong>$40</strong> on each working laptop it sells;</li>
+<li>loses <strong>$500</strong> on each one returned as defective.</li>
+</ul>
+<p><strong>3 in 100</strong> laptops are defective.</p>
+<p>So <span class="tex">P(\text{defective}) = \tfrac{3}{100} = 0.03</span>, and <span class="tex">P(\text{works}) = 1 - 0.03 = 0.97</span>.</p>
+<div class="wide"><table>
+<thead><tr><th>Outcome</th><th class="right">Value <span class="tex">x</span></th><th class="right">Probability <span class="tex">p</span></th><th class="right"><span class="tex">x \cdot p</span></th></tr></thead>
+<tbody>
+<tr><td>Works</td><td class="right">+40</td><td class="right">0.97</td><td class="right">+38.80</td></tr>
+<tr><td>Defective</td><td class="right">−500</td><td class="right">0.03</td><td class="right">−15.00</td></tr>
+<tr><td><strong>Total</strong></td><td class="right"></td><td class="right"><strong>1.00</strong></td><td class="right"><strong>+23.80</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">E(X) = \sum x\,P(x) = 40(0.97) + (-500)(0.03) = 38.80 - 15.00 = \$23.80 \text{ per laptop}</span></p>
+<p>Selling 100 laptops is expected to earn <span class="tex">100 \times 23.80 = \$2{,}380</span>.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">E(X) = \sum x\,p</span>: weight each outcome's value by its probability.</li>
+<li>Losses go in as <strong>negative</strong> values.</li>
+<li>The expected value is an <strong>average over many trials</strong>. A single game never pays exactly $20.</li>
+<li>Total expected = number of trials × expected value per trial.</li>
+</ul>
+</section>
+</template>
+<template data-k="probability_tree_diagrams">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=w4wKXVwtGac">Probability Tree Diagrams</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="how-a-tree-diagram-works">
+<h2>How a tree diagram works</h2>
+<ul>
+<li>Each <strong>branch</strong> shows one possible outcome of a step, labeled with its probability.</li>
+<li>Branches leaving the same point <strong>add up to 1</strong>.</li>
+<li><strong>Along a path ("and")</strong> → <strong>multiply</strong> the probabilities.</li>
+<li><strong>Combining paths ("or")</strong> → <strong>add</strong> the path probabilities.</li>
+<li>All the final path probabilities add up to 1.</li>
+</ul>
+<p><strong>Why multiply along a path?</strong> A path such as "red, then blue" is <span class="tex">R_1 \cap B_2</span>. The first branch carries <span class="tex">P(R_1)</span>. The second branch starts after red, so it carries <span class="tex">P(B_2 \mid R_1)</span>. The multiplication rule (Lesson 5.5) says</p>
+<p><span class="tex d">P(R_1 \cap B_2) = P(R_1) \cdot P(B_2 \mid R_1).</span></p>
+<p><strong>Why add different paths?</strong> Two different paths can never happen together: the first marble is red or blue, not both. They are mutually exclusive, so their probabilities add (Lesson 5.6).</p>
+</section>
+<section data-u="problem-1-with-replacement-independent">
+<h2>Problem 1 - with replacement (independent)</h2>
+<p>A bag holds <strong>8 red</strong> and <strong>12 blue</strong> marbles (20 total).</p>
+<p>Two marbles are drawn <strong>with replacement</strong>.</p>
+<ul>
+<li><span class="tex">P(R) = \tfrac{\text{red}}{\text{total}} = \tfrac{8}{20} = \tfrac25</span></li>
+<li><span class="tex">\;P(B) = \tfrac{\text{blue}}{\text{total}} = \tfrac{12}{20} = \tfrac35</span></li>
+<li>These stay the same on every draw.</li>
+</ul>
+<pre><code>                 2/5   R  →  RR : 2/5 · 2/5 = 4/25
+         R  &lt;
+   2/5 /         3/5   B  →  RB : 2/5 · 3/5 = 6/25
+ start
+   3/5 \         2/5   R  →  BR : 3/5 · 2/5 = 6/25
+         B  &lt;
+                 3/5   B  →  BB : 3/5 · 3/5 = 9/25
+</code></pre>
+<p>Check: <span class="tex">4 + 6 + 6 + 9 = 25</span>, so the total is <span class="tex">25/25 = 1</span> ✓</p>
+<p><strong>(a) P(two blue)</strong> <span class="tex">= \tfrac{9}{25} = 0.36 = 36\%</span></p>
+<p><strong>(b) P(at least one red)</strong>: paths RR, RB, BR
+<span class="tex d">P(RR) + P(RB) + P(BR) = \frac{4 + 6 + 6}{25} = \frac{16}{25} = 0.64</span>
+<strong>Complement shortcut:</strong> "at least one red" = "not both blue":
+<span class="tex d">1 - P(BB) = 1 - 0.36 = 0.64 \;✓</span></p>
+<p><strong>(c) P(red first, then blue)</strong>: only RB
+<span class="tex d">P(RB) = P(R) \cdot P(B) = \frac25 \cdot \frac35 = \frac{6}{25} = 0.24 = 24\%</span></p>
+<p><strong>(d) P(one red and one blue), in any order</strong>: RB or BR
+<span class="tex d">P(RB) + P(BR) = \frac{6}{25} + \frac{6}{25} = \frac{12}{25} = 0.48 = 48\%</span></p>
+<blockquote>
+<p>(c) and (d) differ: "red <strong>then</strong> blue" fixes the order, while "a red <strong>and</strong> a blue" allows either order.</p>
+</blockquote>
+<p><img src="figures/marble_trees.png" alt="Two-draw probability trees with and without replacement" loading="lazy"></p>
+<ul>
+<li>Multiply along each path to get its probability.</li>
+<li>Then add the paths that match the question.</li>
+<li>Without replacement, the second-draw branches change depending on the first draw.</li>
+</ul>
+</section>
+<section data-u="problem-2-without-replacement-dependent">
+<h2>Problem 2 - without replacement (dependent)</h2>
+<p>A bag holds <strong>5 red</strong> and <strong>10 blue</strong> marbles (15 total).</p>
+<ul>
+<li>Sally draws two <strong>without replacement</strong>.</li>
+<li>So the second-draw probabilities depend on the first draw.</li>
+</ul>
+<p><strong>Where the branch numbers come from:</strong></p>
+<ul>
+<li>First draw: <span class="tex">P(R) = \tfrac{5}{15} = \tfrac13</span> and <span class="tex">P(B) = \tfrac{10}{15} = \tfrac23</span>.</li>
+<li>After a red one, 4 red and 10 blue are left, 14 in total: <span class="tex">\tfrac{4}{14} = \tfrac27</span> and <span class="tex">\tfrac{10}{14} = \tfrac57</span>.</li>
+<li>After a blue one, 5 red and 9 blue are left, 14 in total: <span class="tex">\tfrac{5}{14}</span> and <span class="tex">\tfrac{9}{14}</span>.</li>
+<li>The lower paths: <span class="tex">\tfrac23 \cdot \tfrac{5}{14} = \tfrac{10}{42} = \tfrac{5}{21}</span> and <span class="tex">\tfrac23 \cdot \tfrac{9}{14} = \tfrac{18}{42} = \tfrac37</span>.</li>
+</ul>
+<pre><code>                  4/14 = 2/7   R   →  RR : 1/3 · 2/7   = 2/21
+          R  &lt;                          (4 R, 10 B left)
+   1/3  /         10/14 = 5/7  B   →  RB : 1/3 · 5/7   = 5/21
+ start
+   2/3  \         5/14         R   →  BR : 2/3 · 5/14  = 5/21
+          B  &lt;                          (5 R, 9 B left)
+                  9/14         B   →  BB : 2/3 · 9/14  = 3/7
+</code></pre>
+<p><strong>(a) P(two red)</strong>
+<span class="tex d">P(RR) = P(R_1) \cdot P(R_2 \mid R_1) = \frac13 \cdot \frac27 = \frac{2}{21} \approx 0.095 = 9.5\%</span></p>
+<p><strong>(b) P(one red and one blue), in any order</strong>
+<span class="tex d">P(RB) + P(BR) = \frac{5}{21} + \frac{5}{21} = \frac{10}{21} \approx 0.476 = 47.6\%</span></p>
+<p><strong>Check that the four paths add up to 1.</strong> Write <span class="tex">\tfrac37</span> as <span class="tex">\tfrac{9}{21}</span>: <span class="tex">\dfrac{2 + 5 + 5 + 9}{21} = \dfrac{21}{21} = 1</span> ✓</p>
+</section>
+<section data-u="problem-3-three-draws-with-replacement">
+<h2>Problem 3 - three draws with replacement</h2>
+<p><strong>3 blue</strong>, <strong>7 red</strong> (10 total).</p>
+<p>Megan draws 3 <strong>with replacement</strong>: <span class="tex">P(R) = 0.7</span>, <span class="tex">P(B) = 0.3</span> every time.</p>
+<p>There are <span class="tex">2^3 = 8</span> outcomes: RRR, RRB, RBR, RBB, BRR, BRB, BBR, BBB.</p>
+<p><strong>(a) P(at least one red)</strong>: every outcome except BBB
+<span class="tex d">1 - P(BBB) = 1 - (0.3)^3 = 1 - 0.027 = 0.973 = 97.3\%</span></p>
+<p><strong>(b) P(at most two blue)</strong>: 0, 1 or 2 blue, again everything except BBB
+<span class="tex d">1 - P(BBB) = 1 - 0.027 = 0.973</span>
+"At least one red" and "at most two blue" describe the <strong>same</strong> event.</p>
+<p><strong>(c) P(no red)</strong> = P(BBB)
+<span class="tex d">P(BBB) = P(B)^3 = (0.3)^3 = 0.027 = 2.7\%</span></p>
+<p><strong>(d) P(exactly two blue)</strong>: RBB, BRB, BBR
+<span class="tex d">3 \times P(R)\,P(B)^2 = 3 \times (0.7)(0.3)(0.3) = 3 \times 0.063 = 0.189 = 18.9\%</span></p>
+<p>The three paths have the same factors in a different order: <span class="tex">0.7 \cdot 0.3 \cdot 0.3 = 0.3 \cdot 0.7 \cdot 0.3 = 0.3 \cdot 0.3 \cdot 0.7 = 0.063</span>. So one path times the number of paths is enough. Lesson 6.2 turns this into the binomial formula.</p>
+<p><img src="figures/three_draws_and_cars.png" alt="Three-draw tree with leaf probabilities, and a car tree with counts" loading="lazy"></p>
+<ul>
+<li>Left: the 8 outcomes of three draws. Exactly two blue is three separate paths.</li>
+<li>Right: multiplying the counts by the branch percentages turns the tree into counts.</li>
+</ul>
+</section>
+<section data-u="problem-4-percentages-on-a-tree">
+<h2>Problem 4 - percentages on a tree</h2>
+<p>There are <strong>5,000</strong> cars in a neighborhood.</p>
+<ul>
+<li><strong>40%</strong> are black and <strong>60%</strong> are white.</li>
+<li><strong>75%</strong> of the black cars are sedans (the rest SUVs).</li>
+<li><strong>20%</strong> of the white cars are SUVs (the rest sedans).</li>
+</ul>
+<pre><code>                          0.75  sedan   1,500
+          black  2,000 &lt;
+   0.40 /                 0.25  SUV       500
+ 5,000
+   0.60 \                 0.80  sedan   2,400
+          white  3,000 &lt;
+                          0.20  SUV       600
+</code></pre>
+<p><strong>(a) P(black sedan)</strong>
+<span class="tex d">P(\text{black and sedan}) = \frac{\text{black sedans}}{\text{total}} = \frac{1500}{5000} = 0.30 = 30\%</span></p>
+<p>Going along the path gives the same answer:</p>
+<p><span class="tex d">P(\text{black}) \times P(\text{sedan} \mid \text{black}) = 0.40 \times 0.75 = 0.30</span></p>
+<p><strong>(b) Number of white SUVs</strong>
+<span class="tex d">\text{total} \times P(\text{white}) \times P(\text{SUV} \mid \text{white}) = 5000 \times 0.60 \times 0.20 = 600</span></p>
+<p><strong>(c) P(black | SUV)</strong>: against the direction of the tree</p>
+<p>An SUV is given, so only the SUVs count. There are <span class="tex">500 + 600 = 1{,}100</span> of them, and 500 are black:</p>
+<p><span class="tex d">P(\text{black} \mid \text{SUV}) = \frac{\text{black SUVs}}{\text{all SUVs}} = \frac{500}{1100} \approx 0.455 = 45.5\%</span></p>
+<p>This is not the 25% on the branch. The branch says <span class="tex">P(\text{SUV} \mid \text{black}) = 0.25</span>, which is the other way round. Turning a condition around is the subject of Lesson 5.11.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Multiply <strong>along</strong> a branch; add <strong>across</strong> branches.</li>
+<li><strong>With replacement:</strong> the branch probabilities repeat. <strong>Without replacement:</strong> update both the counts and the total after each draw.</li>
+<li>"At least one …" is usually easiest as <span class="tex">1 - P(\text{none})</span>.</li>
+<li>Watch for "in that order" (one path) versus "in any order" (several paths).</li>
+</ul>
+</section>
+</template>
+<template data-k="bayes_theorem_of_probability_with_tree_diagrams">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=OByl4RJxnKA">Bayes' Theorem of Probability With Tree Diagrams &amp; Venn Diagrams</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/introduction-to-probability.html">5 - Introduction to Probability</a></p>
+</blockquote>
+<section data-u="deriving-bayes-theorem">
+<h2>Deriving Bayes' theorem</h2>
+<p>Start from two conditional probabilities:</p>
+<p><span class="tex d">P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \qquad P(B \mid A) = \frac{P(A \cap B)}{P(A)}</span></p>
+<p>Both give the same joint probability:</p>
+<p><span class="tex d">P(A \mid B)\,P(B) = P(A \cap B) = P(B \mid A)\,P(A)</span></p>
+<p>Divide by <span class="tex">P(B)</span>:</p>
+<p><span class="tex d">\boxed{P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}}</span></p>
+<p>Bayes' theorem gives a conditional probability when you know the <strong>reverse</strong> one, <span class="tex">P(B \mid A)</span>.</p>
+<p><strong>Where the denominator <span class="tex">P(B)</span> comes from.</strong> Often <span class="tex">P(B)</span> is not given. Then build it from two cases: <span class="tex">A</span> happens, or <span class="tex">A</span> does not happen (<span class="tex">A'</span>). We want</p>
+<p><span class="tex d">P(B) = \;?</span></p>
+<p><em>Step 1. Split <span class="tex">B</span> into two parts.</em> Every outcome in <span class="tex">B</span> is either in <span class="tex">A</span> or not in <span class="tex">A</span>. The two parts share nothing, so their probabilities add:</p>
+<p><span class="tex d">P(B) = P(B \cap A) + P(B \cap A').</span></p>
+<p><em>Step 2. Use the multiplication rule on each part.</em></p>
+<p><span class="tex d">\boxed{P(B) = P(B \mid A)\,P(A) + P(B \mid A')\,P(A')}</span></p>
+<ul>
+<li>This is the <strong>law of total probability</strong>. On a tree it means: multiply along each path that ends in <span class="tex">B</span>, then add these paths.</li>
+<li>With three or more cases that cover everything and do not overlap, add one such product for each case.</li>
+</ul>
+<p><strong>The words of Bayes' theorem.</strong> <span class="tex">P(A)</span> is what you know before the news <span class="tex">B</span>. It is called the <strong>prior</strong> probability, or the base rate. <span class="tex">P(A \mid B)</span> is what you know after the news. It is called the <strong>posterior</strong> probability.</p>
+</section>
+<section data-u="example-1-slips-of-paper-checking-the-formula">
+<h2>Example 1 - slips of paper (checking the formula)</h2>
+<p>A bottle holds slips numbered 1-9, each equally likely to be drawn.</p>
+<ul>
+<li><span class="tex">A = \{1, 2, 3, 4, 5\}</span></li>
+<li><span class="tex">B = \{4, 5, 6, 7, 8, 9\}</span></li>
+<li><span class="tex">A \cap B = \{4, 5\}</span></li>
+</ul>
+<p>Venn regions:</p>
+<ul>
+<li><span class="tex">A</span> only = {1, 2, 3}</li>
+<li>Both = {4, 5}</li>
+<li><span class="tex">B</span> only = {6, 7, 8, 9}</li>
+</ul>
+<p>Probabilities:</p>
+<ul>
+<li><span class="tex">P(A) = \tfrac59</span></li>
+<li><span class="tex">P(B) = \tfrac69</span></li>
+<li><span class="tex">P(B \mid A)</span>: of <span class="tex">A</span>'s 5 numbers, 2 are in <span class="tex">B</span>, so <span class="tex">\tfrac25</span></li>
+</ul>
+<p><strong>Using Bayes:</strong>
+<span class="tex d">P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)} = \frac{\frac25 \cdot \frac59}{\frac69} = \frac{2/9}{6/9} = \frac26 = \frac13</span></p>
+<p>On the top, the 5 cancels: <span class="tex">\tfrac25 \cdot \tfrac59 = \tfrac29</span>. Then 2 ninths divided by 6 ninths is <span class="tex">\tfrac26</span>.</p>
+<p><strong>Check with the direct formula:</strong>
+<span class="tex d">P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{2/9}{6/9} = \frac13 \;✓</span></p>
+</section>
+<section data-u="example-2-medical-screening">
+<h2>Example 2 - medical screening</h2>
+<ul>
+<li>12% of men develop prostate cancer: <span class="tex">P(C) = 0.12</span></li>
+<li>With cancer, the test is positive 95% of the time: <span class="tex">P(+ \mid C) = 0.95</span></li>
+<li>Without cancer, there is a 6% false-positive rate: <span class="tex">P(+ \mid C') = 0.06</span></li>
+</ul>
+<p>A <strong>false positive</strong> is a positive test for a man without cancer. A <strong>false negative</strong> is a negative test for a man with cancer, here <span class="tex">1 - 0.95 = 0.05</span>.</p>
+<p><strong>Find <span class="tex">P(C \mid +)</span></strong>, the chance of having cancer given a positive test.</p>
+<h3>Step 1 - tree diagram</h3>
+<pre><code>                 0.95  positive   →  0.12 × 0.95 = 0.1140
+        C  &lt;
+ 0.12 /          0.05  negative   →  0.12 × 0.05 = 0.0060
+start
+ 0.88 \          0.06  positive   →  0.88 × 0.06 = 0.0528
+        C' &lt;
+                 0.94  negative   →  0.88 × 0.94 = 0.8272
+</code></pre>
+<h3>Step 2 - total probability of a positive test</h3>
+<p>A positive result happens through either branch, so add them:</p>
+<p><span class="tex d">P(+) = P(C)P(+ \mid C) + P(C')P(+ \mid C') = 0.1140 + 0.0528 = 0.1668</span></p>
+<h3>Step 3 - Bayes</h3>
+<p><span class="tex d">P(C \mid +) = \frac{P(+ \mid C)\,P(C)}{P(+)} = \frac{0.95 \times 0.12}{0.1668} = \frac{0.114}{0.1668} \approx 0.683</span></p>
+<ul>
+<li>A man with a positive test has about a <strong>68.3%</strong> chance of having cancer.</li>
+<li>So about <strong>31.7%</strong> of positive results are false alarms (<span class="tex">1 - 0.683</span>).</li>
+</ul>
+<h3>Same answer with counts (imagine 10,000 men)</h3>
+<div class="wide"><table>
+<thead><tr><th></th><th class="right">Positive</th><th class="right">Negative</th><th class="right">Total</th></tr></thead>
+<tbody>
+<tr><td>Cancer (12%)</td><td class="right">1,140</td><td class="right">60</td><td class="right">1,200</td></tr>
+<tr><td>No cancer (88%)</td><td class="right">528</td><td class="right">8,272</td><td class="right">8,800</td></tr>
+<tr><td><strong>Total</strong></td><td class="right"><strong>1,668</strong></td><td class="right">8,332</td><td class="right">10,000</td></tr>
+</tbody></table></div>
+<p><span class="tex d">P(C \mid +) = \frac{\text{cancer and positive}}{\text{all positive}} = \frac{1140}{1140 + 528} = \frac{1140}{1668} \approx 0.683 \;✓</span></p>
+<p>The choice of 10,000 doesn't matter, because only the ratio counts.</p>
+<p><strong>How the table is filled:</strong> <span class="tex">12\%</span> of 10,000 is 1,200 men with cancer, so 8,800 are without. <span class="tex">95\%</span> of 1,200 is 1,140, and <span class="tex">6\%</span> of 8,800 is 528.</p>
+<p><img src="figures/bayes_tree_and_counts.png" alt="Bayes tree for the screening test and bars of 10,000 men and of the positive tests" loading="lazy"></p>
+<ul>
+<li>Out of 10,000 men, 1,668 test positive, but only 1,140 of them have cancer.</li>
+<li>Restricting to the positive tests gives P(C | +) = 1,140 / 1,668 ≈ 0.683.</li>
+</ul>
+<h3>What does a negative test say?</h3>
+<p>Now the news is "negative". Take the two paths of the tree that end in negative:</p>
+<p><span class="tex d">P(C \mid -) = \frac{0.0060}{0.0060 + 0.8272} = \frac{0.0060}{0.8332} \approx 0.0072 = 0.7\%</span></p>
+<p>The chance of cancer falls from 12% to less than 1%. The four path probabilities still add up to 1: <span class="tex">0.1668 + 0.8332 = 1</span> ✓.</p>
+</section>
+<section data-u="example-3-the-same-test-for-a-rare-disease">
+<h2>Example 3 - the same test for a rare disease</h2>
+<p>Keep the test (95% and 6%), but let only <strong>1%</strong> of the people have the disease <span class="tex">D</span>.</p>
+<p><strong>The rare disease, step by step.</strong> We want the chance of the disease after a positive test <span class="tex">T</span>:</p>
+<p><span class="tex d">P(D \mid T) = \frac{P(T \mid D)\,P(D)}{P(T)}</span></p>
+<p><em>Step 1. Find the path "disease and positive".</em></p>
+<p><span class="tex d">P(T \mid D)\,P(D) = 0.95 \times 0.01 = 0.0095.</span></p>
+<p><em>Step 2. Find the path "no disease and positive".</em></p>
+<p><span class="tex d">P(T \mid D')\,P(D') = 0.06 \times 0.99 = 0.0594.</span></p>
+<p><em>Step 3. Add the two paths.</em></p>
+<p><span class="tex d">P(T) = 0.0095 + 0.0594 = 0.0689.</span></p>
+<p><em>Step 4. Divide.</em></p>
+<p><span class="tex d">P(D \mid T) = \frac{0.0095}{0.0689} \approx \boxed{0.138}</span></p>
+<ul>
+<li>Only about 14% of the positive tests are real, although the test is the same as before.</li>
+<li>In 10,000 people: 95 real positives and 594 false alarms. The healthy group is 99 times larger, so its 6% gives more people than the 95% of the small group.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">P(A \mid B) = \dfrac{P(B \mid A)P(A)}{P(B)}</span>, which turns a known conditional probability around.</li>
+<li>The denominator often has to be built from a tree: <span class="tex">P(B) = P(B \mid A)P(A) + P(B \mid A')P(A')</span>.</li>
+<li>A positive test does <strong>not</strong> guarantee the condition. Rare conditions plus false positives can produce many false alarms.</li>
+<li>Converting to counts (e.g. 10,000 people) is an easy way to check the answer.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability","play":true,"short":[{"k":"s/introduction_to_probability","no":"0.5","t":"Introduction to Probability","f":"0-5-introduction_to_probability","s":[{"i":"the-one-idea","t":"The one idea","h":"d4d7eb77"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. Basic probability","h":"049164c7"},{"i":"the-fundamental-concepts/p2","t":"2. Complements, unions and the addition rule","h":"2b449689"},{"i":"the-fundamental-concepts/p3","t":"3. Conditional probability","h":"569b0c5a"},{"i":"the-fundamental-concepts/p4","t":"4. Independence and the multiplication rule","h":"c0de6c35"},{"i":"the-fundamental-concepts/p5","t":"5. Expected value","h":"a6e55fb0"},{"i":"the-fundamental-concepts/p6","t":"6. Trees and Bayes' theorem","h":"ca2546c6"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"c09f18aa"},{"i":"quick-check","t":"Quick check","h":"d21d1eef"},{"i":"where-it-leads","t":"Where it leads","h":"dccf2477"}]}],"detailed":[{"k":"introduction_to_probability","no":"5.1","t":"Introduction to Probability","f":"5-1-introduction_to_probability","s":[{"i":"probability-of-an-event","t":"Probability of an event","h":"b4725491"},{"i":"sample-space-and-tree-diagrams","t":"Sample space and tree diagrams","h":"2ac8bb8f"},{"i":"example-1-coins","t":"Example 1 - coins","h":"e6031f18"},{"i":"example-2-one-six-sided-die","t":"Example 2 - one six-sided die","h":"2f8678d2"},{"i":"key-takeaways","t":"Key takeaways","h":"72c58617"}]},{"k":"probability_formulas","no":"5.2","t":"Probability Formulas","f":"5-2-probability_formulas","s":[{"i":"1-marginal-probability-a-single-event","t":"1. Marginal probability - a single event","h":"5fc4e30b"},{"i":"2-union-and-intersection-symbols","t":"2. Union and intersection symbols","h":"cfd258bd"},{"i":"3-union-probability-p-a-b-addition-rule","t":"3. Union probability - <span class=\"tex\">P(A \\cup B)<\/span> (addition rule)","p":[{"i":"3-union-probability-p-a-b-addition-rule/where-the-addition-rule-comes-from","t":"Where the addition rule comes from","h":"d812cd91"},{"i":"3-union-probability-p-a-b-addition-rule/example-a-b-mutually-exclusive","t":"Example - <span class=\"tex\">A \\cup B<\/span> (mutually exclusive)","h":"f90d154a"}]},{"i":"4-joint-probability-p-a-b-multiplication-rule","t":"4. Joint probability - <span class=\"tex\">P(A \\cap B)<\/span> (multiplication rule)","p":[{"i":"4-joint-probability-p-a-b-multiplication-rule/independent-or-dependent","t":"Independent or dependent?","h":"5455f4da"},{"i":"4-joint-probability-p-a-b-multiplication-rule/notation-warning-p-a-b-vs-p-ab","t":"Notation warning: <span class=\"tex\">P(A \\cap B)<\/span> vs <span class=\"tex\">P(AB)<\/span>","h":"da3a4617"}]},{"i":"5-conditional-probability-a-given-b","t":"5. Conditional probability - \"A given B\"","h":"63cb0461"},{"i":"6-bayes-theorem","t":"6. Bayes' theorem","h":"b2c7bcfb"},{"i":"7-negation-complement-probability","t":"7. Negation (complement) probability","h":"73f9f1c2"},{"i":"formula-summary","t":"Formula summary","h":"35ac687e"}]},{"k":"probability_of_complementary_events","no":"5.3","t":"Probability of Complementary Events","f":"5-3-probability_of_complementary_events","s":[{"i":"setup-rolling-one-six-sided-die","t":"Setup - rolling one six-sided die","h":"d25b02ba"},{"i":"1-p-a-and-b-intersection","t":"1. <span class=\"tex\">P(A \\text{ and } B)<\/span> - intersection","h":"b309484c"},{"i":"2-p-a-or-b-union","t":"2. <span class=\"tex\">P(A \\text{ or } B)<\/span> - union","h":"5021e933"},{"i":"3-p-a-complement","t":"3. <span class=\"tex\">P(A')<\/span> - complement","h":"8c5e203d"},{"i":"4-p-a-and-the-complement-rule","t":"4. <span class=\"tex\">P(A)<\/span> and the complement rule","h":"89e30787"},{"i":"example-marbles","t":"Example - marbles","h":"605523da"},{"i":"example-at-least-one","t":"Example - \"at least one\"","h":"8b8cbf14"},{"i":"key-takeaways","t":"Key takeaways","h":"1af601fa"}]},{"k":"conditional_probability_with_venn_diagrams_and_contingency_tables","no":"5.4","t":"Conditional Probability with Venn Diagrams and Contingency Tables","f":"5-4-conditional_probability_with_venn_diagrams_and_contingency_tables","s":[{"i":"what-it-means","t":"What it means","h":"7a2786ac"},{"i":"example-1-a-die","t":"Example 1 - a die","h":"04b5f227"},{"i":"example-2-venn-diagram-algebra-and-chemistry","t":"Example 2 - Venn diagram (algebra and chemistry)","h":"ba07fb53"},{"i":"example-3-contingency-table-birds-in-a-zoo","t":"Example 3 - contingency table (birds in a zoo)","h":"9f961400"},{"i":"key-takeaways","t":"Key takeaways","h":"0b889da7"}]},{"k":"probability_of_independent_and_dependent_events","no":"5.5","t":"Probability of Independent and Dependent Events","f":"5-5-probability_of_independent_and_dependent_events","s":[{"i":"notation-a-then-b-as-an-intersection","t":"Notation: \"A then B\" as an intersection","h":"195dbe41"},{"i":"definitions","t":"Definitions","h":"35691ed4"},{"i":"example-a-bag-of-marbles","t":"Example - a bag of marbles","h":"314a188b"},{"i":"key-takeaways","t":"Key takeaways","h":"2625185e"}]},{"k":"probability_of_mutually_exclusive_events_with_venn_diagrams","no":"5.6","t":"Probability of Mutually Exclusive Events with Venn Diagrams","f":"5-6-probability_of_mutually_exclusive_events_with_venn_diagrams","s":[{"i":"definition","t":"Definition","h":"2fcea7cc"},{"i":"testing-for-mutual-exclusivity","t":"Testing for mutual exclusivity","h":"48e9a855"},{"i":"the-addition-rule","t":"The addition rule","h":"767dfa74"},{"i":"example-1-overlapping-events","t":"Example 1 - overlapping events","h":"0db69893"},{"i":"example-2-mutually-exclusive-events","t":"Example 2 - mutually exclusive events","h":"783ce9ed"},{"i":"key-takeaways","t":"Key takeaways","h":"8cbd51a8"}]},{"k":"addition_rule_and_multiplication_rule","no":"5.7","t":"Addition Rule and Multiplication Rule","f":"5-7-addition_rule_and_multiplication_rule","s":[{"i":"addition-rule-or","t":"Addition rule - \"or\"","h":"c7531096"},{"i":"multiplication-rule-and","t":"Multiplication rule - \"and\"","h":"e0680b08"},{"i":"tests","t":"Tests","h":"f08afa17"},{"i":"example-sarah-s-course-choices","t":"Example - Sarah's course choices","h":"4f620010"},{"i":"key-takeaways","t":"Key takeaways","h":"0d6cc2e5"}]},{"k":"compound_probability_of_independent_events","no":"5.8","t":"Compound Probability of Independent Events","f":"5-8-compound_probability_of_independent_events","s":[{"i":"rule","t":"Rule","h":"51c83470"},{"i":"example-1-coins","t":"Example 1 - coins","h":"801e70cf"},{"i":"a-standard-52-card-deck","t":"A standard 52-card deck","h":"90376432"},{"i":"example-2-cards","t":"Example 2 - cards","h":"2b7193c9"},{"i":"key-takeaways","t":"Key takeaways","h":"3543eaac"}]},{"k":"how_to_calculate_the_expected_value","no":"5.9","t":"How to Calculate the Expected Value","f":"5-9-how_to_calculate_the_expected_value","s":[{"i":"formula","t":"Formula","h":"6c861623"},{"i":"example-1-a-casino-game","t":"Example 1 - a casino game","h":"0ef1b234"},{"i":"example-2-profit-per-laptop","t":"Example 2 - profit per laptop","h":"613f62d7"},{"i":"key-takeaways","t":"Key takeaways","h":"bfc17fc4"}]},{"k":"probability_tree_diagrams","no":"5.10","t":"Probability Tree Diagrams","f":"5-10-probability_tree_diagrams","s":[{"i":"how-a-tree-diagram-works","t":"How a tree diagram works","h":"9768fc88"},{"i":"problem-1-with-replacement-independent","t":"Problem 1 - with replacement (independent)","h":"a2005a4f"},{"i":"problem-2-without-replacement-dependent","t":"Problem 2 - without replacement (dependent)","h":"12fe633a"},{"i":"problem-3-three-draws-with-replacement","t":"Problem 3 - three draws with replacement","h":"89d4b60c"},{"i":"problem-4-percentages-on-a-tree","t":"Problem 4 - percentages on a tree","h":"6c1d055e"},{"i":"key-takeaways","t":"Key takeaways","h":"9a369f6b"}]},{"k":"bayes_theorem_of_probability_with_tree_diagrams","no":"5.11","t":"Bayes' Theorem of Probability with Tree Diagrams","f":"5-11-bayes_theorem_of_probability_with_tree_diagrams","s":[{"i":"deriving-bayes-theorem","t":"Deriving Bayes' theorem","h":"86525542"},{"i":"example-1-slips-of-paper-checking-the-formula","t":"Example 1 - slips of paper (checking the formula)","h":"f0cd7c5d"},{"i":"example-2-medical-screening","t":"Example 2 - medical screening","h":"c8982162"},{"i":"example-3-the-same-test-for-a-rare-disease","t":"Example 3 - the same test for a rare disease","h":"c3fda8c3"},{"i":"key-takeaways","t":"Key takeaways","h":"5ebb4717"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

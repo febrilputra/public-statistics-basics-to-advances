@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Power and Power Analysis | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/power_and_power_analysis">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 15 - Power and Power Analysis</a> (Lessons 15.1-15.5) · <strong>Previous:</strong> <a href="../14_multiple_regression/14_multiple_regression.html#0.14">Short course 14</a> · <strong>Next:</strong> <a href="../16_p_value_pitfalls/16_p_value_pitfalls.html#0.16">Short course 16</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>Power is the chance a study detects an effect of a given size if it is really there.</li>
+<li>It grows with the effect size and the sample size and falls with noise.</li>
+</ul>
+<p>Power analysis turns this around:</p>
+<ul>
+<li>choose the smallest effect that matters and the error rates you accept;</li>
+<li>solve for the sample size, before collecting data.</li>
+</ul>
+<p><img src="figures/power_two_curves.png" alt="Left: a 2-by-2 table of decisions against truth, with Type I error (α) in red, power in green, Type II error (β) in light orange. Right: two normal curves for the difference in sample means, blue centred at 0 if H0 is true and orange centred at 2 if the true difference is 2 minutes; dashed cutoffs at ±1.39; red tails of the blue curve are α, the light-orange part of the orange curve inside the cutoffs is β ≈ 0.19, and the green part beyond the cutoff is power ≈ 0.81" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. What power is.</strong></p>
+<ul>
+<li>Power <span class="tex">= P(\text{reject } {\color{#0072B2}H_0} \mid \text{a specified effect is real}) = 1 - \beta</span>.</li>
+<li><span class="tex">\alpha</span> is the false-alarm rate with no effect; power is the detection rate with one.</li>
+<li>A common target is 80%.</li>
+</ul>
+<p><em>(Lesson 15.1)</em></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Effect size for planning.</strong></p>
+<ul>
+<li>Cohen's <span class="tex">d = |\Delta|/\sigma</span>, the difference in standard deviations.</li>
+<li>Base it on the smallest difference that matters in practice, not on an optimistic pilot.</li>
+</ul>
+<p><em>(Lesson 15.2)</em></p>
+<p><img src="figures/effect_size_overlap.png" alt="Three panels with two normal curves each, group A in blue and group B in orange. With d = 0.2 the curves overlap by 92%, with d = 0.5 by 80%, and with d = 0.8 by 69%. A green bar shows the gap between the means in standard deviations" loading="lazy"></p>
+<ul>
+<li>As <span class="tex">d</span> grows, the curves separate and the shaded overlap shrinks.</li>
+<li>Our workshop example has <span class="tex">d = 2/4 = 0.5</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. What affects power.</strong></p>
+<ul>
+<li>Power grows with <span class="tex">d\sqrt{n/2}</span>: bigger effects, bigger samples and less noise all help.</li>
+<li>Halving the detectable effect needs about four times the sample.</li>
+<li>Reducing noise (pairing, better measurement) is often cheapest.</li>
+</ul>
+<p><em>(Lesson 15.3)</em></p>
+<p><img src="figures/what_affects_power.png" alt="Three panels. Left: with 16 per group the null and alternative curves are wide and overlap a lot, so power ≈ 0.29. Middle: with 64 per group the curves are narrow, so power ≈ 0.81. Right: power curves against n per group for d = 0.8, 0.5, 0.3 and 0.2, crossing 80% at 26, 64, 176 and 394 per group" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Sample size for two means.</strong></p>
+<p><span class="tex d">n \approx \frac{2(z_{\alpha/2} + z_\beta)^2}{d^2} \text{ per group}</span></p>
+<ul>
+<li>For <span class="tex">d = 0.5</span>, <span class="tex">\alpha = 0.05</span> and 80% power: 64 per group (exact t calculation).</li>
+<li>Round up, then inflate for dropout, <span class="tex">n/(1 - L)</span>.</li>
+</ul>
+<p><em>(Lesson 15.4)</em></p>
+<p><img src="figures/sample_size_steps.png" alt="Left: power against n per group for d = 0.5; power reaches 0.80 at exactly 63.77, n = 63 gives 0.795 (too low) and n = 64 gives 0.801. Right: four boxes: 1, approximate formula gives 62.79; 2, exact t-test calculation gives 63.77; 3, round up to 64 per group, 128 in total, power 0.8015; 4, allow for 20% dropout, 64/0.8 = 80 per group to recruit" loading="lazy"></p>
+<ul>
+<li>Left: the exact power curve crosses 80% between 63 and 64 per group, so 64 is the answer.</li>
+<li>Right: the planning steps, from the quick formula to the number to recruit.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p5">
+<p><strong>5. Power by simulation.</strong></p>
+<ul>
+<li>Generate data under the assumed effect, run the real analysis, count rejections.</li>
+<li>"Observed power" after the fact adds nothing.</li>
+<li>A non-significant result from a low-power study is inconclusive.</li>
+</ul>
+<p><em>(Lesson 15.5)</em></p>
+<p><img src="figures/simulated_power.png" alt="Left: a histogram of 10,000 simulated t statistics, centred near 2.8; the 80.3% beyond the cutoff 1.979 are green (significant) and the 19.7% below are light orange. Right: the running estimate of power against the number of simulated studies on a log scale, wandering at first and then settling inside a narrowing ±2 Monte Carlo SE band around the theoretical 0.8015" loading="lazy"></p>
+<ul>
+<li>Left: in 80.3% of the 10,000 simulated studies the t statistic passed the cutoff.</li>
+<li>Right: the estimate jumps around for the first few hundred studies, then settles near the theoretical 0.80.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>power</td><td><span class="tex">1 - \beta</span></td></tr>
+<tr><td>effect size</td><td><span class="tex">d = \lvert\Delta\rvert/\sigma</span></td></tr>
+<tr><td>sample size per group</td><td><span class="tex">n \approx 2(z_{\alpha/2} + z_\beta)^2/d^2</span></td></tr>
+<tr><td>common values</td><td><span class="tex">z_{0.025} = 1.96</span>, <span class="tex">z_{0.20} = 0.84</span></td></tr>
+<tr><td>dropout</td><td><span class="tex">\lceil n/(1 - L)\rceil</span></td></tr>
+<tr><td>simulation SE</td><td><span class="tex">\sqrt{\hat p(1 - \hat p)/B}</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>A study needs 64 per group for <span class="tex">d = 0.5</span>.</p>
+<p>How many are needed for <span class="tex">d = 0.25</span>, and how many to recruit for <span class="tex">d = 0.5</span> if 20% will drop out?</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li>Halving <span class="tex">d</span> needs about four times as many: about 250 per group.</li>
+<li>With dropout: <span class="tex">64/0.8 = 80</span> per group.</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 16 looks at how p-values mislead when many tests are run.</p>
+</section>
+</template>
+<template data-k="what_is_statistical_power">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 9 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 15 - Power and Power Analysis</p>
+</blockquote>
+<section data-u="the-big-picture-planning-a-study-that-can-find-w">
+<h2>The big picture: planning a study that can find what it is looking for</h2>
+<p>Lesson 10.2 introduced the two ways a hypothesis test can be wrong.</p>
+<p>This chapter turns that around: <strong>before</strong> collecting data, how do we make sure a study has a good chance of detecting an effect that really matters?</p>
+<div class="wide"><table>
+<thead><tr><th>Question</th><th>Tool</th><th>Lesson</th></tr></thead>
+<tbody>
+<tr><td>What is power, and how is it different from α?</td><td>the two-curve picture</td><td>15.1 (this one)</td></tr>
+<tr><td>How big an effect should I plan for?</td><td>Cohen's <span class="tex">d</span></td><td>15.2</td></tr>
+<tr><td>What makes power go up or down?</td><td><span class="tex">n</span>, <span class="tex">d</span>, <span class="tex">\sigma</span>, <span class="tex">\alpha</span></td><td>15.3</td></tr>
+<tr><td>How many people do I need?</td><td>sample size formulas</td><td>15.4</td></tr>
+<tr><td>How do I check a plan? What mistakes should I avoid?</td><td>simulation, observed power</td><td>15.5</td></tr>
+</tbody></table></div>
+<div class="pt" data-u="the-big-picture-planning-a-study-that-can-find-w/p1">
+<p><strong>1. Four possible outcomes.</strong></p>
+<p>A test either rejects <span class="tex">{\color{#0072B2}H_0}</span> or fails to reject it, and <span class="tex">{\color{#0072B2}H_0}</span> is either true or false:</p>
+<div class="wide"><table>
+<thead><tr><th></th><th><span class="tex">{\color{#0072B2}H_0}</span> true (no effect)</th><th><span class="tex">{\color{#D55E00}H_a}</span> true (real effect)</th></tr></thead>
+<tbody>
+<tr><td><strong>Reject <span class="tex">{\color{#0072B2}H_0}</span></strong></td><td>Type I error, probability <span class="tex">\alpha</span></td><td>correct, probability = <strong>power</strong></td></tr>
+<tr><td><strong>Fail to reject <span class="tex">{\color{#0072B2}H_0}</span></strong></td><td>correct, probability <span class="tex">1 - \alpha</span></td><td>Type II error, probability <span class="tex">\beta</span></td></tr>
+</tbody></table></div>
+<p><span class="tex d">\text{Power} = P(\text{reject } {\color{#0072B2}H_0} \mid \text{the effect is real}) = 1 - \beta</span></p>
+<ul>
+<li>The bar <span class="tex">\mid</span> means "given that". So this is the chance to reject, counted only over studies where the effect is real.</li>
+<li>In such a study the test either rejects or it does not. The two chances add to 1, so power <span class="tex">+\,\beta = 1</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-planning-a-study-that-can-find-w/p2">
+<p><strong>2. α and power live in different worlds.</strong></p>
+<ul>
+<li><span class="tex">\alpha</span> is about the world where there is <strong>no effect</strong>: how often we raise a false alarm.</li>
+<li>Power is about a world where a <strong>specific effect</strong> exists: how often we detect it.</li>
+<li>You choose <span class="tex">\alpha</span> (usually 0.05).</li>
+<li>Power has to be <strong>calculated</strong>, and it depends on the design.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-planning-a-study-that-can-find-w/p3">
+<p><strong>3. Two curves.</strong></p>
+<p>Imagine running the same study many times. The difference in sample means, <span class="tex">\bar x_B - \bar x_A</span>, bounces around:</p>
+<ul>
+<li>If <span class="tex">{\color{#0072B2}H_0}</span> is true, it is centred at 0 (blue curve).</li>
+<li>If the true difference is <span class="tex">\Delta = \mu_B - \mu_A</span>, it is centred at <span class="tex">\Delta</span> (orange curve).</li>
+</ul>
+<p>Both curves have the same spread, the <strong>standard error</strong> <span class="tex">\text{SE} = \sigma\sqrt{2/n}</span> for two groups of size <span class="tex">n</span> (Lesson 11.1).</p>
+<p>The test rejects when the observed difference lands beyond the cutoffs <span class="tex">\pm 1.96\,\text{SE}</span>.</p>
+<p>Power is the part of the <strong>orange</strong> curve beyond the cutoffs.</p>
+<p><img src="figures/power_two_curves.png" alt="Left: a 2-by-2 table of decisions against truth, with Type I error (α) in red, power in green, Type II error (β) in light orange. Right: two normal curves for the difference in sample means, blue centred at 0 if H0 is true and orange centred at 2 if the true difference is 2 minutes; dashed cutoffs at ±1.39; red tails of the blue curve are α, the light-orange part of the orange curve inside the cutoffs is β ≈ 0.19, and the green part beyond the cutoff is power ≈ 0.81" loading="lazy"></p>
+<ul>
+<li>With 64 per group, SD 4 and a true difference of 2 minutes, about 81% of the orange curve lies beyond the cutoff.</li>
+<li>Such a study would detect the effect about 81% of the time and miss it about 19% of the time.</li>
+</ul>
+<p><strong>Where the standard error comes from.</strong> One measurement has SD <span class="tex">\sigma</span>, so the mean of <span class="tex">n</span> measurements has variance <span class="tex">\sigma^2/n</span> (Lesson 8.5). We want the spread of the difference:</p>
+<p><span class="tex d">\text{SE} = \sqrt{\text{Var}(\bar x_B - \bar x_A)}.</span></p>
+<p><em>Step 1. Add the two variances.</em> The groups are independent, so the variances add, also for a difference (Lesson 11.1):</p>
+<p><span class="tex d">\text{Var}(\bar x_B - \bar x_A) = \frac{\sigma^2}{n} + \frac{\sigma^2}{n} = \frac{2\sigma^2}{n}.</span></p>
+<p><em>Step 2. Take the square root.</em> The root of <span class="tex">\sigma^2</span> is <span class="tex">\sigma</span>:</p>
+<p><span class="tex d">\boxed{\text{SE} = \sqrt{\frac{2\sigma^2}{n}} = \sigma\sqrt{\frac{2}{n}}}</span></p>
+<p><strong>Why the cutoff is 1.96 standard errors.</strong></p>
+<ul>
+<li><span class="tex">\alpha = 0.05</span> is shared by the two tails of the blue curve, so each tail gets 0.025.</li>
+<li>On the standard normal curve, 1.96 is the point with area 0.025 to its right (Lesson 9.2).</li>
+<li>We call it <span class="tex">z_{\alpha/2}</span>. In minutes, the cutoff is <span class="tex">z_{\alpha/2}</span> times the SE.</li>
+</ul>
+<p><strong>The power formula, step by step.</strong> Call the observed difference <span class="tex">D = \bar x_B - \bar x_A</span>. Power is the chance that <span class="tex">D</span> passes the cutoff:</p>
+<p><span class="tex d">\text{Power} \approx P(D &gt; \text{cutoff}).</span></p>
+<p><em>Step 1. Say where <span class="tex">D</span> lives.</em> If the effect is real, we are on the orange curve. It is normal, with centre <span class="tex">\Delta</span> and spread SE:</p>
+<p><span class="tex d">D \sim N(\Delta,\ \text{SE}).</span></p>
+<p><em>Step 2. Turn <span class="tex">D</span> into a z-score.</em> Subtract the centre and divide by the spread (Lesson 8.1). Then the normal table can be used:</p>
+<p><span class="tex d">Z = \frac{D - \Delta}{\text{SE}}.</span></p>
+<p><em>Step 3. Do the same to the cutoff.</em> Both sides of <span class="tex">D &gt; \text{cutoff}</span> change in the same way, so the chance stays the same:</p>
+<p><span class="tex d">P(D &gt; \text{cutoff}) = P\!\left(Z &gt; \frac{\text{cutoff} - \Delta}{\text{SE}}\right).</span></p>
+<p><em>Step 4. Put in the cutoff.</em> It is <span class="tex">z_{\alpha/2}\,\text{SE}</span>, and the SE cancels in the first term:</p>
+<p><span class="tex d">\frac{z_{\alpha/2}\,\text{SE} - \Delta}{\text{SE}} = z_{\alpha/2} - \frac{\Delta}{\text{SE}} \quad\Rightarrow\quad \boxed{\text{Power} \approx P\!\left(Z &gt; z_{\alpha/2} - \frac{\Delta}{\text{SE}}\right)}</span></p>
+<ul>
+<li><span class="tex">\Delta/\text{SE}</span> says how many standard errors the orange centre lies away from 0. The further away, the higher the power.</li>
+<li>We left out the lower cutoff. With <span class="tex">\Delta/\text{SE} = 2/0.7071 = 2.83</span> its share is <span class="tex">P(Z &lt; -1.96 - 2.83) = P(Z &lt; -4.79) \approx 0.0000008</span>, so nothing is lost.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-planning-a-study-that-can-find-w/p4">
+<p><strong>4. What "80% power" does and doesn't mean.</strong></p>
+<ul>
+<li>It means: <strong>if</strong> the true difference is <span class="tex">\Delta</span> and the other assumptions hold, about 80% of repeated studies like this one would reject <span class="tex">{\color{#0072B2}H_0}</span>.</li>
+<li>It does <strong>not</strong> mean an 80% chance that the treatment works, or that a significant result is 80% likely to be right.</li>
+<li>Every power number is attached to one assumed effect size.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Define power, relate it to <span class="tex">\alpha</span> and <span class="tex">\beta</span>, and calculate it for a two-group comparison of means (normal approximation).</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\text{SE} = \sigma\sqrt{\frac{2}{n}} \quad (n \text{ per group}), \qquad \text{cutoff} = z_{\alpha/2}\,\text{SE}</span></p>
+<p><span class="tex d">\text{Power} \approx P\!\left(Z &gt; \frac{\text{cutoff} - \Delta}{\text{SE}}\right) = P\!\left(Z &gt; z_{\alpha/2} - \frac{\Delta}{\text{SE}}\right)</span></p>
+<ul>
+<li><span class="tex">z_{\alpha/2}</span> is the two-tailed critical value from the z-table (Lesson 9.2): <span class="tex">z_{\alpha/2} = 1.96</span> for <span class="tex">\alpha = 0.05</span>.</li>
+<li><span class="tex">\Delta = \mu_B - \mu_A</span> is the true difference in means we want to detect.</li>
+<li>(The other tail, on the far side of <span class="tex">-\text{cutoff}</span>, adds a tiny amount and is usually ignored.)</li>
+</ul>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>A workshop compares an old and a new process.</p>
+<ul>
+<li>They want to detect a true saving of <span class="tex">\Delta = 2</span> minutes.</li>
+<li>The SD of times is <span class="tex">\sigma = 4</span> minutes.</li>
+<li>They plan <span class="tex">n = 64</span> per group and a two-sided test at <span class="tex">\alpha = 0.05</span>.</li>
+</ul>
+<p><strong>Step 1: standard error.</strong>
+<span class="tex d">\text{SE} = 4\sqrt{\frac{2}{64}} = 4(0.17678) = 0.7071 \text{ minutes}</span></p>
+<p>Here <span class="tex">2/64 = 0.03125</span>, and its square root is 0.17678.</p>
+<p><strong>Step 2: cutoff.</strong> Reject if the observed difference is beyond
+<span class="tex d">1.96 \times 0.7071 = 1.386 \text{ minutes}</span></p>
+<p><strong>Step 3: power.</strong> If the true difference is 2, the observed difference is centred at 2:
+<span class="tex d">\text{Power} \approx P\!\left(Z &gt; \frac{1.386 - 2}{0.7071}\right) = P(Z &gt; -0.868) = 0.807</span></p>
+<ul>
+<li>The top is <span class="tex">1.386 - 2 = -0.614</span>, and <span class="tex">-0.614/0.7071 = -0.868</span>.</li>
+<li>The curve is symmetric, so the area to the right of <span class="tex">-0.868</span> equals the area to the left of <span class="tex">+0.868</span>. The z-table gives 0.807 for that.</li>
+</ul>
+<p><strong>Step 4: β.</strong>
+<span class="tex d">\beta = 1 - 0.807 = 0.193</span></p>
+<p><strong>Conclusion:</strong> with 64 per group, the study detects a 2-minute difference about 81% of the time. (The exact t-test calculation in Lesson 15.4 gives 0.80.)</p>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=1-NORM.S.DIST(1.96-2/(4*SQRT(2/64)), TRUE)</code> → 0.807</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>Same workshop, but only <span class="tex">n = 20</span> per group. What is the power?</p>
+<p><strong>Answer:</strong>
+<span class="tex d">\text{SE} = 4\sqrt{2/20} = 1.265</span></p>
+<p><span class="tex d">\text{cutoff} = 1.96(1.265) = 2.479</span></p>
+<p><span class="tex d">\text{Power} \approx P\!\left(Z &gt; \frac{2.479 - 2}{1.265}\right) = P(Z &gt; 0.379) = 0.352</span></p>
+<ul>
+<li><p>The root is <span class="tex">\sqrt{0.1} = 0.3162</span>, and <span class="tex">4 \times 0.3162 = 1.265</span>.</p></li>
+<li><p>The fraction is <span class="tex">0.479/1.265 = 0.379</span>. The table gives 0.648 to the left of 0.379, so <span class="tex">1 - 0.648 = 0.352</span> is to the right.</p></li>
+<li><p>That is only about a 35% chance of detecting a real 2-minute saving. (The exact t-test value is 0.34.)</p></li>
+<li><p>This study would usually miss the effect, so a non-significant result from it would say very little.</p></li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Power = <span class="tex">P(\text{reject } {\color{#0072B2}H_0} \mid \text{a specified effect is real}) = 1 - \beta</span>.</li>
+<li><span class="tex">\alpha</span> is the false alarm rate when there is no effect. Power is the detection rate when there is one.</li>
+<li>Picture two curves with the same SE: power is the part of the "effect" curve beyond the cutoff.</li>
+<li>Power always refers to an assumed effect size and design. It is not the chance that the hypothesis is true.</li>
+<li>A common target is 80% power (β = 0.20).</li>
+</ul>
+</section>
+</template>
+<template data-k="effect_size_for_planning">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 9 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 15 - Power and Power Analysis</p>
+</blockquote>
+<section data-u="the-big-picture-how-big-an-effect-are-we-looking">
+<h2>The big picture: how big an effect are we looking for?</h2>
+
+<div class="pt" data-u="the-big-picture-how-big-an-effect-are-we-looking/p1">
+<p><strong>1. Power needs a target.</strong></p>
+<ul>
+<li>"What is the power?" has no answer until you say <strong>which</strong> effect you want to detect.</li>
+<li>A study can have 99% power for a huge effect and 10% power for a tiny one.</li>
+<li>So the first planning step is to choose the effect size.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-how-big-an-effect-are-we-looking/p2">
+<p><strong>2. Cohen's <span class="tex">d</span> puts the effect on a standard scale.</strong></p>
+<p>Lesson 11.2 used Cohen's <span class="tex">d</span> to describe an observed difference. For planning we use the same idea with the <strong>assumed</strong> values:</p>
+<p><span class="tex d">d = \frac{|\Delta|}{\sigma} = \frac{\text{difference in means}}{\text{standard deviation}}</span></p>
+<ul>
+<li><span class="tex">d = 0.5</span> means the two group means are half a standard deviation apart.</li>
+<li>Because it has no units, the same power tables work for minutes, kilograms or test scores.</li>
+</ul>
+<p>The units cancel in the division. A gap of 2 minutes with SD 4 minutes gives <span class="tex">d = 2/4 = 0.5</span>. In seconds it is <span class="tex">120/240 = 0.5</span> again.</p>
+</div>
+<div class="pt" data-u="the-big-picture-how-big-an-effect-are-we-looking/p3">
+<p><strong>3. Picture the overlap.</strong></p>
+<p>The figure shows <strong>individual</strong> measurements in two groups.</p>
+<ul>
+<li>With <span class="tex">d = 0.2</span> the curves overlap by 92%.</li>
+<li>With <span class="tex">d = 0.8</span> the overlap is still 69%.</li>
+<li>Even "large" effects leave many individuals in group A scoring higher than individuals in group B.</li>
+</ul>
+<p><img src="figures/effect_size_overlap.png" alt="Three panels with two normal curves each, group A in blue and group B in orange. With d = 0.2 the curves overlap by 92%, with d = 0.5 by 80%, and with d = 0.8 by 69%. A green bar shows the gap between the means in standard deviations" loading="lazy"></p>
+<ul>
+<li>As <span class="tex">d</span> grows, the curves separate and the shaded overlap shrinks.</li>
+<li>Our workshop example has <span class="tex">d = 2/4 = 0.5</span>.</li>
+</ul>
+<p><strong>Where the overlap formula comes from.</strong> Measure everything in standard deviations. Then group A is <span class="tex">N(0, 1)</span> and group B is <span class="tex">N(d, 1)</span>. The overlap is the area that lies under <strong>both</strong> curves, so it is the area under the lower one:</p>
+<p><span class="tex d">\text{overlap} = \text{area under the lower of the two curves}.</span></p>
+<p><em>Step 1. Find where the curves cross.</em> The two curves are <span class="tex">e^{-x^2/2}</span> and <span class="tex">e^{-(x - d)^2/2}</span> times the same constant. They are equal when the squares are equal:</p>
+<p><span class="tex d">x^2 = (x - d)^2 = x^2 - 2dx + d^2 \quad\Rightarrow\quad 2dx = d^2 \quad\Rightarrow\quad x = \frac{d}{2}.</span></p>
+<p><em>Step 2. Take the part left of the crossing.</em> There curve B is the lower one. Its centre is <span class="tex">d</span>, so subtract <span class="tex">d</span> to get a z-score:</p>
+<p><span class="tex d">P\!\left(B &lt; \tfrac{d}{2}\right) = P\!\left(Z &lt; \tfrac{d}{2} - d\right) = \Phi\!\left(-\tfrac{d}{2}\right).</span></p>
+<p><span class="tex">\Phi(z)</span> is the area under the standard normal curve to the left of <span class="tex">z</span>. It is the number in the z-table (Lesson 8.1).</p>
+<p><em>Step 3. Take the part right of the crossing.</em> There curve A is the lower one. By symmetry, the area right of <span class="tex">+d/2</span> equals the area left of <span class="tex">-d/2</span>:</p>
+<p><span class="tex d">P\!\left(A &gt; \tfrac{d}{2}\right) = \Phi\!\left(-\tfrac{d}{2}\right).</span></p>
+<p><em>Step 4. Add the two parts.</em></p>
+<p><span class="tex d">\boxed{\text{overlap} = 2\,\Phi\!\left(-\tfrac{d}{2}\right)}</span></p>
+<p>Check with the three panels:</p>
+<ul>
+<li><span class="tex">d = 0.2</span>: <span class="tex">2\,\Phi(-0.1) = 2(0.4602) = 0.92</span>.</li>
+<li><span class="tex">d = 0.5</span>: <span class="tex">2\,\Phi(-0.25) = 2(0.4013) = 0.80</span>.</li>
+<li><span class="tex">d = 0.8</span>: <span class="tex">2\,\Phi(-0.4) = 2(0.3446) = 0.69</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-how-big-an-effect-are-we-looking/p4">
+<p><strong>4. Where should <span class="tex">d</span> come from?</strong> Good choices, from best to worst:</p>
+<ul>
+<li><strong>The smallest difference that would matter in practice</strong>: "we would only switch processes if it saves at least 2 minutes".</li>
+<li>Previous careful studies of similar situations.</li>
+<li>Cohen's rough labels (0.2 small, 0.5 medium, 0.8 large), only as a last resort. They know nothing about your workshop.</li>
+</ul>
+<p>Using an exciting result from a small pilot study is risky.</p>
+<ul>
+<li>Small studies that "worked" tend to have overestimated effects.</li>
+<li>So the main study ends up <strong>underpowered</strong>.</li>
+</ul>
+<p><strong>Why a small study that "worked" shows too much.</strong> Take <span class="tex">n = 16</span> per group, SD 4 and a true difference of 2 minutes.</p>
+<ul>
+<li><span class="tex">\text{SE} = 4\sqrt{2/16} = 1.414</span>, so the cutoff is <span class="tex">1.96 \times 1.414 = 2.77</span> minutes (Lesson 15.1).</li>
+<li>Only results above 2.77 are significant. So every significant result is larger than the true 2.</li>
+<li>Plan with <span class="tex">d = 2.77/4 = 0.69</span> and the formula of Lesson 15.4 asks for only 33 per group.</li>
+<li>With the true <span class="tex">d = 0.5</span>, those 33 per group give a power of about 52%, not 80%.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-how-big-an-effect-are-we-looking/p5">
+<p><strong>5. Individuals vs means.</strong></p>
+<ul>
+<li>The overlap of <strong>individuals</strong> doesn't decide the test.</li>
+<li>The test compares <strong>means</strong>, and a mean from a big sample is very precise (SE shrinks like <span class="tex">1/\sqrt n</span>).</li>
+<li>Even heavily overlapping groups can be told apart with enough data. That is what Lesson 15.3 shows.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Choose and compute a planning effect size, and understand what it says about the overlap of two groups.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">d = \frac{|\Delta|}{\sigma}, \qquad \text{overlap of two normal curves} = 2\,\Phi\!\left(-\frac{d}{2}\right)</span></p>
+<p><span class="tex">\Phi</span> = standard normal CDF (the z-table, Lesson 8.1).</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<ul>
+<li>The workshop would adopt the new process only if it saves <strong>at least 2 minutes</strong> on average.</li>
+<li>Past records show the SD of preparation times is about <strong>4 minutes</strong>.</li>
+</ul>
+<p><strong>Step 1: planning effect size.</strong>
+<span class="tex d">d = \frac{2}{4} = 0.5</span></p>
+<p><strong>Step 2: overlap.</strong>
+<span class="tex d">2\,\Phi(-0.25) = 2(0.4013) = 0.80</span></p>
+<ul>
+<li>So 80% of the two distributions overlap.</li>
+<li>Many individual new-process batches will still be slower than many old-process ones, even when the average saving is 2 minutes.</li>
+</ul>
+<p><strong>Step 3: what to report.</strong></p>
+<ul>
+<li>Report <strong>both</strong> scales: "We plan to detect a 2-minute difference (SD 4 minutes, <span class="tex">d = 0.5</span>)."</li>
+<li>The minutes are what people care about.</li>
+<li><span class="tex">d</span> is what goes into the power calculation.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">d</span></th><th>Label</th><th class="right">Overlap <span class="tex">2\Phi(-d/2)</span></th></tr></thead>
+<tbody>
+<tr><td class="right">0.2</td><td>small</td><td class="right">92%</td></tr>
+<tr><td class="right">0.5</td><td>medium</td><td class="right">80%</td></tr>
+<tr><td class="right">0.8</td><td>large</td><td class="right">69%</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=2*NORM.S.DIST(-0.5/2, TRUE)</code> → 0.80</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>A meaningful change in a blood test is 3 units, and the SD between people is 6 units.</p>
+<ul>
+<li>What <span class="tex">d</span> should the planner use?</li>
+<li>What is the overlap?</li>
+</ul>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><span class="tex">d = 3/6 = 0.5</span></li>
+<li>The overlap is <span class="tex">2\Phi(-0.25) = 80\%</span>.</li>
+<li>Report the 3-unit difference too, so readers know the practical size.</li>
+</ul>
+<p>The value for the overlap comes from the z-table: <span class="tex">\Phi(-d/2) = \Phi(-0.25) = 0.4013</span>, and <span class="tex">2 \times 0.4013 = 0.80</span>.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Power is always "power to detect a difference of size ___".</li>
+<li>Cohen's <span class="tex">d = |\Delta|/\sigma</span> measures the difference in standard deviations.</li>
+<li>Base <span class="tex">d</span> on the smallest difference that matters in practice, not on an optimistic pilot result.</li>
+<li>Even a "large" <span class="tex">d = 0.8</span> leaves 69% overlap between individuals. Tests compare means, which become precise with large <span class="tex">n</span>.</li>
+</ul>
+</section>
+</template>
+<template data-k="what_affects_power">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 9 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 15 - Power and Power Analysis</p>
+</blockquote>
+<section data-u="the-big-picture-four-dials">
+<h2>The big picture: four dials</h2>
+<p>Power depends on how far apart the two curves of Lesson 15.1 are, measured in standard errors:</p>
+<p><span class="tex d">\frac{\Delta}{\text{SE}} = \frac{\Delta}{\sigma\sqrt{2/n}} = d\sqrt{\frac{n}{2}}</span></p>
+<ul>
+<li>Dividing by <span class="tex">\sqrt{2/n}</span> is the same as multiplying by the upside-down fraction, <span class="tex">\sqrt{n/2}</span>.</li>
+<li>What is left is <span class="tex">\Delta/\sigma</span>, and that is <span class="tex">d</span> (Lesson 15.2).</li>
+<li>Power is the area beyond the cutoff: <span class="tex">P(Z &gt; z_{\alpha/2} - d\sqrt{n/2})</span>. It is the formula of Lesson 15.1 with this new way to write <span class="tex">\Delta/\text{SE}</span>.</li>
+</ul>
+<p>The bigger this number, the less the curves overlap and the higher the power.</p>
+<p>That gives four dials:</p>
+<div class="wide"><table>
+<thead><tr><th>Dial</th><th>Turn it...</th><th>Power...</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>sample size <span class="tex">n</span></td><td>up</td><td><strong>up</strong></td><td>SE shrinks like <span class="tex">1/\sqrt n</span>, so the curves get narrower</td></tr>
+<tr><td>effect <span class="tex">\Delta</span> (or <span class="tex">d</span>)</td><td>up</td><td><strong>up</strong></td><td>the curves move further apart</td></tr>
+<tr><td>noise <span class="tex">\sigma</span></td><td>down</td><td><strong>up</strong></td><td>smaller <span class="tex">\sigma</span> means bigger <span class="tex">d</span> and smaller SE</td></tr>
+<tr><td>significance level <span class="tex">\alpha</span></td><td>up (e.g. 0.10)</td><td><strong>up</strong></td><td>the cutoff moves in, but there are more false alarms</td></tr>
+</tbody></table></div>
+<p>A one-sided test also has more power in the predicted direction, but only if the direction was fixed <strong>before</strong> seeing the data (Lesson 10.3).</p>
+<div class="pt" data-u="the-big-picture-four-dials/every-dial-on-numbers">
+<p><strong>Every dial on numbers.</strong> Start with <span class="tex">n = 16</span> per group, <span class="tex">\Delta = 2</span>, <span class="tex">\sigma = 4</span>, <span class="tex">\alpha = 0.05</span>, and turn one dial at a time:</p>
+<div class="wide"><table>
+<thead><tr><th>Change</th><th><span class="tex">d\sqrt{n/2}</span></th><th class="right">Cutoff <span class="tex">z</span></th><th>Power <span class="tex">= P(Z &gt; \text{cutoff } z - d\sqrt{n/2})</span></th></tr></thead>
+<tbody>
+<tr><td>none</td><td><span class="tex">0.5\sqrt 8 = 1.414</span></td><td class="right">1.960</td><td><span class="tex">P(Z &gt; 0.546) = 0.29</span></td></tr>
+<tr><td><span class="tex">n</span>: 16 to 64</td><td><span class="tex">0.5\sqrt{32} = 2.828</span></td><td class="right">1.960</td><td><span class="tex">P(Z &gt; -0.868) = 0.81</span></td></tr>
+<tr><td><span class="tex">\Delta</span>: 2 to 3</td><td><span class="tex">0.75\sqrt 8 = 2.121</span></td><td class="right">1.960</td><td><span class="tex">P(Z &gt; -0.161) = 0.56</span></td></tr>
+<tr><td><span class="tex">\sigma</span>: 4 to 3</td><td><span class="tex">0.667\sqrt 8 = 1.886</span></td><td class="right">1.960</td><td><span class="tex">P(Z &gt; 0.074) = 0.47</span></td></tr>
+<tr><td><span class="tex">\alpha</span>: 0.05 to 0.10</td><td><span class="tex">1.414</span></td><td class="right">1.645</td><td><span class="tex">P(Z &gt; 0.231) = 0.41</span></td></tr>
+<tr><td>one-sided, <span class="tex">\alpha = 0.05</span></td><td><span class="tex">1.414</span></td><td class="right">1.645</td><td><span class="tex">P(Z &gt; 0.231) = 0.41</span></td></tr>
+</tbody></table></div>
+<p>The last two rows agree. In both, the upper tail of the blue curve holds 0.05, so the cutoff is the same.</p>
+<p><img src="figures/what_affects_power.png" alt="Three panels. Left: with 16 per group the null and alternative curves are wide and overlap a lot, so power ≈ 0.29. Middle: with 64 per group the curves are narrow, so power ≈ 0.81. Right: power curves against n per group for d = 0.8, 0.5, 0.3 and 0.2, crossing 80% at 26, 64, 176 and 394 per group" loading="lazy"></p>
+<ul>
+<li>Left and middle: the same 2-minute effect. Quadrupling the sample halves the SE, and power jumps from 0.29 to 0.81.</li>
+<li>Right: the smaller the effect, the more people you need. Halving <span class="tex">d</span> from 0.5 to about 0.25 needs roughly four times the sample.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-four-dials/p1">
+<p><strong>1. More data helps, but with diminishing returns.</strong></p>
+<ul>
+<li>The SE goes down like <span class="tex">1/\sqrt n</span>.</li>
+<li>To halve the SE you need <strong>four times</strong> as many observations.</li>
+</ul>
+<p>Put <span class="tex">4n</span> in the place of <span class="tex">n</span> to see it. The 4 comes out of the root as a 2:</p>
+<p><span class="tex d">\sigma\sqrt{\frac{2}{4n}} = \frac{1}{2}\,\sigma\sqrt{\frac{2}{n}}.</span></p>
+</div>
+<div class="pt" data-u="the-big-picture-four-dials/p2">
+<p><strong>2. Small effects are expensive.</strong></p>
+<ul>
+<li>The sample size needed is roughly proportional to <span class="tex">1/d^2</span> (Lesson 15.4).</li>
+<li>Halving the effect you want to detect means about <strong>four times</strong> the sample.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-four-dials/p3">
+<p><strong>3. Reducing noise is often the cheapest dial.</strong></p>
+<ul>
+<li>Better measurement, more uniform conditions, or a <strong>paired design</strong> (Lesson 11.4: each unit is its own control) all shrink <span class="tex">\sigma</span>.</li>
+<li>That raises power without more units.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-four-dials/p4">
+<p><strong>4. Independent units count, repeats don't.</strong></p>
+<ul>
+<li>Ten measurements of the same batch are not ten independent batches.</li>
+<li>For clustered data (e.g. <span class="tex">m</span> batches from each of several machines), a rough "design effect" <span class="tex">1 + (m - 1)\rho</span> shows how much the effective sample shrinks when observations in a cluster are correlated with correlation <span class="tex">\rho</span>.</li>
+</ul>
+<p><strong>Where the design effect comes from.</strong> Take <span class="tex">m</span> batches from one machine. Each has variance <span class="tex">\sigma^2</span>, and each pair has correlation <span class="tex">\rho</span> (Greek "rho"), so each pair has covariance <span class="tex">\rho\sigma^2</span>. We want the variance of their mean:</p>
+<p><span class="tex d">\text{Var}(\bar X) = \text{Var}\!\left(\frac{X_1 + X_2 + \dots + X_m}{m}\right).</span></p>
+<p><em>Step 1. Find the variance of the sum.</em> It has <span class="tex">m</span> variances, plus one covariance for each ordered pair of different batches (Lesson 18.3). There are <span class="tex">m(m - 1)</span> of those:</p>
+<p><span class="tex d">\text{Var}(X_1 + \dots + X_m) = m\sigma^2 + m(m - 1)\rho\sigma^2.</span></p>
+<p><em>Step 2. Divide by <span class="tex">m^2</span>.</em> A constant comes out of a variance squared:</p>
+<p><span class="tex d">\text{Var}(\bar X) = \frac{m\sigma^2 + m(m - 1)\rho\sigma^2}{m^2} = \frac{\sigma^2}{m}\,\big[1 + (m - 1)\rho\big].</span></p>
+<p><em>Step 3. Compare with independent batches.</em> Those would give <span class="tex">\sigma^2/m</span>. The extra factor is the design effect, and it works like a smaller sample:</p>
+<p><span class="tex d">\boxed{n_\text{eff} = \frac{n}{1 + (m - 1)\rho}}</span></p>
+<ul>
+<li>Example: 10 batches from each of 5 machines, <span class="tex">\rho = 0.5</span>. The design effect is <span class="tex">1 + 9(0.5) = 5.5</span>. So the 50 batches are worth only <span class="tex">50/5.5 = 9.1</span> independent ones.</li>
+<li><span class="tex">\rho = 0</span> gives a design effect of 1: nothing is lost.</li>
+<li><span class="tex">\rho = 1</span> gives <span class="tex">m</span>: all batches of one machine are copies, so each machine counts once.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-four-dials/p5">
+<p><strong>5. Don't change α after seeing the data.</strong></p>
+<ul>
+<li>Raising <span class="tex">\alpha</span> buys power at the cost of more false alarms.</li>
+<li>It's a choice for the planning stage, never a rescue for a result that just missed.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Predict how power changes with sample size, effect size, noise and α, and use a table of required sample sizes.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\text{Power} \approx P\!\left(Z &gt; z_{\alpha/2} - d\sqrt{\tfrac{n}{2}}\right)</span></p>
+<p>For <span class="tex">m</span> units from the same cluster with correlation <span class="tex">\rho</span>:</p>
+<p><span class="tex d">n_\text{eff} = \frac{n}{1 + (m - 1)\rho}</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Same workshop: <span class="tex">\Delta = 2</span>, <span class="tex">\sigma = 4</span> (<span class="tex">d = 0.5</span>), <span class="tex">\alpha = 0.05</span>.</p>
+<p><strong>With <span class="tex">n = 16</span> per group:</strong>
+<span class="tex d">d\sqrt{n/2} = 0.5\sqrt{8} = 1.414</span></p>
+<p><span class="tex d">\text{Power} \approx P(Z &gt; 1.96 - 1.414) = P(Z &gt; 0.546) = 0.29</span></p>
+<p><strong>With <span class="tex">n = 64</span> per group:</strong>
+<span class="tex d">d\sqrt{n/2} = 0.5\sqrt{32} = 2.828</span></p>
+<p><span class="tex d">\text{Power} \approx P(Z &gt; 1.96 - 2.828) = P(Z &gt; -0.868) = 0.81</span></p>
+<p>Four times the sample doubles <span class="tex">d\sqrt{n/2}</span>, and power goes from about 29% to 81%.</p>
+<p><strong>Sample size per group needed</strong> (exact two-sample t-test, two-sided <span class="tex">\alpha = 0.05</span>), always rounded <strong>up</strong>:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">d</span></th><th class="right">80% power</th><th class="right">90% power</th></tr></thead>
+<tbody>
+<tr><td class="right">0.2</td><td class="right">394</td><td class="right">527</td></tr>
+<tr><td class="right">0.3</td><td class="right">176</td><td class="right">235</td></tr>
+<tr><td class="right">0.5</td><td class="right">64</td><td class="right">86</td></tr>
+<tr><td class="right">0.8</td><td class="right">26</td><td class="right">34</td></tr>
+</tbody></table></div>
+<ul>
+<li>Going from 80% to 90% power costs about a third more people.</li>
+<li>With <span class="tex">d = 0.5</span>, a stricter <span class="tex">\alpha = 0.01</span> needs <strong>96</strong> per group instead of 64.</li>
+</ul>
+<p>The "third" comes from the formula of Lesson 15.4, where <span class="tex">n</span> is proportional to <span class="tex">(z_{\alpha/2} + z_\beta)^2</span>:</p>
+<p><span class="tex d">\frac{(1.960 + 1.282)^2}{(1.960 + 0.842)^2} = \frac{10.51}{7.85} = 1.34.</span></p>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=1-NORM.S.DIST(1.96-0.5*SQRT(16/2), TRUE)</code> → 0.29 (change 16 to try other sample sizes)</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>Approximately how does the required sample size change if the target effect is halved, with SD, power and α unchanged?</p>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>It goes up about <strong>four times</strong>, because <span class="tex">n</span> is proportional to <span class="tex">1/d^2</span> and <span class="tex">(1/0.5)^2 = 4</span>.</li>
+<li>The table agrees: <span class="tex">d = 0.5</span> needs 64 per group, and <span class="tex">d = 0.25</span> needs about 253 per group.</li>
+</ul>
+<p>The same as a calculation, with <span class="tex">n = c/d^2</span> and the same constant <span class="tex">c</span> before and after:</p>
+<p><span class="tex d">\frac{n_\text{new}}{n_\text{old}} = \frac{c/d_\text{new}^2}{c/d_\text{old}^2} = \left(\frac{d_\text{old}}{d_\text{new}}\right)^2 = \left(\frac{0.5}{0.25}\right)^2 = 4.</span></p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Power grows with <span class="tex">d\sqrt{n/2}</span>: bigger effects, bigger samples and less noise all help.</li>
+<li>Halving SE or halving the detectable effect each needs about four times the sample.</li>
+<li>Reducing noise (better measurement, pairing, blocking) is often the cheapest way to gain power.</li>
+<li>Count independent units, not repeated measurements of the same unit.</li>
+<li>Choose α during planning, never after seeing the result.</li>
+</ul>
+</section>
+</template>
+<template data-k="sample_size_for_comparing_two_means">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 9 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 15 - Power and Power Analysis</p>
+</blockquote>
+<section data-u="the-big-picture-from-what-power-do-i-have-to-how">
+<h2>The big picture: from "what power do I have?" to "how many do I need?"</h2>
+<ul>
+<li>Lesson 9.5 found the sample size for a <strong>confidence interval</strong> of a given width.</li>
+<li>This lesson finds the sample size for a <strong>test</strong> with a given power.</li>
+</ul>
+<div class="pt" data-u="the-big-picture-from-what-power-do-i-have-to-how/p1">
+<p><strong>1. Turn the power formula around.</strong> Power is 80% when the effect curve's centre sits <span class="tex">z_{\beta}</span> standard errors beyond the cutoff (here <span class="tex">z_\beta = z_{0.20} = 0.842</span>). So we need</p>
+<p><span class="tex d">d\sqrt{\frac{n}{2}} = z_{\alpha/2} + z_{\beta}</span></p>
+<p>Solve for <span class="tex">n</span>:</p>
+<p><span class="tex d">n \approx \frac{2\,(z_{\alpha/2} + z_{\beta})^2}{d^2} \quad \text{per group}</span></p>
+<p><strong>The sample size formula, step by step.</strong> We start from the power formula of Lesson 15.3:</p>
+<p><span class="tex d">\text{Power} \approx P\!\left(Z &gt; z_{\alpha/2} - d\sqrt{\frac{n}{2}}\right).</span></p>
+<p><em>Step 1. Ask for the power we want.</em> The target is <span class="tex">1 - \beta</span>, for example 0.80:</p>
+<p><span class="tex d">P\!\left(Z &gt; z_{\alpha/2} - d\sqrt{\frac{n}{2}}\right) = 1 - \beta.</span></p>
+<p><em>Step 2. Find the point with area <span class="tex">1 - \beta</span> to its right.</em> <span class="tex">z_\beta</span> has area <span class="tex">\beta</span> to its right. Its mirror image <span class="tex">-z_\beta</span> has area <span class="tex">\beta</span> to its left, so it has <span class="tex">1 - \beta</span> to its right. That is our point:</p>
+<p><span class="tex d">z_{\alpha/2} - d\sqrt{\frac{n}{2}} = -z_\beta.</span></p>
+<p><em>Step 3. Leave the root alone on one side.</em> Add <span class="tex">d\sqrt{n/2}</span> and <span class="tex">z_\beta</span> on both sides:</p>
+<p><span class="tex d">d\sqrt{\frac{n}{2}} = z_{\alpha/2} + z_\beta.</span></p>
+<p><em>Step 4. Divide by <span class="tex">d</span> and square.</em></p>
+<p><span class="tex d">\frac{n}{2} = \frac{(z_{\alpha/2} + z_\beta)^2}{d^2}.</span></p>
+<p><em>Step 5. Multiply by 2.</em></p>
+<p><span class="tex d">\boxed{n \approx \frac{2\,(z_{\alpha/2} + z_\beta)^2}{d^2}}</span></p>
+<ul>
+<li>In words: for 80% power the true effect must lie <span class="tex">1.960 + 0.842 = 2.80</span> standard errors away from 0. The first 1.960 reach the cutoff. The other 0.842 put 80% of the orange curve beyond it.</li>
+<li><span class="tex">n</span> grows with the wanted power and with a stricter <span class="tex">\alpha</span>, and it grows fast when <span class="tex">d</span> is small.</li>
+</ul>
+<p><strong>When the sample size is already fixed.</strong> Then turn the question around: which effect can we find with 80% power? Start from step 3:</p>
+<p><span class="tex d">d\sqrt{\frac{n}{2}} = z_{\alpha/2} + z_\beta.</span></p>
+<p><em>Step 1. Solve for <span class="tex">d</span>.</em> Multiply by <span class="tex">\sqrt{2/n}</span>:</p>
+<p><span class="tex d">d = (z_{\alpha/2} + z_\beta)\sqrt{\frac{2}{n}}.</span></p>
+<p><em>Step 2. Put in the numbers.</em> Take <span class="tex">n = 20</span> per group:</p>
+<p><span class="tex d">d = 2.802\sqrt{\frac{2}{20}} = 2.802(0.3162) = 0.886.</span></p>
+<p><em>Step 3. Go back to minutes.</em> With <span class="tex">\sigma = 4</span>, the difference is <span class="tex">\Delta = d\,\sigma</span>:</p>
+<p><span class="tex d">\Delta = 0.886 \times 4 = 3.5 \text{ minutes}.</span></p>
+<p>So 20 per group is a fair plan only if a 3.5-minute saving is realistic.</p>
+</div>
+<div class="pt" data-u="the-big-picture-from-what-power-do-i-have-to-how/p2">
+<p><strong>2. Quick formula vs exact answer.</strong></p>
+<ul>
+<li>The formula above uses the normal curve.</li>
+<li>The real analysis is a <strong>t-test</strong>, with slightly fatter tails (Lesson 9.3).</li>
+<li>The exact answer comes from the <strong>noncentral t distribution</strong>, the shape of the t statistic when the effect is real.</li>
+<li>Software (G*Power, R, Python <code>statsmodels</code>) does this calculation.</li>
+<li>For moderate effects the two answers differ by about one person per group.</li>
+</ul>
+<p><strong>What the software does.</strong> For a trial value of <span class="tex">n</span> it needs three numbers. Here they are for <span class="tex">n = 64</span> and <span class="tex">d = 0.5</span>:</p>
+<ul>
+<li>the degrees of freedom, <span class="tex">2n - 2 = 126</span> (two groups, one mean estimated in each);</li>
+<li>the t cutoff for <span class="tex">\alpha/2 = 0.025</span>, which is 1.979 instead of 1.960;</li>
+<li>where the t statistics are centred when the effect is real: <span class="tex">d\sqrt{n/2} = 0.5\sqrt{32} = 2.828</span>. This is the <strong>noncentrality</strong>.</li>
+</ul>
+<p>The area of that shifted t curve beyond 1.979 is the power, 0.8015. The software tries other <span class="tex">n</span> until the power is exactly 0.80. The shifted curve has no simple formula, so we do not do it by hand.</p>
+<p>A rule of thumb gets very close: add <span class="tex">z_{\alpha/2}^2/4</span> to the quick formula. We do not prove it here, but it works: <span class="tex">62.79 + 1.96^2/4 = 62.79 + 0.96 = 63.75</span>, and the exact value is 63.77.</p>
+</div>
+<div class="pt" data-u="the-big-picture-from-what-power-do-i-have-to-how/p3">
+<p><strong>3. Always round UP.</strong></p>
+<ul>
+<li>63.77 people means 64.</li>
+<li>Rounding down drops the power below the target.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-from-what-power-do-i-have-to-how/p4">
+<p><strong>4. Plan for losses.</strong> If you expect a fraction <span class="tex">L</span> of units to drop out or be unusable, recruit</p>
+<p><span class="tex d">n_\text{recruit} = \left\lceil \frac{n}{1 - L} \right\rceil</span></p>
+<ul>
+<li><p><span class="tex">\lceil\ \rceil</span> means "round up to the next whole number".</p></li>
+<li><p><strong>Why divide?</strong> If you recruit <span class="tex">n_\text{recruit}</span> units, a fraction <span class="tex">1 - L</span> of them stays. We need <span class="tex">n_\text{recruit}(1 - L) \ge n</span>. Divide by <span class="tex">1 - L</span>.</p></li>
+<li><p><strong>A common mistake</strong> is to add 20% to 64. That gives <span class="tex">64 \times 1.2 = 76.8</span>, so 77. But only <span class="tex">77 \times 0.8 = 61.6</span> of them stay, which is fewer than 64.</p></li>
+<li><p>This only fixes the <strong>number</strong>.</p></li>
+<li><p>If the people who drop out differ from those who stay, the results can still be biased.</p></li>
+</ul>
+<p><img src="figures/sample_size_steps.png" alt="Left: power against n per group for d = 0.5; power reaches 0.80 at exactly 63.77, n = 63 gives 0.795 (too low) and n = 64 gives 0.801. Right: four boxes: 1, approximate formula gives 62.79; 2, exact t-test calculation gives 63.77; 3, round up to 64 per group, 128 in total, power 0.8015; 4, allow for 20% dropout, 64/0.8 = 80 per group to recruit" loading="lazy"></p>
+<ul>
+<li>Left: the exact power curve crosses 80% between 63 and 64 per group, so 64 is the answer.</li>
+<li>Right: the planning steps, from the quick formula to the number to recruit.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-from-what-power-do-i-have-to-how/p5">
+<p><strong>5. Check the assumptions.</strong></p>
+<p>This calculation assumes:</p>
+<ul>
+<li>independent observations;</li>
+<li>the same SD in both groups;</li>
+<li>equal group sizes;</li>
+<li>a two-sided pooled t-test;</li>
+<li><strong>one</strong> planned comparison.</li>
+</ul>
+<p>Unequal variances (Welch), paired data, clusters, or several tests (Chapter 16) each need their own calculation, often done by simulation (Lesson 15.5).</p>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Calculate the sample size per group for a two-sample t-test with a chosen power, and adjust it for dropout.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">n \approx \frac{2\,(z_{\alpha/2} + z_{\beta})^2}{d^2} \quad \text{per group}, \qquad n_\text{recruit} = \left\lceil \frac{n}{1 - L}\right\rceil</span></p>
+<div class="wide"><table>
+<thead><tr><th class="right">Power</th><th class="right"><span class="tex">\beta</span></th><th class="right"><span class="tex">z_\beta</span></th></tr></thead>
+<tbody>
+<tr><td class="right">80%</td><td class="right">0.20</td><td class="right">0.842</td></tr>
+<tr><td class="right">90%</td><td class="right">0.10</td><td class="right">1.282</td></tr>
+<tr><td class="right">95%</td><td class="right">0.05</td><td class="right">1.645</td></tr>
+</tbody></table></div>
+<p>Two-sided <span class="tex">\alpha = 0.05</span>: <span class="tex">z_{\alpha/2} = 1.960</span>.</p>
+<p>With <span class="tex">n</span> fixed, the smallest effect with the chosen power is <span class="tex">d = (z_{\alpha/2} + z_\beta)\sqrt{2/n}</span>.</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Workshop study:</p>
+<ul>
+<li>detect <span class="tex">\Delta = 2</span> minutes with <span class="tex">\sigma = 4</span> (<span class="tex">d = 0.5</span>), two-sided <span class="tex">\alpha = 0.05</span>, power 80%;</li>
+<li>expect 20% of batches to be unusable.</li>
+</ul>
+<p><strong>Step 1: approximate formula.</strong>
+<span class="tex d">n \approx \frac{2(1.9600 + 0.8416)^2}{0.5^2} = \frac{2(2.8016)^2}{0.25} = \frac{2(7.8489)}{0.25} = 62.79</span></p>
+<p><strong>Step 2: exact t-test calculation</strong> (software): <span class="tex">n = 63.77</span> per group.</p>
+<p><strong>Step 3: round up.</strong></p>
+<ul>
+<li><strong>64 per group, 128 in total.</strong></li>
+<li>Check: power at 64 per group is 0.8015 (at 63 it would be 0.795).</li>
+</ul>
+<p><strong>Step 4: dropout.</strong>
+<span class="tex d">n_\text{recruit} = \left\lceil \frac{64}{1 - 0.20} \right\rceil = \lceil 80 \rceil = 80 \text{ per group}</span></p>
+<p><strong>Conclusion:</strong></p>
+<ul>
+<li>Recruit 80 batches per group (160 in total), expecting about 64 usable per group.</li>
+<li>That gives about 80% power to detect a 2-minute difference.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<div class="wide"><table>
+<thead><tr><th>Want</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">z_{\alpha/2}</span></td><td><code>=NORM.S.INV(0.975)</code></td><td>1.960</td></tr>
+<tr><td><span class="tex">z_\beta</span> (80% power)</td><td><code>=NORM.S.INV(0.80)</code></td><td>0.842</td></tr>
+<tr><td>approximate <span class="tex">n</span></td><td><code>=2*(NORM.S.INV(0.975)+NORM.S.INV(0.8))^2/0.5^2</code></td><td>62.79</td></tr>
+<tr><td>round up</td><td><code>=CEILING.MATH(62.79)</code></td><td>63 (exact t answer: 64)</td></tr>
+</tbody></table></div>
+<p>Excel has no noncentral t function. For the exact value use G*Power or Python: <code>TTestIndPower().solve_power(0.5, alpha=0.05, power=0.8)</code> in <code>statsmodels</code>.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<p>A calculator says 87.2 per group.</p>
+<ul>
+<li>What is the minimum total sample?</li>
+<li>With 15% expected loss, how many should you recruit per group?</li>
+</ul>
+<p><strong>Answer:</strong></p>
+<ul>
+<li>Round up to 88 per group, <strong>176 in total</strong>.</li>
+<li>Recruit <span class="tex">\lceil 88/0.85 \rceil = \lceil 103.5\rceil = 104</span> per group, <strong>208 in total</strong>.</li>
+</ul>
+<p>Why 0.85: the loss is <span class="tex">L = 0.15</span>, so <span class="tex">1 - L = 0.85</span> of the units stay. Check: <span class="tex">104 \times 0.85 = 88.4 \ge 88</span> ✓, but <span class="tex">103 \times 0.85 = 87.55</span> is too few.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">n \approx 2(z_{\alpha/2} + z_\beta)^2/d^2</span> per group gives a quick first answer. Use the exact t-test calculation for the final plan.</li>
+<li>For <span class="tex">d = 0.5</span>, <span class="tex">\alpha = 0.05</span>, power 80%: <strong>64 per group</strong>.</li>
+<li>Always round <strong>up</strong>, then inflate for expected dropout: <span class="tex">\lceil n/(1 - L)\rceil</span>.</li>
+<li>Paired, clustered, unequal-variance and multiple-test designs need their own calculations.</li>
+</ul>
+</section>
+</template>
+<template data-k="checking_power_by_simulation">
+<blockquote>
+<p><strong>Reading:</strong> <em>The StatQuest Illustrated Guide to Statistics</em>, Chapter 9 (Starmer, 2026) · <a href="../reference.html#sq-statquest">references</a>
+<strong>Chapter:</strong> 15 - Power and Power Analysis</p>
+</blockquote>
+<section data-u="the-big-picture-if-you-can-describe-the-study-yo">
+<h2>The big picture: if you can describe the study, you can simulate it</h2>
+
+<div class="pt" data-u="the-big-picture-if-you-can-describe-the-study-yo/p1">
+<p><strong>1. Power is a long-run fraction, so count it.</strong></p>
+<p>Power = the fraction of repeated studies that reject <span class="tex">{\color{#0072B2}H_0}</span> when the effect is real.</p>
+<p>A computer can <strong>run the study</strong> thousands of times with made-up data that has the planned effect, apply the real analysis each time, and count the rejections:</p>
+<ol>
+<li>Generate data for both groups from the assumed model (<span class="tex">\Delta = 2</span>, <span class="tex">\sigma = 4</span>, <span class="tex">n = 64</span> per group).</li>
+<li>Run the planned test (pooled two-sample t-test, <span class="tex">\alpha = 0.05</span>).</li>
+<li>Record whether <span class="tex">p &lt; 0.05</span>.</li>
+<li>Repeat <span class="tex">B = 10{,}000</span> times. <strong>Estimated power</strong> = fraction of rejections.</li>
+</ol>
+<p><img src="figures/simulated_power.png" alt="Left: a histogram of 10,000 simulated t statistics, centred near 2.8; the 80.3% beyond the cutoff 1.979 are green (significant) and the 19.7% below are light orange. Right: the running estimate of power against the number of simulated studies on a log scale, wandering at first and then settling inside a narrowing ±2 Monte Carlo SE band around the theoretical 0.8015" loading="lazy"></p>
+<ul>
+<li>Left: in 80.3% of the 10,000 simulated studies the t statistic passed the cutoff.</li>
+<li>Right: the estimate jumps around for the first few hundred studies, then settles near the theoretical 0.80.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-if-you-can-describe-the-study-yo/p2">
+<p><strong>2. A simulation has its own error.</strong> The estimate <span class="tex">\hat p</span> is a sample proportion (Lesson 9.4), so its standard error is</p>
+<p><span class="tex d">\text{MC SE} = \sqrt{\frac{\hat p(1 - \hat p)}{B}}</span></p>
+<ul>
+<li>With <span class="tex">B = 10{,}000</span> and <span class="tex">\hat p \approx 0.80</span>, MC SE ≈ 0.004.</li>
+<li>Our 0.803 is well within ±0.008 of the exact 0.8015.</li>
+</ul>
+<p><strong>Where the MC SE comes from.</strong> "Monte Carlo" is another name for a random simulation. Give each simulated study a number: <span class="tex">X_i = 1</span> if it rejects, 0 if it does not. The estimated power is the mean of these numbers:</p>
+<p><span class="tex d">\hat p = \frac{X_1 + X_2 + \dots + X_B}{B}.</span></p>
+<p><em>Step 1. Find the mean of one <span class="tex">X_i</span>.</em> It is 1 with chance <span class="tex">p</span> and 0 with chance <span class="tex">1 - p</span>:</p>
+<p><span class="tex d">E(X_i) = 1 \times p + 0 \times (1 - p) = p.</span></p>
+<p><em>Step 2. Find the variance of one <span class="tex">X_i</span>.</em> Weight the squared distances from <span class="tex">p</span> by their chances, then take out <span class="tex">p(1 - p)</span>:</p>
+<p><span class="tex d">\text{Var}(X_i) = (1 - p)^2\,p + (0 - p)^2(1 - p) = p(1 - p)\big[(1 - p) + p\big] = p(1 - p).</span></p>
+<p><em>Step 3. Divide by <span class="tex">B</span> for the mean.</em> The studies are independent, so the rule <span class="tex">\sigma^2/n</span> of Lesson 8.5 holds with <span class="tex">n = B</span>:</p>
+<p><span class="tex d">\text{Var}(\hat p) = \frac{p(1 - p)}{B}.</span></p>
+<p><em>Step 4. Take the root.</em> We do not know <span class="tex">p</span>, so we use <span class="tex">\hat p</span> in its place:</p>
+<p><span class="tex d">\boxed{\text{MC SE} = \sqrt{\frac{\hat p(1 - \hat p)}{B}}}</span></p>
+<p><strong>How many studies <span class="tex">B</span> do I need?</strong> Solve the formula for <span class="tex">B</span>. For <span class="tex">\hat p \approx 0.8</span> and a wanted MC SE of 0.002:</p>
+<p><span class="tex d">B = \frac{\hat p(1 - \hat p)}{\text{MC SE}^2} = \frac{0.8(0.2)}{0.002^2} = \frac{0.16}{0.000004} = 40{,}000.</span></p>
+<p>Half the error costs four times the studies.</p>
+</div>
+<div class="pt" data-u="the-big-picture-if-you-can-describe-the-study-yo/p3">
+<p><strong>3. Why bother, when there's a formula?</strong></p>
+<ul>
+<li>Formulas exist only for simple designs.</li>
+<li>Simulation handles anything you can write down: unequal SDs, skewed data, clusters, missing values, several outcomes, interim looks.</li>
+<li><strong>Simulate the whole planned procedure</strong>, including every rule for stopping, excluding or choosing results.</li>
+<li>The simulation is only as realistic as the model you feed it, though.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-if-you-can-describe-the-study-yo/p4">
+<p><strong>4. Mistake 1: "observed power".</strong></p>
+<ul>
+<li>After a study, some people plug the <strong>observed</strong> effect back into the power formula and report the result.</li>
+<li>This adds nothing. It is just the p-value in disguise (a non-significant result always gives low "observed power"), and the observed effect is noisy.</li>
+<li>Report the <strong>estimate and its confidence interval</strong> instead.</li>
+</ul>
+<p><strong>Why it is the p-value in disguise.</strong> The power formula of Lesson 15.1 needs <span class="tex">\Delta/\text{SE}</span>. "Observed power" puts in the observed difference. But that ratio is the test statistic itself:</p>
+<p><span class="tex d">\text{observed power} \approx P\!\left(Z &gt; 1.96 - \frac{\hat\Delta}{\text{SE}}\right) = P(Z &gt; 1.96 - z_\text{obs}).</span></p>
+<p>A two-sided p-value also depends only on <span class="tex">z_\text{obs}</span>. So each p-value belongs to exactly one observed power:</p>
+<div class="wide"><table>
+<thead><tr><th class="right">p-value</th><th class="right"><span class="tex">z_\text{obs}</span></th><th>Observed power <span class="tex">P(Z &gt; 1.96 - z_\text{obs})</span></th></tr></thead>
+<tbody>
+<tr><td class="right">0.01</td><td class="right">2.576</td><td><span class="tex">P(Z &gt; -0.616) = 0.73</span></td></tr>
+<tr><td class="right">0.05</td><td class="right">1.960</td><td><span class="tex">P(Z &gt; 0) = 0.50</span></td></tr>
+<tr><td class="right">0.20</td><td class="right">1.282</td><td><span class="tex">P(Z &gt; 0.678) = 0.25</span></td></tr>
+<tr><td class="right">0.50</td><td class="right">0.674</td><td><span class="tex">P(Z &gt; 1.286) = 0.10</span></td></tr>
+</tbody></table></div>
+<p>A result with <span class="tex">p &gt; 0.05</span> always has an "observed power" below 50%. So "not significant, but the power was low" says the same thing twice.</p>
+</div>
+<div class="pt" data-u="the-big-picture-if-you-can-describe-the-study-yo/p5">
+<p><strong>5. Mistake 2: "not significant, so no effect".</strong></p>
+<ul>
+<li>A non-significant result from a low-power study is <strong>inconclusive</strong>, not proof of no effect.</li>
+<li>Look at the confidence interval: does it exclude the differences that would matter?</li>
+</ul>
+<p><strong>An example.</strong> Take 20 per group and SD 4, so <span class="tex">\text{SE} = 4\sqrt{2/20} = 1.265</span>. The study finds a difference of 1 minute.</p>
+<ul>
+<li>With <span class="tex">df = 38</span> the t cutoff is 2.024, so the 95% interval is <span class="tex">1 \pm 2.024(1.265) = 1 \pm 2.56</span>, or <span class="tex">[-1.56,\ 3.56]</span>.</li>
+<li>0 is inside, so the result is not significant.</li>
+<li>But 2 minutes, the saving that matters, is inside too. The study rules out neither. That is what <strong>inconclusive</strong> means.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-if-you-can-describe-the-study-yo/p6">
+<p><strong>6. Mistake 3: "add data until it's significant".</strong></p>
+<ul>
+<li>Checking the p-value again and again while adding observations inflates false positives (Lesson 16.5).</li>
+<li>Repeated looks are fine only with a <strong>pre-planned sequential design</strong> that adjusts the cutoffs.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Estimate power by simulation, judge the simulation's accuracy with the Monte Carlo SE, and avoid the common power mistakes.</p>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">\widehat{\text{Power}} = \frac{\#\text{ simulated studies with } p &lt; \alpha}{B}, \qquad \text{MC SE} = \sqrt{\frac{\hat p(1 - \hat p)}{B}}</span></p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<p>Simulate the workshop plan: <span class="tex">n = 64</span> per group, <span class="tex">\sigma = 4</span>, <span class="tex">\Delta = 2</span>, pooled t-test at <span class="tex">\alpha = 0.05</span>.</p>
+<p><strong>Step 1: run it.</strong> In 10,000 simulated studies, 8,029 had <span class="tex">p &lt; 0.05</span>:
+<span class="tex d">\widehat{\text{Power}} = \frac{8029}{10000} = 0.803</span></p>
+<p><strong>Step 2: simulation accuracy.</strong>
+<span class="tex d">\text{MC SE} = \sqrt{\frac{0.803(0.197)}{10000}} = \sqrt{0.0000158} = 0.004</span></p>
+<p>The top is <span class="tex">0.803 \times 0.197 = 0.158</span>. Divide by 10,000 to get 0.0000158. The root is 0.00398.</p>
+<p><strong>Step 3: compare with theory.</strong></p>
+<ul>
+<li>Exact power = 0.8015.</li>
+<li>The difference is <span class="tex">0.803 - 0.8015 = 0.0015</span>, less than half an MC SE.</li>
+<li>The simulation agrees with the calculation in Lesson 15.4.</li>
+</ul>
+<p><strong>Step 4: the t cutoff.</strong> With <span class="tex">df = 2(64) - 2 = 126</span>, the two-sided cutoff is <span class="tex">t_{0.025,126} = 1.979</span> (a little more than 1.96).</p>
+<p>The two groups have <span class="tex">64 + 64 = 128</span> observations, and each group mean uses up one degree of freedom: <span class="tex">128 - 2 = 126</span>.</p>
+<p><strong>A Python sketch:</strong></p>
+<pre><code class="python">import numpy as np
+from scipy import stats
+rng = np.random.default_rng(2024)
+a = rng.normal(0, 4, (10_000, 64))          # 10,000 studies, old process
+b = rng.normal(2, 4, (10_000, 64))          # new process: true difference of 2 minutes
+p = stats.ttest_ind(b, a, axis=1).pvalue
+print((p &lt; 0.05).mean())                    # about 0.80
+</code></pre>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p><code>=SQRT(0.803*(1-0.803)/10000)</code> → 0.004 (the MC SE). Excel can simulate too, using <code>=NORM.INV(RAND(), 2, 4)</code> and <em>Data Table</em>, but it's slow for 10,000 studies.</p>
+</section>
+<section data-u="your-turn">
+<h2>Your turn</h2>
+<ol>
+<li>Does 90% power mean that a significant result has a 90% chance of being true?</li>
+<li>Why shouldn't a paired study (before/after on the same 30 machines) just use the independent-groups sample size?</li>
+</ol>
+<p><strong>Answers:</strong></p>
+<p><strong>1.</strong></p>
+<ul>
+<li>No.</li>
+<li>Power assumes the effect is real and asks how often we detect it.</li>
+<li>The probability that a significant finding is true also depends on how plausible the effect was to begin with.</li>
+<li>Power alone can't give it.</li>
+</ul>
+<p>An example with counts shows it. Test 1,000 ideas, of which only 100 are really true. The power is 90% and <span class="tex">\alpha = 0.05</span>:</p>
+<ul>
+<li>true ideas found: <span class="tex">100 \times 0.90 = 90</span>;</li>
+<li>false alarms: <span class="tex">900 \times 0.05 = 45</span>;</li>
+<li>so <span class="tex">90/(90 + 45) = 0.67</span> of the significant results are true, not 90%.</li>
+</ul>
+<p>This is Bayes' theorem (Lesson 18.2) done with counts.</p>
+<p><strong>2.</strong></p>
+<ul>
+<li>A paired test works with the <strong>differences</strong> within each pair, and their SD (which depends on how strongly before and after are correlated).</li>
+<li>The unit is the pair, so the degrees of freedom are <span class="tex">n_\text{pairs} - 1</span>.</li>
+<li>The calculation uses <span class="tex">d</span> = mean difference / SD of differences.</li>
+</ul>
+<p><strong>How many pairs?</strong> Say before and after each have SD <span class="tex">\sigma = 4</span>, their correlation is <span class="tex">\rho = 0.75</span>, and we want to find <span class="tex">\Delta = 2</span> with 80% power. We start from the variance of a difference (Lesson 18.3):</p>
+<p><span class="tex d">\sigma_d^2 = \sigma^2 + \sigma^2 - 2\rho\,\sigma\,\sigma = 2\sigma^2(1 - \rho).</span></p>
+<p><em>Step 1. Find the SD of the differences.</em></p>
+<p><span class="tex d">\sigma_d = \sqrt{2(4^2)(1 - 0.75)} = \sqrt 8 = 2.828.</span></p>
+<p><em>Step 2. Find the effect size of the differences.</em></p>
+<p><span class="tex d">d = \frac{\Delta}{\sigma_d} = \frac{2}{2.828} = 0.707.</span></p>
+<p><em>Step 3. Set up the sample size.</em> There is one column of differences, so the SE is <span class="tex">\sigma_d/\sqrt n</span>. This has no factor 2, so the 2 of Lesson 15.4 disappears:</p>
+<p><span class="tex d">n \approx \frac{(z_{\alpha/2} + z_\beta)^2}{d^2} = \frac{(1.960 + 0.842)^2}{0.707^2} = \frac{7.85}{0.5} = 15.7.</span></p>
+<p><em>Step 4. Round up.</em> The quick formula gives 16 pairs. The exact t calculation gives 17.7, so plan</p>
+<p><span class="tex d">\boxed{18 \text{ pairs}}</span></p>
+<p>Independent groups needed 64 per group for the same 2 minutes.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Power by simulation: generate data under the assumed effect, run the real analysis, count rejections.</li>
+<li>MC SE <span class="tex">= \sqrt{\hat p(1 - \hat p)/B}</span>, about 0.004 for <span class="tex">B = 10{,}000</span> and <span class="tex">\hat p = 0.8</span>.</li>
+<li>Simulate the <strong>entire</strong> procedure, including any stopping or selection rules.</li>
+<li>"Observed power" after the fact adds nothing. Report the estimate and its confidence interval.</li>
+<li>A non-significant result from a low-power study is inconclusive, not evidence of no effect.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis","play":true,"short":[{"k":"s/power_and_power_analysis","no":"0.15","t":"Power and Power Analysis","f":"0-15-power_and_power_analysis","s":[{"i":"the-one-idea","t":"The one idea","h":"747fd9f3"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. What power is","h":"1c3763e2"},{"i":"the-fundamental-concepts/p2","t":"2. Effect size for planning","h":"348d41f9"},{"i":"the-fundamental-concepts/p3","t":"3. What affects power","h":"b099b0a8"},{"i":"the-fundamental-concepts/p4","t":"4. Sample size for two means","h":"2d6a0b2e"},{"i":"the-fundamental-concepts/p5","t":"5. Power by simulation","h":"9eff1886"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"116f5045"},{"i":"quick-check","t":"Quick check","h":"ffc222e7"},{"i":"where-it-leads","t":"Where it leads","h":"ba8569c3"}]}],"detailed":[{"k":"what_is_statistical_power","no":"15.1","t":"What Is Statistical Power?","f":"15-1-what_is_statistical_power","s":[{"i":"the-big-picture-planning-a-study-that-can-find-w","t":"The big picture: planning a study that can find what it is looking for","p":[{"i":"the-big-picture-planning-a-study-that-can-find-w/p1","t":"1. Four possible outcomes","h":"8acdec97"},{"i":"the-big-picture-planning-a-study-that-can-find-w/p2","t":"2. α and power live in different worlds","h":"fa101abe"},{"i":"the-big-picture-planning-a-study-that-can-find-w/p3","t":"3. Two curves","h":"77929165"},{"i":"the-big-picture-planning-a-study-that-can-find-w/p4","t":"4. What \"80% power\" does and doesn't mean","h":"763d4be3"}]},{"i":"goal","t":"Goal","h":"57520011"},{"i":"formulas","t":"Formulas","h":"acd30803"},{"i":"example","t":"Example","h":"843c837b"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"4724dbcc"},{"i":"your-turn","t":"Your turn","h":"62e4322a"},{"i":"key-takeaways","t":"Key takeaways","h":"4d8c2080"}]},{"k":"effect_size_for_planning","no":"15.2","t":"Effect Size for Planning","f":"15-2-effect_size_for_planning","s":[{"i":"the-big-picture-how-big-an-effect-are-we-looking","t":"The big picture: how big an effect are we looking for?","p":[{"i":"the-big-picture-how-big-an-effect-are-we-looking/p1","t":"1. Power needs a target","h":"1f794cc5"},{"i":"the-big-picture-how-big-an-effect-are-we-looking/p2","t":"2. Cohen's <span class=\"tex\">d<\/span> puts the effect on a standard scale","h":"62dbcdba"},{"i":"the-big-picture-how-big-an-effect-are-we-looking/p3","t":"3. Picture the overlap","h":"42e32130"},{"i":"the-big-picture-how-big-an-effect-are-we-looking/p4","t":"4. Where should <span class=\"tex\">d<\/span> come from?","h":"426259da"},{"i":"the-big-picture-how-big-an-effect-are-we-looking/p5","t":"5. Individuals vs means","h":"cfcd5195"}]},{"i":"goal","t":"Goal","h":"f6623138"},{"i":"formulas","t":"Formulas","h":"d3806d6c"},{"i":"example","t":"Example","h":"b9deedf1"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"1565933c"},{"i":"your-turn","t":"Your turn","h":"7ecad4b0"},{"i":"key-takeaways","t":"Key takeaways","h":"1dc35348"}]},{"k":"what_affects_power","no":"15.3","t":"What Affects Power?","f":"15-3-what_affects_power","s":[{"i":"the-big-picture-four-dials","t":"The big picture: four dials","p":[{"i":"the-big-picture-four-dials/every-dial-on-numbers","t":"Every dial on numbers","h":"bab8dc6f"},{"i":"the-big-picture-four-dials/p1","t":"1. More data helps, but with diminishing returns","h":"0e522417"},{"i":"the-big-picture-four-dials/p2","t":"2. Small effects are expensive","h":"3d06011c"},{"i":"the-big-picture-four-dials/p3","t":"3. Reducing noise is often the cheapest dial","h":"a091337d"},{"i":"the-big-picture-four-dials/p4","t":"4. Independent units count, repeats don't","h":"f6584295"},{"i":"the-big-picture-four-dials/p5","t":"5. Don't change α after seeing the data","h":"3b9150c7"}]},{"i":"goal","t":"Goal","h":"c5b02dbd"},{"i":"formulas","t":"Formulas","h":"3956292c"},{"i":"example","t":"Example","h":"cda40a06"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"a341a3ea"},{"i":"your-turn","t":"Your turn","h":"2996d733"},{"i":"key-takeaways","t":"Key takeaways","h":"68f3408b"}]},{"k":"sample_size_for_comparing_two_means","no":"15.4","t":"Sample Size for Comparing Two Means","f":"15-4-sample_size_for_comparing_two_means","s":[{"i":"the-big-picture-from-what-power-do-i-have-to-how","t":"The big picture: from \"what power do I have?\" to \"how many do I need?\"","p":[{"i":"the-big-picture-from-what-power-do-i-have-to-how/p1","t":"1. Turn the power formula around","h":"77cd794d"},{"i":"the-big-picture-from-what-power-do-i-have-to-how/p2","t":"2. Quick formula vs exact answer","h":"117ef58d"},{"i":"the-big-picture-from-what-power-do-i-have-to-how/p3","t":"3. Always round UP","h":"37080fcf"},{"i":"the-big-picture-from-what-power-do-i-have-to-how/p4","t":"4. Plan for losses","h":"85fd8f4a"},{"i":"the-big-picture-from-what-power-do-i-have-to-how/p5","t":"5. Check the assumptions","h":"4343292e"}]},{"i":"goal","t":"Goal","h":"aa539949"},{"i":"formulas","t":"Formulas","h":"126de7bd"},{"i":"example","t":"Example","h":"a9f49b4a"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"71ae85ab"},{"i":"your-turn","t":"Your turn","h":"604c3166"},{"i":"key-takeaways","t":"Key takeaways","h":"3ee1a487"}]},{"k":"checking_power_by_simulation","no":"15.5","t":"Checking Power by Simulation (and Power Mistakes)","f":"15-5-checking_power_by_simulation","s":[{"i":"the-big-picture-if-you-can-describe-the-study-yo","t":"The big picture: if you can describe the study, you can simulate it","p":[{"i":"the-big-picture-if-you-can-describe-the-study-yo/p1","t":"1. Power is a long-run fraction, so count it","h":"524742c0"},{"i":"the-big-picture-if-you-can-describe-the-study-yo/p2","t":"2. A simulation has its own error","h":"8702675d"},{"i":"the-big-picture-if-you-can-describe-the-study-yo/p3","t":"3. Why bother, when there's a formula?","h":"833566be"},{"i":"the-big-picture-if-you-can-describe-the-study-yo/p4","t":"4. Mistake 1: \"observed power\"","h":"68bd5b9e"},{"i":"the-big-picture-if-you-can-describe-the-study-yo/p5","t":"5. Mistake 2: \"not significant, so no effect\"","h":"cc2bc0a6"},{"i":"the-big-picture-if-you-can-describe-the-study-yo/p6","t":"6. Mistake 3: \"add data until it's significant\"","h":"526697a0"}]},{"i":"goal","t":"Goal","h":"5fdbc0cd"},{"i":"formulas","t":"Formulas","h":"235fcb2f"},{"i":"example","t":"Example","h":"b0f40d7b"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"bd314993"},{"i":"your-turn","t":"Your turn","h":"39e2984f"},{"i":"key-takeaways","t":"Key takeaways","h":"2cb680b3"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>

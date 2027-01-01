@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Regression &amp; Correlation | Statistics: From Basics to Advanced</title>
+<link rel="stylesheet" href="../scripts/reader/katex/katex.min.css">
+<link rel="stylesheet" href="../scripts/reader/reader.css">
+</head>
+<body>
+<p id="wait">This page is not complete in this viewer. Open it in Chrome or Edge: right-click the file and choose Open with.</p>
+<template data-k="s/regression_and_correlation">
+<blockquote>
+<p><strong>Full chapter:</strong> <a href="#detailed">Chapter 13 - Regression &amp; Correlation</a> (Lessons 13.1-13.4) · <strong>Previous:</strong> <a href="../12_the_chi-square_distribution/12_the_chi-square_distribution.html#0.12">Short course 12</a> · <strong>Next:</strong> <a href="../14_multiple_regression/14_multiple_regression.html#0.14">Short course 14</a></p>
+</blockquote>
+<section data-u="the-one-idea">
+<h2>The one idea</h2>
+<ul>
+<li>For two numerical variables, the least-squares line is the straight line with the smallest sum of squared vertical misses.</li>
+<li>Covariance says whether the variables move together.</li>
+<li>Correlation rescales it to a number between −1 and +1 that measures how tightly the points hug a line.</li>
+</ul>
+<p><img src="figures/least_squares_line.png" alt="Scatter plot of the seven points with the least squares line and a table of residuals" loading="lazy"></p>
+</section>
+<section data-u="the-fundamental-concepts">
+<h2>The fundamental concepts</h2>
+
+<div class="pt" data-u="the-fundamental-concepts/p1">
+<p><strong>1. The least-squares line.</strong> <span class="tex">\hat y = mx + b</span> minimizes <span class="tex">\sum(y - \hat y)^2</span> and passes through <span class="tex">(\bar x, \bar y)</span>:</p>
+<p><span class="tex d">m = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}, \qquad b = \frac{\sum y - m\sum x}{n}</span></p>
+<p>Don't round <span class="tex">m</span> before computing <span class="tex">b</span>. <em>(Lesson 13.1)</em></p>
+<p><img src="figures/why_least_squares.png" alt="Three panels. Left: a guessed line ŷ = 2x + 1 with red squares on the residuals, SSE = 5.18. Middle: the least squares line ŷ = 2.41x − 0.83, where the squares almost vanish, SSE = 0.17. Right: SSE plotted against the slope is a U-shape with its lowest point at m = 2.414" loading="lazy"></p>
+<ul>
+<li>Left: a guessed line leaves big misses, and their squares add up to 5.18.</li>
+<li>Middle: the least squares line leaves tiny misses, SSE = 0.17. No other straight line does better.</li>
+<li>Right: if you try every slope, the total squared error makes a U-shape, and its lowest point is exactly the least squares slope.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p2">
+<p><strong>2. Covariance.</strong></p>
+<ul>
+<li><span class="tex">\text{cov}(x, y) = \sum(x - \bar x)(y - \bar y)/(n - 1)</span>: each point adds a signed rectangle.</li>
+<li>The sign gives the direction.</li>
+<li>The size depends on the units.</li>
+</ul>
+<p><em>(Lesson 13.2)</em></p>
+<p><img src="figures/covariance_as_rectangles.png" alt="Two scatter plots. Left: Example 1, where every point makes a green (positive) rectangle with the point of means (6, 10.2); the products add up to 70, so cov = 70/4 = 17.5. Right: a set with no clear pattern, where green and red rectangles cancel; the products add up to −2, so cov = −0.5, about 0. A box notes that cov(x, x) = var(x) and that the size of the covariance depends on the units" loading="lazy"></p>
+<ul>
+<li>Left: in Example 1 every rectangle is positive, so they add up to a big positive total.</li>
+<li>Right: when there's no pattern, positive and negative rectangles cancel and the covariance is near 0.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p3">
+<p><strong>3. The correlation coefficient.</strong></p>
+<ul>
+<li><span class="tex">r</span> runs from −1 to +1: the sign gives direction, the size the strength of the <strong>linear</strong> relationship.</li>
+<li><span class="tex">r^2</span> is the share of the variation in <span class="tex">y</span> explained by the line.</li>
+<li><span class="tex">r \approx 0</span> doesn't rule out a curve.</li>
+<li>Correlation is not causation.</li>
+</ul>
+<p><em>(Lesson 13.3)</em></p>
+<p><img src="figures/what_r_does_and_doesnt_say.png" alt="Three panels. 1: a steep but scattered set of points has r = 0.91, while a flat but tight set has r = 0.99, so steep does not mean strong. 2: points on a perfect U-shaped curve have r = 0.00, so r near 0 does not mean no relationship. 3: eight points on a near-perfect line have r = 0.995, and adding one outlier drops r to 0.40. A box explains r² and that correlation is not causation" loading="lazy"></p>
+</div>
+<div class="pt" data-u="the-fundamental-concepts/p4">
+<p><strong>4. Correlation from covariance.</strong></p>
+<p><span class="tex d">r = \frac{\text{cov}(x, y)}{s_xs_y}, \qquad m = r\,\frac{s_y}{s_x}</span></p>
+<p>Changing units never changes <span class="tex">r</span>. <em>(Lesson 13.4)</em></p>
+<p><img src="figures/from_covariance_to_r.png" alt="Three scatter plots of the same five points. 1: original units, cov = 8.5, sx = 2.550, sy = 3.391, r = 0.983. 2: the same data with y multiplied by 10, cov = 85, sy = 33.912, r = 0.983 again. 3: the points as z-scores, where the covariance of the z-scores is 0.983, which is r directly. A box shows r = cov/(sx sy) = Σ zx zy/(n − 1)" loading="lazy"></p>
+<ul>
+<li>Multiplying <span class="tex">y</span> by 10 multiplies the covariance by 10, from 8.5 to 85.</li>
+<li>But <span class="tex">s_y</span> also grows by 10, so <span class="tex">r</span> stays 0.983.</li>
+<li>In z-scores (right), the covariance <strong>is</strong> <span class="tex">r</span>.</li>
+</ul>
+</div>
+</section>
+<section data-u="formulas-to-remember">
+<h2>Formulas to remember</h2>
+<div class="wide"><table>
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>slope</td><td><span class="tex">m = \dfrac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}</span></td></tr>
+<tr><td>intercept</td><td><span class="tex">b = \bar y - m\bar x</span></td></tr>
+<tr><td>covariance</td><td><span class="tex">\sum(x - \bar x)(y - \bar y)/(n - 1)</span></td></tr>
+<tr><td>correlation</td><td><span class="tex">r = \text{cov}/(s_xs_y)</span></td></tr>
+<tr><td>slope from <span class="tex">r</span></td><td><span class="tex">m = rs_y/s_x</span></td></tr>
+<tr><td>explained share</td><td><span class="tex">r^2</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-u="quick-check">
+<h2>Quick check</h2>
+<p>For <span class="tex">x = 1, 2, 3, 4, 5</span> and <span class="tex">y = 2, 4, 5, 4, 5</span>: find the least-squares line and <span class="tex">r</span>.</p>
+<p><strong>Answers:</strong></p>
+<ul>
+<li><span class="tex">\sum x = 15</span>, <span class="tex">\sum y = 20</span>, <span class="tex">\sum xy = 66</span>, <span class="tex">\sum x^2 = 55</span>, <span class="tex">\sum y^2 = 86</span>.</li>
+<li><span class="tex">m = 30/50 = 0.6</span></li>
+<li><span class="tex">b = (20 - 9)/5 = 2.2</span></li>
+<li>So <span class="tex">\hat y = 0.6x + 2.2</span>.</li>
+<li><span class="tex">r = 30/\sqrt{50 \times 30} = 0.775</span> (<span class="tex">r^2 = 0.6</span>).</li>
+</ul>
+</section>
+<section data-u="where-it-leads">
+<h2>Where it leads</h2>
+<p>Chapter 14 adds more predictors: multiple regression.</p>
+</section>
+</template>
+<template data-k="the_least_squares_method">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=P8hT5nDai6A">Linear Regression Using Least Squares Method - Line of Best Fit Equation</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/linear-regression.html">13 - Regression &amp; Correlation</a></p>
+</blockquote>
+<section data-u="the-big-picture-from-one-variable-to-two">
+<h2>The big picture: from one variable to two</h2>
+<p>Until now every chapter looked at <strong>one</strong> variable at a time: one mean, one proportion, one table of counts.</p>
+<ul>
+<li>This chapter looks at <strong>pairs</strong> of measurements on the same thing, <span class="tex">(x, y)</span>.</li>
+<li>Examples: hours studied and exam score, advertising spend and sales, temperature and ice-cream sales.</li>
+</ul>
+<p>Three questions come up:</p>
+<div class="wide"><table>
+<thead><tr><th>Question</th><th>Tool</th><th>Lesson</th></tr></thead>
+<tbody>
+<tr><td>Can I <strong>predict</strong> <span class="tex">y</span> from <span class="tex">x</span>?</td><td>the least squares line <span class="tex">\hat y = mx + b</span></td><td>13.1 (this one)</td></tr>
+<tr><td>Do <span class="tex">x</span> and <span class="tex">y</span> move <strong>together</strong>, and in which direction?</td><td>covariance</td><td>13.2</td></tr>
+<tr><td><strong>How strong</strong> is the straight-line pattern, on a −1 to +1 scale?</td><td>correlation coefficient <span class="tex">r</span></td><td>13.3, 13.4</td></tr>
+</tbody></table></div>
+<div class="pt" data-u="the-big-picture-from-one-variable-to-two/p1">
+<p><strong>1. Why a straight line?</strong></p>
+<ul>
+<li>It is the simplest summary of a trend.</li>
+<li>The slope <span class="tex">m</span> says how much <span class="tex">y</span> changes, on average, when <span class="tex">x</span> goes up by 1.</li>
+<li>Here <span class="tex">m \approx 2.41</span>: each extra unit of <span class="tex">x</span> adds about 2.41 to <span class="tex">y</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-from-one-variable-to-two/p2">
+<p><strong>2. Residuals: how far each point misses.</strong> For a point <span class="tex">(x, y)</span> the line predicts <span class="tex">\hat y = mx + b</span>. The miss is the <strong>residual</strong>:</p>
+<p><span class="tex d">\text{residual} = y - \hat y = \text{actual} - \text{predicted}</span></p>
+<p>Points above the line have positive residuals and points below have negative ones.</p>
+</div>
+<div class="pt" data-u="the-big-picture-from-one-variable-to-two/p3">
+<p><strong>3. Why "least squares"?</strong></p>
+<ul>
+<li>Many lines could be drawn through the points.</li>
+<li>To pick the best one we need <strong>one number</strong> that says how badly a line fits.</li>
+<li>Adding up the residuals doesn't work: for the best line they add up to exactly 0, because the positive and negative misses cancel (just like <span class="tex">O - E</span> in Lesson 12.1).</li>
+</ul>
+<p>So we <strong>square</strong> them first and add:</p>
+<p><span class="tex d">\text{SSE} = \sum (y - \hat y)^2 \qquad\text{(sum of squared errors)}</span></p>
+<ul>
+<li>The <strong>least squares line</strong> is the line with the <strong>smallest SSE</strong>.</li>
+<li>The formulas for <span class="tex">m</span> and <span class="tex">b</span> below are what you get when you use calculus to find that minimum.</li>
+</ul>
+<p>(The full calculation is under "Where the formulas come from" below.)</p>
+<p><img src="figures/why_least_squares.png" alt="Three panels. Left: a guessed line ŷ = 2x + 1 with red squares on the residuals, SSE = 5.18. Middle: the least squares line ŷ = 2.41x − 0.83, where the squares almost vanish, SSE = 0.17. Right: SSE plotted against the slope is a U-shape with its lowest point at m = 2.414" loading="lazy"></p>
+<ul>
+<li>Left: a guessed line leaves big misses, and their squares add up to 5.18.</li>
+<li>Middle: the least squares line leaves tiny misses, SSE = 0.17. No other straight line does better.</li>
+<li>You can check the 5.18. The guess <span class="tex">2x + 1</span> gives 3, 5, 7, 9, 11, 13, 15, so the misses are −1.5, −1.2, −0.3, 0, 0.2, 0.6, 1. Their squares are <span class="tex">2.25 + 1.44 + 0.09 + 0 + 0.04 + 0.36 + 1 = 5.18</span>.</li>
+<li>Right: if you try every slope, the total squared error makes a U-shape, and its lowest point is exactly the least squares slope.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-from-one-variable-to-two/p4">
+<p><strong>4. The line goes through the point of means.</strong> The least squares line always passes through <span class="tex">(\bar x, \bar y)</span>. That's where the intercept formula comes from:</p>
+<p><span class="tex d">b = \frac{\sum y - m\sum x}{n} = \bar y - m\,\bar x</span></p>
+<p>Here <span class="tex">\bar x = 4</span> and <span class="tex">\bar y = 8.83</span>, so <span class="tex">b = 8.83 - 2.414(4) \approx -0.83</span>.</p>
+</div>
+<div class="pt" data-u="the-big-picture-from-one-variable-to-two/p5">
+<p><strong>5. Predict only inside the data.</strong></p>
+<ul>
+<li>The line is fitted for <span class="tex">x</span> between 1 and 7.</li>
+<li>Using it far outside that range (<strong>extrapolation</strong>) assumes the straight-line pattern keeps going.</li>
+<li>The data can't show that.</li>
+</ul>
+</div>
+</section>
+<section data-u="goal">
+<h2>Goal</h2>
+<p>Find the straight line that <strong>best fits</strong> a set of points that don't lie exactly on a line.</p>
+<ul>
+<li>The <strong>least squares method</strong> chooses the line that makes the points as close to it as possible.</li>
+<li>It minimizes the sum of the squared vertical distances.</li>
+</ul>
+</section>
+<section data-u="the-line">
+<h2>The line</h2>
+<div class="wide"><table>
+<thead><tr><th>Algebra</th><th>Statistics</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">y = mx + b</span></td><td><span class="tex">\hat y = b_0 + b_1x</span></td><td></td></tr>
+<tr><td><span class="tex">m</span></td><td><span class="tex">b_1</span></td><td>slope</td></tr>
+<tr><td><span class="tex">b</span></td><td><span class="tex">b_0</span></td><td>y-intercept</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="formulas">
+<h2>Formulas</h2>
+<p><span class="tex d">m = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - \left(\sum x\right)^2}, \qquad b = \frac{\sum y - m\sum x}{n}</span></p>
+<ul>
+<li><span class="tex">n</span> = number of data points.</li>
+<li>Keep <span class="tex">m</span> unrounded when you calculate <span class="tex">b</span>.</li>
+</ul>
+</section>
+<section data-u="where-the-formulas-come-from">
+<h2>Where the formulas come from</h2>
+<p>SSE depends on two numbers, <span class="tex">m</span> and <span class="tex">b</span>. Think of it as a bowl: we look for the lowest point. At the lowest point the slope is 0 in every direction. (Lesson 18.5 repeats derivatives.)</p>
+<div class="pt" data-u="where-the-formulas-come-from/two-conditions-for-the-best-line">
+<p><strong>Two conditions for the best line.</strong> We start from the quantity that must be as small as possible:</p>
+<p><span class="tex d">\text{SSE} = \sum (y - mx - b)^2.</span></p>
+<p><em>Step 1. Take the slope in the direction of <span class="tex">b</span>.</em> Hold <span class="tex">m</span> fixed. The chain rule: 2 times the bracket, times the slope of the bracket, which is <span class="tex">-1</span>. Set it to 0:</p>
+<p><span class="tex d">\sum 2(y - mx - b)(-1) = 0 \quad\Rightarrow\quad \sum (y - mx - b) = 0.</span></p>
+<p><em>Step 2. Split the sum.</em> Adding <span class="tex">b</span> for each of the <span class="tex">n</span> points gives <span class="tex">nb</span>:</p>
+<p><span class="tex d">\sum y - m\sum x - nb = 0.</span></p>
+<p><em>Step 3. Take the slope in the direction of <span class="tex">m</span>.</em> Now hold <span class="tex">b</span> fixed. The slope of the bracket is <span class="tex">-x</span>:</p>
+<p><span class="tex d">\sum 2(y - mx - b)(-x) = 0 \quad\Rightarrow\quad \sum x(y - mx - b) = 0.</span></p>
+<p><em>Step 4. Multiply out and split the sum.</em></p>
+<p><span class="tex d">\sum xy - m\sum x^2 - b\sum x = 0.</span></p>
+</div>
+<div class="pt" data-u="where-the-formulas-come-from/what-they-say">
+<p><strong>What they say.</strong> These two equations are called the <strong>normal equations</strong>. In both, the bracket <span class="tex">y - mx - b</span> is the residual. So the residuals of the best line add up to 0, and the residuals times <span class="tex">x</span> also add up to 0. SSE is a sum of squares, so far away from the best line it grows without limit. The flat point is a lowest point, not a highest one.</p>
+<p><strong>Solving for <span class="tex">b</span> and <span class="tex">m</span>.</strong> We start from the two normal equations:</p>
+<p><span class="tex d">\sum y = m\sum x + nb, \qquad \sum xy = m\sum x^2 + b\sum x.</span></p>
+<p><em>Step 1. Solve the first one for <span class="tex">b</span>.</em></p>
+<p><span class="tex d">\boxed{b = \frac{\sum y - m\sum x}{n}} = \bar y - m\,\bar x</span></p>
+<p><em>Step 2. Put this <span class="tex">b</span> into the second one.</em></p>
+<p><span class="tex d">\sum xy = m\sum x^2 + \frac{\sum y - m\sum x}{n}\sum x.</span></p>
+<p><em>Step 3. Multiply by <span class="tex">n</span> to remove the fraction.</em></p>
+<p><span class="tex d">n\sum xy = mn\sum x^2 + \sum x\sum y - m\left(\sum x\right)^2.</span></p>
+<p><em>Step 4. Collect the terms with <span class="tex">m</span> on one side.</em></p>
+<p><span class="tex d">n\sum xy - \sum x\sum y = m\left[n\sum x^2 - \left(\sum x\right)^2\right].</span></p>
+<p><em>Step 5. Divide by the bracket.</em></p>
+<p><span class="tex d">\boxed{m = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - \left(\sum x\right)^2}}</span></p>
+</div>
+<div class="pt" data-u="where-the-formulas-come-from/why-the-line-goes-through-x-y">
+<p><strong>Why the line goes through <span class="tex">(\bar x, \bar y)</span>.</strong> Put <span class="tex">x = \bar x</span> into the line and use <span class="tex">b = \bar y - m\bar x</span>: <span class="tex">\hat y = m\bar x + \bar y - m\bar x = \bar y</span>.</p>
+<p><strong>The same slope from the deviations.</strong> Many lessons write the slope as <span class="tex">m = S_{xy}/S_{xx}</span>, with two short names:</p>
+<p><span class="tex d">S_{xy} = \sum (x - \bar x)(y - \bar y), \qquad S_{xx} = \sum (x - \bar x)^2.</span></p>
+<p><em>Step 1. Multiply out <span class="tex">S_{xy}</span>.</em> <span class="tex">\bar x</span> and <span class="tex">\bar y</span> are fixed numbers, so they go in front of the sums:</p>
+<p><span class="tex d">S_{xy} = \sum xy - \bar y\sum x - \bar x\sum y + n\,\bar x\,\bar y.</span></p>
+<p><em>Step 2. Use <span class="tex">\sum x = n\bar x</span> and <span class="tex">\sum y = n\bar y</span>.</em> The last three terms become <span class="tex">-n\bar x\bar y - n\bar x\bar y + n\bar x\bar y</span>:</p>
+<p><span class="tex d">S_{xy} = \sum xy - n\,\bar x\,\bar y = \sum xy - \frac{\sum x\sum y}{n}.</span></p>
+<p><em>Step 3. Multiply by <span class="tex">n</span>.</em></p>
+<p><span class="tex d">n\,S_{xy} = n\sum xy - \sum x\sum y.</span></p>
+<p><em>Step 4. Do the same with <span class="tex">y</span> replaced by <span class="tex">x</span>.</em></p>
+<p><span class="tex d">n\,S_{xx} = n\sum x^2 - \left(\sum x\right)^2.</span></p>
+<p><em>Step 5. Divide.</em> The top and bottom of the slope formula both have the factor <span class="tex">n</span>, and it cancels:</p>
+<p><span class="tex d">\boxed{m = \frac{n\,S_{xy}}{n\,S_{xx}} = \frac{S_{xy}}{S_{xx}}}</span></p>
+<p><strong>In words.</strong> The slope is "how <span class="tex">x</span> and <span class="tex">y</span> move together" divided by "how much <span class="tex">x</span> moves". If all <span class="tex">x</span> values are equal, <span class="tex">S_{xx} = 0</span> and there is no slope to find.</p>
+</div>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">y</span></th><th class="right"><span class="tex">xy</span></th><th class="right"><span class="tex">x^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">1.5</td><td class="right">1.5</td><td class="right">1</td></tr>
+<tr><td class="right">2</td><td class="right">3.8</td><td class="right">7.6</td><td class="right">4</td></tr>
+<tr><td class="right">3</td><td class="right">6.7</td><td class="right">20.1</td><td class="right">9</td></tr>
+<tr><td class="right">4</td><td class="right">9.0</td><td class="right">36.0</td><td class="right">16</td></tr>
+<tr><td class="right">5</td><td class="right">11.2</td><td class="right">56.0</td><td class="right">25</td></tr>
+<tr><td class="right">6</td><td class="right">13.6</td><td class="right">81.6</td><td class="right">36</td></tr>
+<tr><td class="right">7</td><td class="right">16.0</td><td class="right">112.0</td><td class="right">49</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"><strong>61.8</strong></td><td class="right"><strong>314.8</strong></td><td class="right"><strong>140</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tex">\sum x = 28</span></li>
+<li><span class="tex">\sum y = 61.8</span></li>
+<li><span class="tex">\sum xy = 314.8</span></li>
+<li><span class="tex">\sum x^2 = 140</span></li>
+<li><span class="tex">n = 7</span></li>
+</ul>
+<p><strong>Slope:</strong>
+<span class="tex d">m = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - \left(\sum x\right)^2} = \frac{7(314.8) - 28(61.8)}{7(140) - 28^2} = \frac{2203.6 - 1730.4}{980 - 784} = \frac{473.2}{196} \approx 2.414286</span></p>
+<p><strong>Intercept:</strong>
+<span class="tex d">b = \frac{\sum y - m\sum x}{n} = \frac{61.8 - 2.414286(28)}{7} = \frac{61.8 - 67.6}{7} = \frac{-5.8}{7} \approx -0.828571</span></p>
+<p><strong>Line of best fit:</strong>
+<span class="tex d">\boxed{y \approx 2.41x - 0.83}</span></p>
+<p><strong>Check with the normal equations.</strong> Both must hold for the unrounded values:</p>
+<ul>
+<li><span class="tex">m\sum x + nb = 2.414286(28) + 7(-0.828571) = 67.6 - 5.8 = 61.8 = \sum y</span> ✓</li>
+<li><span class="tex">m\sum x^2 + b\sum x = 2.414286(140) - 0.828571(28) = 338.0 - 23.2 = 314.8 = \sum xy</span> ✓</li>
+</ul>
+<p><strong>Reading the line.</strong> Each extra unit of <span class="tex">x</span> adds about 2.41 to <span class="tex">y</span>. At <span class="tex">x = 0</span> the line gives <span class="tex">-0.83</span>, but <span class="tex">x = 0</span> is outside the data, so do not read much into it.</p>
+<h3>Checking the fit</h3>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right">Predicted <span class="tex">y = 2.41x - 0.83</span></th><th class="right">Actual <span class="tex">y</span></th></tr></thead>
+<tbody>
+<tr><td class="right">2</td><td class="right">3.99</td><td class="right">3.8</td></tr>
+<tr><td class="right">5</td><td class="right">11.22</td><td class="right">11.2</td></tr>
+<tr><td class="right">7</td><td class="right">16.04</td><td class="right">16.0</td></tr>
+</tbody></table></div>
+<p>The predictions are very close to the data, so the line fits well.</p>
+<p><strong>All residuals and the SSE.</strong> With the unrounded <span class="tex">m</span> and <span class="tex">b</span>:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">y</span></th><th class="right"><span class="tex">\hat y</span></th><th class="right"><span class="tex">y - \hat y</span></th><th class="right"><span class="tex">(y - \hat y)^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">1.5</td><td class="right">1.586</td><td class="right">−0.086</td><td class="right">0.0073</td></tr>
+<tr><td class="right">2</td><td class="right">3.8</td><td class="right">4.000</td><td class="right">−0.200</td><td class="right">0.0400</td></tr>
+<tr><td class="right">3</td><td class="right">6.7</td><td class="right">6.414</td><td class="right">0.286</td><td class="right">0.0816</td></tr>
+<tr><td class="right">4</td><td class="right">9.0</td><td class="right">8.829</td><td class="right">0.171</td><td class="right">0.0294</td></tr>
+<tr><td class="right">5</td><td class="right">11.2</td><td class="right">11.243</td><td class="right">−0.043</td><td class="right">0.0018</td></tr>
+<tr><td class="right">6</td><td class="right">13.6</td><td class="right">13.657</td><td class="right">−0.057</td><td class="right">0.0033</td></tr>
+<tr><td class="right">7</td><td class="right">16.0</td><td class="right">16.071</td><td class="right">−0.071</td><td class="right">0.0051</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"></td><td class="right"></td><td class="right"><strong>0</strong></td><td class="right"><strong>0.169</strong></td></tr>
+</tbody></table></div>
+<p>The residuals add up to 0, as the first normal equation says.</p>
+<p><img src="figures/least_squares_line.png" alt="Scatter plot of the seven points with the least squares line and a table of residuals" loading="lazy"></p>
+<ul>
+<li>The least squares line passes very close to every point.</li>
+<li>The residuals (actual minus predicted) are all small, and their squares add up to about 0.17.</li>
+<li>That is the smallest possible for any straight line.</li>
+</ul>
+</section>
+<section data-u="doing-it-in-excel">
+<h2>Doing it in Excel</h2>
+<p>With the <span class="tex">x</span> values in <code>B2:B8</code> and the <span class="tex">y</span> values in <code>C2:C8</code>:</p>
+<div class="wide"><table>
+<thead><tr><th>Want</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Slope <span class="tex">m</span></td><td><code>=SLOPE(C2:C8, B2:B8)</code> (known <strong>y</strong>'s first, then known <strong>x</strong>'s)</td><td>2.414</td></tr>
+<tr><td>Intercept <span class="tex">b</span></td><td><code>=INTERCEPT(C2:C8, B2:B8)</code></td><td>−0.8286</td></tr>
+</tbody></table></div>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>The least squares line is the line with the smallest sum of squared residuals, <span class="tex">\sum (y - \hat y)^2</span>. It always passes through <span class="tex">(\bar x, \bar y)</span>.</li>
+<li>Build a table with columns <span class="tex">x</span>, <span class="tex">y</span>, <span class="tex">xy</span>, <span class="tex">x^2</span> and add up each column.</li>
+<li><span class="tex">m = \dfrac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}</span> and <span class="tex">b = \dfrac{\sum y - m\sum x}{n}</span>.</li>
+<li>Don't round <span class="tex">m</span> before calculating <span class="tex">b</span>.</li>
+<li>Excel's <code>SLOPE</code> and <code>INTERCEPT</code> give the same results in seconds.</li>
+</ul>
+</section>
+</template>
+<template data-k="how_to_calculate_the_covariance">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=rb2nU7YZV_I">How To Calculate The Covariance Between X and Y</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/linear-regression.html">13 - Regression &amp; Correlation</a></p>
+</blockquote>
+<section data-u="the-big-picture-do-x-and-y-move-together">
+<h2>The big picture: do <span class="tex">x</span> and <span class="tex">y</span> move together?</h2>
+<p>Covariance answers one question: <strong>when <span class="tex">x</span> is above its average, is <span class="tex">y</span> usually above its average too?</strong></p>
+<div class="pt" data-u="the-big-picture-do-x-and-y-move-together/p1">
+<p><strong>1. Start from variance.</strong> The variance (Lesson 3.13) averages the squared deviations of <strong>one</strong> variable:</p>
+<p><span class="tex d">s_x^2 = \frac{\sum (x - \bar x)(x - \bar x)}{n - 1}</span></p>
+<p>Covariance swaps the second factor for the deviation of the <strong>other</strong> variable:</p>
+<p><span class="tex d">\text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1}</span></p>
+<ul>
+<li>So covariance is "variance for two variables".</li>
+<li>In fact, <span class="tex">\text{cov}(x, x) = s_x^2</span>.</li>
+<li><span class="tex">\bar x</span> and <span class="tex">\bar y</span> are the averages. <span class="tex">x - \bar x</span> is called the <strong>deviation</strong>: how far this value is above (+) or below (−) its average.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-do-x-and-y-move-together/p2">
+<p><strong>2. Each point gives a signed rectangle.</strong> The product <span class="tex">(x - \bar x)(y - \bar y)</span> is the area of the rectangle between the point and the point of means <span class="tex">(\bar x, \bar y)</span>, with a sign:</p>
+<div class="wide"><table>
+<thead><tr><th>Where the point is</th><th><span class="tex">x - \bar x</span></th><th><span class="tex">y - \bar y</span></th><th>Product</th></tr></thead>
+<tbody>
+<tr><td>up and right of the means</td><td><span class="tex">+</span></td><td><span class="tex">+</span></td><td><span class="tex">+</span></td></tr>
+<tr><td>down and left</td><td><span class="tex">-</span></td><td><span class="tex">-</span></td><td><span class="tex">+</span></td></tr>
+<tr><td>up and left, or down and right</td><td>opposite signs</td><td></td><td><span class="tex">-</span></td></tr>
+</tbody></table></div>
+<p>For example, "down and left" gives a plus because minus times minus is plus: a point 2 below <span class="tex">\bar x</span> and 3 below <span class="tex">\bar y</span> adds <span class="tex">(-2)(-3) = +6</span>. Both are low <strong>together</strong>, and that also counts as moving together.</p>
+</div>
+<div class="pt" data-u="the-big-picture-do-x-and-y-move-together/p3">
+<p><strong>3. Add them up.</strong></p>
+<ul>
+<li>If most points are up-right or down-left, the positive rectangles win and the covariance is <strong>positive</strong>.</li>
+<li>If most are up-left or down-right, it is <strong>negative</strong>.</li>
+<li>If they balance, it is <strong>close to 0</strong>.</li>
+</ul>
+<p><img src="figures/covariance_as_rectangles.png" alt="Two scatter plots. Left: Example 1, where every point makes a green (positive) rectangle with the point of means (6, 10.2); the products add up to 70, so cov = 70/4 = 17.5. Right: a set with no clear pattern, where green and red rectangles cancel; the products add up to −2, so cov = −0.5, about 0. A box notes that cov(x, x) = var(x) and that the size of the covariance depends on the units" loading="lazy"></p>
+<ul>
+<li>Left: in Example 1 every rectangle is positive, so they add up to a big positive total.</li>
+<li>Right: when there's no pattern, positive and negative rectangles cancel and the covariance is near 0.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-do-x-and-y-move-together/p4">
+<p><strong>4. Why divide by <span class="tex">n - 1</span>?</strong></p>
+<ul>
+<li>For the same reason as the sample variance: the deviations are measured from the sample means.</li>
+<li>Using the sample means uses up one degree of freedom.</li>
+</ul>
+<p><strong>Why <span class="tex">n - 1</span>, step by step.</strong> Let <span class="tex">C</span> be the true covariance and <span class="tex">\mu_x</span>, <span class="tex">\mu_y</span> the true means. We start from the sum with the true means and split each gap in two, through the sample mean:</p>
+<p><span class="tex d">\sum (x - \mu_x)(y - \mu_y) = \sum \big[(x - \bar x) + (\bar x - \mu_x)\big]\big[(y - \bar y) + (\bar y - \mu_y)\big].</span></p>
+<p><em>Step 1. Multiply out.</em> The two mixed terms are 0, because deviations from a sample mean add up to 0:</p>
+<p><span class="tex d">\sum (x - \mu_x)(y - \mu_y) = \sum (x - \bar x)(y - \bar y) + n(\bar x - \mu_x)(\bar y - \mu_y).</span></p>
+<p><em>Step 2. Average the left side over many samples.</em> Each of the <span class="tex">n</span> terms has the average <span class="tex">C</span>:</p>
+<p><span class="tex d">E\Big[\sum (x - \mu_x)(y - \mu_y)\Big] = nC.</span></p>
+<p><em>Step 3. Average the last term.</em> The covariance of two means of <span class="tex">n</span> pairs is <span class="tex">C/n</span>, just as the variance of a mean is <span class="tex">\sigma^2/n</span>:</p>
+<p><span class="tex d">n\,E[(\bar x - \mu_x)(\bar y - \mu_y)] = n\cdot\frac Cn = C.</span></p>
+<p><em>Step 4. Subtract.</em> What is left for our sum is</p>
+<p><span class="tex d">\boxed{E\Big[\sum (x - \bar x)(y - \bar y)\Big] = nC - C = (n - 1)\,C}</span></p>
+<p><strong>So</strong> we divide by <span class="tex">n - 1</span> to get <span class="tex">C</span> on average. Dividing by <span class="tex">n</span> would give a value that is a little too close to 0. With <span class="tex">y = x</span> this is also the proof for the sample variance.</p>
+</div>
+<div class="pt" data-u="the-big-picture-do-x-and-y-move-together/p5">
+<p><strong>5. The catch: units.</strong></p>
+<ul>
+<li>Covariance has units of (units of <span class="tex">x</span>) × (units of <span class="tex">y</span>).</li>
+<li>Measure <span class="tex">y</span> in centimetres instead of metres and the covariance becomes 100 times bigger, even though the pattern hasn't changed.</li>
+<li>Why: every <span class="tex">y - \bar y</span> becomes 100 times bigger, so every product and the whole sum do too. In general <span class="tex">\text{cov}(ax, by) = ab\,\text{cov}(x, y)</span>.</li>
+<li>Adding a fixed number to all <span class="tex">y</span> values changes nothing, because the mean moves by the same amount and the deviations stay the same.</li>
+<li>So the <strong>sign</strong> is meaningful, but the <strong>size</strong> is hard to judge.</li>
+<li>Lessons 13.3 and 13.4 fix this with the correlation coefficient <span class="tex">r</span>, which divides the covariance by both standard deviations.</li>
+</ul>
+</div>
+</section>
+<section data-u="formula">
+<h2>Formula</h2>
+<p><span class="tex d">\text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1} \quad\text{(sample)}</span></p>
+<p>For a <strong>population</strong>, divide by <span class="tex">N</span> instead of <span class="tex">n - 1</span>.</p>
+<p><strong>A shorter way for the sum.</strong> Lesson 13.1 showed that <span class="tex">\sum (x - \bar x)(y - \bar y) = \sum xy - n\,\bar x\,\bar y</span>. So</p>
+<p><span class="tex d">\text{cov}(x, y) = \frac{\sum xy - n\,\bar x\,\bar y}{n - 1}.</span></p>
+</section>
+<section data-u="steps-table-method">
+<h2>Steps (table method)</h2>
+<ol>
+<li>Columns: <span class="tex">x</span>, <span class="tex">y</span>, <span class="tex">x - \bar x</span>, <span class="tex">y - \bar y</span>, <span class="tex">(x - \bar x)(y - \bar y)</span>.</li>
+<li>Find <span class="tex">\bar x</span> and <span class="tex">\bar y</span>.</li>
+<li>Fill in the deviation columns. Each one sums to 0, which is a useful check.</li>
+<li>Multiply the deviations row by row and add the products.</li>
+<li>Divide by <span class="tex">n - 1</span>.</li>
+</ol>
+</section>
+<section data-u="example-1-positive-covariance">
+<h2>Example 1 - positive covariance</h2>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">y</span></th><th class="right"><span class="tex">x - \bar x</span></th><th class="right"><span class="tex">y - \bar y</span></th><th class="right">product</th></tr></thead>
+<tbody>
+<tr><td class="right">2</td><td class="right">3</td><td class="right">−4</td><td class="right">−7.2</td><td class="right">28.8</td></tr>
+<tr><td class="right">4</td><td class="right">7</td><td class="right">−2</td><td class="right">−3.2</td><td class="right">6.4</td></tr>
+<tr><td class="right">6</td><td class="right">10</td><td class="right">0</td><td class="right">−0.2</td><td class="right">0</td></tr>
+<tr><td class="right">8</td><td class="right">14</td><td class="right">2</td><td class="right">3.8</td><td class="right">7.6</td></tr>
+<tr><td class="right">10</td><td class="right">17</td><td class="right">4</td><td class="right">6.8</td><td class="right">27.2</td></tr>
+<tr><td class="right"><strong>Sum 30</strong></td><td class="right"><strong>Sum 51</strong></td><td class="right">0</td><td class="right">0</td><td class="right"><strong>70</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tex">\bar x = \sum x / n = 30/5 = 6</span></li>
+<li><span class="tex">\bar y = \sum y / n = 51/5 = 10.2</span></li>
+</ul>
+<p><span class="tex d">\text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1} = \frac{70}{5 - 1} = 17.5</span></p>
+<p><strong>The table, row by row.</strong> Row 1: <span class="tex">2 - 6 = -4</span> and <span class="tex">3 - 10.2 = -7.2</span>, and <span class="tex">(-4)(-7.2) = 28.8</span>. The other rows go the same way.</p>
+<p><strong>Check with the shorter way.</strong></p>
+<ul>
+<li><span class="tex">\sum xy = 2(3) + 4(7) + 6(10) + 8(14) + 10(17) = 6 + 28 + 60 + 112 + 170 = 376</span>.</li>
+<li><span class="tex">376 - 5(6)(10.2) = 376 - 306 = 70</span> ✓.</li>
+</ul>
+<p><strong>If these five points were a whole population,</strong> you would divide by <span class="tex">N = 5</span>: <span class="tex">70/5 = 14</span>.</p>
+<p><strong>In Excel:</strong> <code>=COVARIANCE.S(xs, ys)</code> gives 17.5 (sample) and <code>=COVARIANCE.P(xs, ys)</code> gives 14 (population).</p>
+</section>
+<section data-u="example-2-negative-covariance">
+<h2>Example 2 - negative covariance</h2>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">y</span></th><th class="right"><span class="tex">x - \bar x</span></th><th class="right"><span class="tex">y - \bar y</span></th><th class="right">product</th></tr></thead>
+<tbody>
+<tr><td class="right">3</td><td class="right">20</td><td class="right">−6</td><td class="right">7.4</td><td class="right">−44.4</td></tr>
+<tr><td class="right">6</td><td class="right">17</td><td class="right">−3</td><td class="right">4.4</td><td class="right">−13.2</td></tr>
+<tr><td class="right">9</td><td class="right">13</td><td class="right">0</td><td class="right">0.4</td><td class="right">0</td></tr>
+<tr><td class="right">12</td><td class="right">9</td><td class="right">3</td><td class="right">−3.6</td><td class="right">−10.8</td></tr>
+<tr><td class="right">15</td><td class="right">4</td><td class="right">6</td><td class="right">−8.6</td><td class="right">−51.6</td></tr>
+<tr><td class="right"><strong>Sum 45</strong></td><td class="right"><strong>Sum 63</strong></td><td class="right">0</td><td class="right">0</td><td class="right"><strong>−120</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tex">\bar x = \sum x / n = 45/5 = 9</span></li>
+<li><span class="tex">\bar y = \sum y / n = 63/5 = 12.6</span></li>
+</ul>
+<p><span class="tex d">\text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1} = \frac{-120}{5 - 1} = -30</span></p>
+<p>(The video has a few slips while adding up this column, such as "−1.8" and "−20", but its final answer, −30, is correct.)</p>
+</section>
+<section data-u="what-the-sign-means">
+<h2>What the sign means</h2>
+<p>On a scatter plot:</p>
+<ul>
+<li>Example 1: as <span class="tex">x</span> increases, <span class="tex">y</span> increases (an upward trend) → covariance <strong>positive</strong> (+17.5).</li>
+<li>Example 2: as <span class="tex">x</span> increases, <span class="tex">y</span> decreases (a downward trend) → covariance <strong>negative</strong> (−30).</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th>Covariance</th><th>Relationship</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">&gt; 0</span></td><td>Positive: the variables move <strong>together</strong></td></tr>
+<tr><td><span class="tex">&lt; 0</span></td><td>Negative: when one goes up, the other goes <strong>down</strong></td></tr>
+<tr><td><span class="tex">\approx 0</span></td><td>No linear relationship</td></tr>
+</tbody></table></div>
+<blockquote>
+<p>The <strong>size</strong> of the covariance depends on the units of <span class="tex">x</span> and <span class="tex">y</span>, so it is hard to say whether 17.5 is "big". The <strong>correlation coefficient</strong> (Lessons 13.3 and 13.4) rescales it to the range −1 to +1.</p>
+</blockquote>
+<p><img src="figures/covariance_quadrants.png" alt="Two scatter plots split into quadrants at the means, with each point&#x27;s product of deviations" loading="lazy"></p>
+<ul>
+<li>Points up-right or down-left of the means (green) add positive products.</li>
+<li>Points up-left or down-right (red) add negative products.</li>
+<li>Example 1 is all green, so the covariance is positive.</li>
+<li>Example 2 is all red, so it is negative.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Covariance is variance for two variables: <span class="tex">\text{cov}(x, x) = s_x^2</span>. Each point adds a signed rectangle <span class="tex">(x - \bar x)(y - \bar y)</span>.</li>
+<li>Sample covariance <span class="tex">= \sum (x - \bar x)(y - \bar y)/(n - 1)</span>.</li>
+<li>The <strong>sign</strong> gives the direction of the relationship. The size is unit-dependent.</li>
+<li>The deviation columns always add to 0, which is a good check on your arithmetic.</li>
+</ul>
+</section>
+</template>
+<template data-k="correlation_coefficient">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=11c9cs6WpJU">Correlation Coefficient</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/linear-regression.html">13 - Regression &amp; Correlation</a></p>
+</blockquote>
+<section data-u="the-big-picture-how-well-does-a-line-describe-th">
+<h2>The big picture: how well does a line describe the data?</h2>
+<p>Lesson 13.1 found the best straight line through a set of points.</p>
+<ul>
+<li>But a "best" line exists for <strong>any</strong> set of points, even a random cloud.</li>
+<li>We also need to know <strong>how well</strong> that line describes the data.</li>
+<li>Lesson 13.2's covariance shows the direction, but its size depends on the units, so it can't tell us that either.</li>
+</ul>
+<p>That is the job of the <strong>correlation coefficient</strong> <span class="tex">r</span>.</p>
+<div class="pt" data-u="the-big-picture-how-well-does-a-line-describe-th/p1">
+<p><strong>1. One number for direction and strength.</strong> <span class="tex">r</span> is always between −1 and +1.</p>
+<ul>
+<li>The <strong>sign</strong> gives the direction. It is the same as the sign of the slope: <span class="tex">+</span> for an upward trend, <span class="tex">-</span> for a downward one.</li>
+<li>The <strong>size</strong> gives the strength: how tightly the points hug the line. <span class="tex">|r| = 1</span> means every point is exactly on the line, and <span class="tex">r \approx 0</span> means no straight-line pattern.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-how-well-does-a-line-describe-th/p2">
+<p><strong>2. <span class="tex">r</span> has no units.</strong></p>
+<ul>
+<li>Hours and points, or dollars and kilograms: <span class="tex">r</span> comes out the same whatever units you measure in.</li>
+<li>That makes it easy to compare relationships across different studies.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-how-well-does-a-line-describe-th/p3">
+<p><strong>3. Where the formula comes from.</strong> <span class="tex">r</span> is the covariance (Lesson 13.2) divided by both standard deviations (Lesson 13.4):</p>
+<p><span class="tex d">r = \frac{\text{cov}(x, y)}{s_x\,s_y}</span></p>
+<ul>
+<li>Write out the covariance and both SDs in terms of sums and the <span class="tex">n - 1</span> factors cancel.</li>
+<li>What's left is the computational formula in this lesson, which needs only the column sums.</li>
+</ul>
+<p>(The steps are written out under "Where the formula comes from" below. Lesson 13.4 explains why <span class="tex">r</span> cannot leave the range from −1 to +1.)</p>
+</div>
+<div class="pt" data-u="the-big-picture-how-well-does-a-line-describe-th/p4">
+<p><strong>4. <span class="tex">r^2</span>: how much the line explains.</strong></p>
+<ul>
+<li>Squaring <span class="tex">r</span> gives the <strong>coefficient of determination</strong>: the share of the variation in <span class="tex">y</span> that the line accounts for.</li>
+<li>In this lesson's example <span class="tex">r = 0.9984</span>, so <span class="tex">r^2 \approx 0.997</span>.</li>
+<li>The line explains about 99.7% of the ups and downs in <span class="tex">y</span>, and only 0.3% is left over as scatter.</li>
+<li>"Variation" here means the squared distances from the average, <span class="tex">\sum (y - \bar y)^2</span>. The proof that the share is exactly <span class="tex">r^2</span> is at the end of the example.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-how-well-does-a-line-describe-th/p5">
+<p><strong>5. Three ways to misread <span class="tex">r</span>.</strong></p>
+<p><img src="figures/what_r_does_and_doesnt_say.png" alt="Three panels. 1: a steep but scattered set of points has r = 0.91, while a flat but tight set has r = 0.99, so steep does not mean strong. 2: points on a perfect U-shaped curve have r = 0.00, so r near 0 does not mean no relationship. 3: eight points on a near-perfect line have r = 0.995, and adding one outlier drops r to 0.40. A box explains r² and that correlation is not causation" loading="lazy"></p>
+<ol>
+<li><p><strong>Steep ≠ strong.</strong> <span class="tex">r</span> measures how tightly the points hug the line, not how steep the line is. A flat, tight pattern can have a bigger <span class="tex">r</span> than a steep, scattered one.</p></li>
+<li><p><strong><span class="tex">r \approx 0</span> doesn't mean "no relationship".</strong> It only means no <strong>straight-line</strong> relationship. Points on a perfect curve can have <span class="tex">r = 0</span>.</p>
+<ul>
+<li>A small case: <span class="tex">x = -2, -1, 0, 1, 2</span> and <span class="tex">y = x^2 = 4, 1, 0, 1, 4</span>. Here <span class="tex">\sum x = 0</span> and <span class="tex">\sum xy = -8 - 1 + 0 + 1 + 8 = 0</span>. So the top of the formula is <span class="tex">5(0) - 0(10) = 0</span> and <span class="tex">r = 0</span>, although <span class="tex">x</span> fixes <span class="tex">y</span> completely.</li>
+</ul></li>
+<li><p><strong>Outliers matter.</strong> One unusual point can change <span class="tex">r</span> a lot. Always look at the scatter plot, not only the number.</p></li>
+</ol>
+<p>And always: <strong>correlation is not causation.</strong></p>
+<ul>
+<li>A strong <span class="tex">r</span> says the variables move together.</li>
+<li>It doesn't say that one causes the other.</li>
+</ul>
+</div>
+</section>
+<section data-u="what-r-tells-you">
+<h2>What <span class="tex">r</span> tells you</h2>
+<ul>
+<li>The <strong>correlation coefficient</strong> <span class="tex">r</span> (sometimes written <span class="tex">\rho</span>) measures the <strong>strength and direction of the linear relationship</strong> between two variables.</li>
+<li><span class="tex">-1 \le r \le 1</span>.</li>
+<li>Many books keep <span class="tex">\rho</span> (Greek "rho") for the true value in the population and <span class="tex">r</span> for the value from a sample.</li>
+</ul>
+<div class="wide"><table>
+<thead><tr><th><span class="tex">r</span></th><th>Picture</th><th>Relationship</th></tr></thead>
+<tbody>
+<tr><td><span class="tex">+1</span></td><td>All points exactly on a line going <strong>up</strong></td><td>Perfect positive (direct): <span class="tex">y</span> rises as <span class="tex">x</span> rises</td></tr>
+<tr><td><span class="tex">-1</span></td><td>All points exactly on a line going <strong>down</strong></td><td>Perfect negative (inverse): <span class="tex">y</span> falls as <span class="tex">x</span> rises</td></tr>
+<tr><td>close to <span class="tex">\pm 1</span> (e.g. 0.8)</td><td>Points close to a line</td><td>Strong linear relationship</td></tr>
+<tr><td>smaller (e.g. 0.6-0.7)</td><td>Points more scattered around the line</td><td>Weaker linear relationship</td></tr>
+<tr><td>≈ 0</td><td>Random cloud of points</td><td>No linear relationship</td></tr>
+</tbody></table></div>
+<ul>
+<li>The <strong>sign</strong> of <span class="tex">r</span> matches the sign of the slope.</li>
+<li>The <strong>size</strong> of <span class="tex">r</span> shows how tightly the points hug the line.</li>
+</ul>
+<p><img src="figures/correlation_examples.png" alt="Six scatter plots with correlations from +1 to −1, plus the lesson data" loading="lazy"></p>
+<ul>
+<li>The closer r is to ±1, the more tightly the points line up.</li>
+<li>The sign follows the direction of the trend.</li>
+<li>The lesson's data (orange) is almost a perfect line, r = 0.998.</li>
+</ul>
+</section>
+<section data-u="formula">
+<h2>Formula</h2>
+<p><span class="tex d">r = \frac{n\sum xy - \sum x\sum y}{\sqrt{\left[n\sum x^2 - \left(\sum x\right)^2\right]\left[n\sum y^2 - \left(\sum y\right)^2\right]}}</span></p>
+<p><span class="tex">n</span> = number of <span class="tex">(x, y)</span> pairs.</p>
+<p><strong>Where the formula comes from.</strong> We start from the covariance divided by both standard deviations:</p>
+<p><span class="tex d">r = \frac{\text{cov}(x, y)}{s_x\,s_y}.</span></p>
+<p><em>Step 1. Write out all three.</em> Short names: <span class="tex">S_{xy} = \sum (x - \bar x)(y - \bar y)</span>, <span class="tex">S_{xx} = \sum (x - \bar x)^2</span> and <span class="tex">S_{yy} = \sum (y - \bar y)^2</span>:</p>
+<p><span class="tex d">r = \frac{\dfrac{S_{xy}}{n - 1}}{\sqrt{\dfrac{S_{xx}}{n - 1}}\,\sqrt{\dfrac{S_{yy}}{n - 1}}}.</span></p>
+<p><em>Step 2. Join the two roots.</em> <span class="tex">\sqrt{n - 1}\cdot\sqrt{n - 1} = n - 1</span>:</p>
+<p><span class="tex d">r = \frac{S_{xy}/(n - 1)}{\sqrt{S_{xx}S_{yy}}/(n - 1)}.</span></p>
+<p><em>Step 3. Cancel <span class="tex">n - 1</span>.</em></p>
+<p><span class="tex d">r = \frac{S_{xy}}{\sqrt{S_{xx}\,S_{yy}}}.</span></p>
+<p><em>Step 4. Multiply top and bottom by <span class="tex">n</span>.</em> Under the root, <span class="tex">n</span> becomes <span class="tex">n^2 = n \cdot n</span>, one for each factor:</p>
+<p><span class="tex d">r = \frac{n\,S_{xy}}{\sqrt{\left[n\,S_{xx}\right]\left[n\,S_{yy}\right]}}.</span></p>
+<p><em>Step 5. Use the column sums.</em> From Lesson 13.1, <span class="tex">n S_{xy} = n\sum xy - \sum x\sum y</span> and <span class="tex">n S_{xx} = n\sum x^2 - \left(\sum x\right)^2</span>. The same holds for <span class="tex">y</span>:</p>
+<p><span class="tex d">\boxed{r = \frac{n\sum xy - \sum x\sum y}{\sqrt{\left[n\sum x^2 - \left(\sum x\right)^2\right]\left[n\sum y^2 - \left(\sum y\right)^2\right]}}}</span></p>
+<p><strong>Why points exactly on a line give <span class="tex">+1</span> or <span class="tex">-1</span>.</strong> We start from a perfect line with slope <span class="tex">m</span>:</p>
+<p><span class="tex d">y = mx + b.</span></p>
+<p><em>Step 1. Find the deviations of <span class="tex">y</span>.</em> The <span class="tex">b</span> cancels:</p>
+<p><span class="tex d">y - \bar y = (mx + b) - (m\bar x + b) = m(x - \bar x).</span></p>
+<p><em>Step 2. Put this in the sums.</em></p>
+<p><span class="tex d">S_{xy} = m\,S_{xx}, \qquad S_{yy} = m^2\,S_{xx}.</span></p>
+<p><em>Step 3. Put the sums in <span class="tex">r</span>.</em></p>
+<p><span class="tex d">r = \frac{m\,S_{xx}}{\sqrt{S_{xx}\cdot m^2 S_{xx}}} = \frac{m\,S_{xx}}{\lvert m\rvert\,S_{xx}} = \frac{m}{\lvert m\rvert}.</span></p>
+<p><em>Step 4. Read it.</em></p>
+<p><span class="tex d">\boxed{r = +1 \text{ if } m &gt; 0, \qquad r = -1 \text{ if } m &lt; 0}</span></p>
+<p><strong>So steepness does not count.</strong> The size of <span class="tex">m</span> has cancelled. The lines <span class="tex">y = 0.1x</span> and <span class="tex">y = 100x</span> both have <span class="tex">r = 1</span>. For a flat line, <span class="tex">m = 0</span>, all <span class="tex">y</span> values are equal, <span class="tex">S_{yy} = 0</span>, and <span class="tex">r</span> does not exist (0 divided by 0).</p>
+</section>
+<section data-u="example">
+<h2>Example</h2>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">y</span></th><th class="right"><span class="tex">xy</span></th><th class="right"><span class="tex">x^2</span></th><th class="right"><span class="tex">y^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">1</td><td class="right">2</td><td class="right">2</td><td class="right">1</td><td class="right">4</td></tr>
+<tr><td class="right">2</td><td class="right">4</td><td class="right">8</td><td class="right">4</td><td class="right">16</td></tr>
+<tr><td class="right">3</td><td class="right">7</td><td class="right">21</td><td class="right">9</td><td class="right">49</td></tr>
+<tr><td class="right">4</td><td class="right">9</td><td class="right">36</td><td class="right">16</td><td class="right">81</td></tr>
+<tr><td class="right">5</td><td class="right">12</td><td class="right">60</td><td class="right">25</td><td class="right">144</td></tr>
+<tr><td class="right">6</td><td class="right">14</td><td class="right">84</td><td class="right">36</td><td class="right">196</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"><strong>48</strong></td><td class="right"><strong>211</strong></td><td class="right"><strong>91</strong></td><td class="right"><strong>490</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tex">\sum x = 21</span></li>
+<li><span class="tex">\sum y = 48</span></li>
+<li><span class="tex">\sum xy = 211</span></li>
+<li><span class="tex">\sum x^2 = 91</span></li>
+<li><span class="tex">\sum y^2 = 490</span></li>
+<li><span class="tex">n = 6</span></li>
+</ul>
+<p><strong>Numerator:</strong> <span class="tex">n\sum xy - \sum x\sum y = 6(211) - 21(48) = 1266 - 1008 = 258</span></p>
+<p><strong>Denominator:</strong></p>
+<ul>
+<li><span class="tex">n\sum x^2 - \left(\sum x\right)^2 = 6(91) - 21^2 = 546 - 441 = 105</span></li>
+<li><span class="tex">n\sum y^2 - \left(\sum y\right)^2 = 6(490) - 48^2 = 2940 - 2304 = 636</span></li>
+<li><span class="tex">\sqrt{105 \times 636} = \sqrt{66{,}780} \approx 258.42</span></li>
+</ul>
+<p><span class="tex d">r = \frac{n\sum xy - \sum x\sum y}{\sqrt{\left[n\sum x^2 - \left(\sum x\right)^2\right]\left[n\sum y^2 - \left(\sum y\right)^2\right]}} = \frac{258}{258.42} \approx 0.998</span></p>
+<p>A <strong>very strong positive</strong> linear relationship: as <span class="tex">x</span> increases, <span class="tex">y</span> increases almost exactly along a straight line.</p>
+<p><strong>In Excel:</strong> <code>=CORREL(xs, ys)</code> gives 0.998 and <code>=RSQ(ys, xs)</code> gives <span class="tex">r^2 = 0.997</span>.</p>
+<p><strong>Why <span class="tex">r^2</span> is the explained share.</strong> Before we use <span class="tex">x</span>, the best guess for every point is <span class="tex">\bar y</span>, and the total squared miss is <span class="tex">S_{yy}</span>. With the line it is SSE (Lesson 13.1). We start from</p>
+<p><span class="tex d">\text{SSE} = \sum (y - \hat y)^2, \qquad \hat y = mx + b, \quad b = \bar y - m\bar x, \quad m = \frac{S_{xy}}{S_{xx}}.</span></p>
+<p><em>Step 1. Write the residual with deviations.</em></p>
+<p><span class="tex d">y - \hat y = y - mx - \bar y + m\bar x = (y - \bar y) - m(x - \bar x).</span></p>
+<p><em>Step 2. Square and add over all points.</em></p>
+<p><span class="tex d">\text{SSE} = S_{yy} - 2m\,S_{xy} + m^2 S_{xx}.</span></p>
+<p><em>Step 3. Put in <span class="tex">m = S_{xy}/S_{xx}</span>.</em> Then <span class="tex">m\,S_{xy} = \dfrac{S_{xy}^2}{S_{xx}}</span> and <span class="tex">m^2 S_{xx} = \dfrac{S_{xy}^2}{S_{xx}}</span>, the same number:</p>
+<p><span class="tex d">\text{SSE} = S_{yy} - \frac{S_{xy}^2}{S_{xx}}.</span></p>
+<p><em>Step 4. Divide by <span class="tex">S_{yy}</span>.</em> Use Step 3 of the derivation of <span class="tex">r</span>, squared: <span class="tex">r^2 = \dfrac{S_{xy}^2}{S_{xx}S_{yy}}</span>:</p>
+<p><span class="tex d">\frac{\text{SSE}}{S_{yy}} = 1 - r^2.</span></p>
+<p><em>Step 5. Solve for <span class="tex">r^2</span>.</em></p>
+<p><span class="tex d">\boxed{r^2 = 1 - \frac{\text{SSE}}{S_{yy}}}</span></p>
+<p><strong>Check on this example.</strong> Divide the sums above by <span class="tex">n = 6</span>: <span class="tex">S_{xy} = 258/6 = 43</span>, <span class="tex">S_{xx} = 105/6 = 17.5</span> and <span class="tex">S_{yy} = 636/6 = 106</span>.</p>
+<ul>
+<li><span class="tex">\text{SSE} = 106 - \dfrac{43^2}{17.5} = 106 - 105.657 = 0.343</span>.</li>
+<li><span class="tex">r^2 = 1 - \dfrac{0.343}{106} = 0.997</span>, and <span class="tex">0.9984^2 = 0.997</span> ✓.</li>
+<li>Of the 106 units of squared variation in <span class="tex">y</span>, the line leaves only 0.343.</li>
+</ul>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">r</span> ranges from −1 to +1. The sign gives the direction and the size gives the strength of the <strong>linear</strong> relationship.</li>
+<li>Build a table of <span class="tex">x</span>, <span class="tex">y</span>, <span class="tex">xy</span>, <span class="tex">x^2</span>, <span class="tex">y^2</span>, add each column, then use the formula.</li>
+<li><span class="tex">r \approx 0</span> means no <em>linear</em> relationship. There could still be a curved one.</li>
+<li><span class="tex">r^2</span> is the share of the variation in <span class="tex">y</span> explained by the line. <span class="tex">r</span> measures tightness, not steepness.</li>
+<li>Correlation is not causation.</li>
+</ul>
+</section>
+</template>
+<template data-k="calculating_the_correlation_coefficient_using_the_covariance_formula">
+<blockquote>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=5wIiOFnXSYs">How To Calculate The Correlation Coefficient Using The Covariance Formula</a> by The Organic Chemistry Tutor
+<strong>Chapter:</strong> <a href="https://www.video-tutor.net/linear-regression.html">13 - Regression &amp; Correlation</a></p>
+</blockquote>
+<section data-u="the-big-picture-making-covariance-unit-free">
+<h2>The big picture: making covariance unit-free</h2>
+<p>Lesson 13.2 ended with a problem: the covariance's <strong>sign</strong> shows the direction, but its <strong>size</strong> depends on the units.</p>
+<p>This lesson fixes that, and the result is the correlation coefficient <span class="tex">r</span> from Lesson 13.3.</p>
+<div class="pt" data-u="the-big-picture-making-covariance-unit-free/p1">
+<p><strong>1. The fix: divide by both standard deviations.</strong></p>
+<p><span class="tex d">r = \frac{\text{cov}(x, y)}{s_x\,s_y}</span></p>
+<ul>
+<li>The covariance has units of (units of <span class="tex">x</span>) × (units of <span class="tex">y</span>), and so does <span class="tex">s_x s_y</span>.</li>
+<li>The units cancel, so <span class="tex">r</span> is a pure number.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-making-covariance-unit-free/p2">
+<p><strong>2. Same thing as averaging z-scores.</strong> Recall the z-score from Lesson 8.1, <span class="tex">z = (x - \bar x)/s</span>: "how many SDs from the mean". Put <span class="tex">s_x</span> and <span class="tex">s_y</span> inside the sum:</p>
+<p><span class="tex d">r = \frac{1}{n - 1}\sum \frac{x - \bar x}{s_x}\cdot\frac{y - \bar y}{s_y} = \frac{\sum z_x z_y}{n - 1}</span></p>
+<ul>
+<li>So <strong><span class="tex">r</span> is the covariance of the z-scores</strong>.</li>
+<li>We may put <span class="tex">s_x</span> and <span class="tex">s_y</span> inside the sum because they are the same fixed numbers for every point.</li>
+<li>The z-scores have mean 0, so their deviations are the z-scores themselves. That is why no <span class="tex">\bar z</span> appears.</li>
+<li>Standardizing puts both variables on the same scale, so changing units can't affect it.</li>
+</ul>
+<p><img src="figures/from_covariance_to_r.png" alt="Three scatter plots of the same five points. 1: original units, cov = 8.5, sx = 2.550, sy = 3.391, r = 0.983. 2: the same data with y multiplied by 10, cov = 85, sy = 33.912, r = 0.983 again. 3: the points as z-scores, where the covariance of the z-scores is 0.983, which is r directly. A box shows r = cov/(sx sy) = Σ zx zy/(n − 1)" loading="lazy"></p>
+<ul>
+<li>Multiplying <span class="tex">y</span> by 10 multiplies the covariance by 10, from 8.5 to 85.</li>
+<li>But <span class="tex">s_y</span> also grows by 10, so <span class="tex">r</span> stays 0.983.</li>
+<li>In z-scores (right), the covariance <strong>is</strong> <span class="tex">r</span>.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-making-covariance-unit-free/p3">
+<p><strong>3. Why <span class="tex">r</span> is always between −1 and +1.</strong></p>
+<ul>
+<li>The z-scores of each variable have SD 1, so <span class="tex">\sum z_x^2 = \sum z_y^2 = n - 1</span>.</li>
+<li>Why: <span class="tex">\sum z_x^2 = \sum \dfrac{(x - \bar x)^2}{s_x^2} = \dfrac{(n - 1)s_x^2}{s_x^2} = n - 1</span>, because <span class="tex">\sum (x - \bar x)^2 = (n - 1)s_x^2</span> by the definition of <span class="tex">s_x</span>.</li>
+<li>And from point 2, <span class="tex">\sum z_x z_y = (n - 1)\,r</span>.</li>
+<li>Now square a difference: <span class="tex">(z_x - z_y)^2 = z_x^2 + z_y^2 - 2z_xz_y</span>, and add over all points.</li>
+<li>A sum of squares can't be negative:</li>
+</ul>
+<p><span class="tex d">0 \le \sum (z_x - z_y)^2 = (n - 1) + (n - 1) - 2(n - 1)\,r = 2(n - 1)(1 - r) \;\Rightarrow\; r \le 1</span></p>
+<ul>
+<li>Last step: <span class="tex">n - 1</span> is positive, so <span class="tex">1 - r</span> cannot be negative, and <span class="tex">r \le 1</span>.</li>
+<li>Using <span class="tex">\sum (z_x + z_y)^2 \ge 0</span> the same way gives <span class="tex">r \ge -1</span>: <span class="tex">\;0 \le (n - 1) + (n - 1) + 2(n - 1)\,r = 2(n - 1)(1 + r)</span>, so <span class="tex">1 + r \ge 0</span>.</li>
+<li><span class="tex">r = 1</span> exactly when every <span class="tex">z_y = z_x</span>, which means all the points lie on an upward line.</li>
+<li>In the same way, <span class="tex">r = -1</span> exactly when every <span class="tex">z_y = -z_x</span>, a perfect downward line.</li>
+</ul>
+</div>
+<div class="pt" data-u="the-big-picture-making-covariance-unit-free/p4">
+<p><strong>4. The link back to the line (Lesson 13.1).</strong> The least squares slope is <span class="tex">r</span> rescaled into the units of the data:</p>
+<p><span class="tex d">m = r\,\frac{s_y}{s_x}</span></p>
+<p><strong>Why the slope is <span class="tex">r\,s_y/s_x</span>.</strong> We start from the slope in deviation form (Lesson 13.1):</p>
+<p><span class="tex d">m = \frac{S_{xy}}{S_{xx}} = \frac{\sum (x - \bar x)(y - \bar y)}{\sum (x - \bar x)^2}.</span></p>
+<p><em>Step 1. Divide top and bottom by <span class="tex">n - 1</span>.</em> The top becomes the covariance and the bottom becomes <span class="tex">s_x^2</span>:</p>
+<p><span class="tex d">m = \frac{\text{cov}(x, y)}{s_x^2}.</span></p>
+<p><em>Step 2. Replace the covariance.</em> From <span class="tex">r = \dfrac{\text{cov}(x, y)}{s_x s_y}</span> we get <span class="tex">\text{cov}(x, y) = r\,s_x\,s_y</span>:</p>
+<p><span class="tex d">m = \frac{r\,s_x\,s_y}{s_x^2}.</span></p>
+<p><em>Step 3. Cancel one <span class="tex">s_x</span>.</em></p>
+<p><span class="tex d">\boxed{m = r\,\frac{s_y}{s_x}}</span></p>
+<p><strong>In words.</strong> If <span class="tex">x</span> goes up by one SD of <span class="tex">x</span>, the line goes up by <span class="tex">r</span> SDs of <span class="tex">y</span>.</p>
+<ul>
+<li>For this lesson's data, <span class="tex">m = 0.9831 \times \dfrac{3.391}{2.550} \approx 1.31</span>.</li>
+<li>So the correlation, the covariance and the slope all come from the same building blocks.</li>
+<li>Step 1 gives the same slope directly: <span class="tex">m = 8.5/6.5 = 1.31</span>.</li>
+</ul>
+</div>
+</section>
+<section data-u="two-equivalent-formulas">
+<h2>Two equivalent formulas</h2>
+<p><strong>Method 1 - from the covariance:</strong></p>
+<p><span class="tex d">r = \frac{\text{cov}(x, y)}{s_x\,s_y}, \qquad \text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1}, \qquad s_x = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}}</span></p>
+<p>Dividing the covariance by both standard deviations removes the units and puts <span class="tex">r</span> on the −1 to +1 scale.</p>
+<p><strong>Method 2 - the computational formula</strong> (Lesson 13.3):</p>
+<p><span class="tex d">r = \frac{n\sum xy - \sum x\sum y}{\sqrt{\left[n\sum x^2 - (\sum x)^2\right]\left[n\sum y^2 - (\sum y)^2\right]}}</span></p>
+</section>
+<section data-u="data">
+<h2>Data</h2>
+<p><span class="tex">x</span>: 3, 4, 6, 8, 9 <span class="tex">\qquad</span> <span class="tex">y</span>: 4, 5, 9, 10, 12 <span class="tex">\qquad n = 5</span></p>
+</section>
+<section data-u="method-1-covariance-and-standard-deviations">
+<h2>Method 1 - covariance and standard deviations</h2>
+<p><span class="tex">\bar x = \sum x / n = 30/5 = 6</span>, <span class="tex">\;\bar y = \sum y / n = 40/5 = 8</span></p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">y</span></th><th class="right"><span class="tex">x - \bar x</span></th><th class="right"><span class="tex">y - \bar y</span></th><th class="right">product</th><th class="right"><span class="tex">(x - \bar x)^2</span></th><th class="right"><span class="tex">(y - \bar y)^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">3</td><td class="right">4</td><td class="right">−3</td><td class="right">−4</td><td class="right">12</td><td class="right">9</td><td class="right">16</td></tr>
+<tr><td class="right">4</td><td class="right">5</td><td class="right">−2</td><td class="right">−3</td><td class="right">6</td><td class="right">4</td><td class="right">9</td></tr>
+<tr><td class="right">6</td><td class="right">9</td><td class="right">0</td><td class="right">1</td><td class="right">0</td><td class="right">0</td><td class="right">1</td></tr>
+<tr><td class="right">8</td><td class="right">10</td><td class="right">2</td><td class="right">2</td><td class="right">4</td><td class="right">4</td><td class="right">4</td></tr>
+<tr><td class="right">9</td><td class="right">12</td><td class="right">3</td><td class="right">4</td><td class="right">12</td><td class="right">9</td><td class="right">16</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"></td><td class="right">0</td><td class="right">0</td><td class="right"><strong>34</strong></td><td class="right"><strong>26</strong></td><td class="right"><strong>46</strong></td></tr>
+</tbody></table></div>
+<p>(The video says "pos 2" for the first product at one point. <span class="tex">(-3)(-4) = 12</span>, and the column total of 34 is correct.)</p>
+<p><span class="tex d">\text{cov}(x, y) = \frac{\sum (x - \bar x)(y - \bar y)}{n - 1} = \frac{34}{4} = 8.5</span>
+<span class="tex d">s_x = \sqrt{\frac{\sum (x - \bar x)^2}{n - 1}} = \sqrt{\frac{26}{4}} = \sqrt{6.5} \approx 2.54951, \qquad s_y = \sqrt{\frac{\sum (y - \bar y)^2}{n - 1}} = \sqrt{\frac{46}{4}} = \sqrt{11.5} \approx 3.39116</span>
+<span class="tex d">r = \frac{\text{cov}(x, y)}{s_x\,s_y} = \frac{8.5}{2.54951 \times 3.39116} \approx 0.9831</span></p>
+<p><strong>Mental-math tip:</strong> <span class="tex">34/4 = 32/4 + 2/4 = 8 + 0.5 = 8.5</span>.</p>
+<p><strong>The same <span class="tex">r</span> from the z-scores.</strong> Divide every deviation by its SD (2.550 for <span class="tex">x</span>, 3.391 for <span class="tex">y</span>) and multiply:</p>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">y</span></th><th class="right"><span class="tex">z_x</span></th><th class="right"><span class="tex">z_y</span></th><th class="right"><span class="tex">z_x z_y</span></th></tr></thead>
+<tbody>
+<tr><td class="right">3</td><td class="right">4</td><td class="right">−1.177</td><td class="right">−1.180</td><td class="right">1.388</td></tr>
+<tr><td class="right">4</td><td class="right">5</td><td class="right">−0.784</td><td class="right">−0.885</td><td class="right">0.694</td></tr>
+<tr><td class="right">6</td><td class="right">9</td><td class="right">0</td><td class="right">0.295</td><td class="right">0</td></tr>
+<tr><td class="right">8</td><td class="right">10</td><td class="right">0.784</td><td class="right">0.590</td><td class="right">0.463</td></tr>
+<tr><td class="right">9</td><td class="right">12</td><td class="right">1.177</td><td class="right">1.180</td><td class="right">1.388</td></tr>
+<tr><td class="right"><strong>Sum</strong></td><td class="right"></td><td class="right">0</td><td class="right">0</td><td class="right"><strong>3.933</strong></td></tr>
+</tbody></table></div>
+<p><span class="tex d">r = \frac{\sum z_x z_y}{n - 1} = \frac{3.933}{4} = 0.983 \;✓</span></p>
+<p>In each row the two z-scores are almost equal. That is what a correlation close to 1 looks like.</p>
+<p><img src="figures/correlation_from_covariance.png" alt="Raw data with quadrant products, and the same points in standardized units near the diagonal" loading="lazy"></p>
+<ul>
+<li>Dividing the covariance by sx and sy is the same as measuring both variables in standard-deviation units.</li>
+<li>In those units the points sit close to the diagonal line zy = zx, which is why r ≈ 0.983 is close to 1.</li>
+</ul>
+</section>
+<section data-u="method-2-computational-formula-check">
+<h2>Method 2 - computational formula (check)</h2>
+<div class="wide"><table>
+<thead><tr><th class="right"><span class="tex">x</span></th><th class="right"><span class="tex">y</span></th><th class="right"><span class="tex">xy</span></th><th class="right"><span class="tex">x^2</span></th><th class="right"><span class="tex">y^2</span></th></tr></thead>
+<tbody>
+<tr><td class="right">3</td><td class="right">4</td><td class="right">12</td><td class="right">9</td><td class="right">16</td></tr>
+<tr><td class="right">4</td><td class="right">5</td><td class="right">20</td><td class="right">16</td><td class="right">25</td></tr>
+<tr><td class="right">6</td><td class="right">9</td><td class="right">54</td><td class="right">36</td><td class="right">81</td></tr>
+<tr><td class="right">8</td><td class="right">10</td><td class="right">80</td><td class="right">64</td><td class="right">100</td></tr>
+<tr><td class="right">9</td><td class="right">12</td><td class="right">108</td><td class="right">81</td><td class="right">144</td></tr>
+<tr><td class="right"><strong>30</strong></td><td class="right"><strong>40</strong></td><td class="right"><strong>274</strong></td><td class="right"><strong>206</strong></td><td class="right"><strong>366</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li>Numerator: <span class="tex">n\sum xy - \sum x\sum y = 5(274) - 30(40) = 1370 - 1200 = 170</span></li>
+<li><span class="tex">n\sum x^2 - (\sum x)^2 = 5(206) - 30^2 = 1030 - 900 = 130</span></li>
+<li><span class="tex">n\sum y^2 - (\sum y)^2 = 5(366) - 40^2 = 1830 - 1600 = 230</span></li>
+</ul>
+<p><span class="tex d">r = \frac{n\sum xy - \sum x\sum y}{\sqrt{\left[n\sum x^2 - (\sum x)^2\right]\left[n\sum y^2 - (\sum y)^2\right]}} = \frac{170}{\sqrt{130 \times 230}} = \frac{170}{\sqrt{29{,}900}} \approx 0.9831 \;✓</span></p>
+<p>(The product is 29,900; the video says "293,900" at one point.)</p>
+<p>Both methods agree: <span class="tex">r \approx 0.983</span>, a <strong>very strong positive</strong> linear relationship.</p>
+</section>
+<section data-u="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="tex">r = \dfrac{\text{cov}(x, y)}{s_x s_y}</span>. Correlation is covariance rescaled to −1 … +1.</li>
+<li>Equivalently, <span class="tex">r = \sum z_x z_y/(n - 1)</span>, the covariance of the z-scores. Changing units never changes <span class="tex">r</span>.</li>
+<li>The slope of the least squares line is <span class="tex">m = r\,s_y/s_x</span>.</li>
+<li>Use <span class="tex">n - 1</span> consistently in the covariance and in both standard deviations, or <span class="tex">N</span> in all three for a population. The factors cancel either way.</li>
+<li>The computational formula gives the same <span class="tex">r</span> without computing deviations.</li>
+</ul>
+</section>
+</template>
+<script src="../scripts/reader/katex/katex.min.js"></script>
+<script>
+const BOOK = {"repo":"public-statistics-basics-to-advances","title":"Statistics: From Basics to Advanced","link":"statistics-notes","page":"chapter","up":"../","chapters":[{"n":1,"dir":"01_introduction_to_statistics","t":"Introduction to Statistics"},{"n":2,"dir":"02_graphs_and_tables","t":"Graphs and Tables"},{"n":3,"dir":"03_central_tendency","t":"Central Tendency"},{"n":4,"dir":"04_measures_of_position","t":"Measures of Position"},{"n":5,"dir":"05_introduction_to_probability","t":"Introduction to Probability"},{"n":6,"dir":"06_discrete_probability_distributions","t":"Discrete Probability Distributions"},{"n":7,"dir":"07_continuous_distributions","t":"Continuous Distributions"},{"n":8,"dir":"08_normal_probability_distributions","t":"Normal Probability Distributions"},{"n":9,"dir":"09_confidence_intervals","t":"Confidence Intervals"},{"n":10,"dir":"10_hypothesis_testing-1_sample","t":"Hypothesis Testing - 1 Sample"},{"n":11,"dir":"11_hypothesis_testing-2_samples","t":"Hypothesis Testing - 2 Samples"},{"n":12,"dir":"12_the_chi-square_distribution","t":"The Chi-Square Distribution"},{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation"},{"n":14,"dir":"14_multiple_regression","t":"Multiple Regression"},{"n":15,"dir":"15_power_and_power_analysis","t":"Power and Power Analysis"},{"n":16,"dir":"16_p_value_pitfalls","t":"P-Value Pitfalls and Multiple Testing"},{"n":17,"dir":"17_anova_and_ancova","t":"ANOVA and ANCOVA"},{"n":18,"dir":"18_prerequisites","t":"Mathematical and Python Prerequisites"}],"ch":{"n":13,"dir":"13_regression_and_correlation","t":"Regression &amp; Correlation","play":true,"short":[{"k":"s/regression_and_correlation","no":"0.13","t":"Regression and Correlation","f":"0-13-regression_and_correlation","s":[{"i":"the-one-idea","t":"The one idea","h":"5431e927"},{"i":"the-fundamental-concepts","t":"The fundamental concepts","p":[{"i":"the-fundamental-concepts/p1","t":"1. The least-squares line","h":"fd9aae39"},{"i":"the-fundamental-concepts/p2","t":"2. Covariance","h":"30cb6bca"},{"i":"the-fundamental-concepts/p3","t":"3. The correlation coefficient","h":"e55d500f"},{"i":"the-fundamental-concepts/p4","t":"4. Correlation from covariance","h":"4e59fa55"}]},{"i":"formulas-to-remember","t":"Formulas to remember","h":"94150207"},{"i":"quick-check","t":"Quick check","h":"da6fe257"},{"i":"where-it-leads","t":"Where it leads","h":"5d74e26f"}]}],"detailed":[{"k":"the_least_squares_method","no":"13.1","t":"The Least Squares Method","f":"13-1-the_least_squares_method","s":[{"i":"the-big-picture-from-one-variable-to-two","t":"The big picture: from one variable to two","p":[{"i":"the-big-picture-from-one-variable-to-two/p1","t":"1. Why a straight line?","h":"102cd936"},{"i":"the-big-picture-from-one-variable-to-two/p2","t":"2. Residuals: how far each point misses","h":"e9e77ee3"},{"i":"the-big-picture-from-one-variable-to-two/p3","t":"3. Why \"least squares\"?","h":"cf18e959"},{"i":"the-big-picture-from-one-variable-to-two/p4","t":"4. The line goes through the point of means","h":"9dff85ea"},{"i":"the-big-picture-from-one-variable-to-two/p5","t":"5. Predict only inside the data","h":"9008aab0"}]},{"i":"goal","t":"Goal","h":"07522fe4"},{"i":"the-line","t":"The line","h":"6c27ab02"},{"i":"formulas","t":"Formulas","h":"bd38093f"},{"i":"where-the-formulas-come-from","t":"Where the formulas come from","p":[{"i":"where-the-formulas-come-from/two-conditions-for-the-best-line","t":"Two conditions for the best line","h":"fa171df7"},{"i":"where-the-formulas-come-from/what-they-say","t":"What they say","h":"71c3473b"},{"i":"where-the-formulas-come-from/why-the-line-goes-through-x-y","t":"Why the line goes through <span class=\"tex\">(\\bar x, \\bar y)<\/span>","h":"0cf5c873"}]},{"i":"example","t":"Example","h":"b56997f4"},{"i":"doing-it-in-excel","t":"Doing it in Excel","h":"efb02d69"},{"i":"key-takeaways","t":"Key takeaways","h":"f8ca7a1f"}]},{"k":"how_to_calculate_the_covariance","no":"13.2","t":"How to Calculate the Covariance","f":"13-2-how_to_calculate_the_covariance","s":[{"i":"the-big-picture-do-x-and-y-move-together","t":"The big picture: do <span class=\"tex\">x<\/span> and <span class=\"tex\">y<\/span> move together?","p":[{"i":"the-big-picture-do-x-and-y-move-together/p1","t":"1. Start from variance","h":"b15b8fe3"},{"i":"the-big-picture-do-x-and-y-move-together/p2","t":"2. Each point gives a signed rectangle","h":"5b29c5fe"},{"i":"the-big-picture-do-x-and-y-move-together/p3","t":"3. Add them up","h":"f7c2a725"},{"i":"the-big-picture-do-x-and-y-move-together/p4","t":"4. Why divide by <span class=\"tex\">n - 1<\/span>?","h":"be3cec07"},{"i":"the-big-picture-do-x-and-y-move-together/p5","t":"5. The catch: units","h":"4c4bdc2a"}]},{"i":"formula","t":"Formula","h":"dd157edf"},{"i":"steps-table-method","t":"Steps (table method)","h":"48a9ec23"},{"i":"example-1-positive-covariance","t":"Example 1 - positive covariance","h":"65187dc6"},{"i":"example-2-negative-covariance","t":"Example 2 - negative covariance","h":"45e94d1d"},{"i":"what-the-sign-means","t":"What the sign means","h":"04f23382"},{"i":"key-takeaways","t":"Key takeaways","h":"0abc55d9"}]},{"k":"correlation_coefficient","no":"13.3","t":"Correlation Coefficient","f":"13-3-correlation_coefficient","s":[{"i":"the-big-picture-how-well-does-a-line-describe-th","t":"The big picture: how well does a line describe the data?","p":[{"i":"the-big-picture-how-well-does-a-line-describe-th/p1","t":"1. One number for direction and strength","h":"4d111007"},{"i":"the-big-picture-how-well-does-a-line-describe-th/p2","t":"2. <span class=\"tex\">r<\/span> has no units","h":"e908d8f9"},{"i":"the-big-picture-how-well-does-a-line-describe-th/p3","t":"3. Where the formula comes from","h":"15bf3f46"},{"i":"the-big-picture-how-well-does-a-line-describe-th/p4","t":"4. <span class=\"tex\">r^2<\/span>: how much the line explains","h":"b584376d"},{"i":"the-big-picture-how-well-does-a-line-describe-th/p5","t":"5. Three ways to misread <span class=\"tex\">r<\/span>","h":"de0c0536"}]},{"i":"what-r-tells-you","t":"What <span class=\"tex\">r<\/span> tells you","h":"d8eeeb3a"},{"i":"formula","t":"Formula","h":"c6a5aeb0"},{"i":"example","t":"Example","h":"facdbc78"},{"i":"key-takeaways","t":"Key takeaways","h":"c9ef16e1"}]},{"k":"calculating_the_correlation_coefficient_using_the_covariance_formula","no":"13.4","t":"Calculating the Correlation Coefficient Using the Covariance Formula","f":"13-4-calculating_the_correlation_coefficient_using_the_covariance_formula","s":[{"i":"the-big-picture-making-covariance-unit-free","t":"The big picture: making covariance unit-free","p":[{"i":"the-big-picture-making-covariance-unit-free/p1","t":"1. The fix: divide by both standard deviations","h":"5e7baad2"},{"i":"the-big-picture-making-covariance-unit-free/p2","t":"2. Same thing as averaging z-scores","h":"7483ba6d"},{"i":"the-big-picture-making-covariance-unit-free/p3","t":"3. Why <span class=\"tex\">r<\/span> is always between −1 and +1","h":"a32e669d"},{"i":"the-big-picture-making-covariance-unit-free/p4","t":"4. The link back to the line (Lesson 13.1)","h":"e091d323"}]},{"i":"two-equivalent-formulas","t":"Two equivalent formulas","h":"94465d2b"},{"i":"data","t":"Data","h":"3ef21409"},{"i":"method-1-covariance-and-standard-deviations","t":"Method 1 - covariance and standard deviations","h":"ed079e61"},{"i":"method-2-computational-formula-check","t":"Method 2 - computational formula (check)","h":"f03bb350"},{"i":"key-takeaways","t":"Key takeaways","h":"5f22bbce"}]}]}};
+</script>
+<script src="../scripts/reader/reader.js"></script>
+</body>
+</html>
